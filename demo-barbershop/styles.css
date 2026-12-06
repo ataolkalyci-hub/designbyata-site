@@ -740,3 +740,29 @@ dialog button {
     font-size: clamp(54px, 17vw, 63px);
   }
 }
+
+
+/* Keep small-screen forms and navigation on the same outer margin. */
+@media (max-width: 740px) {
+  .wrap { width: calc(100% - 2 * clamp(20px, 6vw, 30px)); }
+  .section { padding-block: clamp(64px, 17vw, 82px); }
+  .navrow { padding-block: 10px 3px; row-gap: 5px; }
+  nav a { padding-inline: 3px; }
+  .section-head { margin-bottom: 28px; }
+  .booking .split { gap: 32px; }
+  .booking-card { padding: 24px clamp(14px,4vw,22px); }
+  .fields { gap: 18px; }
+  .reviews { gap: 32px; }
+  #lightbox { width: min(96vw, 620px); padding: 12px; }
+}
+
+@media (max-width: 520px) {
+  .portraits article { display: block; }
+  .portraits article img { aspect-ratio: 1.45; height: auto; object-position: center 32%; }
+  .portraits article > div { padding-block: 20px 2px; }
+  .portraits article p:last-child { max-width: 42ch; font-size: 16px; }
+  .portraits { gap: 36px; }
+  .info-strip .wrap { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding-block: 12px; letter-spacing: .035em; }
+  .info-strip .wrap a { grid-row: 1/3; grid-column: 2; font-size: 11px; }
+  .hero-copy { padding: 48px clamp(20px,6vw,30px) 36px; }
+}

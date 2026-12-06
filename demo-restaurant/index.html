@@ -10,6 +10,7 @@
     />
     <title>Olive & Ember | Mediterranean Dinner in Coconut Grove</title>
     <link rel="icon" href="mark.svg" />
+    <link rel="preload" href="fonts/instrumentserif-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
     <script defer src="script.js"></script>
   </head>
@@ -32,14 +33,13 @@
       <section class="garden-hero">
         <div class="hero-image">
           <img
-            class=""
             src="images/hero.webp"
             alt="Whole grilled branzino, lemon, and bread on a sunlit dinner table"
             width="1440"
             height="960"
             fetchpriority="high"
             srcset="images/hero-small.webp 736w, images/hero.webp 1440w"
-            sizes="(max-width: 700px) 100vw, 70vw"
+            sizes="(max-width: 740px) 100vw, (min-width: 1560px) 1512px, 97vw"
           />
         </div>
         <div class="hero-card">
@@ -137,7 +137,6 @@
       <section class="story" id="story">
         <div class="story-image">
           <img
-            class=""
             src="images/room.webp"
             alt="Arched doorway and wooden chairs in the terracotta dining room"
             width="640"
@@ -176,8 +175,7 @@
             aria-label="Enlarge photo: Flatbread being prepared beside the wood oven"
           >
             <img
-              class=""
-              src="images/oven.webp"
+                src="images/oven.webp"
               alt="Flatbread being prepared beside the wood oven"
               width="640"
               height="640"
@@ -191,8 +189,7 @@
             aria-label="Enlarge photo: Whipped feta with olive oil and grilled flatbread"
           >
             <img
-              class=""
-              src="images/feta.webp"
+                src="images/feta.webp"
               alt="Whipped feta with olive oil and grilled flatbread"
               width="640"
               height="640"
@@ -206,8 +203,7 @@
             aria-label="Enlarge photo: Pistachio olive oil cake with citrus and yogurt cream"
           >
             <img
-              class=""
-              src="images/cake.webp"
+                src="images/cake.webp"
               alt="Pistachio olive oil cake with citrus and yogurt cream"
               width="640"
               height="640"

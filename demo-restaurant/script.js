@@ -62,8 +62,10 @@ function refresh() {
   time.disabled = !hasTimes;
   submit.disabled = !hasTimes;
   availability.textContent =
-    hasTimes || !date.value
-      ? ""
+    !date.value
+      ? "Choose a date to see available times."
+      : hasTimes
+        ? ""
       : !valid
         ? "Choose today or a future date."
         : !range
@@ -84,8 +86,14 @@ firstAvailableDate();
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
+  const selected = time.value;
   refresh();
-  if (!time.value || !form.reportValidity()) return;
+  if (selected && !time.value) {
+    availability.textContent = "That time has passed. Please choose a new time or date.";
+    (time.disabled ? date : time).focus();
+    return;
+  }
+  if (!form.reportValidity() || !time.value) return;
   const day = new Date(date.value + "T12:00:00Z").toLocaleDateString("en-US", {
     weekday: "long",
     month: "long",

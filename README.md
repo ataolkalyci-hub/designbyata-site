@@ -1,6 +1,6 @@
 # DesignByAta — designbyata.com
 
-One-page portfolio site for DesignByAta (Ataol Kalayci): brand identity, social media design, video & motion, and web design.
+One-page portfolio site for DesignByAta: brand identity, social media design, video & motion, and web design.
 
 ## Live site
 - https://designbyata.com (primary)
@@ -11,7 +11,7 @@ One-page portfolio site for DesignByAta (Ataol Kalayci): brand identity, social 
 - There is NO build step — the static files at the repo root are served as-is.
 - Every push to `main` auto-deploys; the live site updates within about a minute.
 - The `CNAME` file at the repo root contains `designbyata.com`. NEVER delete, rename, or edit it — GitHub Pages breaks without it.
-- DNS is at Namecheap and already points to GitHub Pages (A records to GitHub Pages IPs, www CNAME to ataolkalyci-hub.github.io). Do not change DNS for routine site work.
+- DNS is at Namecheap and already points to GitHub Pages. Do not change DNS for routine site work.
 - The old Netlify copy (designbyata.netlify.app) is retired — do not deploy there.
 
 ## Files

@@ -1,58 +1,49 @@
 <!doctype html>
-<html lang="en-US" data-type="service">
+<html lang="en-US">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#111210">
-  <meta name="description" content="">
+  <meta name="theme-color" content="#f7f4ed">
+  <meta name="description" content="DesignByAta">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://designbyata.com/">
-  <meta property="og:title" content="">
-  <meta property="og:description" content="">
-  <meta property="og:image" content="https://designbyata.com/images/telefon.webp">
+  <meta property="og:title" content="DesignByAta">
+  <meta property="og:description" content="DesignByAta">
+  <meta property="og:image" content="https://designbyata.com/images/studio-work.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <link rel="canonical" href="https://designbyata.com/">
   <link rel="icon" href="./images/simge.svg">
-  <title>DesignByAta</title>
+  <link rel="preload" href="./fonts/baskervville-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
-  <script defer src="./content.js"></script>
-  <script defer src="./script.js"></script>
+  <script defer blocking="render" src="./content.js"></script>
+  <script defer blocking="render" src="./script.js"></script>
+  <title>DesignByAta</title>
 </head>
 <body id="bas">
   <a class="skip" href="#ana" data-copy="skip"></a>
   <header><div class="wrap header-inner">
-    <a class="brand" href="#bas"><i class="logo" aria-hidden="true"></i><span data-copy="brand"></span></a>
-    <nav id="nav"></nav>
-    <a class="button compact" data-contact></a>
+    <a class="brand" href="#bas"><img src="./images/simge.svg" alt="" width="32" height="32"><span data-copy="brand"></span></a>
+    <nav id="nav"></nav><a class="button compact" data-contact></a>
   </div></header>
   <main id="ana" tabindex="-1">
     <section class="hero wrap">
-      <div class="hero-copy">
-        <p class="eyebrow" data-copy="hero.studio"></p>
-        <h1><span data-copy="hero.first"></span> <em data-copy="hero.last"></em></h1>
-        <p class="lead" data-copy="hero.text"></p>
-        <div class="actions"><a class="button" data-contact></a><a class="text-link down" href="#cozumler" data-copy="hero.explore"></a></div>
-      </div>
-      <picture><source media="(max-width: 700px)" srcset="./images/telefon-mobil.webp"><img class="hero-image" src="./images/telefon.webp" width="960" height="960" alt="" fetchpriority="high"></picture>
+      <div><p class="eyebrow" data-copy="hero.studio"></p><h1><span data-copy="hero.first"></span> <em data-copy="hero.last"></em></h1></div>
+      <div class="hero-note"><p data-copy="hero.text"></p><a class="text-link down" href="#demos" data-copy="hero.explore"></a></div>
     </section>
-    <section class="solutions wrap section" id="cozumler">
-      <p class="eyebrow" data-copy="services.label"></p>
-      <h2 data-copy="services.title"></h2>
-      <div class="service-grid" id="services"></div>
-    </section>
-    <section class="section pane" id="surec"><div class="wrap split">
-      <div><p class="eyebrow" data-copy="process.label"></p><h2 data-copy="process.title"></h2><p class="lead" data-copy="process.intro"></p></div>
-      <ol class="steps" id="steps"></ol>
+    <section class="work-area" id="demos"><div class="wrap section">
+      <div class="work-head"><h2 data-copy="demos.title"></h2><p data-copy="demos.intro"></p></div>
+      <div class="projects" id="projects"></div>
     </div></section>
-    <section class="section wrap split" id="sorular">
-      <div><p class="eyebrow" data-copy="faq.label"></p><h2 data-copy="faq.title"></h2></div>
-      <div class="questions" id="questions"></div>
-    </section>
-    <section class="closing" id="iletisim"><div class="wrap close-inner">
-      <div><p class="eyebrow" data-copy="closing.label"></p><h2><span data-copy="closing.first"></span> <em data-copy="closing.last"></em></h2></div>
-      <div><p class="close-text" data-copy="closing.text"></p><p class="signature" data-copy="closing.signature"></p><a class="button" data-contact></a></div>
+    <section class="wrap section" id="cozumler"><p class="eyebrow" data-copy="services.label"></p><h2 data-copy="services.title"></h2><div class="services" id="services"></div></section>
+    <section class="process" id="surec"><div class="wrap section split">
+      <div><p class="eyebrow" data-copy="process.label"></p><h2 data-copy="process.title"></h2><p class="intro" data-copy="process.intro"></p></div><ol class="steps" id="steps"></ol>
+    </div></section>
+    <section class="wrap section split" id="sorular"><div><p class="eyebrow" data-copy="faq.label"></p><h2 data-copy="faq.title"></h2></div><div class="questions" id="questions"></div></section>
+    <section class="closing" id="iletisim"><div class="wrap section split">
+      <div><p class="eyebrow" data-copy="closing.label"></p><h2 data-copy="closing.title"></h2></div><div class="close-note"><p data-copy="closing.text"></p><a class="text-link" data-contact data-address></a></div>
     </div></section>
   </main>
   <footer class="wrap"><span data-copy="footer"></span><a class="text-link up" href="#bas" data-copy="top"></a></footer>
-</body>
-</html>
+  <noscript><style>body > :not(noscript){display:none}</style><p class="wrap"><a href="mailto:hello@designbyata.com">hello@designbyata.com</a> · <a href="./demo-barbershop/">Fade &amp; Co.</a> · <a href="./demo-restaurant/">Olive &amp; Ember</a></p></noscript>
+</body></html>

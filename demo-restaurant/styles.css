@@ -740,3 +740,26 @@ footer {
     width: 23px;
   }
 }
+
+
+/* Keep small-screen forms and navigation on the same outer margin. */
+@media (max-width: 740px) {
+  .wrap { width: calc(100% - 2 * clamp(20px, 6vw, 30px)); }
+  .section { padding-block: clamp(64px, 17vw, 82px); }
+  .navrow { padding-block: 10px 3px; row-gap: 5px; }
+  nav a { padding-inline: 3px; }
+  .section-head { margin-bottom: 28px; }
+  .booking .split { gap: 32px; }
+  .booking-card { padding: 24px clamp(14px,4vw,22px); }
+  .fields { gap: 18px; }
+  .reviews { gap: 32px; }
+  #lightbox { width: min(96vw, 620px); padding: 12px; }
+}
+
+@media (max-width: 740px) {
+  .hero-card { width: auto; max-width: none; margin: -20px clamp(20px,6vw,30px) 0; padding: 26px 0 0; }
+  .hero-card::before { content: ""; display: block; position: absolute; inset: 0 -1px auto; height: 18px; background: var(--paper); }
+  .hero-card h1 { font-size: clamp(56px,13vw,80px); }
+  .hero-card .label { position: relative; }
+  .story-copy { padding-inline: clamp(20px,6vw,30px); }
+}
