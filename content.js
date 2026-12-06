@@ -23,6 +23,11 @@ const CONTENT = {
       "name": "Seven Barbershop Corp",
       "href": "./demo-seven-barbershop/",
       "preview": "seven-barbershop"
+    },
+    {
+      "name": "Aurelo Motors",
+      "href": "./demo-dealership/",
+      "preview": "aurelo-motors"
     }
   ],
   "languages": {
@@ -47,7 +52,7 @@ const CONTENT = {
       },
       "demos": {
         "title": "Live Demos",
-        "intro": "Explore three Miami demos. Compare services and prices, browse a menu, or try booking a visit.",
+        "intro": "Explore four Miami demos. Compare services and prices, browse a menu, or try booking a visit.",
         "open": "Open demo",
         "items": [
           {
@@ -61,6 +66,10 @@ const CONTENT = {
           {
             "type": "Barber & beauty demo",
             "description": "A real West Flagler shop. Browse cuts and beauty services in Spanish or English, then call the shop in one tap."
+          },
+          {
+            "type": "Ultra-Luxury Dealership, Miami Beach",
+            "description": "Filter the collection by body style, compare performance figures, and arrange a private viewing."
           }
         ]
       },
@@ -166,7 +175,7 @@ const CONTENT = {
       },
       "demos": {
         "title": "Canlı demolar",
-        "intro": "Miami’den üç demo siteyi keşfedin. Hizmetleri ve fiyatları karşılaştırın, menüye göz atın veya rezervasyon adımlarını deneyin.",
+        "intro": "Miami’den dört demo siteyi keşfedin. Hizmetleri ve fiyatları karşılaştırın, menüye göz atın veya rezervasyon adımlarını deneyin.",
         "open": "Demoyu aç",
         "items": [
           {
@@ -180,6 +189,10 @@ const CONTENT = {
           {
             "type": "Berber ve güzellik salonu demosu",
             "description": "West Flagler’da hizmet veren bir salon. Saç kesimi ve bakım seçeneklerini İspanyolca veya İngilizce inceleyip salonu tek dokunuşla arayabilirsiniz."
+          },
+          {
+            "type": "Miami Beach’te ultra lüks otomobil galerisi",
+            "description": "Koleksiyonu kasa tipine göre filtreleyin, performans verilerini karşılaştırın ve seçtiğiniz otomobili yakından görmek için randevu isteyin."
           }
         ]
       },
@@ -285,7 +298,7 @@ const CONTENT = {
       },
       "demos": {
         "title": "Live-Demos",
-        "intro": "Entdecken Sie drei Demos aus Miami. Vergleichen Sie Leistungen und Preise, stöbern Sie in der Speisekarte oder probieren Sie die Buchung aus.",
+        "intro": "Entdecken Sie vier Demos aus Miami. Vergleichen Sie Leistungen und Preise, stöbern Sie in der Speisekarte oder probieren Sie die Buchung aus.",
         "open": "Demo öffnen",
         "items": [
           {
@@ -299,6 +312,10 @@ const CONTENT = {
           {
             "type": "Barber- und Beauty-Demo",
             "description": "Ein echter Salon an der West Flagler Street. Entdecken Sie Haarschnitte und Beauty-Angebote auf Spanisch oder Englisch und rufen Sie direkt im Salon an."
+          },
+          {
+            "type": "Luxusautohandel in Miami Beach",
+            "description": "Filtern Sie die Fahrzeuge nach Karosserieform, vergleichen Sie die Leistungsdaten und vereinbaren Sie einen privaten Besichtigungstermin."
           }
         ]
       },
@@ -404,7 +421,7 @@ const CONTENT = {
       },
       "demos": {
         "title": "Demos en vivo",
-        "intro": "Explora tres demos de Miami. Compara servicios y precios, consulta un menú o prueba cómo reservar una visita.",
+        "intro": "Explora cuatro demos de Miami. Compara servicios y precios, consulta un menú o prueba cómo reservar una visita.",
         "open": "Abrir demo",
         "items": [
           {
@@ -418,6 +435,10 @@ const CONTENT = {
           {
             "type": "Demo de barbería y belleza",
             "description": "Una barbería real en West Flagler. Consulta los cortes y servicios de belleza en español o inglés y llama al salón con un toque."
+          },
+          {
+            "type": "Concesionario de ultralujo en Miami Beach",
+            "description": "Filtra la colección por carrocería, compara las prestaciones y solicita una cita privada para ver el auto que te interesa."
           }
         ]
       },
@@ -523,7 +544,7 @@ const CONTENT = {
       },
       "demos": {
         "title": "Démos en ligne",
-        "intro": "Découvrez trois démos à Miami. Comparez les prestations et les tarifs, parcourez une carte ou essayez de réserver.",
+        "intro": "Découvrez quatre démos à Miami. Comparez les prestations et les tarifs, parcourez une carte ou essayez de réserver.",
         "open": "Ouvrir la démo",
         "items": [
           {
@@ -537,6 +558,10 @@ const CONTENT = {
           {
             "type": "Démo coiffure et beauté",
             "description": "Un vrai salon de West Flagler. Découvrez les coupes et les soins en espagnol ou en anglais, puis appelez le salon en un geste."
+          },
+          {
+            "type": "Concession automobile de prestige à Miami Beach",
+            "description": "Filtrez les modèles par carrosserie, comparez leurs performances et prenez rendez-vous pour une présentation privée."
           }
         ]
       },
@@ -642,7 +667,7 @@ const CONTENT = {
       },
       "demos": {
         "title": "Demos ao vivo",
-        "intro": "Explore três sites de demonstração em Miami. Compare serviços e preços, confira o cardápio ou experimente fazer uma reserva.",
+        "intro": "Explore quatro sites de demonstração em Miami. Compare serviços e preços, confira o cardápio ou experimente fazer uma reserva.",
         "open": "Abrir demo",
         "items": [
           {
@@ -656,6 +681,10 @@ const CONTENT = {
           {
             "type": "Demo de barbearia e beleza",
             "description": "Uma barbearia real em West Flagler. Veja cortes e serviços de beleza em espanhol ou inglês e ligue para o salão com um toque."
+          },
+          {
+            "type": "Concessionária de alto luxo em Miami Beach",
+            "description": "Filtre os carros por tipo de carroceria, compare o desempenho e agende uma visita exclusiva para conhecer o modelo de sua preferência."
           }
         ]
       },
