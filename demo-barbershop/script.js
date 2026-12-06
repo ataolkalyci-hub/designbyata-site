@@ -149,6 +149,3 @@ viewer.addEventListener("keydown", (event) => {
 for (const close of document.querySelectorAll("[data-close]")) {
   close.addEventListener("click", () => close.closest("dialog").close());
 }
-document
-  .querySelector("#whatsapp")
-  .addEventListener("click", () => document.querySelector("#chat").showModal());

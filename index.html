@@ -23,8 +23,9 @@
 <body id="bas">
   <a class="skip" href="#ana" data-copy="skip"></a>
   <header><div class="wrap header-inner">
-    <a class="brand" href="#bas"><img src="./images/simge.svg" alt="" width="32" height="32"><span data-copy="brand"></span></a>
-    <nav id="nav"></nav><a class="button compact" data-contact></a>
+    <a class="brand" href="#bas"><img src="./images/simge.svg" alt="" width="32" height="32"><span data-shared="brand"></span></a>
+    <label class="language"><span class="sr-only" data-copy="form.language">Language</span><select id="language"></select></label>
+    <nav id="nav"></nav>
   </div></header>
   <main id="ana" tabindex="-1">
     <section class="hero wrap">
@@ -41,9 +42,26 @@
     </div></section>
     <section class="wrap section split" id="sorular"><div><p class="eyebrow" data-copy="faq.label"></p><h2 data-copy="faq.title"></h2></div><div class="questions" id="questions"></div></section>
     <section class="closing" id="iletisim"><div class="wrap section split">
-      <div><p class="eyebrow" data-copy="closing.label"></p><h2 data-copy="closing.title"></h2></div><div class="close-note"><p data-copy="closing.text"></p><a class="text-link" data-contact data-address></a></div>
+      <div><p class="eyebrow" data-copy="closing.label"></p><h2 data-copy="closing.title">Contact DesignByAta</h2>
+        <div class="close-note"><p data-copy="closing.text"></p><p class="contact-address" data-shared="email">hello@designbyata.com</p><a class="text-link" data-wa data-copy="form.whatsapp"></a></div></div>
+      <form id="inquiry" method="POST" action="https://formsubmit.co/hello@designbyata.com">
+        <input type="hidden" name="_subject" value="New inquiry — DesignByAta">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="true">
+        <label><span data-copy="form.name">Name</span><input name="name" autocomplete="name" required maxlength="160" aria-describedby="error-name"></label>
+        <small class="field-error" id="error-name"></small>
+        <label><span data-copy="form.email">Email</span><input name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="error-email"></label>
+        <small class="field-error" id="error-email"></small>
+        <label><span data-copy="form.business">Business type (optional)</span><input name="business_type" maxlength="160"></label>
+        <label><span data-copy="form.message">Message</span><textarea name="message" required maxlength="5000" rows="4" aria-describedby="error-message"></textarea></label>
+        <small class="field-error" id="error-message"></small>
+        <button type="submit" data-copy="form.send">Send message</button>
+        <p class="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      </form>
     </div></section>
   </main>
-  <footer class="wrap"><span data-copy="footer"></span><a class="text-link up" href="#bas" data-copy="top"></a></footer>
-  <noscript><style>body > :not(noscript){display:none}</style><p class="wrap"><a href="mailto:hello@designbyata.com">hello@designbyata.com</a> · <a href="./demo-barbershop/">Fade &amp; Co.</a> · <a href="./demo-restaurant/">Olive &amp; Ember</a></p></noscript>
+  <footer class="wrap"><span data-shared="footer"></span><a class="text-link up" href="#bas" data-copy="top"></a><a class="wa-float" data-wa><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 11.7a8.7 8.7 0 0 1-12.8 7.7L3 20.7 4.3 16a8.7 8.7 0 1 1 16.4-4.3Z"/><path d="M8.5 7.7c-.7.3-.9 1.1-.8 1.9.4 2.8 3.2 5.5 6 6 .9.2 1.8-.1 2.2-1l.2-.7-2.4-1.1-.9 1c-1.5-.7-2.7-1.9-3.3-3.2l.8-1-1-2.1Z"/></svg></a>
+</footer>
+
+  <noscript><style>header,footer,.skip,.wa-float,main>section:not(.closing),.closing .eyebrow,.close-note .text-link{display:none}</style></noscript>
 </body></html>

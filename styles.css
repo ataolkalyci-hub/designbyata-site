@@ -97,8 +97,8 @@ p { text-wrap: pretty }
 .questions details:last-child { border-bottom: 1px solid var(--rule) }
 summary { display: flex; justify-content: space-between; gap: 18px; align-items: center; cursor: pointer; font-size: 18px; padding: 22px 0; line-height: 1.45; list-style: none }
 summary::-webkit-details-marker { display: none }
-summary::after { content: "+" / ""; width: 20px; flex: none; text-align: center; font-size: 23px; transition: transform 150ms var(--ease) }
-details[open] summary::after { transform: rotate(45deg) }
+summary::after { content: "+" / ""; width: 20px; flex: none; text-align: center; font-size: 23px; line-height: 1 }
+details[open] summary::after { content: "−" / "" }
 .questions p { margin: 0; padding: 0 24px 25px 0 }
 .closing { background: var(--petrol); color: var(--ivory) }
 .closing .eyebrow::before { background: #d9c28c }
@@ -141,4 +141,55 @@ footer { justify-content: space-between; min-height: 88px; gap: 18px; font-size:
 @media(max-width:355px) { h1 { font-size: 47px } }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation: none !important; transition: none !important }
+}
+
+.wa-float {
+  position: fixed; z-index: 3;
+  right: max(16px,env(safe-area-inset-right)); bottom: max(16px,env(safe-area-inset-bottom));
+  width: 48px; height: 48px; border-radius: 50%;
+  display: grid; place-items: center; color: var(--ivory); background: var(--petrol);
+  border: 2px solid var(--ivory); box-shadow: 0 2px 10px #112e2826;
+}
+.wa-float:focus-visible { outline: 3px solid var(--petrol); outline-offset: 2px }
+@media (hover:hover) { .wa-float:hover svg { transform: scale(1.06) } }
+footer { padding-bottom: max(65px,env(safe-area-inset-bottom)) }
+
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.language { margin-left:auto; order:1; }
+.language select { font:inherit; font-size:14px; background:var(--ivory); border:1px solid var(--rule); border-radius:3px; padding:0 8px; color:var(--petrol); min-height:44px; max-width:100%; cursor:pointer; }
+.header-inner nav { margin-left:auto; gap:clamp(10px,2vw,32px); }
+.header-inner nav .compact { padding-inline:16px; }
+h1,h2,h3,summary,.text-link { overflow-wrap:break-word; hyphens:auto; }
+.project .blurb,.hero-note,.split>*,.hero>*,.work-head>* { min-width:0; }
+.closing .split { align-items:start }
+.close-note { margin-top:24px; }
+.close-note .contact-address { margin-top:20px; color:var(--ivory); font-size:16px; overflow-wrap:anywhere; }
+#inquiry { display:grid; gap:14px; min-width:0; }
+#inquiry label { display:grid; gap:6px; font-size:15px; }
+#inquiry input:not([type=hidden]),#inquiry textarea {
+  width:100%; min-width:0; font:inherit; font-size:16px; padding:10px 12px;
+  color:var(--petrol); background:var(--ivory); border:1px solid #9bb1a8; border-radius:3px; min-height:46px;
+}
+#inquiry textarea { resize:vertical }
+#inquiry [aria-invalid=true] { border:2px solid #f1b396 !important }
+#inquiry :is(input,textarea):focus-visible { outline:3px solid #d9c28c;outline-offset:2px }
+#inquiry button { width:fit-content; padding:12px 20px; border:0; border-radius:3px; min-height:48px; color:var(--petrol); background:var(--ivory); font:inherit; font-weight:600; cursor:pointer }
+#inquiry button:disabled { cursor:wait }
+#inquiry button:focus-visible { outline-color:var(--ivory) }
+.field-error { color:#ffe2d3; margin-top:-8px }
+.field-error:empty { display:none }
+.form-status { color:var(--ivory); max-width:48ch; }
+.form-status:empty { margin:0 }
+@media(max-width:850px) {
+  .header-inner { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 10px; padding-block:10px 5px; }
+  .language { grid-row:1;grid-column:2; }
+  .header-inner nav { grid-row:2;grid-column:1/-1; margin:0; width:100%; justify-content:space-between; flex-wrap:wrap; gap:2px 6px; }
+  .header-inner nav .compact { background:transparent; color:var(--petrol); padding-inline:3px; }
+  nav .compact::after { display:none }
+}
+@media(max-width:700px) {
+  .hero h1 { font-size:clamp(42px,11vw,76px); }
+  .hero-note { max-width:100%; }
+  .header-inner nav a { font-size:14px; }
+  .closing .split { gap:32px }
 }
