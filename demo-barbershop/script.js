@@ -150,31 +150,106 @@ for (const close of document.querySelectorAll("[data-close]")) {
   close.addEventListener("click", () => close.closest("dialog").close());
 }
 
-// The compact header is a disclosure. With JavaScript unavailable the links stay visible.
+// Keep native fragment URLs, focus and history while controlling the duration of an in-page trip.
+const compactHeader = matchMedia("(max-width: 960px)");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const navToggle = document.querySelector(".menu-toggle");
 const navigation = document.getElementById(navToggle.getAttribute("aria-controls"));
-const compactHeader = window.matchMedia("(max-width: 960px)");
-function showNavigation(open) {
+let menuAnimation;
+let scrollFrame;
+
+function setMenu(open, animate = true) {
+  if (menuAnimation) menuAnimation.cancel();
   navToggle.hidden = !compactHeader.matches;
   navToggle.setAttribute("aria-expanded", String(compactHeader.matches && open));
-  navigation.hidden = compactHeader.matches && !open;
-}
-showNavigation(false);
-compactHeader.addEventListener("change", () => showNavigation(false));
-navToggle.addEventListener("click", () => showNavigation(navigation.hidden));
-navigation.addEventListener("click", event => {
-  const link = event.target.closest('a[href^="#"]');
-  if (!compactHeader.matches || !link) return;
-  showNavigation(false);
-  const target = document.getElementById(link.hash.slice(1));
-  if (target) {
-    target.tabIndex = -1;
-    target.focus({ preventScroll: true });
+  navigation.inert = compactHeader.matches && !open;
+  if (!compactHeader.matches || !animate || reduceMotion.matches) {
+    navigation.hidden = navigation.inert;
+    return;
   }
+  navigation.hidden = false;
+  const closed = { opacity: 0, transform: "translateY(-12px)", clipPath: "inset(0 0 22% 0)" };
+  const shown = { opacity: 1, transform: "translateY(0)", clipPath: "inset(0)" };
+  menuAnimation = navigation.animate(open ? [closed, shown] : [shown, closed], {
+    duration: open ? 180 : 135, easing: "cubic-bezier(.2,.75,.2,1)"
+  });
+  menuAnimation.onfinish = () => { navigation.hidden = navigation.inert; };
+}
+
+document.documentElement.classList.add("motion-ready");
+setMenu(false, false);
+compactHeader.addEventListener("change", () => setMenu(false, false));
+navToggle.addEventListener("click", () => setMenu(navToggle.getAttribute("aria-expanded") === "false"));
+document.addEventListener("pointerdown", event => {
+  if (navToggle.getAttribute("aria-expanded") === "true" && !event.target.closest("header")) setMenu(false);
+});
+document.addEventListener("focusin", event => {
+  if (navToggle.getAttribute("aria-expanded") === "true" && !event.target.closest("header")) setMenu(false);
 });
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && compactHeader.matches && !navigation.hidden) {
-    showNavigation(false);
-    navToggle.focus();
+  if (event.key === "Escape" && navToggle.getAttribute("aria-expanded") === "true") {
+    setMenu(false);
+    navToggle.focus({ preventScroll: true });
+  }
+});
+
+function stopSlide() { cancelAnimationFrame(scrollFrame); }
+for (const event of ["wheel", "touchstart", "pointerdown", "popstate", "pagehide"]) {
+  window.addEventListener(event, stopSlide, { passive: true });
+}
+window.addEventListener("keydown", event => {
+  if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) stopSlide();
+});
+
+function slideTo(target) {
+  stopSlide();
+  const from = window.scrollY;
+  const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  const max = document.scrollingElement.scrollHeight - document.documentElement.clientHeight;
+  const to = Math.max(0, Math.min(max, target.getBoundingClientRect().top + from - inset));
+  const travel = to - from;
+  if (reduceMotion.matches || Math.abs(travel) < 2) {
+    window.scrollTo(0, to);
+    return;
+  }
+  const duration = Math.min(340, 190 + Math.abs(travel) * .06);
+  const start = performance.now();
+  function step(now) {
+    const t = reduceMotion.matches ? 1 : Math.min(1, Math.max(0, (now - start) / duration));
+    window.scrollTo(0, from + travel * (1 - (1 - t) ** 3));
+    if (t < 1) scrollFrame = requestAnimationFrame(step);
+  }
+  scrollFrame = requestAnimationFrame(step);
+}
+
+document.addEventListener("click", event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+  const target = document.getElementById(link.hash.slice(1));
+  if (!target) return;
+  event.preventDefault();
+  if (navToggle.getAttribute("aria-expanded") === "true") setMenu(false);
+  if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+  if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+  slideTo(target);
+});
+
+// Animate only newly encountered section headings. Content is visible without observers or JS.
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      if (!reduceMotion.matches) target.classList.add("section-arrival");
+    }
+  });
+  for (const heading of document.querySelectorAll("main section h2")) {
+    if (heading.getBoundingClientRect().top >= innerHeight) observer.observe(heading);
+  }
+}
+reduceMotion.addEventListener("change", () => {
+  if (reduceMotion.matches) {
+    setMenu(navToggle.getAttribute("aria-expanded") === "true", false);
   }
 });
