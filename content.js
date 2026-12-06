@@ -1,67 +1,67 @@
-// Ziyaretçinin gördüğü metinler ve iletişim adresleri bu dosyada düzenlenir.
+// Edit the site's copy and contact details here.
 const CONTENT = {
   brand: "DesignByAta",
-  title: "DesignByAta | İşletmenize daha çok müşteri",
-  description: "Müşterileriniz sizi Google’da bulsun, hizmetinizi tanısın ve kolayca randevu alsın. Ataol Kalaycı ile işletmenize uygun yolu planlayın.",
-  skip: "İçeriğe geç",
-  navigation: "Ana menü",
+  title: "DesignByAta | Help more customers find your business",
+  description: "Help customers find you on Google, understand what you offer, and book an appointment. Plan the next step with Ataol Kalaycı.",
+  skip: "Skip to content",
+  navigation: "Main navigation",
   nav: [
-    { text: "Çözümler", href: "#cozumler" },
-    { text: "Süreç", href: "#surec" },
-    { text: "Sık sorulanlar", href: "#sorular" }
+    { text: "Solutions", href: "#cozumler" },
+    { text: "Process", href: "#surec" },
+    { text: "FAQs", href: "#sorular" }
   ],
   contact: {
     email: "hello@designbyata.com",
     whatsapp: "",
-    action: "WhatsApp’tan konuşalım",
-    emailAction: "E-postayla konuşalım",
-    emailSubject: "İşletmem için tasarım desteği",
-    message: "Merhaba Ataol, işletmem için müşteri kazanma ve randevu seçeneklerini konuşmak istiyorum."
+    action: "Chat on WhatsApp",
+    emailAction: "Email me",
+    emailSubject: "Design help for my business",
+    message: "Hi Ataol, I’d like to talk about attracting customers and making it easier to book with my business."
   },
   hero: {
-    studio: "İşletmeler için dijital tasarım",
-    first: "Sizi arayan",
-    last: "sizi bulsun.",
-    text: "Siteniz yoksa ya da eski sitenizde numaranız bulunmuyorsa, müşteri başka bir işletmeyi arar. Sizi Google’da bulup tek dokunuşla aramasını, yazmasını veya randevu almasını kolaylaştıralım.",
-    explore: "Çözümleri incele"
+    studio: "Digital design for small businesses",
+    first: "Be easy",
+    last: "to find.",
+    text: "If your phone number is buried on an old website, the next call goes to someone else. I help customers find you on Google and go straight to a call, a message, or a booking.",
+    explore: "Explore solutions"
   },
   services: {
-    label: "Çözümler",
-    title: "Nerede müşteri kaybediyorsunuz?",
+    label: "Solutions",
+    title: "Where do you lose customers?",
     items: [
-      { icon: "call", category: "Aramalar ve mesajlar", title: "Ziyaret, görüşmeye dönüşsün.", text: "Müşteri fiyat sormak istiyor ama numaranızı ararken vazgeçiyor. Hizmetinizi ve iletişim düğmesini aynı sayfaya yerleştiriyoruz.", result: "Tek dokunuşla arama veya WhatsApp mesajı." },
-      { icon: "calendar", category: "Randevu ve rezervasyon", title: "Boş saatleriniz dolsun.", text: "Siz iş başındayken telefon çalıyor. Müşteriye uygun saatleri gösteren bir randevu takvimi ve hatırlatma akışı kuruyoruz.", result: "Teyit aramaları azalır, randevular hatırlanır." },
-      { icon: "pin", category: "Google ve Haritalar", title: "Mahalleniz sizi bulsun.", text: "Yakındaki müşteriler açık olup olmadığınızı göremiyor. Google İşletme Profilinizde konumu, saatleri ve hizmetleri düzenliyoruz.", result: "Yol tarifi almak ve dükkâna gelmek kolaylaşır." },
-      { icon: "mark", category: "Marka ve güven", title: "Emeğinizin değeri görülsün.", text: "Müşteri iki teklif arasında kalınca yalnızca fiyata bakıyor. İş örneklerinizi, hizmet kapsamınızı ve markanızı tutarlı bir sunumda topluyoruz.", result: "Müşteri, ödediği ücretin karşılığını görür." }
+      { icon: "call", category: "Calls and messages", title: "Turn a visit into a conversation.", text: "Someone wants a quote but gives up looking for your number. I put the service and the contact button on the same page.", result: "One tap starts a call or a WhatsApp chat." },
+      { icon: "calendar", category: "Bookings", title: "Fill the gaps in your calendar.", text: "The phone rings while you’re with a client. I set up a calendar that shows open times and reminds people when to come in.", result: "Fewer confirmation calls and missed appointments." },
+      { icon: "pin", category: "Google Maps", title: "Get found around the corner.", text: "A neighbor is ready to visit but can’t tell if you’re open. I organize the location, hours, and services on your Google Business Profile.", result: "Customers can get directions and walk in." },
+      { icon: "mark", category: "Brand and trust", title: "Show what your work is worth.", text: "When two quotes look alike, price makes the decision. I bring your work samples, services, and brand together so customers can see the difference.", result: "A clearer reason to choose your business." }
     ]
   },
   process: {
-    label: "Çalışma süreci",
-    title: "Başlamadan önce ne alacağınızı bilin.",
-    intro: "Kapsamı, ücreti ve teslim tarihini işe başlamadan birlikte netleştiriyoruz.",
+    label: "The process",
+    title: "Know what you’re getting.",
+    intro: "We agree on the scope, price, and delivery date before work begins.",
     steps: [
-      { title: "Önce sizi dinliyorum.", body: "Müşteriniz sizi nerede buluyor, nerede vazgeçiyor? İlk görüşmede bir hedef seçip hangi adımı iyileştireceğimizi belirliyoruz." },
-      { title: "Planı ve örneği görüyorsunuz.", body: "Teslim edilecek sayfaları, iletişim veya randevu akışını ve takvimi yazılı paylaşıyorum. Taslağı telefonunuzda deneyip görüşünüzü iletiyorsunuz." },
-      { title: "Birlikte deneyip yayına alıyoruz.", body: "Arama, mesaj ve varsa randevu adımlarını kontrol ediyoruz. Erişimlerinizi ve içerikleri nasıl güncelleyeceğinizi gösteren kısa bir rehber teslim ediyorum." }
+      { title: "First, I listen.", body: "How do people find you? Where do they drop off? In our first conversation, we pick one goal and decide which step to improve." },
+      { title: "You see the plan and the first draft.", body: "I put the pages, contact or booking flow, and schedule in writing. You try the draft on your phone and tell me what needs adjusting." },
+      { title: "We test it together and go live.", body: "We check the calls, messages, and any booking steps. You get your account access and a short guide, and we walk through updating the site together." }
     ]
   },
   faq: {
-    label: "Sık sorulanlar",
-    title: "Aklınızda kalmasın.",
+    label: "Frequently asked questions",
+    title: "Before we start.",
     questions: [
-      ["Mevcut sitem ve alan adım kullanılabilir mi?", "Evet. Önce mevcut sitenizi inceliyorum. İşe yarayan sayfaları ve alan adınızı koruyup müşterinin takıldığı adımlara odaklanabiliriz."],
-      ["Ne kadar sürer?", "Takvimi sayfa sayısı, içeriklerinizin hazır olması ve randevu aracının kurulumu belirler. Teklifle birlikte ilk taslak, geri bildirim ve yayın tarihlerini yazılı alırsınız."],
-      ["Ücret ve ek masraflar nasıl belirleniyor?", "İlk görüşmeden sonra kapsamı ve toplam ücreti TL olarak yazılı iletiyorum. Alan adı yenilemesi veya randevu aracı aboneliği gerekiyorsa ayrıca gösteriyorum."],
-      ["Yayından sonra değişiklik yapabilir miyim?", "Evet. Metinleri ve iletişim bilgilerini nereden güncelleyeceğinizi teslimde birlikte deniyoruz. Sonradan destek isterseniz kapsamını ayrıca konuşabiliriz."]
+      ["Can I keep my website and domain?", "Yes. I’ll review your current site first. We can keep your domain and the pages that work, then focus on the steps that get in your customers’ way."],
+      ["How long will it take?", "Timing depends on the number of pages, whether your content is ready, and any booking setup. Your proposal includes dates for the first draft, feedback, and launch."],
+      ["How do pricing and other costs work?", "After our first conversation, I send a written scope and a total in Turkish lira. If you’ll need a domain renewal or booking subscription, I list that separately."],
+      ["Can I make changes after launch?", "Yes. At handoff, we practice updating your copy and contact details. If you’d like ongoing help, we can agree on what that covers."]
     ]
   },
   closing: {
-    label: "İletişim",
-    first: "Müşteriniz size",
-    last: "nasıl ulaşıyor?",
-    text: "Bana işletmenizi ve en çok zaman alan işi anlatın. İlk görüşmede birlikte somut bir başlangıç noktası seçelim.",
+    label: "Contact",
+    first: "How do customers",
+    last: "reach you?",
+    text: "Tell me about your business and the task that takes up the most time. In our first conversation, we’ll pick a practical place to start.",
     signature: "Ataol Kalaycı"
   },
   footer: "© 2026 Ataol Kalaycı",
-  top: "Başa dön"
+  top: "Back to top"
 };

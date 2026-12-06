@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" preserveAspectRatio="xMidYMid slice">
+  <rect width="420" height="240" fill="#d9dfc8"/>
+  <g fill="#c0ccb1"><path d="M8 8h68v39H8zm107 0h58v41h-58zm100 97h64v32h-64zm99 64h88v39h-88z"/></g>
+  <g stroke="#f7f3df" stroke-width="9"><path d="M-10 55h440M-10 161h440M-10 220h440M90 0v240M288 0v240M388 0v240"/></g>
+  <path d="M192 0v240" stroke="#fff9e1" stroke-width="15"/>
+  <path d="M0 95h420" stroke="#aaa288" stroke-width="20"/><path d="M0 95h420" stroke="#f7e4ac" stroke-width="15"/>
+  <g fill="#344734" font-family="Arial,sans-serif" font-size="10" letter-spacing=".5"><text x="34" y="98">SW 8TH ST</text><text x="238" y="98">CALLE OCHO</text><text x="203" y="207" transform="rotate(-90 203 207)">SW 15TH AVE</text></g>
+  <path d="M192 96c-4-6-14-15-14-23a14 14 0 0 1 28 0c0 8-10 17-14 23" fill="#193c32" stroke="#f5efde" stroke-width="2"/><circle cx="192" cy="73" r="4" fill="#e4cb94"/>
+</svg>

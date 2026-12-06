@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#173b32" />
+    <meta
+      name="description"
+      content="Cuts, fades, and hot towel shaves in Little Havana. Meet the barbers and try the appointment book."
+    />
+    <title>Fade & Co. | Little Havana Barbershop</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="wrap navrow">
+        <a class="brand" href="#top"
+          ><img src="mark.svg" alt="" width="40" height="40" />Fade &amp; Co.</a
+        >
+        <nav aria-label="Main navigation">
+          <a href="#services">Services</a><a href="#barbers">Barbers</a
+          ><a href="#gallery">Gallery</a><a href="#visit">Visit</a>
+        </nav>
+        <a class="btn head-cta" href="#booking">Book a chair</a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="label">Barbershop · Little Havana, Miami</p>
+          <h1>GOOD CUTS.<br />CLOSE SHAVES.</h1>
+          <p>
+            From a Friday skin fade to your usual scissor cut, there’s a chair
+            for you on Calle Ocho.
+          </p>
+          <div class="actions">
+            <a href="#booking" class="btn"
+              >Book a chair <span aria-hidden="true">↗</span></a
+            ><a href="#services" class="line-link">See services</a>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img
+            class=""
+            src="images/hero.webp"
+            alt="Sunlight on a leather barber chair and green tile in the shop"
+            width="1440"
+            height="960"
+            fetchpriority="high"
+            srcset="images/hero-small.webp 736w, images/hero.webp 1440w"
+            sizes="(max-width: 700px) 100vw, 70vw"
+          />
+        </div>
+      </section>
+      <div class="info-strip">
+        <div class="wrap">
+          <span>SW 8th Street · Little Havana</span><span>Tuesday–Sunday</span
+          ><a href="#visit">Hours &amp; directions ↗</a>
+        </div>
+      </div>
+      <section class="wrap section split services" id="services">
+        <div>
+          <p class="label">The price list</p>
+          <h2>In the chair.</h2>
+          <p class="intro">
+            Every cut starts with a conversation and ends with a neckline
+            cleanup. Pick the service that fits.
+          </p>
+        </div>
+        <div class="ledger">
+          <article>
+            <div>
+              <h3>Classic haircut</h3>
+              <p>A scissor or clipper cut, tailored to your texture.</p>
+              <small>45 min</small>
+            </div>
+            <strong>$45</strong>
+          </article>
+          <article>
+            <div>
+              <h3>Skin fade</h3>
+              <p>A close, graduated fade with a hand-finished top.</p>
+              <small>50 min</small>
+            </div>
+            <strong>$55</strong>
+          </article>
+          <article>
+            <div>
+              <h3>Hot towel shave</h3>
+              <p>Warm lather, a straight razor, and a cool towel finish.</p>
+              <small>30 min</small>
+            </div>
+            <strong>$35</strong>
+          </article>
+          <article>
+            <div>
+              <h3>Cut &amp; beard</h3>
+              <p>A full haircut with beard shaping and a cheek line cleanup.</p>
+              <small>75 min</small>
+            </div>
+            <strong>$75</strong>
+          </article>
+        </div>
+      </section>
+      <section class="team panel">
+        <div class="wrap section" id="barbers">
+          <div class="section-head">
+            <div>
+              <p class="label">Your barbers</p>
+              <h2>Behind the chair.</h2>
+            </div>
+            <p>
+              Two sets of hands, two specialties.<br />Choose your barber when
+              you book.
+            </p>
+          </div>
+          <div class="portraits">
+            <article>
+              <img
+                class=""
+                src="images/mateo.webp"
+                alt="Mateo Reyes in the barbershop"
+                width="640"
+                height="640"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <p class="label">Scissor cuts & classic shaves</p>
+                <h3>Mateo Reyes</h3>
+                <p>
+                  Mateo favors a softer outline that grows in cleanly. Ask him
+                  for a side part you can style without a blow-dryer.
+                </p>
+              </div>
+            </article>
+            <article>
+              <img
+                class=""
+                src="images/jules.webp"
+                alt="Jules Carter in the barbershop"
+                width="640"
+                height="640"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <p class="label">Skin fades & textured crops</p>
+                <h3>Jules Carter</h3>
+                <p>
+                  Jules works with the grain of your hair, blending tight sides
+                  into a top that keeps its natural shape.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="wrap section" id="gallery">
+        <div class="section-head">
+          <div>
+            <p class="label">Shop gallery</p>
+            <h2>The finishing touches.</h2>
+          </div>
+        </div>
+        <div class="bar-gallery">
+          <button
+            type="button"
+            class="photo"
+            data-photo
+            aria-label="Enlarge photo: Side profile of a freshly blended skin fade"
+          >
+            <img
+              class=""
+              src="images/fade.webp"
+              alt="Side profile of a freshly blended skin fade"
+              width="640"
+              height="640"
+              loading="lazy"
+              decoding="async"
+            /><span class="enlarge" aria-hidden="true">↗</span></button
+          ><button
+            type="button"
+            class="photo"
+            data-photo
+            aria-label="Enlarge photo: Steel shears, a tortoiseshell comb, and a shaving brush"
+          >
+            <img
+              class=""
+              src="images/tools.webp"
+              alt="Steel shears, a tortoiseshell comb, and a shaving brush"
+              width="640"
+              height="640"
+              loading="lazy"
+              decoding="async"
+            /><span class="enlarge" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <div class="reviews" aria-label="Sample customer reviews">
+          <figure>
+            <blockquote>
+              “Jules left enough length on top for my curls. Two weeks later the
+              fade still looks clean.”
+            </blockquote>
+            <figcaption>Darius M. · Skin fade</figcaption>
+          </figure>
+          <figure>
+            <blockquote>
+              “Mateo asked how I wear my hair at work before he picked up the
+              scissors. That made the difference.”
+            </blockquote>
+            <figcaption>Daniel P. · Classic haircut</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="booking" id="booking">
+        <div class="wrap section split">
+          <div>
+            <p class="label">Appointments</p>
+            <h2>Pick your chair.</h2>
+            <p class="intro">
+              Choose a service, a barber, and a time. Walk-ins are welcome
+              between appointments.
+            </p>
+          </div>
+          <div class="booking-card">
+            <form
+              aria-label="Appointment preview"
+              id="demo-form"
+              data-kind="barber"
+            >
+              <div class="fields">
+                <label
+                  >Service<select id="service" required>
+                    <option value="45">Classic haircut · $45</option>
+                    <option value="50">Skin fade · $55</option>
+                    <option value="30">Hot towel shave · $35</option>
+                    <option value="75">Cut &amp; beard · $75</option>
+                  </select></label
+                ><label
+                  >Barber<select id="preference">
+                    <option>First available</option>
+                    <option>Mateo Reyes</option>
+                    <option>Jules Carter</option>
+                  </select></label
+                ><label>Date<input id="date" type="date" required /></label
+                ><label
+                  >Time <small>(Miami)</small
+                  ><select required id="time">
+                    <option value="">Choose a date first</option>
+                  </select></label
+                >
+              </div>
+              <p class="availability" id="availability" aria-live="polite"></p>
+              <button type="submit" class="btn" disabled>
+                Preview appointment <span aria-hidden="true">→</span>
+              </button>
+              <p class="form-note">
+                Demo only. No personal details are collected and no booking is
+                sent.
+              </p>
+            </form>
+            <div id="success" hidden tabindex="-1">
+              <h3>Your appointment preview</h3>
+              <p id="summary"></p>
+              <p>This was a demo. No appointment is reserved.</p>
+              <button id="restart" class="btn" type="button">
+                Choose another time
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="visit" class="wrap section visit">
+        <div>
+          <p class="label">Visit the shop</p>
+          <h2>Find us on<br />Calle Ocho.</h2>
+          <address>
+            SW 8th Street at SW 15th Avenue<br />Little Havana, Miami, FL 33135
+          </address>
+          <div class="actions">
+            <a class="line-link" href="tel:+13055550147"
+              >Call (305) 555-0147 <span aria-hidden="true">↗</span></a
+            >
+            <button class="line-link" type="button" id="whatsapp">
+              WhatsApp <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </div>
+        <div class="hours">
+          <h3>Shop hours</h3>
+          <dl>
+            <dt>Tuesday–Friday</dt>
+            <dd>10 am–7 pm</dd>
+            <dt>Saturday</dt>
+            <dd>9 am–6 pm</dd>
+            <dt>Sunday</dt>
+            <dd>10 am–3 pm</dd>
+            <dt>Monday</dt>
+            <dd>Closed</dd>
+          </dl>
+        </div>
+        <a
+          class="map"
+          href="https://www.google.com/maps/search/?api=1&amp;query=SW+8th+Street+and+SW+15th+Avenue+Miami+FL"
+          ><span class="map-action">Open neighborhood map ↗</span></a
+        >
+      </section>
+    </main>
+    <footer>
+      <div class="wrap footer-inner">
+        <div>
+          <a class="brand" href="#top"
+            ><img src="mark.svg" alt="" width="32" height="32" />Fade &amp;
+            Co.</a
+          >
+          <p>Little Havana · Miami, Florida</p>
+        </div>
+        <div>
+          <p>
+            A fictional business by
+            <a href="https://designbyata.com/">DesignByAta</a>.
+          </p>
+          <p>Sample prices, guest quotes, and contact details.</p>
+        </div>
+        <a class="line-link" href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+    <dialog id="lightbox" aria-label="Gallery viewer">
+      <div class="viewer-tools">
+        <span id="position" aria-live="polite"></span
+        ><button type="button" data-close>Close ×</button>
+      </div>
+      <img id="full-photo" alt="" />
+      <div class="viewer-tools">
+        <button type="button" id="prev">← Previous</button
+        ><button type="button" id="next">Next →</button>
+      </div>
+    </dialog>
+    <dialog id="chat" aria-labelledby="chat-title">
+      <h2 id="chat-title">Message the shop</h2>
+      <p>
+        Try the WhatsApp message below. This demo opens a draft and lets you
+        choose the recipient.
+      </p>
+      <a
+        class="btn"
+        href="https://wa.me/?text=Hi%20Fade%20%26%20Co.%2C%20I%27d%20like%20to%20ask%20about%20a%20haircut."
+        >Open WhatsApp</a
+      ><button type="button" data-close>Close</button>
+    </dialog>
+  </body>
+</html>
