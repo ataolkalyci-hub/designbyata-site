@@ -14,7 +14,10 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <link rel="canonical" href="https://designbyata.com/">
-  <link rel="icon" href="./images/simge.svg">
+  <link rel="icon" type="image/png" sizes="16x16" href="./images/ata-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/ata-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./images/ata-180.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./images/simge.svg?v=ata">
   <link rel="preload" href="./fonts/baskervville-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <script defer blocking="render" src="./content.js"></script>
@@ -23,6 +26,7 @@
 </head>
 <body id="bas">
     <svg class="icon-library" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="studio-ata" viewBox="0 0 122 71"><path fill-rule="evenodd" d="M1 52.4C5.1 52.2 6.7 50.8 8.7 45.8L25.6 4.5 28 3.6 45.3 46.5C47.2 51 48.1 52.1 52 52.4V54H32.4V52.4C38.2 52.1 38.7 50.8 37.1 46.6L33.6 38H15.2L12.2 45.9C10.4 50.4 11 52 17.1 52.4V54H1ZM16.2 35.4H32.6L24.3 14.6Z"/><path d="M46.9 35.4C52 34.7 56.5 28.5 58.4 18.2L61.3 17.4V35.4H72.6L71.6 38H61.3V54.4C61.3 60.3 62.7 63 66.5 63 69 63 71.1 61.7 73.2 59.3L74.7 60.5C72 65.2 68.1 68 62.8 68 56.7 68 54.2 64.1 54.2 57.7V38H46.9Z"/><path fill-rule="evenodd" transform="translate(68 0)" d="M1 52.4C5.1 52.2 6.7 50.8 8.7 45.8L25.6 4.5 28 3.6 45.3 46.5C47.2 51 48.1 52.1 52 52.4V54H32.4V52.4C38.2 52.1 38.7 50.8 37.1 46.6L33.6 38H15.2L12.2 45.9C10.4 50.4 11 52 17.1 52.4V54H1ZM16.2 35.4H32.6L24.3 14.6Z"/></symbol>
       <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
       <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></symbol>
       <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
@@ -34,7 +38,7 @@
     </svg>
   <a class="skip" href="#ana" data-copy="skip"></a>
   <header><div class="wrap header-inner">
-    <a class="brand" href="#bas"><img src="./images/simge.svg" alt="" width="32" height="32"><span data-shared="brand"></span></a>
+    <a class="brand" href="#bas"><svg class="studio-mark" width="48" height="28" viewBox="0 0 122 71" fill="currentColor" aria-hidden="true" focusable="false"><use href="#studio-ata"/></svg><span data-shared="brand"></span></a>
     <label class="language"><span class="sr-only" data-copy="form.language">Language</span><select id="language"></select><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-chevron"></use></svg></label>
     <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false" hidden><svg class="icon open-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-menu"></use></svg><svg class="icon close-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-close"></use></svg><span data-copy="menu">Menu</span></button>
     <nav id="nav"></nav>
@@ -75,7 +79,7 @@
       </form>
     </div></section>
   </main>
-  <footer class="wrap"><span data-shared="footer"></span><a class="text-link up" href="#bas"><span data-copy="top"></span><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-up"></use></svg></a>
+  <footer class="wrap"><div class="studio-signature"><span class="signature-seal"><svg class="studio-mark" width="64" height="37" viewBox="0 0 122 71" fill="currentColor" aria-hidden="true" focusable="false"><use href="#studio-ata"/></svg></span><span data-shared="footer"></span></div><a class="text-link up" href="#bas"><span data-copy="top"></span><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-up"></use></svg></a>
 </footer>
 
   <noscript><style>header,footer,.skip,.wa-float,main>section:not(.closing),.closing .eyebrow,.close-note .text-link{display:none}</style></noscript>

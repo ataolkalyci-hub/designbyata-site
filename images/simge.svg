@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="3" fill="#123f41"/><g fill="none" stroke="#ddc591" stroke-width="1.7" stroke-linecap="square"><path d="M10 36 24 9l14 27M16 25h16M17 36l7-14 7 14"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <style>
+    .surface { fill: #f7f4ed; }
+    .letters { fill: #103d3d; }
+    @media (prefers-color-scheme: dark) {
+      .surface { fill: #103d3d; }
+      .letters { fill: #f7f4ed; }
+    }
+  </style>
+  <rect class="surface" width="128" height="128" rx="12"/>
+  <g class="letters" transform="translate(3 28.5)"><path fill-rule="evenodd" d="M1 52.4C5.1 52.2 6.7 50.8 8.7 45.8L25.6 4.5 28 3.6 45.3 46.5C47.2 51 48.1 52.1 52 52.4V54H32.4V52.4C38.2 52.1 38.7 50.8 37.1 46.6L33.6 38H15.2L12.2 45.9C10.4 50.4 11 52 17.1 52.4V54H1ZM16.2 35.4H32.6L24.3 14.6Z"/><path d="M46.9 35.4C52 34.7 56.5 28.5 58.4 18.2L61.3 17.4V35.4H72.6L71.6 38H61.3V54.4C61.3 60.3 62.7 63 66.5 63 69 63 71.1 61.7 73.2 59.3L74.7 60.5C72 65.2 68.1 68 62.8 68 56.7 68 54.2 64.1 54.2 57.7V38H46.9Z"/><path fill-rule="evenodd" transform="translate(68 0)" d="M1 52.4C5.1 52.2 6.7 50.8 8.7 45.8L25.6 4.5 28 3.6 45.3 46.5C47.2 51 48.1 52.1 52 52.4V54H32.4V52.4C38.2 52.1 38.7 50.8 37.1 46.6L33.6 38H15.2L12.2 45.9C10.4 50.4 11 52 17.1 52.4V54H1ZM16.2 35.4H32.6L24.3 14.6Z"/></g>
+</svg>
