@@ -1,846 +1,1096 @@
 <!doctype html>
+
 <html lang="en-US">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0B0B0D" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="#0B0B0D" name="theme-color" />
     <title>Aurelo Motors | The Private Collection, Miami Beach</title>
     <meta
+      content="Nine motorcars on Collins Avenue, from the Ferrari Roma to the Rolls-Royce Cullinan. A fictional Miami Beach showroom by DesignByAta."
       name="description"
-      content="Explore nine exceptional motorcars at Aurelo Motors, a concept private dealership in Miami Beach. Browse the collection and arrange a private viewing."
     />
     <meta
-      property="og:title"
       content="Aurelo Motors — The Private Collection"
+      property="og:title"
     />
     <meta
+      content="Nine motorcars at 2100 Collins Avenue, Miami Beach."
       property="og:description"
-      content="A private motor house in Miami Beach. Explore the collection."
     />
     <meta
+      content="https://designbyata.com/demo-dealership/images/hero-tecnica-1920.webp"
       property="og:image"
-      content="https://designbyata.com/demo-dealership/images/tecnica-1600.webp"
     />
-    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link href="mark.svg" rel="icon" type="image/svg+xml" />
     <link
-      rel="preload"
+      as="font"
+      crossorigin=""
       href="fonts/cormorant.woff2"
-      as="font"
+      rel="preload"
       type="font/woff2"
-      crossorigin
     />
     <link
-      rel="preload"
       as="image"
-      href="images/tecnica-1600.webp"
-      imagesrcset="images/tecnica-720.webp 720w, images/tecnica-1600.webp 1600w"
-      imagesizes="(max-width: 700px) 100vw, 78vw"
       fetchpriority="high"
+      href="images/hero-tecnica-1920.webp"
+      imagesizes="(max-width: 740px) 100vw, 76vw"
+      imagesrcset="images/hero-tecnica-768.webp 768w, images/hero-tecnica-1280.webp 1280w, images/hero-tecnica-1920.webp 1920w"
+      rel="preload"
     />
     <link
-      rel="preload"
       as="font"
+      crossorigin=""
       href="fonts/cormorant-italic.woff2"
+      rel="preload"
       type="font/woff2"
-      crossorigin
     />
     <link
-      rel="preload"
       as="font"
-      href="fonts/manrope.woff2"
+      crossorigin=""
+      href="fonts/manrope.woff2?v=variable"
+      rel="preload"
       type="font/woff2"
-      crossorigin
     />
-    <link rel="stylesheet" href="styles.css" />
-    <script defer src="showroom.js"></script>
+    <link href="styles.css?v=showroom-week" rel="stylesheet" />
+    <script defer="" src="showroom.js?v=showroom-week"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to collection showroom</a>
-    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-      <symbol id="i-arrow" viewBox="0 0 24 24">
-        <path d="M3 12h17m-6-6 6 6-6 6" />
+    <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-arrow" viewbox="0 0 24 24">
+        <path d="M3 12h17m-6-6 6 6-6 6"></path>
       </symbol>
-      <symbol id="i-out" viewBox="0 0 24 24">
-        <path d="M5 19 19 5M6 5h13v13" />
+      <symbol id="i-out" viewbox="0 0 24 24">
+        <path d="M5 19 19 5M6 5h13v13"></path>
       </symbol>
-      <symbol id="i-phone" viewBox="0 0 24 24">
-        <path d="m6 3 4 4-2 3a14 14 0 0 0 6 6l3-2 4 4-2 3C10 21 3 14 3 5Z" />
+      <symbol id="i-phone" viewbox="0 0 24 24">
+        <path
+          d="m6 3 4 4-2 3a14 14 0 0 0 6 6l3-2 4 4-2 3C10 21 3 14 3 5Z"
+        ></path>
       </symbol>
     </svg>
-    <button class="curtain" type="button" aria-label="Skip introduction" hidden>
-      <span>AURELO</span>
+    <button
+      aria-label="Skip introduction"
+      class="curtain"
+      hidden=""
+      type="button"
+    >
+      <svg aria-hidden="true" class="a-mark" viewbox="0 0 60 60">
+        <circle
+          cx="30"
+          cy="30"
+          fill="none"
+          r="27"
+          stroke="currentColor"
+          stroke-width="1.2"
+        ></circle>
+        <path
+          d="m16 43 14-29 14 29h-4l-4-8H24l-4 8zm10-12h8l-4-9z"
+          fill="currentColor"
+          fill-rule="evenodd"
+        ></path></svg
+      ><span>AURELO</span><i aria-hidden="true"></i>
     </button>
-    <header id="mast">
-      <div class="wrap mast-inner">
-        <a class="logo" href="#top" aria-label="Aurelo Motors home"
-          ><span class="wordmark" aria-hidden="true"
-            >AURELO <span>MOTORS</span></span
-          ></a
+    <div class="page-flow">
+      <header id="mast">
+        <div class="wrap mast-inner">
+          <a aria-label="Aurelo Motors home" class="logo" href="#top"
+            ><svg aria-hidden="true" class="a-mark" viewbox="0 0 60 60">
+              <circle
+                cx="30"
+                cy="30"
+                fill="none"
+                r="27"
+                stroke="currentColor"
+                stroke-width="1.2"
+              ></circle>
+              <path
+                d="m16 43 14-29 14 29h-4l-4-8H24l-4 8zm10-12h8l-4-9z"
+                fill="currentColor"
+                fill-rule="evenodd"
+              ></path></svg
+            ><span aria-hidden="true" class="wordmark"
+              >AURELO <span>MOTORS</span></span
+            ></a
+          >
+          <div class="showroom-clock">
+            <span class="clock-face"
+              >Miami <time id="miami-time">ET</time></span
+            >
+            <span class="clock-state" id="showroom-state"
+              >Mon–Sat · 10 AM–7 PM</span
+            >
+          </div>
+          <nav aria-label="Showroom">
+            <a href="#featured">Featured</a><a href="#collection">Collection</a
+            ><a href="#experience">Experience</a>
+          </nav>
+          <a class="button primary head-view" href="#viewing"
+            >Private viewing
+            <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
+              <use href="#i-out"></use></svg
+          ></a>
+        </div>
+      </header>
+      <main id="main">
+        <section aria-labelledby="hero-title" class="hero" id="top">
+          <div class="hero-stage">
+            <div
+              aria-hidden="false"
+              class="slide active"
+              data-title="Lamborghini Huracán Tecnica"
+            >
+              <img
+                alt="Lamborghini Huracán Tecnica in the Aurelo studio presentation."
+                data-photo="hero-tecnica"
+                decoding="sync"
+                fetchpriority="high"
+                height="1080"
+                loading="eager"
+                sizes="(max-width: 740px) 100vw, 76vw"
+                src="images/hero-tecnica-1920.webp"
+                srcset="
+                  images/hero-tecnica-768.webp   768w,
+                  images/hero-tecnica-1280.webp 1280w,
+                  images/hero-tecnica-1920.webp 1920w
+                "
+                width="1920"
+              />
+            </div>
+            <div
+              aria-hidden="true"
+              class="slide"
+              data-title="Rolls-Royce Cullinan"
+            >
+              <img
+                alt="Rolls-Royce Cullinan in the Aurelo studio presentation."
+                data-photo="hero-cullinan"
+                decoding="async"
+                height="1080"
+                loading="lazy"
+                sizes="(max-width: 740px) 100vw, 76vw"
+                src="images/hero-cullinan-1920.webp"
+                srcset="
+                  images/hero-cullinan-768.webp   768w,
+                  images/hero-cullinan-1280.webp 1280w,
+                  images/hero-cullinan-1920.webp 1920w
+                "
+                width="1920"
+              />
+            </div>
+            <div aria-hidden="true" class="slide" data-title="Ferrari Roma">
+              <img
+                alt="Ferrari Roma coupe in the Aurelo studio presentation."
+                data-photo="hero-roma"
+                decoding="async"
+                height="1080"
+                loading="lazy"
+                sizes="(max-width: 740px) 100vw, 76vw"
+                src="images/hero-roma-1920.webp"
+                srcset="
+                  images/hero-roma-768.webp   768w,
+                  images/hero-roma-1280.webp 1280w,
+                  images/hero-roma-1920.webp 1920w
+                "
+                width="1920"
+              />
+            </div>
+            <div class="hero-veil"></div>
+            <div class="wrap hero-inner">
+              <div class="hero-copy">
+                <p class="eyebrow"><i></i> Est. 2008 · Miami Beach</p>
+                <h1 id="hero-title">
+                  <span class="line-mask"><span>The private</span></span>
+                  <span class="line-mask"><em>collection.</em></span>
+                </h1>
+                <p class="hero-intro">
+                  Nine motorcars, from Roma to Cullinan.
+                  <br class="desktop-break" />2100 Collins Avenue, Miami Beach.
+                </p>
+                <div class="actions">
+                  <a class="button primary" href="#collection"
+                    >View the Collection
+                    <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
+                      <use href="#i-arrow"></use></svg></a
+                  ><a class="enquire hero-secondary" href="#viewing"
+                    >Book a Private Viewing
+                    <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
+                      <use href="#i-out"></use></svg
+                  ></a>
+                </div>
+              </div>
+              <div class="slide-console">
+                <span class="slide-name">Lamborghini Huracán Tecnica</span>
+                <div class="playback">
+                  <button
+                    aria-label="01 — 03, next photograph"
+                    class="slide-next"
+                    type="button"
+                  >
+                    <span id="counter">01</span>
+                    <span>—</span> 03
+                    <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
+                      <use href="#i-arrow"></use>
+                    </svg></button
+                  ><button
+                    aria-label="Pause motion"
+                    aria-pressed="false"
+                    id="pause"
+                    type="button"
+                  >
+                    <span aria-hidden="true" class="play-icon"></span>
+                  </button>
+                </div>
+                <div class="track"><i></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="stats">
+            <dl class="wrap stat-grid">
+              <div>
+                <dt>Cars delivered</dt>
+                <dd data-stat="240+">240+</dd>
+              </div>
+              <div>
+                <dt>Years in Miami</dt>
+                <dd data-stat="18">18</dd>
+              </div>
+              <div>
+                <dt>Client rating</dt>
+                <dd data-stat="4.9">4.9</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+        <div
+          aria-label="Featured marques: ROLLS-ROYCE, LAMBORGHINI, FERRARI, BENTLEY, McLAREN, PORSCHE, MAYBACH"
+          class="marquee"
+          role="group"
         >
-        <nav aria-label="Showroom">
-          <a href="#featured">Featured</a><a href="#collection">Collection</a
-          ><a href="#experience">Experience</a>
-        </nav>
-        <a class="head-view" href="#viewing"
-          >Private viewing
-          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-            <use href="#i-out"></use></svg
-        ></a>
-      </div>
-    </header>
-    <main id="main">
-      <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="hero-stage">
-          <div
-            class="slide active"
-            data-title="Lamborghini Huracán Tecnica"
-            aria-hidden="false"
-          >
-            <img
-              alt="An orange Lamborghini Huracán Tecnica in profile on a polished showroom floor."
-              src="images/tecnica-720.webp"
-              srcset="
-                images/tecnica-720.webp   720w,
-                images/tecnica-1600.webp 1600w
-              "
-              sizes="(max-width: 700px) 100vw, 78vw"
-              width="1600"
-              height="1152"
-              decoding="sync"
-              loading="eager"
-              fetchpriority="high"
-            />
+          <div aria-hidden="true" class="marquee-track">
+            <span class="marquee-group"
+              ><span>ROLLS-ROYCE</span><i>•</i><span>LAMBORGHINI</span><i>•</i
+              ><span>FERRARI</span><i>•</i><span>BENTLEY</span><i>•</i
+              ><span>McLAREN</span><i>•</i><span>PORSCHE</span><i>•</i
+              ><span>MAYBACH</span><i>•</i></span
+            ><span class="marquee-group"
+              ><span>ROLLS-ROYCE</span><i>•</i><span>LAMBORGHINI</span><i>•</i
+              ><span>FERRARI</span><i>•</i><span>BENTLEY</span><i>•</i
+              ><span>McLAREN</span><i>•</i><span>PORSCHE</span><i>•</i
+              ><span>MAYBACH</span><i>•</i></span
+            >
           </div>
-          <div
-            class="slide"
-            data-title="Rolls-Royce Cullinan"
-            aria-hidden="true"
-          >
-            <img
-              alt="A deep green Rolls-Royce Cullinan facing the camera beneath stone arches."
-              src="images/cullinan-720.webp"
-              srcset="
-                images/cullinan-720.webp   720w,
-                images/cullinan-1600.webp 1600w
-              "
-              sizes="(max-width: 700px) 100vw, 78vw"
-              width="1600"
-              height="1152"
-              decoding="async"
-              loading="lazy"
-            />
+        </div>
+        <section class="wrap block" id="featured">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow">N° 01–03 · Featured cars</p>
+              <h2>The showroom edit</h2>
+            </div>
+            <p class="aside">
+              A V12 from Goodwood, a V10 from Sant’Agata and a V8 from
+              Maranello.
+            </p>
           </div>
-          <div class="slide" data-title="Ferrari Roma" aria-hidden="true">
-            <img
-              alt="A red Ferrari Roma under the lights of a dark showroom."
-              src="images/roma-720.webp"
-              srcset="images/roma-720.webp 720w, images/roma-1600.webp 1600w"
-              sizes="(max-width: 700px) 100vw, 78vw"
-              width="1600"
-              height="1152"
-              decoding="async"
-              loading="lazy"
-            />
-          </div>
-          <div class="hero-veil"></div>
-          <div class="wrap hero-inner">
-            <div class="hero-copy">
-              <p class="eyebrow"><i></i> Miami Beach, Florida</p>
-              <h1 id="hero-title">
-                <span>The private</span> <em>collection.</em>
-              </h1>
-              <p class="hero-intro">
-                Exceptional motorcars, shown by appointment<br
-                  class="desktop-break"
-                />
-                on Collins Avenue.
+          <article class="feature reveal">
+            <div class="feature-photo">
+              <img
+                alt="Rolls-Royce Cullinan in the Aurelo studio presentation."
+                data-photo="edit-cullinan"
+                decoding="async"
+                height="810"
+                loading="lazy"
+                sizes="(max-width: 740px) 92vw, 58vw"
+                src="images/edit-cullinan-1440.webp"
+                srcset="
+                  images/edit-cullinan-768.webp   768w,
+                  images/edit-cullinan-1440.webp 1440w
+                "
+                width="1440"
+              />
+            </div>
+            <div class="feature-copy">
+              <div class="feature-id">
+                <span>01</span><i></i><small>Rolls-Royce</small>
+              </div>
+              <h3>Cullinan</h3>
+              <p>
+                The Cullinan’s 6.75-liter V12 drives all four wheels.
+                Rear-hinged coach doors open onto the back seat.
               </p>
-              <div class="actions">
-                <a class="button primary magnetic" href="#collection"
-                  >View the Collection
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="#i-arrow"></use></svg></a
-                ><a class="hero-secondary" href="#viewing"
-                  >Book a Private Viewing
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="#i-out"></use></svg
-                ></a>
+              <div class="feature-facts">
+                <strong>$389,000</strong><span>V12   /   563 hp</span>
               </div>
+              <a
+                aria-label="Enquire about the Rolls-Royce Cullinan"
+                class="enquire"
+                data-car="Rolls-Royce Cullinan"
+                href="#viewing"
+                >Enquire
+                <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
+                  <use href="#i-arrow"></use></svg
+              ></a>
             </div>
-            <div class="slide-console">
-              <span class="slide-name">Lamborghini Huracán Tecnica</span>
-              <div class="playback">
-                <button
-                  class="slide-next"
-                  type="button"
-                  aria-label="01 — 03, next photograph"
-                >
-                  <span id="counter">01</span>
-                  <span>—</span> 03
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="#i-arrow"></use>
-                  </svg></button
-                ><button
-                  id="pause"
-                  type="button"
-                  aria-label="Pause motion"
-                  aria-pressed="false"
-                >
-                  <span class="play-icon" aria-hidden="true"></span>
-                </button>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-photo">
+              <img
+                alt="Lamborghini Huracán Tecnica in the Aurelo studio presentation."
+                data-photo="edit-tecnica"
+                decoding="async"
+                height="810"
+                loading="lazy"
+                sizes="(max-width: 740px) 92vw, 58vw"
+                src="images/edit-tecnica-1440.webp"
+                srcset="
+                  images/edit-tecnica-768.webp   768w,
+                  images/edit-tecnica-1440.webp 1440w
+                "
+                width="1440"
+              />
+            </div>
+            <div class="feature-copy">
+              <div class="feature-id">
+                <span>02</span><i></i><small>Lamborghini</small>
               </div>
-              <div class="track"><i></i></div>
+              <h3>Huracán Tecnica</h3>
+              <p>
+                The Tecnica puts its 5.2-liter V10 behind the seats. All 631
+                horsepower goes to the rear wheels.
+              </p>
+              <div class="feature-facts">
+                <strong>$279,000</strong><span>V10   /   631 hp</span>
+              </div>
+              <a
+                aria-label="Enquire about the Lamborghini Huracán Tecnica"
+                class="enquire"
+                data-car="Lamborghini Huracán Tecnica"
+                href="#viewing"
+                >Enquire
+                <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
+                  <use href="#i-arrow"></use></svg
+              ></a>
             </div>
-          </div>
-        </div>
-        <div class="stats">
-          <dl class="wrap stat-grid">
+          </article>
+          <article class="feature reveal">
+            <div class="feature-photo">
+              <img
+                alt="Ferrari Roma coupe in the Aurelo studio presentation."
+                data-photo="edit-roma"
+                decoding="async"
+                height="810"
+                loading="lazy"
+                sizes="(max-width: 740px) 92vw, 58vw"
+                src="images/edit-roma-1440.webp"
+                srcset="
+                  images/edit-roma-768.webp   768w,
+                  images/edit-roma-1440.webp 1440w
+                "
+                width="1440"
+              />
+            </div>
+            <div class="feature-copy">
+              <div class="feature-id">
+                <span>03</span><i></i><small>Ferrari</small>
+              </div>
+              <h3>Roma</h3>
+              <p>
+                Two small rear seats sit beneath the Roma’s fixed roof. Up
+                front, a twin-turbo V8 drives through an eight-speed gearbox.
+              </p>
+              <div class="feature-facts">
+                <strong>$247,000</strong><span>V8   /   612 hp</span>
+              </div>
+              <a
+                aria-label="Enquire about the Ferrari Roma"
+                class="enquire"
+                data-car="Ferrari Roma"
+                href="#viewing"
+                >Enquire
+                <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
+                  <use href="#i-arrow"></use></svg
+              ></a>
+            </div>
+          </article>
+        </section>
+        <aside class="spotlight reveal" aria-labelledby="weekly-heading">
+          <div class="wrap weekly-grid">
             <div>
-              <dt>Cars delivered</dt>
-              <dd data-stat="240+">240+</dd>
+              <p class="eyebrow" id="weekly-date">Collins Avenue</p>
+              <h2 id="weekly-heading">This week in the showroom</h2>
             </div>
-            <div>
-              <dt>Years in Miami</dt>
-              <dd data-stat="18">18</dd>
-            </div>
-            <div>
-              <dt>Client rating</dt>
-              <dd data-stat="4.9">4.9</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-      <div
-        class="marquee"
-        role="group"
-        aria-label="Featured marques: ROLLS-ROYCE, LAMBORGHINI, FERRARI, BENTLEY, McLAREN, PORSCHE, MAYBACH"
-      >
-        <div class="marquee-track" aria-hidden="true">
-          <span class="marquee-group"
-            ><span>ROLLS-ROYCE</span><i>•</i><span>LAMBORGHINI</span><i>•</i
-            ><span>FERRARI</span><i>•</i><span>BENTLEY</span><i>•</i
-            ><span>McLAREN</span><i>•</i><span>PORSCHE</span><i>•</i
-            ><span>MAYBACH</span><i>•</i></span
-          ><span class="marquee-group"
-            ><span>ROLLS-ROYCE</span><i>•</i><span>LAMBORGHINI</span><i>•</i
-            ><span>FERRARI</span><i>•</i><span>BENTLEY</span><i>•</i
-            ><span>McLAREN</span><i>•</i><span>PORSCHE</span><i>•</i
-            ><span>MAYBACH</span><i>•</i></span
-          >
-        </div>
-      </div>
-      <section class="wrap block" id="featured">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow"><i></i> The showroom edit</p>
-            <h2>Featured <em>collection.</em></h2>
-          </div>
-          <p class="aside">Three perspectives on the open road.</p>
-        </div>
-        <article class="feature reveal">
-          <div class="feature-photo">
-            <img
-              alt="A deep green Rolls-Royce Cullinan facing the camera beneath stone arches."
-              src="images/cullinan-720.webp"
-              srcset="
-                images/cullinan-720.webp   720w,
-                images/cullinan-1600.webp 1600w
-              "
-              sizes="(max-width: 740px) 100vw, 62vw"
-              width="1600"
-              height="1152"
-              decoding="async"
-              loading="lazy"
-            />
-          </div>
-          <div class="feature-copy">
-            <div class="feature-id">
-              <span>01</span><i></i><small>Rolls-Royce</small>
-            </div>
-            <h3>Cullinan</h3>
-            <p>
-              An upright grille, a long bonnet and a remarkably quiet cabin. The
-              Cullinan brings the ease of a grand tourer to an SUV.
+            <p id="weekly-note">
+              In the Ferrari Roma, the passenger sits behind the front axle,
+              with the V8 set well back under the hood.
             </p>
-            <div class="feature-facts">
-              <strong>$389,000</strong><span>V12 &nbsp; / &nbsp; 563 hp</span>
-            </div>
             <a
               class="enquire"
-              href="#viewing"
-              data-car="Rolls-Royce Cullinan"
-              aria-label="Enquire about the Rolls-Royce Cullinan"
-              >Enquire
-              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                <use href="#i-arrow"></use></svg
-            ></a>
-          </div>
-        </article>
-        <article class="feature reveal">
-          <div class="feature-photo">
-            <img
-              alt="An orange Lamborghini Huracán Tecnica in profile on a polished showroom floor."
-              src="images/tecnica-720.webp"
-              srcset="
-                images/tecnica-720.webp   720w,
-                images/tecnica-1600.webp 1600w
-              "
-              sizes="(max-width: 740px) 100vw, 62vw"
-              width="1600"
-              height="1152"
-              decoding="async"
-              loading="lazy"
-            />
-          </div>
-          <div class="feature-copy">
-            <div class="feature-id">
-              <span>02</span><i></i><small>Lamborghini</small>
-            </div>
-            <h3>Huracán Tecnica</h3>
-            <p>
-              A naturally aspirated V10 just behind the seats. Rear-wheel drive
-              gives the Tecnica its own character, from the first corner to the
-              last.
-            </p>
-            <div class="feature-facts">
-              <strong>$279,000</strong><span>V10 &nbsp; / &nbsp; 631 hp</span>
-            </div>
-            <a
-              class="enquire"
-              href="#viewing"
-              data-car="Lamborghini Huracán Tecnica"
-              aria-label="Enquire about the Lamborghini Huracán Tecnica"
-              >Enquire
-              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                <use href="#i-arrow"></use></svg
-            ></a>
-          </div>
-        </article>
-        <article class="feature reveal">
-          <div class="feature-photo">
-            <img
-              alt="A red Ferrari Roma under the lights of a dark showroom."
-              src="images/roma-720.webp"
-              srcset="images/roma-720.webp 720w, images/roma-1600.webp 1600w"
-              sizes="(max-width: 740px) 100vw, 62vw"
-              width="1600"
-              height="1152"
-              decoding="async"
-              loading="lazy"
-            />
-          </div>
-          <div class="feature-copy">
-            <div class="feature-id">
-              <span>03</span><i></i><small>Ferrari</small>
-            </div>
-            <h3>Roma</h3>
-            <p>
-              A long hood, a low roofline and two small seats in the back. A
-              front-engine Ferrari with a grand tourer’s sense of proportion.
-            </p>
-            <div class="feature-facts">
-              <strong>$247,000</strong><span>V8 &nbsp; / &nbsp; 612 hp</span>
-            </div>
-            <a
-              class="enquire"
+              id="weekly-link"
               href="#viewing"
               data-car="Ferrari Roma"
-              aria-label="Enquire about the Ferrari Roma"
-              >Enquire
-              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              >Enquire about the Roma
+              <svg aria-hidden="true" class="icon">
                 <use href="#i-arrow"></use></svg
             ></a>
           </div>
-        </article>
-      </section>
-      <section class="inventory" id="collection">
-        <div class="wrap block">
-          <div class="section-head reveal">
+        </aside>
+        <section class="inventory" id="collection">
+          <div class="wrap block">
+            <div class="section-head reveal">
+              <div>
+                <p class="eyebrow">N° 04–09 · Inventory</p>
+                <h2>The collection</h2>
+              </div>
+            </div>
+            <div class="filter-bar">
+              <div
+                aria-label="Filter by body style"
+                class="filters"
+                hidden=""
+                role="group"
+              >
+                <button aria-pressed="true" data-filter="All" type="button">
+                  All</button
+                ><button aria-pressed="false" data-filter="SUV" type="button">
+                  SUV</button
+                ><button aria-pressed="false" data-filter="Coupe" type="button">
+                  Coupe</button
+                ><button aria-pressed="false" data-filter="Sedan" type="button">
+                  Sedan</button
+                ><button
+                  aria-pressed="false"
+                  data-filter="Convertible"
+                  type="button"
+                >
+                  Convertible
+                </button>
+              </div>
+              <p class="filter-count" id="filter-status" role="status">
+                6 vehicles
+              </p>
+            </div>
+
+            <div class="cars">
+              <article class="car reveal" data-type="Coupe">
+                <div class="car-photo">
+                  <img
+                    alt="Bentley Continental GT Speed in the Aurelo studio presentation."
+                    data-photo="bentley"
+                    decoding="async"
+                    height="675"
+                    loading="lazy"
+                    sizes="(max-width: 600px) 92vw, (max-width: 980px) 44vw, 34vw"
+                    src="images/bentley-1200.webp"
+                    srcset="
+                      images/bentley-600.webp   600w,
+                      images/bentley-1200.webp 1200w
+                    "
+                    width="1200"
+                  />
+                </div>
+                <div class="car-content">
+                  <p class="make">Bentley</p>
+                  <h3>Continental GT Speed</h3>
+                  <p class="car-price">$312,000</p>
+                  <dl class="specs">
+                    <div>
+                      <dt>Engine</dt>
+                      <dd>4.0 L hybrid V8</dd>
+                    </div>
+                    <div>
+                      <dt>Power</dt>
+                      <dd>771 hp</dd>
+                    </div>
+                    <div>
+                      <dt>0–60 mph</dt>
+                      <dd>3.1 s</dd>
+                    </div>
+                    <div>
+                      <dt>Top speed</dt>
+                      <dd>208 mph</dd>
+                    </div>
+                    <div>
+                      <dt>Drivetrain</dt>
+                      <dd>AWD</dd>
+                    </div>
+                  </dl>
+                  <a
+                    aria-label="Enquire about the Bentley Continental GT Speed"
+                    class="enquire"
+                    data-car="Bentley Continental GT Speed"
+                    href="#viewing"
+                    >Enquire
+                    <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
+                      <use href="#i-arrow"></use></svg
+                  ></a>
+                </div>
+              </article>
+              <article class="car reveal" data-type="Coupe">
+                <div class="car-photo">
+                  <img
+                    alt="McLaren 720S in the Aurelo studio presentation."
+                    data-photo="mclaren"
+                    decoding="async"
+                    height="675"
+                    loading="lazy"
+                    sizes="(max-width: 600px) 92vw, (max-width: 980px) 44vw, 34vw"
+                    src="images/mclaren-1200.webp"
+                    srcset="
+                      images/mclaren-600.webp   600w,
+                      images/mclaren-1200.webp 1200w
+                    "
+                    width="1200"
+                  />
+                </div>
+                <div class="car-content">
+                  <p class="make">McLaren</p>
+                  <h3>720S</h3>
+                  <p class="car-price">$299,000</p>
+                  <dl class="specs">
+                    <div>
+                      <dt>Engine</dt>
+                      <dd>4.0 L twin-turbo V8</dd>
+                    </div>
+                    <div>
+                      <dt>Power</dt>
+                      <dd>710 hp</dd>
+                    </div>
+                    <div>
+                      <dt>0–60 mph</dt>
+                      <dd>2.8 s</dd>
+                    </div>
+                    <div>
+                      <dt>Top speed</dt>
+                      <dd>212 mph</dd>
+                    </div>
+                    <div>
+                      <dt>Drivetrain</dt>
+                      <dd>RWD</dd>
+                    </div>
+                  </dl>
+                  <a
+                    aria-label="Enquire about the McLaren 720S"
+                    class="enquire"
+                    data-car="McLaren 720S"
+                    href="#viewing"
+                    >Enquire
+                    <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
+                      <use href="#i-arrow"></use></svg
+                  ></a>
+                </div>
+              </article>
+              <article class="car reveal" data-type="Coupe">
+                <div class="car-photo">
+                  <img
+                    alt="Porsche 911 Turbo S in the Aurelo studio presentation."
+                    data-photo="porsche"
+                    decoding="async"
+                    height="675"
+                    loading="lazy"
+                    sizes="(max-width: 600px) 92vw, (max-width: 980px) 44vw, 34vw"
+                    src="images/porsche-1200.webp"
+                    srcset="
+                      images/porsche-600.webp   600w,
+                      images/porsche-1200.webp 1200w
+                    "
+                    width="1200"
+                  />
+                </div>
+                <div class="car-content">
+                  <p class="make">Porsche</p>
+                  <h3>911 Turbo S</h3>
+                  <p class="car-price">$232,000</p>
+                  <dl class="specs">
+                    <div>
+                      <dt>Engine</dt>
+                      <dd>3.8 L twin-turbo flat-six</dd>
+                    </div>
+                    <div>
+                      <dt>Power</dt>
+                      <dd>640 hp</dd>
+                    </div>
+                    <div>
+                      <dt>0–60 mph</dt>
+                      <dd>2.6 s</dd>
+                    </div>
+                    <div>
+                      <dt>Top speed</dt>
+                      <dd>205 mph</dd>
+                    </div>
+                    <div>
+                      <dt>Drivetrain</dt>
+                      <dd>AWD</dd>
+                    </div>
+                  </dl>
+                  <a
+                    aria-label="Enquire about the Porsche 911 Turbo S"
+                    class="enquire"
+                    data-car="Porsche 911 Turbo S"
+                    href="#viewing"
+                    >Enquire
+                    <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
+                      <use href="#i-arrow"></use></svg
+                  ></a>
+                </div>
+              </article>
+              <article class="car reveal" data-type="Sedan">
+                <div class="car-photo">
+                  <img
+                    alt="Mercedes-Maybach S 680 in the Aurelo studio presentation."
+                    data-photo="maybach"
+                    decoding="async"
+                    height="675"
+                    loading="lazy"
+                    sizes="(max-width: 600px) 92vw, (max-width: 980px) 44vw, 34vw"
+                    src="images/maybach-1200.webp"
+                    srcset="
+                      images/maybach-600.webp   600w,
+                      images/maybach-1200.webp 1200w
+                    "
+                    width="1200"
+                  />
+                </div>
+                <div class="car-content">
+                  <p class="make">Mercedes-Maybach</p>
+                  <h3>S 680</h3>
+                  <p class="car-price">$229,000</p>
+                  <dl class="specs">
+                    <div>
+                      <dt>Engine</dt>
+                      <dd>6.0 L twin-turbo V12</dd>
+                    </div>
+                    <div>
+                      <dt>Power</dt>
+                      <dd>621 hp</dd>
+                    </div>
+                    <div>
+                      <dt>0–60 mph</dt>
+                      <dd>4.4 s</dd>
+                    </div>
+                    <div>
+                      <dt>Top speed</dt>
+                      <dd>130 mph</dd>
+                    </div>
+                    <div>
+                      <dt>Drivetrain</dt>
+                      <dd>AWD</dd>
+                    </div>
+                  </dl>
+                  <a
+                    aria-label="Enquire about the Mercedes-Maybach S 680"
+                    class="enquire"
+                    data-car="Mercedes-Maybach S 680"
+                    href="#viewing"
+                    >Enquire
+                    <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
+                      <use href="#i-arrow"></use></svg
+                  ></a>
+                </div>
+              </article>
+              <article class="car reveal" data-type="SUV">
+                <div class="car-photo">
+                  <img
+                    alt="Range Rover Autobiography in the Aurelo studio presentation."
+                    data-photo="rover"
+                    decoding="async"
+                    height="675"
+                    loading="lazy"
+                    sizes="(max-width: 600px) 92vw, (max-width: 980px) 44vw, 34vw"
+                    src="images/rover-1200.webp"
+                    srcset="
+                      images/rover-600.webp   600w,
+                      images/rover-1200.webp 1200w
+                    "
+                    width="1200"
+                  />
+                </div>
+                <div class="car-content">
+                  <p class="make">Range Rover</p>
+                  <h3>Autobiography</h3>
+                  <p class="car-price">$158,000</p>
+                  <dl class="specs">
+                    <div>
+                      <dt>Engine</dt>
+                      <dd>4.4 L twin-turbo V8</dd>
+                    </div>
+                    <div>
+                      <dt>Power</dt>
+                      <dd>523 hp</dd>
+                    </div>
+                    <div>
+                      <dt>0–60 mph</dt>
+                      <dd>4.4 s</dd>
+                    </div>
+                    <div>
+                      <dt>Top speed</dt>
+                      <dd>155 mph</dd>
+                    </div>
+                    <div>
+                      <dt>Drivetrain</dt>
+                      <dd>AWD</dd>
+                    </div>
+                  </dl>
+                  <a
+                    aria-label="Enquire about the Range Rover Autobiography"
+                    class="enquire"
+                    data-car="Range Rover Autobiography"
+                    href="#viewing"
+                    >Enquire
+                    <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
+                      <use href="#i-arrow"></use></svg
+                  ></a>
+                </div>
+              </article>
+              <article class="car reveal" data-type="Convertible">
+                <div class="car-photo">
+                  <img
+                    alt="Lamborghini Huracán EVO Spyder in the Aurelo studio presentation."
+                    data-photo="spyder"
+                    decoding="async"
+                    height="675"
+                    loading="lazy"
+                    sizes="(max-width: 600px) 92vw, (max-width: 980px) 44vw, 34vw"
+                    src="images/spyder-1200.webp"
+                    srcset="
+                      images/spyder-600.webp   600w,
+                      images/spyder-1200.webp 1200w
+                    "
+                    width="1200"
+                  />
+                </div>
+                <div class="car-content">
+                  <p class="make">Lamborghini</p>
+                  <h3>Huracán EVO Spyder</h3>
+                  <p class="car-price">$268,000</p>
+                  <dl class="specs">
+                    <div>
+                      <dt>Engine</dt>
+                      <dd>5.2 L V10</dd>
+                    </div>
+                    <div>
+                      <dt>Power</dt>
+                      <dd>631 hp</dd>
+                    </div>
+                    <div>
+                      <dt>0–60 mph</dt>
+                      <dd>3.0 s</dd>
+                    </div>
+                    <div>
+                      <dt>Top speed</dt>
+                      <dd>202 mph</dd>
+                    </div>
+                    <div>
+                      <dt>Drivetrain</dt>
+                      <dd>AWD</dd>
+                    </div>
+                  </dl>
+                  <a
+                    aria-label="Enquire about the Lamborghini Huracán EVO Spyder"
+                    class="enquire"
+                    data-car="Lamborghini Huracán EVO Spyder"
+                    href="#viewing"
+                    >Enquire
+                    <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
+                      <use href="#i-arrow"></use></svg
+                  ></a>
+                </div>
+              </article>
+            </div>
+            <p class="spec-note">
+              US specifications for the models shown. The 0–60 mph times are
+              approximate.
+            </p>
+          </div>
+        </section>
+        <section class="experience" id="experience">
+          <div class="experience-band reveal">
+            <img
+              alt="Detail of the Rolls-Royce steering wheel and its machined metal controls."
+              decoding="async"
+              height="850"
+              loading="lazy"
+              sizes="100vw"
+              src="images/experience-1920.webp"
+              srcset="
+                images/experience-768.webp   768w,
+                images/experience-1920.webp 1920w
+              "
+              width="1920"
+            />
             <div>
-              <p class="eyebrow"><i></i> Available motorcars</p>
-              <h2>The <em>collection.</em></h2>
+              <p class="eyebrow">
+                <i></i> Collins Avenue · Viewing &amp; delivery
+              </p>
+              <h2>Taking delivery.</h2>
             </div>
           </div>
-          <div
-            class="filters"
-            role="group"
-            aria-label="Filter by body style"
-            hidden
+          <div class="wrap thirds">
+            <article class="service reveal">
+              <span>01</span>
+              <h3>Private Viewings</h3>
+              <p>
+                Ask to see the Roma beside the Tecnica. We’ll bring both sets of
+                keys to the viewing room on Collins Avenue.
+              </p>
+            </article>
+            <article class="service reveal">
+              <span>02</span>
+              <h3>Financing &amp; Trade-In</h3>
+              <p>
+                Send your VIN and mileage before your Collins Avenue
+                appointment. We’ll send the trade allowance and the finance
+                terms in two separate lines.
+              </p>
+            </article>
+            <article class="service reveal">
+              <span>03</span>
+              <h3>Nationwide Enclosed Delivery</h3>
+              <p>
+                For delivery beyond Miami Beach, the carrier collects your car
+                at 2100 Collins and confirms a handover window at your address.
+              </p>
+            </article>
+          </div>
+        </section>
+        <section class="testimonials">
+          <div class="wrap block">
+            <div class="section-head reveal">
+              <div>
+                <p class="eyebrow"><i></i> Delivery notes · South Florida</p>
+                <h2>After the handover.</h2>
+              </div>
+            </div>
+            <div class="thirds">
+              <figure class="quote reveal">
+                <blockquote>
+                  “I went in to try the back seat of the Cullinan. I ended up
+                  driving it home to Coral Gables myself.”
+                </blockquote>
+                <figcaption>Elena Marín<span>Coral Gables</span></figcaption>
+              </figure>
+              <figure class="quote reveal">
+                <blockquote>
+                  “The trade allowance on my Continental GT Speed paperwork
+                  matched the written appraisal to the dollar.”
+                </blockquote>
+                <figcaption>Daniel Reyes<span>Brickell</span></figcaption>
+              </figure>
+              <figure class="quote reveal">
+                <blockquote>
+                  “The trailer reached Coconut Grove just after sunrise. I was
+                  outside when the driver lowered my 911 Turbo S onto the
+                  street.”
+                </blockquote>
+                <figcaption>Sofia Bennett<span>Coconut Grove</span></figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section class="wrap block viewing" id="viewing">
+          <div class="viewing-intro reveal">
+            <p class="eyebrow"><i></i> 2100 Collins Avenue</p>
+            <h2>Arrange a viewing</h2>
+            <p>
+              Choose one of the nine cars and a date to see it on Collins
+              Avenue.
+            </p>
+
+            <div class="contact-card">
+              <img
+                alt="The concept viewing salon with polished concrete, palms and a glass wall at dusk."
+                height="576"
+                loading="lazy"
+                sizes="(max-width:740px) 92vw, 37vw"
+                src="images/salon-1024.webp"
+                srcset="
+                  images/salon-600.webp   600w,
+                  images/salon-1024.webp 1024w
+                "
+                width="1024"
+              />
+              <address>
+                2100 Collins Ave, Miami Beach, FL<br /><a
+                  href="tel:+13055550147"
+                  >+1 305-555-0147</a
+                >
+              </address>
+              <p>Mon–Sat 10 AM–7 PM<br />Sunday by appointment</p>
+            </div>
+          </div>
+          <form
+            action="https://formsubmit.co/hello@designbyata.com"
+            class="reveal"
+            id="enquiry"
+            method="post"
           >
-            <button type="button" aria-pressed="true" data-filter="All">
-              All</button
-            ><button type="button" aria-pressed="false" data-filter="SUV">
-              SUV</button
-            ><button type="button" aria-pressed="false" data-filter="Coupe">
-              Coupe</button
-            ><button type="button" aria-pressed="false" data-filter="Sedan">
-              Sedan</button
-            ><button
-              type="button"
-              aria-pressed="false"
-              data-filter="Convertible"
-            >
-              Convertible
+            <input name="_template" type="hidden" value="table" /><input
+              name="_captcha"
+              type="hidden"
+              value="true"
+            /><input
+              name="_subject"
+              type="hidden"
+              value="New enquiry — Aurelo Motors"
+            /><label hidden=""
+              >Leave blank<input autocomplete="off" name="_honey" tabindex="-1"
+            /></label>
+            <div class="fields">
+              <label
+                >Name<input
+                  autocomplete="name"
+                  maxlength="100"
+                  name="Name"
+                  required="" /></label
+              ><label
+                >Phone<input
+                  autocomplete="tel"
+                  maxlength="32"
+                  name="Phone"
+                  required=""
+                  type="tel" /></label
+              ><label class="wide"
+                >Email<input
+                  autocomplete="email"
+                  maxlength="254"
+                  name="Email"
+                  required=""
+                  type="email" /></label
+              ><label
+                >Car of interest<select name="Car" required="">
+                  <option value="">Select a vehicle</option>
+                  <option>Rolls-Royce Cullinan</option>
+                  <option>Lamborghini Huracán Tecnica</option>
+                  <option>Ferrari Roma</option>
+                  <option>Bentley Continental GT Speed</option>
+                  <option>McLaren 720S</option>
+                  <option>Porsche 911 Turbo S</option>
+                  <option>Mercedes-Maybach S 680</option>
+                  <option>Range Rover Autobiography</option>
+                  <option>Lamborghini Huracán EVO Spyder</option>
+                </select></label
+              ><label
+                >Preferred date<input
+                  name="Date"
+                  required=""
+                  type="date" /></label
+              ><label class="wide"
+                >Message <small>(optional)</small
+                ><textarea maxlength="3000" name="Message" rows="3"></textarea>
+              </label>
+            </div>
+            <button class="button primary" type="submit">
+              Send enquiry
+              <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
+                <use href="#i-arrow"></use>
+              </svg>
             </button>
-          </div>
-          <p class="sr" id="filter-status" role="status"></p>
-          <div class="cars">
-            <article class="car reveal" data-type="Coupe">
-              <div class="car-photo">
-                <img
-                  alt="A silver Bentley Continental GT parked in front of an ornate stone façade."
-                  src="images/bentley-520.webp"
-                  srcset="
-                    images/bentley-520.webp 520w,
-                    images/bentley-960.webp 960w
-                  "
-                  sizes="(max-width: 600px) 94vw, (max-width: 980px) 46vw, 32vw"
-                  width="960"
-                  height="600"
-                  decoding="async"
-                  loading="lazy"
-                />
-              </div>
-              <div class="car-content">
-                <p class="make">Bentley</p>
-                <h3>Continental GT Speed</h3>
-                <p class="car-price">$312,000</p>
-                <dl class="specs">
-                  <div>
-                    <dt>W12</dt>
-                    <dd>650 hp</dd>
-                  </div>
-                  <div>
-                    <dt>0–60 mph</dt>
-                    <dd>3.5 s</dd>
-                  </div>
-                  <div>
-                    <dt>Drive</dt>
-                    <dd>AWD</dd>
-                  </div>
-                </dl>
-                <a
-                  class="enquire"
-                  href="#viewing"
-                  data-car="Bentley Continental GT Speed"
-                  aria-label="Enquire about the Bentley Continental GT Speed"
-                  >Enquire
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="#i-arrow"></use></svg
-                ></a>
-              </div>
-            </article>
-            <article class="car reveal" data-type="Coupe">
-              <div class="car-photo">
-                <img
-                  alt="A red McLaren 720S photographed low from the front quarter."
-                  src="images/mclaren-520.webp"
-                  srcset="
-                    images/mclaren-520.webp 520w,
-                    images/mclaren-960.webp 960w
-                  "
-                  sizes="(max-width: 600px) 94vw, (max-width: 980px) 46vw, 32vw"
-                  width="960"
-                  height="600"
-                  decoding="async"
-                  loading="lazy"
-                />
-              </div>
-              <div class="car-content">
-                <p class="make">McLaren</p>
-                <h3>720S</h3>
-                <p class="car-price">$299,000</p>
-                <dl class="specs">
-                  <div>
-                    <dt>V8</dt>
-                    <dd>710 hp</dd>
-                  </div>
-                  <div>
-                    <dt>0–60 mph</dt>
-                    <dd>2.8 s</dd>
-                  </div>
-                  <div>
-                    <dt>Drive</dt>
-                    <dd>RWD</dd>
-                  </div>
-                </dl>
-                <a
-                  class="enquire"
-                  href="#viewing"
-                  data-car="McLaren 720S"
-                  aria-label="Enquire about the McLaren 720S"
-                  >Enquire
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="#i-arrow"></use></svg
-                ></a>
-              </div>
-            </article>
-            <article class="car reveal" data-type="Coupe">
-              <div class="car-photo">
-                <img
-                  alt="The rear fender and light bar of a gray Porsche 911 Turbo S."
-                  src="images/porsche-520.webp"
-                  srcset="
-                    images/porsche-520.webp 520w,
-                    images/porsche-960.webp 960w
-                  "
-                  sizes="(max-width: 600px) 94vw, (max-width: 980px) 46vw, 32vw"
-                  width="960"
-                  height="600"
-                  decoding="async"
-                  loading="lazy"
-                />
-              </div>
-              <div class="car-content">
-                <p class="make">Porsche</p>
-                <h3>911 Turbo S</h3>
-                <p class="car-price">$232,000</p>
-                <dl class="specs">
-                  <div>
-                    <dt>Flat-6</dt>
-                    <dd>640 hp</dd>
-                  </div>
-                  <div>
-                    <dt>0–60 mph</dt>
-                    <dd>2.6 s</dd>
-                  </div>
-                  <div>
-                    <dt>Drive</dt>
-                    <dd>AWD</dd>
-                  </div>
-                </dl>
-                <a
-                  class="enquire"
-                  href="#viewing"
-                  data-car="Porsche 911 Turbo S"
-                  aria-label="Enquire about the Porsche 911 Turbo S"
-                  >Enquire
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="#i-arrow"></use></svg
-                ></a>
-              </div>
-            </article>
-            <article class="car reveal" data-type="Sedan">
-              <div class="car-photo">
-                <img
-                  alt="A dark Maybach sedan seen across a paved lot in the evening."
-                  src="images/maybach-520.webp"
-                  srcset="
-                    images/maybach-520.webp 520w,
-                    images/maybach-960.webp 960w
-                  "
-                  sizes="(max-width: 600px) 94vw, (max-width: 980px) 46vw, 32vw"
-                  width="960"
-                  height="600"
-                  decoding="async"
-                  loading="lazy"
-                />
-              </div>
-              <div class="car-content">
-                <p class="make">Mercedes-Maybach</p>
-                <h3>S 680</h3>
-                <p class="car-price">$229,000</p>
-                <dl class="specs">
-                  <div>
-                    <dt>V12</dt>
-                    <dd>621 hp</dd>
-                  </div>
-                  <div>
-                    <dt>0–60 mph</dt>
-                    <dd>4.4 s</dd>
-                  </div>
-                  <div>
-                    <dt>Drive</dt>
-                    <dd>AWD</dd>
-                  </div>
-                </dl>
-                <a
-                  class="enquire"
-                  href="#viewing"
-                  data-car="Mercedes-Maybach S 680"
-                  aria-label="Enquire about the Mercedes-Maybach S 680"
-                  >Enquire
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="#i-arrow"></use></svg
-                ></a>
-              </div>
-            </article>
-            <article class="car reveal" data-type="SUV">
-              <div class="car-photo">
-                <img
-                  alt="A dark Range Rover in side profile beside the water."
-                  src="images/rover-520.webp"
-                  srcset="
-                    images/rover-520.webp 520w,
-                    images/rover-960.webp 960w
-                  "
-                  sizes="(max-width: 600px) 94vw, (max-width: 980px) 46vw, 32vw"
-                  width="960"
-                  height="600"
-                  decoding="async"
-                  loading="lazy"
-                />
-              </div>
-              <div class="car-content">
-                <p class="make">Range Rover</p>
-                <h3>Autobiography</h3>
-                <p class="car-price">$158,000</p>
-                <dl class="specs">
-                  <div>
-                    <dt>V8</dt>
-                    <dd>523 hp</dd>
-                  </div>
-                  <div>
-                    <dt>0–60 mph</dt>
-                    <dd>4.4 s</dd>
-                  </div>
-                  <div>
-                    <dt>Drive</dt>
-                    <dd>AWD</dd>
-                  </div>
-                </dl>
-                <a
-                  class="enquire"
-                  href="#viewing"
-                  data-car="Range Rover Autobiography"
-                  aria-label="Enquire about the Range Rover Autobiography"
-                  >Enquire
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="#i-arrow"></use></svg
-                ></a>
-              </div>
-            </article>
-            <article class="car reveal" data-type="Convertible">
-              <div class="car-photo">
-                <img
-                  alt="A black Lamborghini Huracán convertible parked on open tarmac."
-                  src="images/spyder-520.webp"
-                  srcset="
-                    images/spyder-520.webp 520w,
-                    images/spyder-960.webp 960w
-                  "
-                  sizes="(max-width: 600px) 94vw, (max-width: 980px) 46vw, 32vw"
-                  width="960"
-                  height="600"
-                  decoding="async"
-                  loading="lazy"
-                />
-              </div>
-              <div class="car-content">
-                <p class="make">Lamborghini</p>
-                <h3>Huracán EVO Spyder</h3>
-                <p class="car-price">$268,000</p>
-                <dl class="specs">
-                  <div>
-                    <dt>V10</dt>
-                    <dd>631 hp</dd>
-                  </div>
-                  <div>
-                    <dt>0–60 mph</dt>
-                    <dd>3.0 s</dd>
-                  </div>
-                  <div>
-                    <dt>Drive</dt>
-                    <dd>AWD</dd>
-                  </div>
-                </dl>
-                <a
-                  class="enquire"
-                  href="#viewing"
-                  data-car="Lamborghini Huracán EVO Spyder"
-                  aria-label="Enquire about the Lamborghini Huracán EVO Spyder"
-                  >Enquire
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="#i-arrow"></use></svg
-                ></a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section id="experience" class="wrap block">
-        <div class="section-head reveal">
+            <p aria-live="polite" class="form-status" role="status"></p>
+          </form>
+        </section>
+      </main>
+      <footer>
+        <div class="wrap foot">
           <div>
-            <p class="eyebrow"><i></i> Ownership</p>
-            <h2>The <em>experience.</em></h2>
-          </div>
-        </div>
-        <div class="thirds">
-          <article class="service reveal">
-            <span>01</span>
-            <h3>Private Viewings</h3>
-            <p>
-              Tell us which cars you’d like to see. We’ll set aside the keys and
-              time for a quiet walkaround.
-            </p>
-          </article>
-          <article class="service reveal">
-            <span>02</span>
-            <h3>Financing &amp; Trade-In</h3>
-            <p>
-              Bring your current car and a figure you’re comfortable with. We’ll
-              walk through the trade and financing options together.
-            </p>
-          </article>
-          <article class="service reveal">
-            <span>03</span>
-            <h3>Nationwide Enclosed Delivery</h3>
-            <p>
-              Choose your handover address. We’ll arrange enclosed transport and
-              coordinate the delivery window with you.
-            </p>
-          </article>
-        </div>
-      </section>
-      <section class="testimonials">
-        <div class="wrap block">
-          <div class="section-head reveal">
-            <div>
-              <p class="eyebrow"><i></i> Client notes</p>
-              <h2>From the <em>driver’s seat.</em></h2>
+            <a aria-label="Aurelo Motors, back to top" class="logo" href="#top"
+              ><svg aria-hidden="true" class="a-mark" viewbox="0 0 60 60">
+                <circle
+                  cx="30"
+                  cy="30"
+                  fill="none"
+                  r="27"
+                  stroke="currentColor"
+                  stroke-width="1.2"
+                ></circle>
+                <path
+                  d="m16 43 14-29 14 29h-4l-4-8H24l-4 8zm10-12h8l-4-9z"
+                  fill="currentColor"
+                  fill-rule="evenodd"
+                ></path></svg
+              ><span aria-hidden="true" class="wordmark"
+                >AURELO <span>MOTORS</span></span
+              ></a
+            >
+            <p class="foot-label">Miami car culture</p>
+            <div class="socials">
+              <a
+                aria-label="Explore Miami cars on Instagram"
+                href="https://www.instagram.com/explore/tags/miamicars/"
+                ><svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
+                  <rect height="18" rx="5" width="18" x="3" y="3"></rect>
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <circle
+                    cx="17.5"
+                    cy="6.5"
+                    fill="currentColor"
+                    r=".65"
+                  ></circle></svg></a
+              ><a
+                aria-label="Explore Miami cars on YouTube"
+                href="https://www.youtube.com/results?search_query=Miami+car+culture"
+                ><svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
+                  <rect height="14" rx="4" width="20" x="2" y="5"></rect>
+                  <path d="m10 9 5 3-5 3z"></path></svg></a
+              ><a
+                aria-label="Explore Miami cars on X"
+                href="https://x.com/hashtag/MiamiCars"
+                ><svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
+                  <path d="M4 3h4l12 18h-4zM20 3 4 21"></path></svg
+              ></a>
             </div>
           </div>
-          <div class="thirds">
-            <figure class="quote reveal">
-              <span class="stars" role="img" aria-label="5 out of 5 stars"
-                >★★★★★</span
-              >
-              <blockquote>
-                “They had both cars side by side when I arrived. Ten minutes in
-                the driver’s seat settled a question I’d had for weeks.”
-              </blockquote>
-              <figcaption>Elena Marín<span>Coral Gables</span></figcaption>
-            </figure>
-            <figure class="quote reveal">
-              <span class="stars" role="img" aria-label="5 out of 5 stars"
-                >★★★★★</span
-              >
-              <blockquote>
-                “We agreed on the trade before I drove down. The numbers on the
-                paperwork were the ones we talked through on the phone.”
-              </blockquote>
-              <figcaption>Daniel Reyes<span>Brickell</span></figcaption>
-            </figure>
-            <figure class="quote reveal">
-              <span class="stars" role="img" aria-label="5 out of 5 stars"
-                >★★★★★</span
-              >
-              <blockquote>
-                “My 911 arrived on a closed trailer. I appreciated the call the
-                night before so I could be there when it rolled off.”
-              </blockquote>
-              <figcaption>Sofia Bennett<span>Coconut Grove</span></figcaption>
-            </figure>
+          <div>
+            <p class="foot-label">Explore</p>
+            <nav aria-label="Footer showroom links">
+              <a href="#featured">Featured cars</a
+              ><a href="#collection">Inventory</a
+              ><a href="#viewing">Private viewings</a>
+            </nav>
+          </div>
+          <div>
+            <p class="foot-label">Visit the showroom</p>
+            <address>2100 Collins Ave<br />Miami Beach, FL</address>
+            <table class="hours">
+              <caption>
+                Showroom hours · Eastern
+              </caption>
+              <tbody>
+                <tr>
+                  <th scope="row">Mon–Sat</th>
+                  <td>10 AM–7 PM</td>
+                </tr>
+                <tr>
+                  <th scope="row">Sunday</th>
+                  <td>By appointment</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <p class="foot-label">Contact</p>
+            <a href="tel:+13055550147">+1 305-555-0147</a><br /><a
+              href="mailto:hello@designbyata.com"
+              >hello@designbyata.com</a
+            >
           </div>
         </div>
-      </section>
-      <section id="viewing" class="wrap block viewing">
-        <div class="viewing-intro reveal">
-          <p class="eyebrow"><i></i> By appointment</p>
-          <h2>A private<br /><em>viewing.</em></h2>
-          <p>
-            Tell us what you’d like to drive and when you can visit. We’ll be in
-            touch to arrange a time.
-          </p>
-          <a class="phone" href="tel:+13055550147"
-            ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-              <use href="#i-phone"></use>
-            </svg>
-            +1 305-555-0147</a
-          >
+        <div class="wrap foot-base">
+          <span class="disclosure"
+            >Aurelo Motors is a fictional Miami Beach dealership. Inventory,
+            prices and client notes are illustrative.</span
+          ><a href="photography.html">Photography credits</a
+          ><a href="https://designbyata.com/">Concept demo by DesignByAta</a
+          ><a href="#top">Back to top ↑</a>
         </div>
-        <form
-          class="reveal"
-          action="https://formsubmit.co/hello@designbyata.com"
-          method="post"
-          id="enquiry"
-        >
-          <input type="hidden" name="_template" value="table" /><input
-            type="hidden"
-            name="_captcha"
-            value="true"
-          /><input
-            type="hidden"
-            name="_subject"
-            value="New enquiry — Aurelo Motors"
-          /><label hidden
-            >Leave blank<input name="_honey" autocomplete="off" tabindex="-1"
-          /></label>
-          <div class="fields">
-            <label
-              >Name<input
-                name="Name"
-                autocomplete="name"
-                maxlength="100"
-                required /></label
-            ><label
-              >Phone<input
-                name="Phone"
-                type="tel"
-                autocomplete="tel"
-                maxlength="32"
-                required /></label
-            ><label class="wide"
-              >Email<input
-                name="Email"
-                type="email"
-                autocomplete="email"
-                maxlength="254"
-                required /></label
-            ><label
-              >Car of interest<select name="Car" required>
-                <option value="">Select a vehicle</option>
-                <option>Rolls-Royce Cullinan</option>
-                <option>Lamborghini Huracán Tecnica</option>
-                <option>Ferrari Roma</option>
-                <option>Bentley Continental GT Speed</option>
-                <option>McLaren 720S</option>
-                <option>Porsche 911 Turbo S</option>
-                <option>Mercedes-Maybach S 680</option>
-                <option>Range Rover Autobiography</option>
-                <option>Lamborghini Huracán EVO Spyder</option>
-              </select></label
-            ><label
-              >Preferred date<input type="date" name="Date" required /></label
-            ><label class="wide"
-              >Message <small>(optional)</small
-              ><textarea name="Message" rows="3" maxlength="3000"></textarea>
-            </label>
-          </div>
-          <button class="button primary magnetic" type="submit">
-            Send enquiry
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-              <use href="#i-arrow"></use>
-            </svg>
-          </button>
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
-      </section>
-    </main>
-    <footer>
-      <div class="wrap foot">
-        <a class="logo" href="#top" aria-label="Aurelo Motors, back to top"
-          ><span class="wordmark" aria-hidden="true"
-            >AURELO <span>MOTORS</span></span
-          ></a
-        >
-        <address>
-          2100 Collins Ave<br />Miami Beach, FL<br /><a href="tel:+13055550147"
-            >+1 305-555-0147</a
-          >
-        </address>
-        <p>Monday–Saturday &nbsp; 10:00–19:00<br />Sunday by appointment</p>
-      </div>
-      <div class="wrap foot-base">
-        <a href="https://designbyata.com/">Concept demo by DesignByAta</a
-        ><a href="#top">Back to top ↑</a>
-      </div>
+      </footer>
+    </div>
+    <div role="navigation" aria-label="Showroom phone">
       <a class="mobile-call" href="tel:+13055550147"
-        ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+        ><svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
           <use href="#i-phone"></use>
         </svg>
         Call the showroom</a
       >
-    </footer>
+    </div>
   </body>
 </html>
