@@ -1,17 +1,69 @@
 (() => {
+  const storageKey = "seven-barbershop-language";
+  let language = "es";
+  try {
+    if (localStorage.getItem(storageKey) === "en") language = "en";
+  } catch {
+    /* Language switching also works without storage. */
+  }
   const nav = document.querySelector(".navlinks");
   const toggle = document.querySelector(".toggle");
-  const narrow = matchMedia("(max-width: 740px)");
+  const narrow = matchMedia("(max-width: 900px)");
   function setMenu(open) {
     const collapsed = narrow.matches && !open;
     nav.classList.toggle("closed", collapsed);
     nav.inert = collapsed;
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    toggle.setAttribute(
+      "aria-label",
+      open ? SEVEN_COPY[language].menuClose : SEVEN_COPY[language].menuOpen,
+    );
     toggle
       .querySelector("use")
       .setAttribute("href", open ? "#i-cross" : "#i-menu");
   }
+  const switcher = document.querySelector(".languages");
+  function setLanguage(code) {
+    language = code === "en" ? "en" : "es";
+    const copy = SEVEN_COPY[language];
+    document.documentElement.lang = language + "-US";
+    document.querySelector('meta[property="og:locale"]').content =
+      language + "_US";
+    for (const el of document.querySelectorAll("[data-copy]")) {
+      el.textContent = copy[el.dataset.copy];
+    }
+    for (const attr of [
+      "aria-label",
+      "title",
+      "alt",
+      "content",
+      "data-title",
+    ]) {
+      const binding = "data-copy-" + attr;
+      for (const el of document.querySelectorAll("[" + binding + "]")) {
+        el.setAttribute(attr, copy[el.getAttribute(binding)]);
+      }
+    }
+    for (const button of switcher.querySelectorAll("button")) {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.lang === language),
+      );
+    }
+    setMenu(false);
+  }
+  setLanguage(language);
+  switcher.hidden = false;
+  switcher.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-lang]");
+    if (!button) return;
+    setLanguage(button.dataset.lang);
+    try {
+      localStorage.setItem(storageKey, language);
+    } catch {
+      /* Current visit only. */
+    }
+  });
   toggle.hidden = false;
   document.body.classList.add("enhanced");
   setMenu(false);

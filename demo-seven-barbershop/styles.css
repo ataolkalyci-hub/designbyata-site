@@ -1284,3 +1284,202 @@ dialog img {
     scroll-behavior: auto;
   }
 }
+
+/* The shop's existing palette carries through to calling and language selection. */
+.languages {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-inline-start: 0.25rem;
+}
+.languages button {
+  position: relative;
+  min-width: 48px;
+  min-height: 48px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.89rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.languages button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  left: calc(50% - 0.6rem);
+  width: 1.2rem;
+  height: 2px;
+  background: var(--gold);
+}
+.languages button:hover {
+  background: #ffffff12;
+}
+.ctas .btn.primary,
+.dock .btn {
+  min-height: 54px;
+}
+.ctas .btn.primary {
+  padding-inline: 1.05rem;
+}
+.button-number {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.94rem;
+  white-space: nowrap;
+  border-inline-start: 1px solid currentColor;
+  margin-inline-start: 0.35rem;
+  padding-inline-start: 0.85rem;
+}
+.dock {
+  display: none;
+}
+.page-scroll {
+  position: static;
+  overflow: visible;
+}
+.iconlink,
+.tabs button,
+.inline-link,
+.promo a,
+.textlinks a,
+.credit a,
+.foot-links a,
+.navlinks > a,
+.brand,
+.rating {
+  min-width: 48px;
+  min-height: 48px;
+}
+.booking .lead a {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+}
+.viewer-tools button,
+.head-contact .iconlink {
+  min-width: 48px;
+  min-height: 48px;
+}
+@media (max-width: 900px) {
+  .mast-inner {
+    min-height: 66px;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+  .languages {
+    margin-left: auto;
+  }
+  .head-contact {
+    margin-left: 0;
+    border: 0;
+    padding: 0;
+  }
+  .navlinks {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin: 0;
+  }
+  .enhanced .toggle {
+    display: inline-grid;
+  }
+  .enhanced .navlinks {
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    padding: 0.65rem var(--edge) 1rem;
+    background: var(--ink);
+    border-bottom: 1px solid #59594c;
+    transition:
+      opacity 0.15s,
+      transform 0.18s ease-out,
+      visibility 0.18s;
+  }
+  .enhanced .navlinks.closed {
+    opacity: 0;
+    transform: translateY(-8px);
+    visibility: hidden;
+    pointer-events: none;
+  }
+  body {
+    --dock-height: calc(58px + env(safe-area-inset-bottom, 0px));
+  }
+  .page-scroll {
+    position: fixed;
+    inset: 0 0 var(--dock-height);
+    overflow-y: auto;
+    scroll-behavior: smooth;
+  }
+  .dock {
+    display: flex;
+    inset: auto 0 0;
+    height: var(--dock-height);
+    padding: 0 0 env(safe-area-inset-bottom, 0px);
+    border: 0;
+    border-radius: 0;
+    background: var(--gold);
+    color: var(--ink);
+    box-shadow: none;
+  }
+  .dock .btn {
+    width: 100%;
+    min-height: 58px;
+    height: 100%;
+    padding-inline: var(--edge);
+    border-radius: 0;
+    justify-content: center;
+    gap: 0.65rem;
+  }
+  .dock .btn span {
+    position: static;
+    clip-path: none;
+    width: auto;
+    height: auto;
+  }
+  .dock .btn:active {
+    background: #efdaab;
+  }
+}
+@media (max-width: 520px) {
+  .mast .brand > span {
+    font-size: 1.85rem;
+  }
+  .mast .brand-sub {
+    max-width: none;
+    font-size: 0.51rem;
+  }
+  .head-contact > a {
+    display: none;
+  }
+  .mast-inner {
+    gap: 0;
+  }
+  .hero .ctas,
+  .booking .ctas {
+    display: flex;
+  }
+  .ctas .btn.primary {
+    width: 100%;
+    justify-content: flex-start;
+    min-height: 54px;
+  }
+  .ctas .button-number {
+    margin-inline-start: auto;
+  }
+  .dock .btn {
+    justify-content: flex-start;
+  }
+  .dock .btn .button-number {
+    margin-inline-start: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-scroll {
+    scroll-behavior: auto;
+  }
+  .enhanced .navlinks {
+    transition: none;
+  }
+}

@@ -54,7 +54,7 @@ function renderProjects(copy) {
     image.decoding = "async";
     image.width = 960;
     image.height = 570;
-    image.sizes = "(max-width: 700px) 85vw, 42vw";
+    image.sizes = "(max-width: 700px) 85vw, 29vw";
     const base = "./images/" + project.preview + "-";
     image.srcset = base + "608.webp 608w, " + base + "960.webp 960w";
     image.src = base + "608.webp";
@@ -117,9 +117,6 @@ function setLanguage(code) {
   for (const node of document.querySelectorAll("[data-copy]")) {
     node.textContent = node.dataset.copy.split(".").reduce((obj, key) => obj[key], copy);
   }
-  const floater = document.querySelector(".wa-float");
-  floater.setAttribute("aria-label", copy.form.whatsapp);
-  floater.title = copy.form.whatsapp;
   renderNavigation(copy);
   renderProjects(copy);
   renderSections(copy);
@@ -129,7 +126,6 @@ function setLanguage(code) {
 document.querySelector(".hero-project-name").textContent = CONTENT.projects[1].name;
 document.querySelector(".hero-project").href = CONTENT.projects[1].href;
 for (const node of document.querySelectorAll("[data-shared]")) node.textContent = CONTENT[node.dataset.shared];
-for (const link of document.querySelectorAll("[data-wa]")) link.href = CONTENT.whatsapp;
 for (const [code, locale] of Object.entries(CONTENT.languages)) {
   const option = new Option(locale.autonym, code);
   option.lang = locale.tag;

@@ -3,7 +3,6 @@ const CONTENT = {
   "brand": "DesignByAta",
   "footer": "© 2026 DesignByAta",
   "email": "hello@designbyata.com",
-  "whatsapp": "https://wa.me/17863651539",
   "navTargets": [
     "#demos",
     "#surec",
@@ -19,6 +18,11 @@ const CONTENT = {
       "name": "Olive & Ember",
       "href": "./demo-restaurant/",
       "preview": "olive-and-ember"
+    },
+    {
+      "name": "Seven Barbershop Corp",
+      "href": "./demo-seven-barbershop/",
+      "preview": "seven-barbershop"
     }
   ],
   "languages": {
@@ -43,7 +47,7 @@ const CONTENT = {
       },
       "demos": {
         "title": "Live Demos",
-        "intro": "Two Miami business concepts. Try the booking flows, explore the menus, and see the details your customers would use.",
+        "intro": "Explore three Miami demos. Compare services and prices, browse a menu, or try booking a visit.",
         "open": "Open demo",
         "items": [
           {
@@ -53,6 +57,10 @@ const CONTENT = {
           {
             "type": "Restaurant demo",
             "description": "Browse a priced dinner menu, pick a party size, and preview a table reservation before you visit."
+          },
+          {
+            "type": "Barber & beauty demo",
+            "description": "A real West Flagler shop. Browse cuts and beauty services in Spanish or English, then call the shop in one tap."
           }
         ]
       },
@@ -124,7 +132,6 @@ const CONTENT = {
       "form": {
         "contact": "Contact",
         "language": "Language",
-        "whatsapp": "Chat on WhatsApp",
         "name": "Name",
         "email": "Email",
         "business": "Business type (optional)",
@@ -132,7 +139,7 @@ const CONTENT = {
         "send": "Send message",
         "sending": "Sending…",
         "success": "Thank you. Your inquiry has been submitted.",
-        "error": "We couldn’t confirm your message was sent. Your draft is still here. Try again, or contact us by email or WhatsApp.",
+        "error": "We couldn’t confirm your message was sent. Your draft is still here. Try again or email us.",
         "required": "Please fill in this field.",
         "invalidEmail": "Enter a valid email address."
       },
@@ -159,7 +166,7 @@ const CONTENT = {
       },
       "demos": {
         "title": "Canlı demolar",
-        "intro": "Miami’de geçen iki örnek işletme. Menüleri inceleyin, bir saat seçin ve müşterilerinizin kullanacağı adımları kendiniz deneyin.",
+        "intro": "Miami’den üç demo siteyi keşfedin. Hizmetleri ve fiyatları karşılaştırın, menüye göz atın veya rezervasyon adımlarını deneyin.",
         "open": "Demoyu aç",
         "items": [
           {
@@ -169,6 +176,10 @@ const CONTENT = {
           {
             "type": "Restoran demosu",
             "description": "Fiyatlarıyla birlikte akşam menüsüne göz atın, kişi sayısını seçin ve masa ayırtma adımlarını deneyin."
+          },
+          {
+            "type": "Berber ve güzellik salonu demosu",
+            "description": "West Flagler’da hizmet veren bir salon. Saç kesimi ve bakım seçeneklerini İspanyolca veya İngilizce inceleyip salonu tek dokunuşla arayabilirsiniz."
           }
         ]
       },
@@ -240,7 +251,6 @@ const CONTENT = {
       "form": {
         "contact": "İletişim",
         "language": "Dil",
-        "whatsapp": "WhatsApp’tan yazın",
         "name": "Adınız",
         "email": "E-posta adresiniz",
         "business": "Faaliyet alanınız (isteğe bağlı)",
@@ -248,7 +258,7 @@ const CONTENT = {
         "send": "Mesajı gönder",
         "sending": "Gönderiliyor…",
         "success": "Teşekkürler. Mesajınız gönderildi.",
-        "error": "Mesajınızın gönderildiğini doğrulayamadık. Yazdıklarınız burada duruyor. Yeniden deneyebilir ya da bize e-posta veya WhatsApp üzerinden ulaşabilirsiniz.",
+        "error": "Mesajınızın gönderildiğini doğrulayamadık. Yazdıklarınız burada duruyor. Yeniden deneyin veya bize e-posta gönderin.",
         "required": "Lütfen bu alanı doldurun.",
         "invalidEmail": "Geçerli bir e-posta adresi girin."
       },
@@ -275,7 +285,7 @@ const CONTENT = {
       },
       "demos": {
         "title": "Live-Demos",
-        "intro": "Zwei Beispielbetriebe in Miami. Werfen Sie einen Blick auf die Speisekarte und probieren Sie aus, wie Ihre Gäste einen Tisch oder Termin buchen würden.",
+        "intro": "Entdecken Sie drei Demos aus Miami. Vergleichen Sie Leistungen und Preise, stöbern Sie in der Speisekarte oder probieren Sie die Buchung aus.",
         "open": "Demo öffnen",
         "items": [
           {
@@ -285,6 +295,10 @@ const CONTENT = {
           {
             "type": "Restaurant-Demo",
             "description": "Entdecken Sie die Abendkarte mit Preisen, wählen Sie die Personenzahl und spielen Sie eine Tischreservierung durch."
+          },
+          {
+            "type": "Barber- und Beauty-Demo",
+            "description": "Ein echter Salon an der West Flagler Street. Entdecken Sie Haarschnitte und Beauty-Angebote auf Spanisch oder Englisch und rufen Sie direkt im Salon an."
           }
         ]
       },
@@ -356,7 +370,6 @@ const CONTENT = {
       "form": {
         "contact": "Kontakt",
         "language": "Sprache",
-        "whatsapp": "Auf WhatsApp schreiben",
         "name": "Name",
         "email": "E-Mail-Adresse",
         "business": "Branche (optional)",
@@ -364,7 +377,7 @@ const CONTENT = {
         "send": "Nachricht senden",
         "sending": "Wird gesendet …",
         "success": "Vielen Dank. Ihre Anfrage wurde übermittelt.",
-        "error": "Wir konnten den Versand nicht bestätigen. Ihr Entwurf bleibt erhalten. Versuchen Sie es erneut oder schreiben Sie uns per E-Mail oder WhatsApp.",
+        "error": "Wir konnten den Versand nicht bestätigen. Ihr Entwurf bleibt erhalten. Versuchen Sie es erneut oder schreiben Sie uns eine E-Mail.",
         "required": "Bitte füllen Sie dieses Feld aus.",
         "invalidEmail": "Geben Sie eine gültige E-Mail-Adresse ein."
       },
@@ -391,7 +404,7 @@ const CONTENT = {
       },
       "demos": {
         "title": "Demos en vivo",
-        "intro": "Dos negocios de muestra en Miami. Consulta el menú, elige un horario y recorre los mismos pasos que seguirían tus clientes.",
+        "intro": "Explora tres demos de Miami. Compara servicios y precios, consulta un menú o prueba cómo reservar una visita.",
         "open": "Abrir demo",
         "items": [
           {
@@ -401,6 +414,10 @@ const CONTENT = {
           {
             "type": "Demo de restaurante",
             "description": "Consulta el menú de la cena con sus precios, indica cuántas personas vendrán y prueba cómo se reserva una mesa."
+          },
+          {
+            "type": "Demo de barbería y belleza",
+            "description": "Una barbería real en West Flagler. Consulta los cortes y servicios de belleza en español o inglés y llama al salón con un toque."
           }
         ]
       },
@@ -472,7 +489,6 @@ const CONTENT = {
       "form": {
         "contact": "Contacto",
         "language": "Idioma",
-        "whatsapp": "Escríbenos por WhatsApp",
         "name": "Nombre",
         "email": "Correo electrónico",
         "business": "Tipo de negocio (opcional)",
@@ -480,7 +496,7 @@ const CONTENT = {
         "send": "Enviar mensaje",
         "sending": "Enviando…",
         "success": "Gracias. Tu consulta se ha enviado.",
-        "error": "No hemos podido confirmar el envío. Tu borrador sigue aquí. Inténtalo de nuevo o escríbenos por correo electrónico o WhatsApp.",
+        "error": "No hemos podido confirmar el envío. Tu borrador sigue aquí. Inténtalo de nuevo o escríbenos por correo electrónico.",
         "required": "Completa este campo.",
         "invalidEmail": "Introduce una dirección de correo válida."
       },
@@ -507,7 +523,7 @@ const CONTENT = {
       },
       "demos": {
         "title": "Démos en ligne",
-        "intro": "Deux commerces imaginés à Miami. Parcourez la carte et essayez les réservations comme le feraient vos clients.",
+        "intro": "Découvrez trois démos à Miami. Comparez les prestations et les tarifs, parcourez une carte ou essayez de réserver.",
         "open": "Ouvrir la démo",
         "items": [
           {
@@ -517,6 +533,10 @@ const CONTENT = {
           {
             "type": "Démo du restaurant",
             "description": "Parcourez la carte du soir et ses tarifs, indiquez le nombre de convives et essayez de réserver une table."
+          },
+          {
+            "type": "Démo coiffure et beauté",
+            "description": "Un vrai salon de West Flagler. Découvrez les coupes et les soins en espagnol ou en anglais, puis appelez le salon en un geste."
           }
         ]
       },
@@ -588,7 +608,6 @@ const CONTENT = {
       "form": {
         "contact": "Contact",
         "language": "Langue",
-        "whatsapp": "Écrire sur WhatsApp",
         "name": "Nom",
         "email": "Adresse e-mail",
         "business": "Secteur d’activité (facultatif)",
@@ -596,7 +615,7 @@ const CONTENT = {
         "send": "Envoyer le message",
         "sending": "Envoi en cours…",
         "success": "Merci. Votre demande a bien été transmise.",
-        "error": "Nous n’avons pas pu confirmer l’envoi. Votre brouillon est conservé. Réessayez ou écrivez-nous par e-mail ou sur WhatsApp.",
+        "error": "Nous n’avons pas pu confirmer l’envoi. Votre brouillon est conservé. Réessayez ou écrivez-nous par e-mail.",
         "required": "Veuillez remplir ce champ.",
         "invalidEmail": "Saisissez une adresse e-mail valide."
       },
@@ -623,7 +642,7 @@ const CONTENT = {
       },
       "demos": {
         "title": "Demos ao vivo",
-        "intro": "Dois negócios fictícios em Miami. Explore o cardápio e experimente cada etapa da reserva, como faria um cliente.",
+        "intro": "Explore três sites de demonstração em Miami. Compare serviços e preços, confira o cardápio ou experimente fazer uma reserva.",
         "open": "Abrir demo",
         "items": [
           {
@@ -633,6 +652,10 @@ const CONTENT = {
           {
             "type": "Demo de restaurante",
             "description": "Veja o cardápio do jantar com os preços, informe o número de pessoas e experimente reservar uma mesa."
+          },
+          {
+            "type": "Demo de barbearia e beleza",
+            "description": "Uma barbearia real em West Flagler. Veja cortes e serviços de beleza em espanhol ou inglês e ligue para o salão com um toque."
           }
         ]
       },
@@ -704,7 +727,6 @@ const CONTENT = {
       "form": {
         "contact": "Contato",
         "language": "Idioma",
-        "whatsapp": "Conversar no WhatsApp",
         "name": "Nome",
         "email": "E-mail",
         "business": "Tipo de negócio (opcional)",
@@ -712,7 +734,7 @@ const CONTENT = {
         "send": "Enviar mensagem",
         "sending": "Enviando…",
         "success": "Obrigado pelo contato. Sua mensagem foi enviada.",
-        "error": "Não conseguimos confirmar o envio. Seu rascunho continua aqui. Tente novamente ou fale conosco por e-mail ou WhatsApp.",
+        "error": "Não foi possível confirmar o envio. Seu rascunho continua aqui. Tente novamente ou entre em contato por e-mail.",
         "required": "Preencha este campo.",
         "invalidEmail": "Informe um endereço de e-mail válido."
       },
