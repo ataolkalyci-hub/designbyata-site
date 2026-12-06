@@ -1,0 +1,446 @@
+/* Appointment actions and the booking sheet share Seven's signal red. */
+:root {
+  --seven-red: #b4202c;
+  --seven-night: #171718;
+  --seven-sheet: #faf8f4;
+}
+.ctas .book-primary,
+.dock .book-primary,
+#ap-next {
+  background: var(--seven-red);
+  color: white;
+  border: 1px solid var(--seven-red);
+}
+.ctas .book-primary,
+.ctas .book-call {
+  min-height: 48px;
+  justify-content: center;
+}
+.ctas .book-primary {
+  min-width: 9rem;
+  gap: 1.2rem;
+}
+.ctas .book-call {
+  background: transparent;
+  color: #fff9f2;
+  border: 1px solid #8c8880;
+}
+.ctas .book-primary:hover,
+.dock .book-primary:hover,
+#ap-next:hover {
+  background: #911b25;
+  color: white;
+}
+.ctas .book-call:hover {
+  background: #333333;
+  color: white;
+}
+.book-primary[hidden] {
+  display: none;
+}
+.dock .book-primary,
+.dock .book-call {
+  width: auto;
+  flex: 1;
+  justify-content: center;
+  min-height: 48px;
+}
+.dock .book-call {
+  background: var(--seven-night);
+  color: white;
+}
+.dock .book-call:hover {
+  background: #333;
+}
+.dock .btn + .btn::before {
+  display: none;
+}
+
+#appointment {
+  --ap-muted: #615b56;
+  width: min(38rem, calc(100vw - 2rem));
+  max-width: none;
+  height: min(47rem, calc(100dvh - 3rem));
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--seven-sheet);
+  color: var(--seven-night);
+  overflow: hidden;
+  font: 400 1rem/1.45 var(--sans, "Helvetica Neue", Arial, sans-serif);
+  box-shadow: 0 32px 95px #0005;
+  color-scheme: light;
+}
+#appointment[open] {
+  display: flex;
+  flex-direction: column;
+}
+#appointment::backdrop {
+  background: rgb(16 16 18 / 76%);
+}
+.ap-head,
+.ap-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+}
+.ap-head {
+  background: var(--seven-night);
+  color: white;
+  padding: 0.4rem 1.1rem 0.4rem 2rem;
+}
+.ap-brand {
+  font:
+    italic 2rem/1 Georgia,
+    serif;
+  letter-spacing: -0.065em;
+}
+.ap-brand span {
+  color: #ff6570;
+}
+#appointment button {
+  font: inherit;
+  cursor: pointer;
+}
+.ap-close {
+  height: 48px;
+  width: 48px;
+  background: transparent;
+  color: white;
+  border: 0;
+  display: grid;
+  place-items: center;
+}
+.ap-close:hover {
+  background: #38383b;
+}
+.ap-progress {
+  flex: none;
+  display: flex;
+  gap: 2px;
+  height: 4px;
+  background: var(--seven-sheet);
+}
+.ap-progress i {
+  flex: 1;
+  background: #dedad6;
+}
+.ap-progress .filled {
+  background: var(--seven-red);
+}
+.ap-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.8rem 2rem 2rem;
+}
+.ap-step {
+  color: #8f1923;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  margin: 0 0 0.45rem;
+}
+#appointment h2 {
+  margin: 0 0 1.1rem;
+  font:
+    500 clamp(1.85rem, 4.2vw, 2.55rem) / 1.08 Georgia,
+    serif;
+  letter-spacing: -0.044em;
+  overflow-wrap: anywhere;
+}
+#appointment h2:focus {
+  outline: 0;
+}
+.ap-hint {
+  margin: 0.25rem 0 1.1rem;
+  color: var(--ap-muted);
+  max-width: 48ch;
+}
+.ap-options + .ap-hint {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+}
+.ap-categories {
+  display: flex;
+  gap: 4px;
+  border-radius: 7px;
+  background: #e9e5df;
+  padding: 4px;
+  margin: 0 0 0.85rem;
+}
+.ap-categories button {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  min-height: 48px;
+  color: #484440;
+}
+.ap-categories button[aria-pressed="true"] {
+  color: white;
+  background: var(--seven-night);
+}
+.ap-options {
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  border: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+.ap-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 50px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #c9c3bb;
+  border-radius: 5px;
+  background: #fffdfa;
+  cursor: pointer;
+}
+.ap-option input {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--seven-red);
+}
+.ap-option:has(input:checked) {
+  border-color: var(--seven-red);
+  background: #fff2ef;
+  box-shadow: inset 0 0 0 1px var(--seven-red);
+}
+.ap-option:has(input:focus-visible),
+#appointment
+  :is(input:not([type="radio"]), textarea, select, button, a):focus-visible {
+  outline: 3px solid #8e2633;
+  outline-offset: 2px;
+}
+#appointment .ap-close:focus-visible {
+  outline-color: white;
+  outline-offset: -4px;
+}
+.ap-cost {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  font-variant-numeric: tabular-nums;
+}
+.ap-cost small {
+  color: #932330;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+.ap-cost s {
+  color: var(--ap-muted);
+  font-size: 0.83rem;
+}
+.ap-field {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  gap: 0.35rem;
+  margin: 0 0 1rem;
+}
+.ap-field :is(input, textarea, select) {
+  width: 100%;
+  color: var(--seven-night);
+  background: #fffdfa;
+  border: 1px solid #918b85;
+  min-height: 48px;
+  border-radius: 5px;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  font-weight: 400;
+}
+.ap-field textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+.ap-label {
+  font-weight: 600;
+  padding: 0 0 0.45rem;
+}
+.ap-times {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.ap-times .ap-option {
+  justify-content: center;
+  gap: 0;
+  padding: 0.45rem 0.1rem;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+.ap-times input,
+.ap-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.ap-option:has(input:disabled) {
+  color: #69645f;
+  background: #e8e5e0;
+  border-color: transparent;
+  text-decoration: line-through;
+  cursor: default;
+}
+.ap-receipt {
+  margin: 0;
+  border-block: 1px solid #aaa39a;
+}
+.ap-receipt div {
+  display: grid;
+  grid-template-columns: minmax(5rem, 0.7fr) minmax(0, 1.5fr);
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.65rem 0;
+}
+.ap-receipt div + div {
+  border-top: 1px solid #ded8d1;
+}
+.ap-receipt dt {
+  color: var(--ap-muted);
+}
+.ap-receipt dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+#ap-error {
+  margin: 1rem 0 0;
+  color: #91202b;
+}
+#ap-error:empty {
+  display: none;
+}
+.ap-error-call {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 48px;
+  text-decoration: underline;
+  font-weight: 600;
+}
+.ap-foot {
+  border-top: 1px solid #d8d2cc;
+  padding: 0.8rem 2rem;
+  gap: 1rem;
+  background: var(--seven-sheet);
+}
+.ap-foot button {
+  min-height: 48px;
+  padding: 0.7rem 1.25rem;
+  border: 0;
+  border-radius: 5px;
+  transition: background-color 0.15s ease;
+}
+#ap-next {
+  margin-left: auto;
+  font-weight: 650;
+}
+#ap-back {
+  background: transparent;
+  color: var(--seven-night);
+}
+#ap-back:hover {
+  background: #e8e4df;
+}
+#appointment button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+@media (max-width: 600px) {
+  #appointment {
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .ap-head {
+    padding: env(safe-area-inset-top, 0px) 1rem 0 1.25rem;
+    min-height: 54px;
+  }
+  .ap-body {
+    padding: 1.45rem 1.25rem;
+  }
+  .ap-foot {
+    padding: 0.7rem 1.25rem max(0.7rem, env(safe-area-inset-bottom));
+  }
+  #ap-next {
+    flex: 1;
+  }
+  .ap-foot #ap-back {
+    padding-inline: 0.8rem;
+  }
+  .ctas .book-primary,
+  .ctas .book-call {
+    width: auto;
+    flex: 1;
+  }
+  .ap-cost {
+    flex-wrap: wrap;
+    max-width: 6.5rem;
+  }
+}
+@media (max-width: 350px) {
+  .ap-times {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ap-option {
+    gap: 0.45rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ap-foot button {
+    transition: none;
+  }
+}
+/* Native iOS select styling can shrink the visible date control. */
+.ap-field:has(select) {
+  position: relative;
+}
+.ap-field select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 48px;
+  padding-inline-end: 2.5rem;
+}
+.ap-field:has(select)::after {
+  content: "";
+  position: absolute;
+  right: 1rem;
+  bottom: 21px;
+  width: 0.48rem;
+  height: 0.48rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  .ap-cost:has(small) {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0 0.35rem;
+  }
+  .ap-cost small {
+    grid-column: 1 / -1;
+    text-align: right;
+  }
+  .ap-cost b {
+    grid-column: 2;
+  }
+}

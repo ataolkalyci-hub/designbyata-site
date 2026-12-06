@@ -122,7 +122,7 @@
   selectTab(tabs[0]);
   tablist.hidden = false;
 
-  const viewer = document.querySelector("dialog");
+  const viewer = document.querySelector('dialog[aria-labelledby="viewer-title"]');
   const image = document.getElementById("viewer-image");
   const photos = [...document.querySelectorAll(".photo")];
   let trigger;

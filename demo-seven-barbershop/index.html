@@ -8,7 +8,7 @@
       Seven Barbershop Corp — Unisex | Barbería y belleza en Miami
     </title>
     <meta
-      content="Cortes, degradados, uñas y pestañas en West Flagler. Consulta precios y horarios, llama para reservar o pasa sin cita."
+      content="Cortes, degradados, uñas y pestañas en West Flagler. Consulta precios y horarios, reserva en línea o pasa sin cita."
       data-copy-content="meta"
       name="description"
     />
@@ -42,9 +42,11 @@
       rel="preload"
       type="image/webp"
     />
-    <link href="styles.css?v=seven-call-2" rel="stylesheet" />
-    <script blocking="render" defer="" src="content.js?v=seven-call"></script>
-    <script blocking="render" defer="" src="script.js?v=seven-call"></script>
+    <link href="styles.css?v=seven-book-1" rel="stylesheet" />
+    <script blocking="render" defer="" src="content.js?v=seven-book-1"></script>
+    <script blocking="render" defer="" src="script.js?v=seven-book-1"></script>
+    <link href="booking.css?v=1" rel="stylesheet" />
+    <script defer src="booking.js?v=1"></script>
   </head>
   <body>
     <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -209,13 +211,16 @@
                 los días, con o sin cita.
               </p>
               <div class="ctas">
-                <a class="btn primary" href="tel:+13052238478"
-                  ><svg aria-hidden="true" class="ic" focusable="false">
+                <button type="button" hidden data-book class="btn book-primary">
+                  <span data-copy="book">Reservar</span
+                  ><svg aria-hidden="true" class="ic">
+                    <use href="#i-arrow"></use>
+                  </svg>
+                </button>
+                <a class="btn book-call" href="tel:+13052238478"
+                  ><svg class="ic" aria-hidden="true">
                     <use href="#i-tel"></use></svg
-                  ><span data-copy="callNow">Llamar ahora</span
-                  ><span aria-hidden="true" class="button-number"
-                    >305-223-8478</span
-                  ></a
+                  ><span data-copy="call">Llamar</span></a
                 >
               </div>
               <a class="rating" href="#resenas"
@@ -751,21 +756,21 @@
               </h2>
             </div>
             <div>
-              <p class="lead">
-                <span data-copy="callAt">Llama al</span>
-                <a href="tel:+13052238478">+1 305-223-8478</a>
-                <span data-copy="walkIn"
-                  >para reservar tu visita. También puedes pasar sin cita.</span
-                >
+              <p class="lead" data-copy="bookIntro">
+                Solicita tu cita en línea o llama al 305-223-8478. También te
+                atendemos sin cita.
               </p>
               <div class="ctas">
-                <a class="btn primary" href="tel:+13052238478"
-                  ><svg aria-hidden="true" class="ic" focusable="false">
+                <button type="button" hidden data-book class="btn book-primary">
+                  <span data-copy="book">Reservar</span
+                  ><svg aria-hidden="true" class="ic">
+                    <use href="#i-arrow"></use>
+                  </svg>
+                </button>
+                <a class="btn book-call" href="tel:+13052238478"
+                  ><svg class="ic" aria-hidden="true">
                     <use href="#i-tel"></use></svg
-                  ><span data-copy="callNow">Llamar ahora</span
-                  ><span aria-hidden="true" class="button-number"
-                    >305-223-8478</span
-                  ></a
+                  ><span data-copy="call">Llamar</span></a
                 >
               </div>
             </div>
@@ -815,11 +820,13 @@
       class="dock"
       data-copy-aria-label="contact"
     >
-      <a class="btn" href="tel:+13052238478"
-        ><svg aria-hidden="true" class="ic" focusable="false">
-          <use href="#i-tel"></use></svg
-        ><span data-copy="callNow">Llamar ahora</span
-        ><span aria-hidden="true" class="button-number">305-223-8478</span></a
+      <button type="button" hidden data-book class="btn book-primary">
+        <span data-copy="book">Reservar</span
+        ><svg aria-hidden="true" class="ic"><use href="#i-arrow"></use></svg>
+      </button>
+      <a class="btn book-call" href="tel:+13052238478"
+        ><svg class="ic" aria-hidden="true"><use href="#i-tel"></use></svg
+        ><span data-copy="call">Llamar</span></a
       >
     </nav>
     <dialog aria-labelledby="viewer-title">
@@ -855,6 +862,33 @@
             <use href="#i-arrow"></use>
           </svg>
         </button>
+      </div>
+    </dialog>
+    <dialog id="appointment" aria-labelledby="appointment-title">
+      <div class="ap-head">
+        <span class="ap-brand">Seven<span>.</span></span
+        ><button
+          type="button"
+          class="ap-close"
+          id="ap-close"
+          data-copy-aria-label="bookClose"
+          aria-label="Cerrar reserva"
+        >
+          <svg class="ic" aria-hidden="true"><use href="#i-cross"></use></svg>
+        </button>
+      </div>
+      <div class="ap-progress" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="ap-body">
+        <p class="ap-step" id="ap-step"></p>
+        <h2 tabindex="-1" id="appointment-title"></h2>
+        <div id="ap-panel"></div>
+        <p role="alert" id="ap-error"></p>
+      </div>
+      <div class="ap-foot">
+        <button type="button" id="ap-back"></button
+        ><button type="button" id="ap-next"></button>
       </div>
     </dialog>
   </body>
