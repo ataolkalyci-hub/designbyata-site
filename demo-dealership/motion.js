@@ -11,8 +11,7 @@
     stats = one(".stats"),
     news = one("#news"),
     reviews = one("#reviews"),
-    form = one("#viewing"),
-    progress = one(".reading-progress");
+    form = one("#viewing");
   const cards = all("#showcase .car"),
     serviceCards = all(".service"),
     years = all(".heritage li"),
@@ -36,10 +35,10 @@
   }
   const quiet = () => reduced.matches;
   const top = () => (mobile.matches ? document.body.scrollTop : window.scrollY);
-  let position = top(),
+  let active = false;
+  let position = 0,
     target = position,
     height = 0,
-    limit = 0,
     frame = 0,
     last = 0,
     measureFrame = 0;
@@ -47,11 +46,6 @@
     measureFrame = 0;
     const y = top();
     height = mobile.matches ? document.body.clientHeight : window.innerHeight;
-    limit = Math.max(
-      1,
-      (mobile.matches ? document.body : document.documentElement).scrollHeight -
-        height,
-    );
     for (const el of [
       feature,
       house,
@@ -70,7 +64,7 @@
     schedule();
   }
   function invalidate() {
-    if (!measureFrame) measureFrame = requestAnimationFrame(measure);
+    if (active && !measureFrame) measureFrame = requestAnimationFrame(measure);
   }
   const ro = new ResizeObserver(invalidate);
   [
@@ -90,7 +84,7 @@
       amplitude = phone ? 0.6 : 1;
     const advance = (el, start, end) =>
       staticMode ? 1 : entry(el, start, end);
-    progress.style.transform = "scaleX(" + fmt(clip(target / limit)) + ")";
+
     const f = advance(feature, 0.97, 0.16);
     cards.forEach((el, i) => {
       const remain = 1 - clip((f - i * 0.045) / 0.74);
@@ -113,17 +107,9 @@
       pitch = servicePitch;
     serviceCards.forEach((el, i) => {
       const overlap =
-        phone || staticMode || i === serviceCards.length - 1
+        phone || staticMode || i >= 2
           ? 0
-          : clip(
-              (position +
-                stickyTop +
-                (i + 1) * 10 -
-                gridStart -
-                (i + 1) * pitch +
-                96) /
-                96,
-            );
+          : clip((position + stickyTop - gridStart - pitch + 90) / 90);
       prop(el, "--stack-scale", 1 - 0.03 * overlap);
       prop(el, "--stack-alpha", 1 - 0.16 * overlap);
       prop(
@@ -174,8 +160,8 @@
     const g = grid.getBoundingClientRect();
     oneGridOffset = g.top - services.getBoundingClientRect().top;
     servicePitch =
-      (grid.offsetHeight - serviceCards.at(-1).offsetHeight) /
-      (serviceCards.length - 1);
+      serviceCards[0].offsetHeight +
+      parseFloat(getComputedStyle(grid).rowGap || 0);
     stickyTop = one(".mast").offsetHeight + 14;
   }
   function draw(now) {
@@ -191,11 +177,13 @@
       : target -
         clip(difference, -height * 0.13, height * 0.13) * Math.exp(-dt / 38);
     if (Math.abs(target - position) < 0.13) position = target;
-    render(rest);
+    if (position + height >= records.get(feature).top - 80 || rest)
+      render(rest);
     if (position !== target) frame = requestAnimationFrame(draw);
     else last = 0;
   }
   function schedule() {
+    if (!active) return;
     target = top();
     if (!frame) frame = requestAnimationFrame(draw);
   }
@@ -212,16 +200,40 @@
   document.addEventListener("motionpreference", schedule);
   reduced.addEventListener("change", schedule);
   new ResizeObserver(() => {
+    if (!active) return;
     geometry();
     invalidate();
   }).observe(grid);
   window.addEventListener("resize", () => {
+    if (!active) return;
     geometry();
     invalidate();
   });
   document.fonts.ready.then(invalidate);
-  geometry();
-  measure();
+  // Only the film needs animation work while it fills the viewport.
+  const approach = new IntersectionObserver(
+    (entries) => {
+      if (active || !entries.some((entry) => entry.isIntersecting)) return;
+      active = true;
+      approach.disconnect();
+      position = top();
+      geometry();
+      measure();
+    },
+    { rootMargin: "900px" },
+  );
+  for (const section of [
+    feature,
+    house,
+    sell,
+    services,
+    stats,
+    news,
+    reviews,
+    form,
+    one("footer"),
+  ])
+    approach.observe(section);
   const rail = one("#showcase"),
     count = one("#showcase-count"),
     buttons = all("[data-showcase]");

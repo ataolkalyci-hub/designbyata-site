@@ -5,19 +5,6 @@
   let paused = false;
   const calm = () => paused || reduce.matches;
   const ease = "cubic-bezier(.22,1,.36,1)";
-  const intro = $(".intro");
-  try {
-    if (
-      !sessionStorage.getItem("aurelo-collins-intro") &&
-      !location.hash &&
-      !reduce.matches
-    ) {
-      intro.hidden = false;
-      setTimeout(() => (intro.hidden = true), 820);
-    }
-    sessionStorage.setItem("aurelo-collins-intro", "seen");
-  } catch {}
-
   const mast = $(".mast"),
     topLink = $("#to-top"),
     menu = $("#menu"),
@@ -44,7 +31,7 @@
   function trackScroll() {
     const y = Math.max(window.scrollY, document.body.scrollTop);
     mast.classList.toggle("compact", y > 48);
-    topLink.hidden = y <= 600;
+    if (topLink.hidden !== y <= 600) topLink.hidden = y <= 600;
   }
   document.addEventListener("scroll", trackScroll, {
     capture: true,
@@ -95,29 +82,33 @@
   document.addEventListener("visibilitychange", updateClock);
   window.addEventListener("pageshow", updateClock);
 
-  const pause = $("#pause");
+  const pause = $("#motion-choice");
   let reviewsVisible = false;
+  try {
+    paused = localStorage.getItem("aurelo-calm") === "yes";
+  } catch {}
   function syncMotion() {
     document.body.classList.toggle("paused", calm());
     pause.hidden = reduce.matches;
     pause.setAttribute("aria-pressed", String(paused));
-    pause.setAttribute("aria-label", paused ? "Resume motion" : "Pause motion");
-    $("path", pause).setAttribute(
-      "d",
-      paused ? "m8 4 12 8-12 8Z" : "M8 5v14m8-14v14",
-    );
+    pause.textContent = paused ? "Resume animations" : "Pause animations";
     document.dispatchEvent(new Event("motionpreference"));
     scheduleReviews();
   }
   pause.onclick = () => {
     paused = !paused;
+    try {
+      localStorage.setItem("aurelo-calm", paused ? "yes" : "no");
+    } catch {}
     syncMotion();
   };
   reduce.addEventListener("change", syncMotion);
   const track = $(".reviews-track"),
     reviews = all("figure", track),
     reviewDots = all("[data-review]");
-  let manual = false,
+  let hovering = false,
+    holding = false,
+    lastInteraction = 0,
     timer,
     pointerStart,
     reviewIndex = 0,
@@ -162,24 +153,26 @@
     if (cycle > 0 && track.scrollLeft >= cycle - 1)
       track.scrollBy({ left: -cycle, behavior: "instant" });
   });
-  function stopReviews() {
-    manual = true;
-    clearTimeout(timer);
-  }
-  function scheduleReviews() {
+  function scheduleReviews(delay = 5000) {
     clearTimeout(timer);
     if (
-      !manual &&
-      reviewsVisible &&
-      !calm() &&
-      !document.hidden &&
-      !track.matches(":hover,:focus-within")
-    ) {
-      timer = setTimeout(() => {
-        showReview(reviewIndex + 1);
-        scheduleReviews();
-      }, 6000);
-    }
+      !reviewsVisible ||
+      calm() ||
+      document.hidden ||
+      hovering ||
+      holding ||
+      track.matches(":focus-visible") ||
+      track.querySelector(":focus-visible")
+    )
+      return;
+    timer = setTimeout(() => {
+      showReview(reviewIndex + 1);
+      scheduleReviews();
+    }, delay);
+  }
+  function interact() {
+    lastInteraction = performance.now();
+    scheduleReviews(3000);
   }
   track.addEventListener(
     "scroll",
@@ -191,12 +184,29 @@
   track.addEventListener(
     "wheel",
     (e) => {
-      if (Math.abs(e.deltaX) > 1 || e.shiftKey) stopReviews();
+      if (Math.abs(e.deltaX) > 1 || e.shiftKey) interact();
     },
     { passive: true },
   );
-  track.addEventListener("touchmove", stopReviews, { passive: true });
+  track.addEventListener("pointerenter", (e) => {
+    if (e.pointerType === "mouse") {
+      hovering = true;
+      clearTimeout(timer);
+    }
+  });
+  track.addEventListener("pointerleave", (e) => {
+    if (e.pointerType === "mouse") {
+      hovering = false;
+      interact();
+    }
+  });
+  track.addEventListener("focusin", () => clearTimeout(timer));
+  track.addEventListener("focusout", () =>
+    requestAnimationFrame(() => scheduleReviews(3000)),
+  );
   track.addEventListener("pointerdown", (e) => {
+    holding = true;
+    clearTimeout(timer);
     if (e.pointerType !== "mouse" || e.button !== 0) return;
     pointerStart = { x: e.clientX, left: track.scrollLeft };
     track.setPointerCapture(e.pointerId);
@@ -205,7 +215,7 @@
     if (!pointerStart) return;
     const dx = e.clientX - pointerStart.x;
     if (Math.abs(dx) > 4 || track.classList.contains("dragging")) {
-      stopReviews();
+      interact();
       track.classList.add("dragging");
       track.scrollLeft = pointerStart.left - dx;
     }
@@ -217,13 +227,15 @@
       showReview(reviewIndex);
     }
     pointerStart = null;
+    holding = false;
+    interact();
   }
   track.addEventListener("pointerup", endDrag);
   track.addEventListener("lostpointercapture", endDrag);
   track.addEventListener("keydown", (e) => {
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
     e.preventDefault();
-    stopReviews();
+    interact();
     showReview(
       e.key === "Home"
         ? 0
@@ -232,13 +244,19 @@
           : reviewIndex + (e.key === "ArrowLeft" ? -1 : 1),
     );
   });
-  ["mouseenter", "mouseleave", "focusin", "focusout"].forEach((ev) =>
-    track.addEventListener(ev, () => requestAnimationFrame(scheduleReviews)),
+  track.addEventListener("pointercancel", endDrag);
+  track.addEventListener(
+    "touchend",
+    () => {
+      holding = false;
+      interact();
+    },
+    { passive: true },
   );
   reviewDots.forEach(
     (b, i) =>
       (b.onclick = () => {
-        stopReviews();
+        interact();
         showReview(i);
       }),
   );

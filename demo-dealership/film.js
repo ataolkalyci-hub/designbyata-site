@@ -1,236 +1,293 @@
-// A story occupies one sixth of the pinned distance. Its last 40% is
-// the dissolve into the next story. A single position describes both directions.
+// Both playback modes paint the same six decoded exposures. Only the source of
+// the playhead changes: elapsed time at rest, native scroll distance in motion.
 (() => {
-  const hero = document.querySelector(".hero");
-  const shell = hero.querySelector(".film-shell");
-  const stage = hero.querySelector(".story-stage");
-  const mast = document.querySelector(".mast");
-  const video = hero.querySelector("video");
-  const stories = [...hero.querySelectorAll(".story")];
+  const hero = document.querySelector(".hero"),
+    shell = hero.querySelector(".film-shell");
+  const stage = hero.querySelector(".story-stage"),
+    mast = document.querySelector(".mast"),
+    room = document.querySelector("#room");
+  const stories = [...stage.querySelectorAll(".story")];
   const photos = stories.map((s) => s.querySelector(".hero-photo"));
   const captions = stories.map((s) => s.querySelector(".story-text"));
-  const markers = [...hero.querySelectorAll("[data-slide]")];
-  const previous = hero.querySelector("#prev"),
-    next = hero.querySelector("#next");
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const phone = matchMedia("(max-width:650px)");
-  const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
-  const cutAt = 0.6,
-    count = stories.length;
-  const scrollRoot = () =>
+  const marks = hero.querySelector(".marque-signatures"),
+    video = hero.querySelector("video");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)"),
+    phone = matchMedia("(max-width:650px)");
+  const count = stories.length,
+    hold = 0.72,
+    dwell = 6000,
+    idleDelay = 3000;
+  const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
+  const root = () =>
     phone.matches ? document.body : document.scrollingElement;
-  let begin = 0,
+  let playhead = 0,
+    lastPaint = -1,
+    active = -1,
+    visible = true,
+    ready = false,
+    pin;
+  let origin = 0,
     travel = 1,
-    target = 0,
-    position = 0,
-    active = -1;
-  let frame = 0,
-    priorTime = 0,
+    previousScroll = 0,
+    anchorScroll = 0,
+    anchorPhase = 0;
+  let target = 0,
+    mode = "idle",
     lastInput = 0,
-    inView = true,
-    inFirst = true;
-  let lastMode,
-    videoWanted = false,
-    pinned = false;
+    lastTime = 0,
+    frame = 0,
+    wake = 0,
+    firstVisible = true,
+    videoRunning = false;
 
-  function syncVideo() {
-    const wanted =
-      inView &&
-      inFirst &&
-      !reduce.matches &&
-      !document.hidden &&
-      !document.body.classList.contains("paused") &&
-      !document.querySelector("#room").open;
-    if (wanted !== videoWanted) {
-      videoWanted = wanted;
-      if (wanted) {
-        if (!video.hasAttribute("src"))
-          video.src = matchMedia("(max-width:800px)").matches
-            ? "images/collection-film-mobile.mp4"
-            : video.dataset.src;
-        video.play().catch(() => {});
-      } else video.pause();
-    }
-    // Leave the last decoded frame in place on pause. Reduced motion gets the still.
-    if (!wanted && !video.paused) video.pause();
-    video.hidden = reduce.matches || video.readyState < 2;
-  }
-  function select(i) {
-    if (active === i) return;
-    active = i;
-    stories.forEach((s, j) => {
-      const chosen = i === j;
-      s.classList.toggle("speaking", chosen);
-      s.classList.toggle("current", chosen);
-      s.inert = !chosen;
-      markers[j].setAttribute("aria-pressed", String(chosen));
+  function select(index) {
+    if (active === index) return;
+    active = index;
+    stories.forEach((s, i) => {
+      s.classList.toggle("current", i === index);
+      s.classList.toggle("speaking", i === index);
+      if (s.inert !== (i !== index)) s.inert = i !== index;
     });
-    previous.disabled = i === 0;
-    next.disabled = i === count - 1;
   }
-  function render(x) {
-    const i = Math.min(count - 1, Math.floor(x)),
-      local = clamp(x - i);
-    const t = i === count - 1 ? 0 : clamp((local - cutAt) / (1 - cutAt));
-    const blend = t * t * (3 - 2 * t),
-      incoming = i + 1,
-      index = t >= 0.5 ? incoming : i;
-    select(index);
-    const small = phone.matches ? 0.6 : 1;
-    const phase = clamp(local / (i === count - 1 ? 1 : cutAt));
-    const drift = Math.sin(Math.PI * phase);
-    stories.forEach((s, j) => {
-      const arriving = j === incoming && t > 0;
-      const visible = j === i || arriving;
-      if (s.classList.contains("exposed") !== visible)
-        s.classList.toggle("exposed", visible);
-      // The underline changes owners at the same half-dissolve as the caption.
-      const handoff = (1 - cutAt) / 2;
-      const markerStart = j === 0 ? 0 : j - handoff;
-      const markerEnd = j === count - 1 ? count : j + 1 - handoff;
-      const filled = clamp((x - markerStart) / (markerEnd - markerStart));
-      const bar = markers[j].firstElementChild,
-        barValue = "scaleX(" + filled.toFixed(4) + ")";
-      if (bar.style.transform !== barValue) bar.style.transform = barValue;
-      if (!visible) return;
-      const photo = photos[j];
-      // Source-over compositing attenuates the opaque base by exactly 1 - blend.
-      // Animating both layer opacities would introduce a black dip at the midpoint.
-      photo.style.zIndex = arriving ? "1" : "0";
-      photo.style.opacity = arriving ? blend.toFixed(5) : "1";
-      const zoom = arriving
-        ? (1 - blend) * 0.06
-        : t > 0
-          ? blend * 0.04
-          : drift * 0.014;
-      const pan = arriving
-        ? (1 - blend) * 0.35
-        : t > 0
-          ? blend * 0.4
-          : drift * 0.48;
-      photo.style.transform =
-        "translateX(" +
-        ((j % 2 ? -1 : 1) * pan * small).toFixed(4) +
-        "%) scale(" +
-        (1 + zoom * small).toFixed(5) +
+  function paint(x) {
+    if (x === lastPaint) return;
+    lastPaint = x;
+    const index = Math.floor(x) % count,
+      local = x % 1,
+      next = (index + 1) % count;
+    const t = clamp((local - hold) / (1 - hold)),
+      blend = t * t * (3 - 2 * t);
+    const speaking = t < 0.5 ? index : next;
+    select(speaking);
+    const amplitude = phone.matches ? 0.56 : 1,
+      breath = Math.sin(Math.PI * clamp(local / hold));
+    stories.forEach((s, i) => {
+      const arriving = i === next && t > 0;
+      const exposed = i === index || arriving;
+      if (s.classList.contains("exposed") !== exposed)
+        s.classList.toggle("exposed", exposed);
+      if (!exposed) {
+        if (photos[i].style.opacity) photos[i].style.removeProperty("opacity");
+        return;
+      }
+      const media = photos[i],
+        zoom = arriving
+          ? (1 - blend) * 0.043
+          : t > 0
+            ? blend * 0.028
+            : breath * 0.016;
+      media.style.zIndex = arriving ? "1" : "0";
+      // Source-over compositing automatically attenuates the outgoing exposure.
+      media.style.opacity = arriving ? blend.toFixed(5) : "1";
+      const pan =
+        (i % 2 ? -1 : 1) *
+        (arriving ? 1 - blend : t > 0 ? blend : breath) *
+        0.39 *
+        amplitude;
+      media.style.transform =
+        "translate3d(" +
+        pan.toFixed(4) +
+        "%,0,0) scale(" +
+        (1 + zoom * amplitude).toFixed(5) +
         ")";
-      if (j === index) {
-        const text = captions[j],
-          enter = arriving ? clamp((t - 0.5) / 0.45) : 1;
-        text.style.opacity = (
-          arriving ? clamp(enter * 3) : 1 - clamp((t - 0.18) / 0.32)
+      if (i === speaking) {
+        const c = captions[i],
+          enter = arriving ? clamp((t - 0.49) / 0.44) : 1;
+        c.style.opacity = (
+          arriving ? clamp(enter * 2.5) : 1 - clamp((t - 0.2) / 0.3)
         ).toFixed(4);
-        text.style.setProperty(
+        c.style.setProperty(
           "--line-one",
-          ((1 - enter) ** 2 * 102).toFixed(3) + "%",
+          ((1 - enter) ** 2 * 103).toFixed(3) + "%",
         );
-        const second = clamp((enter - 0.12) / 0.88);
-        text.style.setProperty(
+        c.style.setProperty(
           "--line-two",
-          ((1 - second) ** 2 * 102).toFixed(3) + "%",
+          ((1 - clamp((enter - 0.1) / 0.9)) ** 2 * 103).toFixed(3) + "%",
         );
       }
     });
-    if (inFirst !== (i === 0)) {
-      inFirst = i === 0;
+    marks.style.opacity = (
+      index === 0 ? 1 - blend : next === 0 ? blend : 0
+    ).toFixed(4);
+    const firstExposed = index === 0 || (next === 0 && t > 0);
+    if (firstExposed !== firstVisible) {
+      firstVisible = firstExposed;
       syncVideo();
     }
   }
-  function draw(now) {
+  const canRun = () =>
+    ready && pin && visible && !document.hidden && !room.open;
+  const automatic = () =>
+    canRun() && !document.body.classList.contains("paused");
+  function syncVideo() {
+    const wants = automatic() && firstVisible;
+    if (wants !== videoRunning) {
+      videoRunning = wants;
+      if (wants) video.play().catch(() => {});
+      else video.pause();
+    }
+    const needsPoster = reduced.matches || video.readyState < 2;
+    if (video.hidden !== needsPoster) video.hidden = needsPoster;
+  }
+  function schedule() {
+    if (!frame && canRun()) frame = requestAnimationFrame(tick);
+  }
+  function tick(now) {
     frame = 0;
-    const dt = priorTime ? Math.min(80, now - priorTime) : 16.7;
-    const distance = target - position;
-    // Cap following distance during a fling and settle within 96ms after release.
-    position =
-      now - lastInput >= 96 || Math.abs(distance) < 0.0003
-        ? target
-        : target - clamp(distance, -0.05, 0.05) * Math.exp(-dt / 17);
-    render(position);
-    priorTime = now;
-    if (position !== target) frame = requestAnimationFrame(draw);
-    else priorTime = 0;
+    if (!canRun()) {
+      lastTime = 0;
+      return;
+    }
+    const dt = lastTime ? Math.max(0, now - lastTime) : 0;
+    lastTime = now;
+    if (mode === "scrub") {
+      if (now - lastInput >= 100 || Math.abs(target - playhead) < 0.0001)
+        playhead = target;
+      else
+        playhead =
+          target -
+          clamp(target - playhead, -0.06, 0.06) *
+            Math.exp(-Math.max(8, dt) / 15);
+      paint(playhead);
+      if (playhead !== target) schedule();
+    } else if (automatic()) {
+      playhead = (playhead + dt / dwell) % count;
+      paint(playhead);
+      schedule();
+    }
   }
-  function track() {
-    if (!pinned) return;
-    const fraction = clamp((scrollRoot().scrollTop - begin) / travel) * count;
-    if (fraction === target) return;
-    target = fraction;
+  function resume() {
+    clearTimeout(wake);
+    wake = 0;
+    // Keep the final private-viewing frame attached to the next section during unpin.
+    if (!pin || previousScroll >= 1 || !canRun()) return;
+    mode = "idle";
+    lastTime = 0;
+    schedule();
+  }
+  function fraction() {
+    return clamp((root().scrollTop - origin) / travel);
+  }
+  function onScroll() {
+    if (!pin) return;
+    const raw = fraction();
+    if (Math.abs(raw - previousScroll) < 0.000001) return;
+    if (mode !== "scrub") {
+      // Anchor at the *displayed* frame, even if the visitor has watched two idle loops.
+      anchorScroll = previousScroll;
+      anchorPhase = playhead;
+      mode = "scrub";
+    }
+    previousScroll = raw;
     lastInput = performance.now();
-    if (!frame) frame = requestAnimationFrame(draw);
+    const last = count - 1 + hold;
+    if (raw >= anchorScroll) {
+      target =
+        anchorPhase +
+        ((last - anchorPhase) * (raw - anchorScroll)) /
+          Math.max(0.000001, 1 - anchorScroll);
+    } else target = (anchorPhase * raw) / Math.max(0.000001, anchorScroll);
+    clearTimeout(wake);
+    if (raw < 1) wake = setTimeout(resume, idleDelay);
+    lastTime = 0;
+    schedule();
   }
-  function go(i) {
-    i = clamp(i, 0, count - 1);
-    if (!pinned) {
-      stage.scrollTo({ left: stage.clientWidth * i, behavior: "instant" });
-      select(i);
+  function resetClock() {
+    lastTime = 0;
+    syncVideo();
+    if (canRun()) {
+      if (
+        mode === "scrub" &&
+        previousScroll < 1 &&
+        performance.now() - lastInput >= idleDelay
+      )
+        resume();
+      else schedule();
     } else {
-      // Aim just inside the story so subpixel scroll rounding cannot select its predecessor.
-      const offset = i === 0 ? 0 : ((i + 0.001) * travel) / count;
-      scrollRoot().scrollTo({ top: begin + offset, behavior: "smooth" });
+      cancelAnimationFrame(frame);
+      frame = 0;
     }
   }
   function layout() {
-    const old = active,
-      root = scrollRoot(),
-      wasPinned = pinned;
-    const modeChanged = lastMode !== undefined && lastMode !== reduce.matches;
-    const before = hero.getBoundingClientRect();
-    const oldScreen = before.bottom <= mast.offsetHeight ? "below" : "film";
-    pinned = !reduce.matches;
+    const scroller = root(),
+      old = hero.getBoundingClientRect(),
+      was = pin;
+    pin = !reduced.matches;
     hero.style.setProperty("--mast-h", mast.offsetHeight + "px");
-    hero.classList.toggle("film-track", pinned);
-    hero.classList.toggle("film-carousel", !pinned);
-    begin =
-      hero.getBoundingClientRect().top + root.scrollTop - mast.offsetHeight;
+    hero.classList.toggle("film-track", pin);
+    hero.classList.toggle("film-carousel", !pin);
+    origin =
+      hero.getBoundingClientRect().top + scroller.scrollTop - mast.offsetHeight;
     travel = Math.max(1, hero.offsetHeight - shell.offsetHeight);
-    if (modeChanged) {
+    if (was !== undefined && pin !== was) {
       const y =
-        oldScreen === "below"
-          ? root.scrollTop + hero.getBoundingClientRect().bottom - before.bottom
-          : begin + (pinned ? (Math.max(0, old) * travel) / count : 0);
-      root.scrollTo({ top: y, behavior: "instant" });
+        old.bottom <= mast.offsetHeight
+          ? scroller.scrollTop +
+            hero.getBoundingClientRect().bottom -
+            old.bottom
+          : origin +
+            (pin ? (Math.max(0, active) * travel) / (count - 1 + hold) : 0);
+      scroller.scrollTo({ top: y, behavior: "instant" });
     }
-    if (frame) cancelAnimationFrame(frame);
-    frame = 0;
-    priorTime = 0;
-    if (pinned) {
-      stage.scrollLeft = 0;
-      position = target = clamp((root.scrollTop - begin) / travel) * count;
-      render(position);
+    if (was !== pin) {
+      previousScroll = fraction();
+      anchorScroll = previousScroll;
+      anchorPhase = playhead;
+    }
+    if (!pin) {
+      clearTimeout(wake);
+      stage.tabIndex = 0;
+      stage.scrollTo({
+        left: Math.max(0, active) * stage.clientWidth,
+        behavior: "instant",
+      });
+      photos.forEach((p) => {
+        p.style.transform = "";
+        p.style.opacity = "";
+        p.style.zIndex = "";
+      });
+      captions.forEach((c) => {
+        c.style.opacity = "";
+        c.style.removeProperty("--line-one");
+        c.style.removeProperty("--line-two");
+      });
+      marks.style.opacity = active <= 0 ? "1" : "0";
+      select(Math.max(0, active));
+      lastPaint = -1;
     } else {
-      if (lastMode !== reduce.matches) {
-        photos.forEach((p) => {
-          p.style.removeProperty("transform");
-          p.style.removeProperty("opacity");
-          p.style.removeProperty("z-index");
-        });
-        captions.forEach((c) => {
-          c.style.removeProperty("opacity");
-          c.style.removeProperty("--line-one");
-          c.style.removeProperty("--line-two");
-        });
-        markers.forEach((m) =>
-          m.firstElementChild.style.removeProperty("transform"),
-        );
-      }
-      go(wasPinned ? Math.max(0, old) : clamp(active, 0, count - 1));
+      stage.removeAttribute("tabindex");
+      stage.scrollLeft = 0;
+      if (was === undefined || was === false)
+        playhead = previousScroll * (count - 1 + hold);
+      if (was !== pin) target = playhead;
+      paint(playhead);
+      onScroll();
     }
-    lastMode = reduce.matches;
-    syncVideo();
+    resetClock();
   }
-  markers.forEach((m, i) => (m.onclick = () => go(i)));
-  previous.onclick = () => go(active - 1);
-  next.onclick = () => go(active + 1);
   stage.addEventListener(
     "scroll",
     () => {
-      if (!pinned)
-        select(
-          clamp(Math.round(stage.scrollLeft / stage.clientWidth), 0, count - 1),
-        );
+      if (pin) return;
+      select(
+        clamp(Math.round(stage.scrollLeft / stage.clientWidth), 0, count - 1),
+      );
+      marks.style.opacity = active === 0 ? "1" : "0";
     },
     { passive: true },
   );
+  stage.addEventListener("keydown", (e) => {
+    if (pin || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key))
+      return;
+    e.preventDefault();
+    const i =
+      e.key === "Home"
+        ? 0
+        : e.key === "End"
+          ? count - 1
+          : clamp(active + (e.key === "ArrowRight" ? 1 : -1), 0, count - 1);
+    stage.scrollTo({ left: i * stage.clientWidth, behavior: "instant" });
+  });
   document.addEventListener(
     "scroll",
     (e) => {
@@ -239,23 +296,54 @@
         e.target === document.body ||
         e.target === document.documentElement
       )
-        track();
+        onScroll();
     },
     { capture: true, passive: true },
   );
-  new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting;
-    document.body.classList.toggle("film-onstage", inView);
-    syncVideo();
-  }).observe(shell);
   new ResizeObserver(layout).observe(mast);
-  reduce.addEventListener("change", layout);
-  phone.addEventListener("change", layout);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    document.body.classList.toggle("film-onstage", visible);
+    resetClock();
+  }).observe(shell);
+  function prepareVideo() {
+    if (reduced.matches || video.hasAttribute("src")) return Promise.resolve();
+    video.preload = "auto";
+    video.src = matchMedia("(max-width:800px)").matches
+      ? "images/collection-film-mobile.mp4"
+      : video.dataset.src;
+    return new Promise((resolve) => {
+      const done = () => {
+        video.removeEventListener("loadeddata", done);
+        video.removeEventListener("error", done);
+        clearTimeout(timeout);
+        resolve();
+      };
+      // Some mobile data-saving policies suppress loadeddata. Its decoded still is the fallback.
+      const timeout = setTimeout(done, 2800);
+      video.addEventListener("loadeddata", done);
+      video.addEventListener("error", done);
+      if (video.readyState >= 2) done();
+    });
+  }
+  reduced.addEventListener("change", () => {
+    prepareVideo();
+    layout();
+  });
   window.addEventListener("resize", layout);
   window.addEventListener("pageshow", layout);
-  document.addEventListener("visibilitychange", syncVideo);
-  document.addEventListener("motionpreference", syncVideo);
-  document.addEventListener("roomchange", syncVideo);
+  ["visibilitychange", "roomchange", "motionpreference"].forEach((e) =>
+    document.addEventListener(e, resetClock),
+  );
   video.addEventListener("loadeddata", syncVideo);
   layout();
+  const images = [...hero.querySelectorAll("img")];
+  Promise.allSettled([
+    ...images.map((img) => img.decode()),
+    prepareVideo(),
+  ]).then(() => {
+    ready = true;
+    hero.classList.add("film-ready");
+    resetClock();
+  });
 })();

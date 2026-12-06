@@ -16,15 +16,15 @@
     maximumFractionDigits: 0,
   });
   const details = {
-    cull: ["Grille and lamps", "Coach doors and front wheel"],
-    tec: ["Front splitter", "Rear wheel and intake"],
-    roma: ["Bonnet and front wheel", "Fastback and rear wheel"],
-    gt: ["Twin headlamps", "Rear haunch and wheel"],
-    720: ["Headlamp and front intake", "Rear quarter and sill"],
-    may: ["Grille and alloy wheel", "Rear door and roofline"],
-    911: ["Headlamps and front apron", "Side glass and mirror"],
-    rover: ["Grille and signature lamps", "Front door and mirror"],
-    evo: ["Intake and front wheel", "Open cockpit and rear quarter"],
+    cull: ["Grille and lights", "Coach doors and side glass"],
+    tec: ["Headlight and splitter", "Rear wheel and intake"],
+    roma: ["Headlight and grille", "Front wheel and wing"],
+    gt: ["Grille and headlight", "Front wheel and sill"],
+    720: ["Headlight and intake", "Side glass and mirror"],
+    may: ["Grille and headlamps", "Glass roof and windshield"],
+    911: ["Headlights and front apron", "Rear wheel and intake"],
+    rover: ["Grille and lights", "Side glass and roofline"],
+    evo: ["Front wheel and wing", "Headlamps and bonnet"],
   };
   let returnTo,
     modalCar,
@@ -51,7 +51,7 @@
     find("#room-title").textContent = title;
     find("#room-close").setAttribute(
       "aria-label",
-      trigger.id === "compare-open" ? "Close comparison" : "Close viewing room",
+      trigger.id === "compare-open" ? "Close compare" : "Close viewing room",
     );
     content.replaceChildren();
     room.showModal();
@@ -102,7 +102,8 @@
     displayRoom(car.name, trigger);
     modalCar = car;
     content.innerHTML =
-      '<div class="room-grid"><div class="room-gallery"><img class="room-main" width="1200" height="800" sizes="(max-width:800px) 100vw, 62vw"><div class="thumbs"></div></div><div class="room-ledger"><h3>Vehicle record</h3><dl class="room-spec"></dl><h3>Acquisition price</h3><div class="room-prices"></div><button class="btn primary room-enquire">Enquire about this car</button></div><section class="finance"><h3>Payment estimate</h3><div class="finance-fields"><label>Down payment <output id="deposit"></output><input aria-label="Down payment percentage" id="down" type="range" min="10" max="50" value="20"></label><label>Term <select id="term"><option value="36">36 months</option><option value="48">48 months</option><option value="60" selected>60 months</option><option value="72">72 months</option></select></label></div><p class="estimate"><output id="monthly"></output> / month</p><p>Fixed 6.9% APR. Estimate only — final terms in writing.</p></section></div>';
+      '<div class="room-grid"><div class="room-gallery"><img class="room-main" width="1200" height="800" sizes="(max-width:800px) 100vw, 62vw"><div class="thumbs"></div></div><div class="room-ledger"><h3>Vehicle record</h3><dl class="room-spec"></dl><h3>Acquisition price</h3><div class="room-prices"></div><button class="btn outline room-enquire">Enquire about this car</button></div><section class="finance"><h3>Payment estimate</h3><div class="finance-fields"><label>Down payment <output id="deposit"></output><input aria-label="Down payment percentage" id="down" type="range" min="10" max="50" value="20"></label><label>Term <select id="term"><option value="36">36 months</option><option value="48">48 months</option><option value="60" selected>60 months</option><option value="72">72 months</option></select></label></div><p class="estimate"><output id="monthly"></output> / month</p><p>Fixed 6.9% APR. Estimate only — final terms in writing.</p></section></div>';
+    find(".room-gallery").style.setProperty("--vehicle-aspect", car.aspect);
     for (let n = 0; n < 3; n++) {
       const b = document.createElement("button");
       b.dataset.thumb = n;
@@ -204,7 +205,7 @@
     displayRoom("Compare " + selected.size + " vehicles", e.currentTarget);
     const cars = [...selected].map((id) => vehicles.get(id));
     content.innerHTML =
-      '<p class="compare-help">Swipe across to see each selected vehicle.</p><div class="compare-scroll" role="region" aria-label="Vehicle comparison table" tabindex="0"><table><caption>Selected inventory on Collins Avenue</caption><thead><tr><td></td></tr></thead><tbody></tbody></table></div><button class="btn secondary clear-room">Clear all vehicles</button>';
+      '<p class="compare-help">Swipe across to see each selected vehicle.</p><div class="compare-scroll" role="region" aria-label="Vehicle comparison table" tabindex="0"><table><caption>Selected inventory on Collins Avenue</caption><thead><tr><td></td></tr></thead><tbody></tbody></table></div><button class="btn outline clear-room">Clear all vehicles</button>';
     const tr = find("thead tr", room);
     for (const car of cars) {
       const th = document.createElement("th");
@@ -242,114 +243,133 @@
       room.close();
     };
   };
-  for (const card of list(".inventory-grid .car")) {
-    const id = card.dataset.id,
-      photo = find(".photo-open", card),
-      img = find("img", photo),
-      prices = find(".prices", card);
-    const [mileage, transmission] = list(".car-meta span", card).map((el) =>
-      el.textContent.trim(),
-    );
-    const spec = {
-      Year: find(".car-year", card).textContent.trim().slice(0, 4),
-      Mileage: mileage,
-      Transmission: transmission,
-    };
-    list(".spec dl>div", card).forEach(
-      (row) =>
-        (spec[find("dt", row).textContent] = find("dd", row).textContent),
-    );
-    const amounts = list("dd", prices).map((dd) =>
-      Number(dd.textContent.replace(/[^0-9]/g, "")),
-    );
-    const car = {
-      views: ["Front three-quarter", ...details[id]],
-      id,
-      card,
-      prices,
-      spec,
-      front: img.getAttribute("src"),
-      name: find("h3", card).textContent.trim(),
-      price: amounts[0],
-      total: amounts[3],
-    };
-    vehicles.set(id, car);
-    const feeButton = find(".fee-switch", card);
-    feeButton.onclick = () => {
-      const expanded = feeButton.getAttribute("aria-expanded") !== "true";
-      feeButton.setAttribute("aria-expanded", String(expanded));
-      prices.classList.toggle("expanded", expanded);
-    };
-    const caption = document.createElement("small");
-    caption.className = "gallery-caption";
-    caption.hidden = true;
-    photo.after(caption);
-    let index = 0,
-      timer,
-      revision = 0;
-    async function change(n) {
-      const next = (n + 3) % 3,
-        ticket = ++revision;
-      if (index === next) return;
-      const pre = new Image();
-      pre.src = gallerySource(
-        car,
-        next,
-        photo.clientWidth * devicePixelRatio <= 720 ? 720 : 1200,
+  // Read each static vehicle record when the collection approaches the viewport.
+  // A deep link or an immediate keyboard/pointer action uses the same entry point.
+  const inventory = find(".inventory-grid");
+  const nearInventory = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) prepareInventory();
+    },
+    { rootMargin: "800px" },
+  );
+  function prepareInventory() {
+    if (vehicles.size) return;
+    nearInventory.disconnect();
+    for (const event of ["pointerover", "focusin", "click"])
+      inventory.removeEventListener(event, prepareInventory, true);
+    for (const card of list(".inventory-grid .car")) {
+      const id = card.dataset.id,
+        photo = find(".photo-open", card),
+        img = find("img", photo),
+        prices = find(".prices", card);
+      const [mileage, transmission] = list(".car-meta span", card).map((el) =>
+        el.textContent.trim(),
       );
-      try {
-        await pre.decode();
-      } catch {
-        return;
+      const spec = {
+        Year: find(".car-year", card).textContent.trim().slice(0, 4),
+        Mileage: mileage,
+        Transmission: transmission,
+      };
+      list(".spec dl>div", card).forEach(
+        (row) =>
+          (spec[find("dt", row).textContent] = find("dd", row).textContent),
+      );
+      const amounts = list("dd", prices).map((dd) =>
+        Number(dd.textContent.replace(/[^0-9]/g, "")),
+      );
+      const car = {
+        aspect: card.dataset.aspect,
+        views: ["Front three-quarter", ...details[id]],
+        id,
+        card,
+        prices,
+        spec,
+        front: img.getAttribute("src"),
+        name: find("h3", card).textContent.trim(),
+        price: amounts[0],
+        total: amounts[3],
+      };
+      vehicles.set(id, car);
+      const feeButton = find(".fee-switch", card);
+      feeButton.onclick = () => {
+        const expanded = feeButton.getAttribute("aria-expanded") !== "true";
+        feeButton.setAttribute("aria-expanded", String(expanded));
+        prices.classList.toggle("expanded", expanded);
+      };
+      const caption = document.createElement("small");
+      caption.className = "gallery-caption";
+      caption.hidden = true;
+      photo.after(caption);
+      let index = 0,
+        timer,
+        revision = 0;
+      async function change(n) {
+        const next = (n + 3) % 3,
+          ticket = ++revision;
+        if (index === next) return;
+        const pre = new Image();
+        pre.src = gallerySource(
+          car,
+          next,
+          photo.clientWidth * devicePixelRatio <= 720 ? 720 : 1200,
+        );
+        try {
+          await pre.decode();
+        } catch {
+          return;
+        }
+        if (ticket !== revision) return;
+        const previous = img.cloneNode();
+        previous.removeAttribute("srcset");
+        previous.src = img.currentSrc;
+        previous.alt = "";
+        previous.className = "gallery-out";
+        photo.append(previous);
+        index = next;
+        setPhoto(img, car, index);
+        caption.textContent = car.views[index];
+        caption.hidden = index === 0;
+        if (!quiet()) {
+          const fade = previous.animate([{ opacity: 1 }, { opacity: 0 }], {
+            duration: 420,
+            easing: "cubic-bezier(.65,0,.35,1)",
+            fill: "forwards",
+          });
+          fade.onfinish = () => previous.remove();
+        } else previous.remove();
+        list(".gallery-line i", card).forEach((dot, n) =>
+          dot.classList.toggle("on", n === index),
+        );
       }
-      if (ticket !== revision) return;
-      const previous = img.cloneNode();
-      previous.removeAttribute("srcset");
-      previous.src = img.currentSrc;
-      previous.alt = "";
-      previous.className = "gallery-out";
-      photo.append(previous);
-      index = next;
-      setPhoto(img, car, index);
-      caption.textContent = car.views[index];
-      caption.hidden = index === 0;
-      if (!quiet()) {
-        const fade = previous.animate([{ opacity: 1 }, { opacity: 0 }], {
-          duration: 420,
-          easing: "cubic-bezier(.65,0,.35,1)",
-          fill: "forwards",
-        });
-        fade.onfinish = () => previous.remove();
-      } else previous.remove();
-      list(".gallery-line i", card).forEach((dot, n) =>
-        dot.classList.toggle("on", n === index),
-      );
-    }
-    card.onpointerenter = (e) => {
-      if (e.pointerType === "mouse" && fine.matches && !quiet()) {
+      card.onpointerenter = (e) => {
+        if (e.pointerType === "mouse" && fine.matches && !quiet()) {
+          clearInterval(timer);
+          timer = setInterval(() => {
+            if (!document.hidden && !room.open && !quiet()) change(index + 1);
+          }, 2400);
+        }
+      };
+      card.onpointerleave = () => {
         clearInterval(timer);
-        timer = setInterval(() => {
-          if (!document.hidden && !room.open && !quiet()) change(index + 1);
-        }, 2400);
-      }
-    };
-    card.onpointerleave = () => {
-      clearInterval(timer);
-      ++revision;
-      if (fine.matches) change(0);
-    };
-    swipe(photo, (n) => change(index + n));
-    photo.onclick = () => openCar(car, index, photo);
-    find("[data-open]", card).onclick = (e) =>
-      openCar(car, index, e.currentTarget);
-    find("[data-compare]", card).onclick = () => {
-      if (selected.has(id)) selected.delete(id);
-      else if (selected.size < 3) selected.add(id);
-      selection();
-    };
+        ++revision;
+        if (fine.matches) change(0);
+      };
+      swipe(photo, (n) => change(index + n));
+      photo.onclick = () => openCar(car, index, photo);
+      find("[data-open]", card).onclick = (e) =>
+        openCar(car, index, e.currentTarget);
+      find("[data-compare]", card).onclick = () => {
+        if (selected.has(id)) selected.delete(id);
+        else if (selected.size < 3) selected.add(id);
+        selection();
+      };
+    }
+    selection();
   }
-  selection();
-  for (const b of list(".btn.primary")) {
+  nearInventory.observe(inventory);
+  for (const event of ["pointerover", "focusin", "click"])
+    inventory.addEventListener(event, prepareInventory, true);
+  for (const b of list(".btn.outline")) {
     b.addEventListener("pointermove", (e) => {
       if (!fine.matches || quiet()) return;
       const r = b.getBoundingClientRect();
