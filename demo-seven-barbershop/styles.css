@@ -1086,7 +1086,7 @@ body {
   gap: 0.55rem;
 }
 .dock .btn:hover {
-  background: #34352d;
+  background: #efdaab;
 }
 .dock .btn + .btn {
   position: relative;
@@ -1437,6 +1437,10 @@ dialog img {
     clip-path: none;
     width: auto;
     height: auto;
+  }
+  .dock .btn:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: -5px;
   }
   .dock .btn:active {
     background: #efdaab;
