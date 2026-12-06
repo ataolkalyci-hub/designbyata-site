@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f4ed">
-  <meta name="description" content="DesignByAta">
+  <meta name="description" content="Web design for businesses that take bookings. Explore a working barbershop and restaurant demo, then plan your project with the studio.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://designbyata.com/">
-  <meta property="og:title" content="DesignByAta">
-  <meta property="og:description" content="DesignByAta">
+  <meta property="og:title" content="DesignByAta | Web design for local businesses">
+  <meta property="og:description" content="Web design for businesses that take bookings. Explore a working barbershop and restaurant demo, then plan your project with the studio.">
   <meta property="og:image" content="https://designbyata.com/images/studio-work.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <link rel="canonical" href="https://designbyata.com/">
@@ -18,19 +19,24 @@
   <link rel="stylesheet" href="./styles.css">
   <script defer blocking="render" src="./content.js"></script>
   <script defer blocking="render" src="./script.js"></script>
-  <title>DesignByAta</title>
+  <title>DesignByAta | Web design for local businesses</title>
 </head>
 <body id="bas">
   <a class="skip" href="#ana" data-copy="skip"></a>
   <header><div class="wrap header-inner">
     <a class="brand" href="#bas"><img src="./images/simge.svg" alt="" width="32" height="32"><span data-shared="brand"></span></a>
     <label class="language"><span class="sr-only" data-copy="form.language">Language</span><select id="language"></select></label>
+    <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false" hidden><span aria-hidden="true" class="menu-icon"></span><span data-copy="menu">Menu</span></button>
     <nav id="nav"></nav>
   </div></header>
   <main id="ana" tabindex="-1">
     <section class="hero wrap">
-      <div><p class="eyebrow" data-copy="hero.studio"></p><h1><span data-copy="hero.first"></span> <em data-copy="hero.last"></em></h1></div>
-      <div class="hero-note"><p data-copy="hero.text"></p><a class="text-link down" href="#demos" data-copy="hero.explore"></a></div>
+      <div class="hero-copy"><p class="eyebrow" data-copy="hero.studio"></p><h1><span data-copy="hero.first"></span> <em data-copy="hero.last"></em></h1>
+      <div class="hero-note"><p data-copy="hero.text"></p><a class="text-link down" href="#demos" data-copy="hero.explore"></a></div></div>
+      <a class="hero-project" href="./demo-restaurant/">
+        <img src="./demo-restaurant/images/room.webp" srcset="./images/studio-room-400.webp 400w, ./demo-restaurant/images/room.webp 640w" sizes="(max-width: 740px) 90vw, (min-width: 1410px) 640px, 47vw" width="640" height="640" alt="" fetchpriority="high">
+        <span class="hero-credit"><span class="hero-project-name"></span><span class="hero-project-type" data-copy="demos.items.1.type"></span></span>
+      </a>
     </section>
     <section class="work-area" id="demos"><div class="wrap section">
       <div class="work-head"><h2 data-copy="demos.title"></h2><p data-copy="demos.intro"></p></div>
@@ -48,13 +54,10 @@
         <input type="hidden" name="_subject" value="New inquiry — DesignByAta">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="true">
-        <label><span data-copy="form.name">Name</span><input name="name" autocomplete="name" required maxlength="160" aria-describedby="error-name"></label>
-        <small class="field-error" id="error-name"></small>
-        <label><span data-copy="form.email">Email</span><input name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="error-email"></label>
-        <small class="field-error" id="error-email"></small>
+        <div class="field"><label><span data-copy="form.name">Name</span><input name="name" autocomplete="name" required maxlength="160" aria-describedby="error-name"></label><small class="field-error" id="error-name"></small></div>
+        <div class="field"><label><span data-copy="form.email">Email</span><input name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="error-email"></label><small class="field-error" id="error-email"></small></div>
         <label><span data-copy="form.business">Business type (optional)</span><input name="business_type" maxlength="160"></label>
-        <label><span data-copy="form.message">Message</span><textarea name="message" required maxlength="5000" rows="4" aria-describedby="error-message"></textarea></label>
-        <small class="field-error" id="error-message"></small>
+        <div class="field"><label><span data-copy="form.message">Message</span><textarea name="message" required maxlength="5000" rows="4" aria-describedby="error-message"></textarea></label><small class="field-error" id="error-message"></small></div>
         <button type="submit" data-copy="form.send">Send message</button>
         <p class="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
       </form>

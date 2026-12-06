@@ -9,6 +9,15 @@
       content="Wood-fired Mediterranean cooking, seasonal plates, and dinner reservations in Coconut Grove, Miami."
     />
     <title>Olive & Ember | Mediterranean Dinner in Coconut Grove</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Olive & Ember | Mediterranean Dinner in Coconut Grove · DesignByAta demo" />
+    <meta property="og:description" content="Wood-fired Mediterranean cooking, seasonal plates, and dinner reservations in Coconut Grove, Miami." />
+    <meta property="og:url" content="https://designbyata.com/demo-restaurant/" />
+    <meta property="og:image" content="https://designbyata.com/demo-restaurant/images/social.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://designbyata.com/demo-restaurant/" />
     <link rel="icon" href="mark.svg" />
     <link rel="preload" href="fonts/instrumentserif-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
@@ -22,12 +31,13 @@
           ><img src="mark.svg" alt="" width="40" height="40" />Olive &amp;
           Ember</a
         >
-        <nav aria-label="Main navigation">
+        <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false" hidden><span aria-hidden="true" class="menu-icon"></span><span>Menu</span></button>
+        <nav id="nav" aria-label="Main navigation">
           <a class="studio-credit" href="https://designbyata.com/">Back to DesignByAta</a>
           <a href="#menu">Dinner menu</a><a href="#story">Our story</a
           ><a href="#gallery">Gallery</a><a href="#visit">Visit</a>
+          <a class="btn head-cta" href="#booking">Reserve a table</a>
         </nav>
-        <a class="btn head-cta" href="#booking">Reserve a table</a>
       </div>
     </header>
     <main id="main" tabindex="-1">
@@ -40,11 +50,11 @@
             height="960"
             fetchpriority="high"
             srcset="images/hero-small.webp 736w, images/hero.webp 1440w"
-            sizes="(max-width: 740px) 100vw, (min-width: 1560px) 1512px, 97vw"
+            sizes="(max-width: 740px) 100vw, (min-width: 1500px) 720px, 52vw"
           />
         </div>
         <div class="hero-card">
-          <p class="label">Mediterranean kitchen · Miami</p>
+          <p class="label">Restaurant demo · Coconut Grove</p>
           <h1>
             A table<br />
             <em>in the Grove.</em>
@@ -258,8 +268,7 @@
                   </select></label
                 ><label>Date<input id="date" type="date" required /></label
                 ><label
-                  >Time <small>(Miami)</small
-                  ><select required id="time">
+                  ><span>Time (Miami)</span><select required id="time">
                     <option value="">Choose a date first</option>
                   </select></label
                 >

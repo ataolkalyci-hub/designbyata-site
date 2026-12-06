@@ -36,6 +36,8 @@ function renderProjects(copy) {
     const frame = element("div", "", "preview");
     const image = element("img");
     image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
     image.width = 960;
     image.height = 570;
     image.sizes = "(max-width: 700px) 85vw, 42vw";
@@ -107,6 +109,8 @@ function setLanguage(code) {
   renderFormState();
 }
 
+document.querySelector(".hero-project-name").textContent = CONTENT.projects[1].name;
+document.querySelector(".hero-project").href = CONTENT.projects[1].href;
 for (const node of document.querySelectorAll("[data-shared]")) node.textContent = CONTENT[node.dataset.shared];
 for (const link of document.querySelectorAll("[data-wa]")) link.href = CONTENT.whatsapp;
 for (const [code, locale] of Object.entries(CONTENT.languages)) {
@@ -167,5 +171,34 @@ form.addEventListener("submit", async event => {
   } finally {
     clearTimeout(timeout);
     renderFormState();
+  }
+});
+
+// The compact header is a disclosure. With JavaScript unavailable the links stay visible.
+const navToggle = document.querySelector(".menu-toggle");
+const navigation = document.getElementById(navToggle.getAttribute("aria-controls"));
+const compactHeader = window.matchMedia("(max-width: 960px)");
+function showNavigation(open) {
+  navToggle.hidden = !compactHeader.matches;
+  navToggle.setAttribute("aria-expanded", String(compactHeader.matches && open));
+  navigation.hidden = compactHeader.matches && !open;
+}
+showNavigation(false);
+compactHeader.addEventListener("change", () => showNavigation(false));
+navToggle.addEventListener("click", () => showNavigation(navigation.hidden));
+navigation.addEventListener("click", event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!compactHeader.matches || !link) return;
+  showNavigation(false);
+  const target = document.getElementById(link.hash.slice(1));
+  if (target) {
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  }
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && compactHeader.matches && !navigation.hidden) {
+    showNavigation(false);
+    navToggle.focus();
   }
 });

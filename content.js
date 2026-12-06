@@ -135,7 +135,8 @@ const CONTENT = {
         "error": "We couldn’t confirm your message was sent. Your draft is still here. Try again, or contact us by email or WhatsApp.",
         "required": "Please fill in this field.",
         "invalidEmail": "Enter a valid email address."
-      }
+      },
+      "menu": "Menu"
     },
     "tr": {
       "autonym": "Türkçe",
@@ -250,7 +251,8 @@ const CONTENT = {
         "error": "Mesajınızın gönderildiğini doğrulayamadık. Yazdıklarınız burada duruyor. Yeniden deneyebilir ya da bize e-posta veya WhatsApp üzerinden ulaşabilirsiniz.",
         "required": "Lütfen bu alanı doldurun.",
         "invalidEmail": "Geçerli bir e-posta adresi girin."
-      }
+      },
+      "menu": "Menü"
     },
     "de": {
       "autonym": "Deutsch",
@@ -365,7 +367,8 @@ const CONTENT = {
         "error": "Wir konnten den Versand nicht bestätigen. Ihr Entwurf bleibt erhalten. Versuchen Sie es erneut oder schreiben Sie uns per E-Mail oder WhatsApp.",
         "required": "Bitte füllen Sie dieses Feld aus.",
         "invalidEmail": "Geben Sie eine gültige E-Mail-Adresse ein."
-      }
+      },
+      "menu": "Menü"
     },
     "es": {
       "autonym": "Español",
@@ -480,7 +483,8 @@ const CONTENT = {
         "error": "No hemos podido confirmar el envío. Tu borrador sigue aquí. Inténtalo de nuevo o escríbenos por correo electrónico o WhatsApp.",
         "required": "Completa este campo.",
         "invalidEmail": "Introduce una dirección de correo válida."
-      }
+      },
+      "menu": "Menú"
     },
     "fr": {
       "autonym": "Français",
@@ -595,7 +599,8 @@ const CONTENT = {
         "error": "Nous n’avons pas pu confirmer l’envoi. Votre brouillon est conservé. Réessayez ou écrivez-nous par e-mail ou sur WhatsApp.",
         "required": "Veuillez remplir ce champ.",
         "invalidEmail": "Saisissez une adresse e-mail valide."
-      }
+      },
+      "menu": "Menu"
     },
     "pt": {
       "autonym": "Português",
@@ -710,7 +715,8 @@ const CONTENT = {
         "error": "Não conseguimos confirmar o envio. Seu rascunho continua aqui. Tente novamente ou fale conosco por e-mail ou WhatsApp.",
         "required": "Preencha este campo.",
         "invalidEmail": "Informe um endereço de e-mail válido."
-      }
+      },
+      "menu": "Menu"
     }
   }
 };

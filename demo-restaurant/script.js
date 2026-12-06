@@ -149,3 +149,32 @@ viewer.addEventListener("keydown", (event) => {
 for (const close of document.querySelectorAll("[data-close]")) {
   close.addEventListener("click", () => close.closest("dialog").close());
 }
+
+// The compact header is a disclosure. With JavaScript unavailable the links stay visible.
+const navToggle = document.querySelector(".menu-toggle");
+const navigation = document.getElementById(navToggle.getAttribute("aria-controls"));
+const compactHeader = window.matchMedia("(max-width: 960px)");
+function showNavigation(open) {
+  navToggle.hidden = !compactHeader.matches;
+  navToggle.setAttribute("aria-expanded", String(compactHeader.matches && open));
+  navigation.hidden = compactHeader.matches && !open;
+}
+showNavigation(false);
+compactHeader.addEventListener("change", () => showNavigation(false));
+navToggle.addEventListener("click", () => showNavigation(navigation.hidden));
+navigation.addEventListener("click", event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!compactHeader.matches || !link) return;
+  showNavigation(false);
+  const target = document.getElementById(link.hash.slice(1));
+  if (target) {
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  }
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && compactHeader.matches && !navigation.hidden) {
+    showNavigation(false);
+    navToggle.focus();
+  }
+});

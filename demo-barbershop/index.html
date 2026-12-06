@@ -9,6 +9,15 @@
       content="Cuts, fades, and hot towel shaves in Little Havana. Meet the barbers and try the appointment book."
     />
     <title>Fade & Co. | Little Havana Barbershop</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Fade & Co. | Little Havana Barbershop · DesignByAta demo" />
+    <meta property="og:description" content="Cuts, fades, and hot towel shaves in Little Havana. Meet the barbers and try the appointment book." />
+    <meta property="og:url" content="https://designbyata.com/demo-barbershop/" />
+    <meta property="og:image" content="https://designbyata.com/demo-barbershop/images/social.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://designbyata.com/demo-barbershop/" />
     <link rel="icon" href="mark.svg" />
     <link rel="preload" href="fonts/barlowcondensed-600.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
@@ -21,18 +30,19 @@
         <a class="brand" href="#top"
           ><img src="mark.svg" alt="" width="40" height="40" />Fade &amp; Co.</a
         >
-        <nav aria-label="Main navigation">
+        <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false" hidden><span aria-hidden="true" class="menu-icon"></span><span>Menu</span></button>
+        <nav id="nav" aria-label="Main navigation">
           <a class="studio-credit" href="https://designbyata.com/">Back to DesignByAta</a>
           <a href="#services">Services</a><a href="#barbers">Barbers</a
           ><a href="#gallery">Gallery</a><a href="#visit">Visit</a>
+          <a class="btn head-cta" href="#booking">Book a chair</a>
         </nav>
-        <a class="btn head-cta" href="#booking">Book a chair</a>
       </div>
     </header>
     <main id="main" tabindex="-1">
       <section class="hero">
         <div class="hero-copy">
-          <p class="label">Barbershop · Little Havana, Miami</p>
+          <p class="label">Barbershop demo · Little Havana</p>
           <h1>GOOD CUTS.<br />CLOSE SHAVES.</h1>
           <p>
             From a Friday skin fade to your usual scissor cut, there’s a chair
@@ -245,8 +255,7 @@
                   </select></label
                 ><label>Date<input id="date" type="date" required /></label
                 ><label
-                  >Time <small>(Miami)</small
-                  ><select required id="time">
+                  ><span>Time (Miami)</span><select required id="time">
                     <option value="">Choose a date first</option>
                   </select></label
                 >
