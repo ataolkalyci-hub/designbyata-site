@@ -153,16 +153,31 @@
     );
     for (const a of [progress, zoom, ...fades]) {
       if (!a || a.playState === "finished") continue;
-      if (calm() || document.hidden || !heroVisible) a.pause();
+      if (calm() || document.hidden || !heroVisible || $("#room").open)
+        a.pause();
       else a.play();
     }
+    const film = $("#collection-film");
+    const playFilm =
+      current === 0 &&
+      heroVisible &&
+      !document.hidden &&
+      !calm() &&
+      !$("#room").open;
+    if (playFilm) {
+      if (!film.hasAttribute("src")) film.src = film.dataset.src;
+      film.play().catch(() => {});
+    } else film.pause();
+    film.hidden = !playFilm || film.readyState < 2;
     scheduleReviews();
   }
+  $("#collection-film").addEventListener("loadeddata", syncMotion);
+  document.addEventListener("roomchange", syncMotion);
   function slideClock() {
     progress?.cancel();
     zoom?.cancel();
     zoom = $("img", stories[current]).animate(
-      [{ transform: "scale(1)" }, { transform: "scale(1.045)" }],
+      [{ transform: "scale(1)" }, { transform: "scale(1.024)" }],
       { duration, fill: "both" },
     );
     progress = $("i", storyDots[current]).animate(
@@ -398,7 +413,7 @@
   slideClock();
 
   const reveals = all(
-    ".section-heading,.car,.house .wrap,.weekly,.sell .wrap,.services>div,.news>*,.stats .wrap,.review-head,.reviews-track,.viewing>*,.hours-band,.filters",
+    ".section-heading,.car,.house .wrap,.weekly,.sell .wrap,.services>div,.news>*,.stats .wrap,.review-head,.reviews-track,.viewing>*,.filters,.heritage",
   );
   const observer = new IntersectionObserver(
     (entries) => {
@@ -490,6 +505,7 @@
       b.textContent = on ? "Saved" : "Save";
     });
     $("[data-saved] span").textContent = saved.size;
+    $("[data-saved]").toggleAttribute("data-empty", saved.size === 0);
     $("[data-saved]").setAttribute(
       "aria-label",
       "Saved vehicles, " + saved.size,

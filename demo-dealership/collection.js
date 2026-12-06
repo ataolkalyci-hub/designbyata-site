@@ -1,0 +1,362 @@
+(() => {
+  const find = (s, root = document) => root.querySelector(s);
+  const list = (s, root = document) => Array.from(root.querySelectorAll(s));
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const fine = matchMedia("(hover: hover) and (pointer: fine)");
+  const quiet = () =>
+    reduced.matches || document.body.classList.contains("paused");
+  const room = find("#room"),
+    content = find("#room-content"),
+    selected = new Set();
+  const vehicles = new Map(),
+    bar = find(".compare-bar");
+  const money = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0,
+  });
+  const views = ["Front three-quarter", "Rear three-quarter", "Detail"];
+  let returnTo,
+    modalCar,
+    modalIndex = 0;
+  function gallerySource(car, i, size = 1200) {
+    return i === 0
+      ? car.front.replace("1200.webp", size + ".webp")
+      : "images/" +
+          car.id +
+          "-" +
+          ["", "rear", "detail"][i] +
+          "-" +
+          size +
+          ".webp";
+  }
+  function setPhoto(el, car, i) {
+    el.alt = car.name + " — " + views[i].toLowerCase() + " view";
+    el.srcset =
+      gallerySource(car, i, 720) + " 720w, " + gallerySource(car, i) + " 1200w";
+    el.src = gallerySource(car, i);
+  }
+  function displayRoom(title, trigger) {
+    returnTo = trigger;
+    find("#room-title").textContent = title;
+    content.replaceChildren();
+    room.showModal();
+    room.scrollTop = 0;
+    document.documentElement.classList.add("room-open");
+    document.dispatchEvent(new Event("roomchange"));
+  }
+  room.addEventListener("close", () => {
+    document.documentElement.classList.remove("room-open");
+    document.dispatchEvent(new Event("roomchange"));
+    if (returnTo?.isConnected && returnTo.getClientRects().length)
+      returnTo.focus({ preventScroll: true });
+    else find("#collection [data-filter]").focus({ preventScroll: true });
+    modalCar = null;
+  });
+  find("#room-close").onclick = () => room.close();
+  function setRoomPhoto(i) {
+    modalIndex = (i + 3) % 3;
+    setPhoto(find(".room-main"), modalCar, modalIndex);
+    list("[data-thumb]", room).forEach((b, n) =>
+      b.setAttribute("aria-pressed", String(n === modalIndex)),
+    );
+  }
+  room.addEventListener("keydown", (e) => {
+    if (e.key === "Tab") {
+      const controls = list(
+        'button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), [tabindex="0"]',
+        room,
+      );
+      const first = controls[0],
+        last = controls[controls.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+      return;
+    }
+    if (!modalCar || !e.target.closest(".room-gallery")) return;
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.preventDefault();
+      setRoomPhoto(modalIndex + (e.key === "ArrowLeft" ? -1 : 1));
+    }
+  });
+  function openCar(car, i, trigger) {
+    displayRoom(car.name, trigger);
+    modalCar = car;
+    content.innerHTML =
+      '<div class="room-grid"><div class="room-gallery"><img class="room-main" width="1200" height="800" sizes="(max-width:800px) 100vw, 62vw"><div class="thumbs"></div><p class="model-note">Model reference photographs. Paint and trim vary between views.</p></div><div class="room-ledger"><h3>Vehicle record</h3><dl class="room-spec"></dl><h3>Acquisition price</h3><div class="room-prices"></div><button class="btn primary room-enquire">Enquire about this car</button></div><section class="finance"><h3>Payment estimate</h3><div class="finance-fields"><label>Down payment <output id="deposit"></output><input aria-label="Down payment percentage" id="down" type="range" min="10" max="50" value="20"></label><label>Term <select id="term"><option value="36">36 months</option><option value="48">48 months</option><option value="60" selected>60 months</option><option value="72">72 months</option></select></label></div><p class="estimate"><output id="monthly"></output> / month</p><p>Fixed 6.9% APR. Estimate only — final terms in writing.</p></section></div>';
+    for (let n = 0; n < 3; n++) {
+      const b = document.createElement("button");
+      b.dataset.thumb = n;
+      b.setAttribute("aria-label", "Show " + views[n] + " view");
+      const image = new Image();
+      image.src = gallerySource(car, n, 720);
+      image.alt = "";
+      b.append(image);
+      b.onclick = () => setRoomPhoto(n);
+      find(".thumbs", room).append(b);
+    }
+    setRoomPhoto(i);
+    swipe(find(".room-main"), (n) => setRoomPhoto(modalIndex + n));
+    const dl = find(".room-spec");
+    for (const [label, value] of Object.entries(car.spec)) {
+      const dt = document.createElement("dt"),
+        dd = document.createElement("dd");
+      dt.textContent = label;
+      dd.textContent = value;
+      dl.append(dt, dd);
+    }
+    find(".room-prices").append(car.prices.cloneNode(true));
+    const down = find("#down"),
+      term = find("#term");
+    function estimate() {
+      const fraction = Number(down.value) / 100,
+        apr = 0.069 / 12,
+        months = Number(term.value);
+      find("#deposit").value =
+        down.value + "% · " + money.format(car.total * fraction);
+      find("#monthly").value = money.format(
+        (car.total * (1 - fraction) * apr) / (1 - Math.pow(1 + apr, -months)),
+      );
+    }
+    down.oninput = term.onchange = estimate;
+    estimate();
+    find(".room-enquire").onclick = () => {
+      const link = find(".car-body [data-car]", car.card);
+      room.close();
+      link.click();
+      requestAnimationFrame(() =>
+        find("#enquiry [name=Name]").focus({ preventScroll: true }),
+      );
+    };
+  }
+  function swipe(el, change) {
+    let start,
+      suppressUntil = 0;
+    el.addEventListener(
+      "touchstart",
+      (e) => {
+        start = e.touches.length === 1 ? e.touches[0] : null;
+      },
+      { passive: true },
+    );
+    el.addEventListener(
+      "touchend",
+      (e) => {
+        if (!start) return;
+        const dx = e.changedTouches[0].clientX - start.clientX,
+          dy = e.changedTouches[0].clientY - start.clientY;
+        if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          change(dx < 0 ? 1 : -1);
+          suppressUntil = performance.now() + 400;
+        }
+        start = null;
+      },
+      { passive: true },
+    );
+    el.addEventListener(
+      "click",
+      (e) => {
+        if (performance.now() < suppressUntil) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+        }
+      },
+      true,
+    );
+  }
+  function selection() {
+    bar.hidden = selected.size < 2;
+    document.body.classList.toggle("has-compare", !bar.hidden);
+    find("#selected-count").textContent = selected.size + " selected";
+    for (const [id, car] of vehicles) {
+      const b = find("[data-compare]", car.card);
+      b.setAttribute("aria-pressed", String(selected.has(id)));
+      b.disabled = selected.size === 3 && !selected.has(id);
+    }
+  }
+  function clear() {
+    selected.clear();
+    selection();
+  }
+  find("#clear-selection").onclick = clear;
+  find("#compare-open").onclick = (e) => {
+    displayRoom("Compare " + selected.size + " vehicles", e.currentTarget);
+    const cars = [...selected].map((id) => vehicles.get(id));
+    content.innerHTML =
+      '<p class="compare-help">Swipe across to see each selected vehicle.</p><div class="compare-scroll" role="region" aria-label="Vehicle comparison table" tabindex="0"><table><caption>Selected inventory on Collins Avenue</caption><thead><tr><td></td></tr></thead><tbody></tbody></table></div><button class="btn secondary clear-room">Clear all vehicles</button>';
+    const tr = find("thead tr", room);
+    for (const car of cars) {
+      const th = document.createElement("th");
+      th.scope = "col";
+      const img = new Image();
+      img.alt = "";
+      img.src = gallerySource(car, 0, 720);
+      th.append(img, car.name);
+      tr.append(th);
+    }
+    for (const k of [
+      "Price",
+      "Total price",
+      "Year",
+      "Mileage",
+      "Power",
+      "0–60 mph",
+      "Transmission",
+    ]) {
+      const row = find("tbody", room).insertRow(),
+        th = document.createElement("th");
+      th.scope = "row";
+      th.textContent = k;
+      row.append(th);
+      for (const car of cars)
+        row.insertCell().textContent =
+          k === "Price"
+            ? money.format(car.price)
+            : k === "Total price"
+              ? money.format(car.total)
+              : car.spec[k];
+    }
+    find(".clear-room").onclick = () => {
+      clear();
+      room.close();
+    };
+  };
+  for (const card of list(".inventory-grid .car")) {
+    const id = card.dataset.id,
+      photo = find(".photo-open", card),
+      img = find("img", photo),
+      prices = find(".prices", card);
+    const [mileage, transmission] = list(".car-meta span", card).map((el) =>
+      el.textContent.trim(),
+    );
+    const spec = {
+      Year: find(".car-year", card).textContent.trim().slice(0, 4),
+      Mileage: mileage,
+      Transmission: transmission,
+    };
+    list(".spec dl>div", card).forEach(
+      (row) =>
+        (spec[find("dt", row).textContent] = find("dd", row).textContent),
+    );
+    const amounts = list("dd", prices).map((dd) =>
+      Number(dd.textContent.replace(/[^0-9]/g, "")),
+    );
+    const car = {
+      id,
+      card,
+      prices,
+      spec,
+      front: img.getAttribute("src"),
+      name: find("h3", card).textContent.trim(),
+      price: amounts[0],
+      total: amounts[3],
+    };
+    vehicles.set(id, car);
+    const caption = document.createElement("small");
+    caption.className = "gallery-caption";
+    caption.hidden = true;
+    photo.after(caption);
+    let index = 0,
+      timer,
+      revision = 0;
+    async function change(n) {
+      const next = (n + 3) % 3,
+        ticket = ++revision;
+      if (index === next) return;
+      const pre = new Image();
+      pre.src = gallerySource(
+        car,
+        next,
+        photo.clientWidth * devicePixelRatio <= 720 ? 720 : 1200,
+      );
+      try {
+        await pre.decode();
+      } catch {
+        return;
+      }
+      if (ticket !== revision) return;
+      const previous = img.cloneNode();
+      previous.removeAttribute("srcset");
+      previous.src = img.currentSrc;
+      previous.alt = "";
+      previous.className = "gallery-out";
+      photo.append(previous);
+      index = next;
+      setPhoto(img, car, index);
+      caption.textContent = "Model study / " + views[index];
+      caption.hidden = index === 0;
+      if (!quiet()) {
+        const fade = previous.animate([{ opacity: 1 }, { opacity: 0 }], {
+          duration: 420,
+          fill: "forwards",
+        });
+        fade.onfinish = () => previous.remove();
+      } else previous.remove();
+      list(".gallery-line i", card).forEach((dot, n) =>
+        dot.classList.toggle("on", n === index),
+      );
+    }
+    card.onpointerenter = (e) => {
+      if (e.pointerType === "mouse" && fine.matches && !quiet()) {
+        clearInterval(timer);
+        timer = setInterval(() => {
+          if (!document.hidden && !room.open && !quiet()) change(index + 1);
+        }, 2400);
+      }
+    };
+    card.onpointerleave = () => {
+      clearInterval(timer);
+      ++revision;
+      if (fine.matches) change(0);
+    };
+    swipe(photo, (n) => change(index + n));
+    photo.onclick = () => openCar(car, index, photo);
+    find("[data-open]", card).onclick = (e) =>
+      openCar(car, index, e.currentTarget);
+    find("[data-compare]", card).onclick = () => {
+      if (selected.has(id)) selected.delete(id);
+      else if (selected.size < 3) selected.add(id);
+      selection();
+    };
+  }
+  selection();
+  // Only the opening section follows the scroll position.
+  const hero = find(".hero");
+  if (!CSS.supports("animation-timeline: view()")) {
+    let frame = 0,
+      pos = 0;
+    function scrub() {
+      frame = 0;
+      const box = hero.getBoundingClientRect(),
+        target = Math.min(1, Math.max(0, -box.top / box.height));
+      pos += (target - pos) * 0.24;
+      hero.style.setProperty("--scroll", quiet() ? 0 : pos);
+      if (!quiet() && Math.abs(pos - target) > 0.001)
+        frame = requestAnimationFrame(scrub);
+    }
+    document.addEventListener(
+      "scroll",
+      () => {
+        if (!frame) frame = requestAnimationFrame(scrub);
+      },
+      { capture: true, passive: true },
+    );
+  }
+  for (const b of list(".btn.primary")) {
+    b.addEventListener("pointermove", (e) => {
+      if (!fine.matches || quiet()) return;
+      const r = b.getBoundingClientRect();
+      b.style.translate =
+        4 * ((e.clientX - r.left) / r.width - 0.5) +
+        "px " +
+        4 * ((e.clientY - r.top) / r.height - 0.5) +
+        "px";
+    });
+    b.onpointerleave = () => b.style.removeProperty("translate");
+  }
+})();
