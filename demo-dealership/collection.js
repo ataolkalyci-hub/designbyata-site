@@ -15,7 +15,17 @@
     currency: "USD",
     maximumFractionDigits: 0,
   });
-  const views = ["Front three-quarter", "Rear three-quarter", "Detail"];
+  const details = {
+    cull: ["Grille and lamps", "Coach doors and front wheel"],
+    tec: ["Front splitter", "Rear wheel and intake"],
+    roma: ["Bonnet and front wheel", "Fastback and rear wheel"],
+    gt: ["Twin headlamps", "Rear haunch and wheel"],
+    720: ["Headlamp and front intake", "Rear quarter and sill"],
+    may: ["Grille and alloy wheel", "Rear door and roofline"],
+    911: ["Headlamps and front apron", "Side glass and mirror"],
+    rover: ["Grille and signature lamps", "Front door and mirror"],
+    evo: ["Intake and front wheel", "Open cockpit and rear quarter"],
+  };
   let returnTo,
     modalCar,
     modalIndex = 0;
@@ -25,13 +35,13 @@
       : "images/" +
           car.id +
           "-" +
-          ["", "rear", "detail"][i] +
+          ["", "body", "detail"][i] +
           "-" +
           size +
           ".webp";
   }
   function setPhoto(el, car, i) {
-    el.alt = car.name + " — " + views[i].toLowerCase() + " view";
+    el.alt = car.name + " — " + car.views[i].toLowerCase() + " view";
     el.srcset =
       gallerySource(car, i, 720) + " 720w, " + gallerySource(car, i) + " 1200w";
     el.src = gallerySource(car, i);
@@ -39,6 +49,10 @@
   function displayRoom(title, trigger) {
     returnTo = trigger;
     find("#room-title").textContent = title;
+    find("#room-close").setAttribute(
+      "aria-label",
+      trigger.id === "compare-open" ? "Close comparison" : "Close viewing room",
+    );
     content.replaceChildren();
     room.showModal();
     room.scrollTop = 0;
@@ -88,11 +102,11 @@
     displayRoom(car.name, trigger);
     modalCar = car;
     content.innerHTML =
-      '<div class="room-grid"><div class="room-gallery"><img class="room-main" width="1200" height="800" sizes="(max-width:800px) 100vw, 62vw"><div class="thumbs"></div><p class="model-note">Model reference photographs. Paint and trim vary between views.</p></div><div class="room-ledger"><h3>Vehicle record</h3><dl class="room-spec"></dl><h3>Acquisition price</h3><div class="room-prices"></div><button class="btn primary room-enquire">Enquire about this car</button></div><section class="finance"><h3>Payment estimate</h3><div class="finance-fields"><label>Down payment <output id="deposit"></output><input aria-label="Down payment percentage" id="down" type="range" min="10" max="50" value="20"></label><label>Term <select id="term"><option value="36">36 months</option><option value="48">48 months</option><option value="60" selected>60 months</option><option value="72">72 months</option></select></label></div><p class="estimate"><output id="monthly"></output> / month</p><p>Fixed 6.9% APR. Estimate only — final terms in writing.</p></section></div>';
+      '<div class="room-grid"><div class="room-gallery"><img class="room-main" width="1200" height="800" sizes="(max-width:800px) 100vw, 62vw"><div class="thumbs"></div></div><div class="room-ledger"><h3>Vehicle record</h3><dl class="room-spec"></dl><h3>Acquisition price</h3><div class="room-prices"></div><button class="btn primary room-enquire">Enquire about this car</button></div><section class="finance"><h3>Payment estimate</h3><div class="finance-fields"><label>Down payment <output id="deposit"></output><input aria-label="Down payment percentage" id="down" type="range" min="10" max="50" value="20"></label><label>Term <select id="term"><option value="36">36 months</option><option value="48">48 months</option><option value="60" selected>60 months</option><option value="72">72 months</option></select></label></div><p class="estimate"><output id="monthly"></output> / month</p><p>Fixed 6.9% APR. Estimate only — final terms in writing.</p></section></div>';
     for (let n = 0; n < 3; n++) {
       const b = document.createElement("button");
       b.dataset.thumb = n;
-      b.setAttribute("aria-label", "Show " + views[n] + " view");
+      b.setAttribute("aria-label", "Show " + car.views[n] + " view");
       const image = new Image();
       image.src = gallerySource(car, n, 720);
       image.alt = "";
@@ -110,7 +124,9 @@
       dd.textContent = value;
       dl.append(dt, dd);
     }
-    find(".room-prices").append(car.prices.cloneNode(true));
+    const ledger = car.prices.cloneNode(true);
+    list("[id]", ledger).forEach((el) => el.removeAttribute("id"));
+    find(".room-prices").append(ledger);
     const down = find("#down"),
       term = find("#term");
     function estimate() {
@@ -126,7 +142,7 @@
     down.oninput = term.onchange = estimate;
     estimate();
     find(".room-enquire").onclick = () => {
-      const link = find(".car-body [data-car]", car.card);
+      const link = find(".card-actions [data-car]", car.card);
       room.close();
       link.click();
       requestAnimationFrame(() =>
@@ -247,6 +263,7 @@
       Number(dd.textContent.replace(/[^0-9]/g, "")),
     );
     const car = {
+      views: ["Front three-quarter", ...details[id]],
       id,
       card,
       prices,
@@ -257,6 +274,12 @@
       total: amounts[3],
     };
     vehicles.set(id, car);
+    const feeButton = find(".fee-switch", card);
+    feeButton.onclick = () => {
+      const expanded = feeButton.getAttribute("aria-expanded") !== "true";
+      feeButton.setAttribute("aria-expanded", String(expanded));
+      prices.classList.toggle("expanded", expanded);
+    };
     const caption = document.createElement("small");
     caption.className = "gallery-caption";
     caption.hidden = true;
@@ -288,11 +311,12 @@
       photo.append(previous);
       index = next;
       setPhoto(img, car, index);
-      caption.textContent = "Model study / " + views[index];
+      caption.textContent = car.views[index];
       caption.hidden = index === 0;
       if (!quiet()) {
         const fade = previous.animate([{ opacity: 1 }, { opacity: 0 }], {
           duration: 420,
+          easing: "cubic-bezier(.65,0,.35,1)",
           fill: "forwards",
         });
         fade.onfinish = () => previous.remove();
@@ -325,28 +349,6 @@
     };
   }
   selection();
-  // Only the opening section follows the scroll position.
-  const hero = find(".hero");
-  if (!CSS.supports("animation-timeline: view()")) {
-    let frame = 0,
-      pos = 0;
-    function scrub() {
-      frame = 0;
-      const box = hero.getBoundingClientRect(),
-        target = Math.min(1, Math.max(0, -box.top / box.height));
-      pos += (target - pos) * 0.24;
-      hero.style.setProperty("--scroll", quiet() ? 0 : pos);
-      if (!quiet() && Math.abs(pos - target) > 0.001)
-        frame = requestAnimationFrame(scrub);
-    }
-    document.addEventListener(
-      "scroll",
-      () => {
-        if (!frame) frame = requestAnimationFrame(scrub);
-      },
-      { capture: true, passive: true },
-    );
-  }
   for (const b of list(".btn.primary")) {
     b.addEventListener("pointermove", (e) => {
       if (!fine.matches || quiet()) return;

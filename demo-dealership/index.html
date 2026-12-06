@@ -28,16 +28,18 @@
     />
     <link
       as="image"
-      imagesizes="(max-width: 800px) 100vw, 67vw"
+      imagesizes="100vw"
       imagesrcset="
                   images/collection-poster-720.webp   720w,
                   images/collection-poster-1920.webp 1920w
                 "
       rel="preload"
     />
-    <link href="styles.css?v=viewing" rel="stylesheet" />
-    <script defer="" src="showroom.js?v=viewing"></script>
-    <script defer="" src="collection.js?v=viewing"></script>
+    <link href="styles.css?v=scroll-film" rel="stylesheet" />
+    <script defer="" src="showroom.js?v=scroll-film"></script>
+    <script defer="" src="collection.js?v=scroll-film"></script>
+    <script defer="" src="film.js?v=scroll-film"></script>
+    <script defer="" src="motion.js?v=scroll-film"></script>
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to showroom</a>
@@ -100,371 +102,417 @@
         ><a href="#services">Services</a><a href="#about">About</a
         ><a href="#viewing">Contact</a>
       </nav>
+      <i aria-hidden="true" class="reading-progress"></i>
     </header>
     <main id="main">
-      <section aria-label="Showroom stories" class="hero dark">
-        <div class="story-stage">
-          <article aria-label="01 / The collection" class="story current">
-            <div class="hero-photo">
-              <img
-                alt="Light passing through the lens of a headlamp."
-                class="scene"
-                fetchpriority="high"
-                height="1080"
-                loading="eager"
-                sizes="(max-width: 800px) 100vw, 67vw"
-                src="images/collection-poster-1920.webp"
-                srcset="
-                  images/collection-poster-720.webp   720w,
-                  images/collection-poster-1920.webp 1920w
-                "
-                width="1920"
-              />
-              <video
-                aria-hidden="true"
-                autoplay=""
-                data-src="images/collection-film.mp4"
-                id="collection-film"
-                loop=""
-                muted=""
-                playsinline=""
-                preload="none"
-              ></video>
-            </div>
-            <div class="story-text">
-              <p class="label">01 / The collection</p>
-              <h1>The private<span class="tone">collection.</span></h1>
-              <p class="deck">
-                Nine motorcars on Collins Avenue. From the Roma’s twin-turbo V8
-                to the Cullinan’s 6.75-liter V12.
-              </p>
-              <a class="text-link" href="#collection"
-                >Explore the collection
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  focusable="false"
-                  viewbox="0 0 24 24"
-                >
-                  <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
-              ></a>
-            </div>
-          </article>
-          <article aria-label="02 / Sell your vehicle" class="story" inert="">
-            <div class="hero-photo">
-              <img
-                alt="A silver Ferrari Roma parked beneath trees in the late afternoon."
-                class="scene"
-                height="1280"
-                loading="lazy"
-                sizes="(max-width: 800px) 100vw, 67vw"
-                src="images/story-2-1920.webp"
-                srcset="
-                  images/story-2-720.webp   720w,
-                  images/story-2-1920.webp 1920w
-                "
-                width="1920"
-              />
-            </div>
-            <div class="story-text">
-              <p class="label">02 / Sell your vehicle</p>
-              <h2>Your next<span class="tone">move.</span></h2>
-              <p class="deck">
-                Send the VIN and mileage to our Miami Beach desk. We’ll return a
-                written valuation within one business day.
-              </p>
-              <a class="text-link" href="#sell"
-                >Request a valuation
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  focusable="false"
-                  viewbox="0 0 24 24"
-                >
-                  <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
-              ></a>
-            </div>
-          </article>
-          <article
-            aria-label="03 / Concierge &amp; delivery"
-            class="story"
-            inert=""
-          >
-            <div class="hero-photo">
-              <img
-                alt="An enclosed car transporter with its rear ramp open under palm trees at night."
-                class="scene"
-                height="1280"
-                loading="lazy"
-                sizes="(max-width: 800px) 100vw, 67vw"
-                src="images/story-3-1920.webp"
-                srcset="
-                  images/story-3-720.webp   720w,
-                  images/story-3-1920.webp 1920w
-                "
-                width="1920"
-              />
-            </div>
-            <div class="story-text">
-              <p class="label">03 / Concierge &amp; delivery</p>
-              <h2>From our floor<span class="tone">to your door.</span></h2>
-              <p class="deck">
-                An enclosed carrier picks up at 2100 Collins. Choose a South
-                Florida handover address when you book.
-              </p>
-              <a class="text-link" href="#services"
-                >Arrange transport
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  focusable="false"
-                  viewbox="0 0 24 24"
-                >
-                  <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
-              ></a>
-            </div>
-          </article>
-          <article
-            aria-label="04 / Service &amp; detailing"
-            class="story"
-            inert=""
-          >
-            <div class="hero-photo">
-              <img
-                alt="The Cullinan’s V12 engine and intake beneath the raised hood."
-                class="scene"
-                height="1280"
-                loading="lazy"
-                sizes="(max-width: 800px) 100vw, 67vw"
-                src="images/story-4-1920.webp"
-                srcset="
-                  images/story-4-720.webp   720w,
-                  images/story-4-1920.webp 1920w
-                "
-                width="1920"
-              />
-            </div>
-            <div class="story-text">
-              <p class="label">04 / Service &amp; detailing</p>
-              <h2>Care beyond<span class="tone">the odometer.</span></h2>
-              <p class="deck">
-                The Collins Avenue service desk opens at 8 AM on weekdays for
-                paint protection, parts and detailing appointments.
-              </p>
-              <a class="text-link" href="#services"
-                >Visit the service desk
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  focusable="false"
-                  viewbox="0 0 24 24"
-                >
-                  <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
-              ></a>
-            </div>
-          </article>
-          <article aria-label="05 / Heritage" class="story" inert="">
-            <div class="hero-photo">
-              <img
-                alt="The stepped Art Deco tower on Collins Avenue above the palm canopy."
-                class="scene"
-                height="1280"
-                loading="lazy"
-                sizes="(max-width: 800px) 100vw, 67vw"
-                src="images/story-5-1920.webp"
-                srcset="
-                  images/story-5-720.webp   720w,
-                  images/story-5-1920.webp 1920w
-                "
-                width="1920"
-              />
-            </div>
-            <div class="story-text">
-              <p class="label">05 / Heritage</p>
-              <h2>
-                Second-generation.<span class="tone"
-                  >Miami Beach since 2008.</span
-                >
-              </h2>
-              <p class="deck">
-                Two generations share the desk at 2100 Collins Avenue. The
-                family collection started here in 2008.
-              </p>
-              <a class="text-link" href="#about"
-                >Meet the showroom
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  focusable="false"
-                  viewbox="0 0 24 24"
-                >
-                  <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
-              ></a>
-            </div>
-          </article>
-          <article aria-label="06 / Private viewings" class="story" inert="">
-            <div class="hero-photo">
-              <img
-                alt="An orange Huracán Tecnica parked beside a palm-lined window in the afternoon sun."
-                class="scene"
-                height="1280"
-                loading="lazy"
-                sizes="(max-width: 800px) 100vw, 67vw"
-                src="images/story-6-1920.webp"
-                srcset="
-                  images/story-6-720.webp   720w,
-                  images/story-6-1920.webp 1920w
-                "
-                width="1920"
-              />
-            </div>
-            <div class="story-text">
-              <p class="label">06 / Private viewings</p>
-              <h2>The keys are<span class="tone">on Collins.</span></h2>
-              <p class="deck">
-                See the Roma and the Tecnica side by side at 2100 Collins.
-                Sunday visits are by appointment.
-              </p>
-              <a class="text-link" href="#viewing"
-                >Arrange a private viewing
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  focusable="false"
-                  viewbox="0 0 24 24"
-                >
-                  <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
-              ></a>
-            </div>
-          </article>
-        </div>
-        <div class="hero-bottom">
-          <div class="hero-controls">
-            <div class="story-dots">
-              <button
-                aria-label="01 — The collection"
-                aria-pressed="true"
-                data-slide="0"
-              >
-                01<i></i></button
-              ><button
-                aria-label="02 — Sell your vehicle"
-                aria-pressed="false"
-                data-slide="1"
-              >
-                02<i></i></button
-              ><button
-                aria-label="03 — Concierge &amp; delivery"
-                aria-pressed="false"
-                data-slide="2"
-              >
-                03<i></i></button
-              ><button
-                aria-label="04 — Service &amp; detailing"
-                aria-pressed="false"
-                data-slide="3"
-              >
-                04<i></i></button
-              ><button
-                aria-label="05 — Heritage"
-                aria-pressed="false"
-                data-slide="4"
-              >
-                05<i></i></button
-              ><button
-                aria-label="06 — Private viewings"
-                aria-pressed="false"
-                data-slide="5"
-              >
-                06<i></i>
-              </button>
-            </div>
-            <div class="arrows">
-              <button aria-label="Previous story" id="prev">
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  focusable="false"
-                  viewbox="0 0 24 24"
-                >
-                  <path d="M20 12H5m6-6-6 6 6 6"></path>
-                </svg></button
-              ><button aria-label="Next story" id="next">
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  focusable="false"
-                  viewbox="0 0 24 24"
-                >
-                  <path d="M4 12h15m-6-6 6 6-6 6"></path>
-                </svg></button
-              ><button
-                aria-label="Pause motion"
-                aria-pressed="false"
-                id="pause"
-              >
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  focusable="false"
-                  viewbox="0 0 24 24"
-                >
-                  <path d="M8 5v14m8-14v14"></path>
-                </svg>
-              </button>
-            </div>
-          </div>
-          <div class="chips">
-            <a href="tel:+13055550147"
-              ><svg
-                aria-hidden="true"
-                class="icon"
-                focusable="false"
-                viewbox="0 0 24 24"
-              >
-                <path
-                  d="m6 3 4 4-2 3a14 14 0 0 0 6 6l3-2 4 4-2 3C10 21 3 14 3 5Z"
-                ></path></svg
-              >+1 305-555-0147</a
-            ><a
-              href="https://www.google.com/maps/search/?api=1&amp;query=2100+Collins+Ave+Miami+Beach+FL"
-              ><svg
-                aria-hidden="true"
-                class="icon"
-                focusable="false"
-                viewbox="0 0 24 24"
-              >
-                <path
-                  d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0ZM14 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"
-                ></path></svg
-              >2100 Collins Ave, Miami Beach, FL</a
+      <h1 class="page-title">Aurelo Motors — Miami Beach showroom</h1>
+      <section
+        aria-label="Showroom stories"
+        aria-roledescription="carousel"
+        class="hero dark"
+      >
+        <div class="film-shell">
+          <a class="skip film-skip" href="#featured">Skip the six stories</a>
+          <div class="story-stage">
+            <article
+              aria-label="01 / The collection"
+              class="story current speaking"
             >
+              <div class="hero-photo">
+                <img
+                  alt="A sculpted headlamp below the edge of a dark metallic hood."
+                  class="scene"
+                  fetchpriority="high"
+                  height="1080"
+                  loading="eager"
+                  sizes="100vw"
+                  src="images/collection-poster-1920.webp"
+                  srcset="
+                    images/collection-poster-720.webp   720w,
+                    images/collection-poster-1920.webp 1920w
+                  "
+                  width="1920"
+                />
+                <video
+                  aria-hidden="true"
+                  autoplay=""
+                  data-src="images/collection-film.mp4"
+                  id="collection-film"
+                  loop=""
+                  muted=""
+                  playsinline=""
+                  preload="none"
+                ></video>
+              </div>
+              <div class="story-text">
+                <p class="label">01 / The collection</p>
+                <h2>
+                  <span class="line-mask"><span>The private</span></span>
+                  <span class="line-mask tone"><span>collection.</span></span>
+                </h2>
+                <p class="deck">
+                  Nine motorcars on Collins Avenue. From the Roma’s twin-turbo
+                  V8 to the Cullinan’s 6.75-liter V12.
+                </p>
+                <a class="btn primary" href="#collection"
+                  >Explore the collection
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewbox="0 0 24 24"
+                  >
+                    <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
+                ></a>
+              </div>
+            </article>
+            <article aria-label="02 / Sell your vehicle" class="story" inert="">
+              <div class="hero-photo">
+                <picture
+                  ><source
+                    media="(max-width:800px) and (orientation:portrait)"
+                    srcset="images/story-2-portrait.webp" />
+                  <img
+                    alt="A silver Ferrari Roma parked beneath trees in the late afternoon."
+                    class="scene"
+                    height="1280"
+                    loading="lazy"
+                    sizes="100vw"
+                    src="images/story-2-1920.webp"
+                    srcset="
+                      images/story-2-720.webp   720w,
+                      images/story-2-1920.webp 1920w
+                    "
+                    width="1920"
+                /></picture>
+              </div>
+              <div class="story-text">
+                <p class="label">02 / Sell your vehicle</p>
+                <h2>
+                  <span class="line-mask"><span>Your next</span></span>
+                  <span class="line-mask tone"><span>move.</span></span>
+                </h2>
+                <p class="deck">
+                  Send the VIN and mileage to our Miami Beach desk. We’ll return
+                  a written valuation within one business day.
+                </p>
+                <a class="btn primary" href="#sell"
+                  >Request a valuation
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewbox="0 0 24 24"
+                  >
+                    <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
+                ></a>
+              </div>
+            </article>
+            <article
+              aria-label="03 / Concierge &amp; delivery"
+              class="story"
+              inert=""
+            >
+              <div class="hero-photo">
+                <picture
+                  ><source
+                    media="(max-width:800px) and (orientation:portrait)"
+                    srcset="images/story-3-portrait.webp" />
+                  <img
+                    alt="An enclosed car transporter with its rear ramp open under palm trees at night."
+                    class="scene"
+                    height="1280"
+                    loading="lazy"
+                    sizes="100vw"
+                    src="images/story-3-1920.webp"
+                    srcset="
+                      images/story-3-720.webp   720w,
+                      images/story-3-1920.webp 1920w
+                    "
+                    width="1920"
+                /></picture>
+              </div>
+              <div class="story-text">
+                <p class="label">03 / Concierge &amp; delivery</p>
+                <h2>
+                  <span class="line-mask"><span>From our floor</span></span>
+                  <span class="line-mask tone"><span>to your door.</span></span>
+                </h2>
+                <p class="deck">
+                  An enclosed carrier picks up at 2100 Collins. Choose a South
+                  Florida handover address when you book.
+                </p>
+                <a class="btn primary" href="#services"
+                  >Arrange transport
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewbox="0 0 24 24"
+                  >
+                    <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
+                ></a>
+              </div>
+            </article>
+            <article
+              aria-label="04 / Service &amp; detailing"
+              class="story"
+              inert=""
+            >
+              <div class="hero-photo">
+                <picture
+                  ><source
+                    media="(max-width:800px) and (orientation:portrait)"
+                    srcset="images/story-4-portrait.webp" />
+                  <img
+                    alt="The Cullinan’s V12 engine and intake beneath the raised hood."
+                    class="scene"
+                    height="1280"
+                    loading="lazy"
+                    sizes="100vw"
+                    src="images/story-4-1920.webp"
+                    srcset="
+                      images/story-4-720.webp   720w,
+                      images/story-4-1920.webp 1920w
+                    "
+                    width="1920"
+                /></picture>
+              </div>
+              <div class="story-text">
+                <p class="label">04 / Service &amp; detailing</p>
+                <h2>
+                  <span class="line-mask"><span>Care beyond</span></span>
+                  <span class="line-mask tone"><span>the odometer.</span></span>
+                </h2>
+                <p class="deck">
+                  The Collins Avenue service desk opens at 8 AM on weekdays for
+                  paint protection, parts and detailing appointments.
+                </p>
+                <a class="btn primary" href="#services"
+                  >Visit the service desk
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewbox="0 0 24 24"
+                  >
+                    <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
+                ></a>
+              </div>
+            </article>
+            <article aria-label="05 / Heritage" class="story" inert="">
+              <div class="hero-photo">
+                <picture
+                  ><source
+                    media="(max-width:800px) and (orientation:portrait)"
+                    srcset="images/story-5-portrait.webp" />
+                  <img
+                    alt="The stepped Art Deco tower on Collins Avenue above the palm canopy."
+                    class="scene"
+                    height="1280"
+                    loading="lazy"
+                    sizes="100vw"
+                    src="images/story-5-1920.webp"
+                    srcset="
+                      images/story-5-720.webp   720w,
+                      images/story-5-1920.webp 1920w
+                    "
+                    width="1920"
+                /></picture>
+              </div>
+              <div class="story-text">
+                <p class="label">05 / Heritage</p>
+                <h2>
+                  <span class="line-mask"><span>On Collins.</span></span>
+                  <span class="line-mask tone"><span>Since 2008.</span></span>
+                </h2>
+                <p class="deck">
+                  Two generations share the desk at 2100 Collins Avenue. The
+                  family collection started here in 2008.
+                </p>
+                <a class="btn primary" href="#about"
+                  >Meet the showroom
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewbox="0 0 24 24"
+                  >
+                    <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
+                ></a>
+              </div>
+            </article>
+            <article aria-label="06 / Private viewings" class="story" inert="">
+              <div class="hero-photo">
+                <picture
+                  ><source
+                    media="(max-width:800px) and (orientation:portrait)"
+                    srcset="images/story-6-portrait.webp" />
+                  <img
+                    alt="An orange Huracán Tecnica parked beside a palm-lined window in the afternoon sun."
+                    class="scene"
+                    height="1280"
+                    loading="lazy"
+                    sizes="100vw"
+                    src="images/story-6-1920.webp"
+                    srcset="
+                      images/story-6-720.webp   720w,
+                      images/story-6-1920.webp 1920w
+                    "
+                    width="1920"
+                /></picture>
+              </div>
+              <div class="story-text">
+                <p class="label">06 / Private viewings</p>
+                <h2>
+                  <span class="line-mask"><span>The keys are</span></span>
+                  <span class="line-mask tone"><span>on Collins.</span></span>
+                </h2>
+                <p class="deck">
+                  See the Roma and the Tecnica side by side at 2100 Collins.
+                  Sunday visits are by appointment.
+                </p>
+                <a class="btn primary" href="#viewing"
+                  >Arrange a private viewing
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewbox="0 0 24 24"
+                  >
+                    <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
+                ></a>
+              </div>
+            </article>
           </div>
-        </div>
-        <div
-          role="region"
-          tabindex="0"
-          aria-label="Featured marques"
-          class="hero-marques"
-        >
-          <div class="marque-run">
-            <div>
-              <span><b>ROLLS-ROYCE</b><small>Miami</small></span
-              ><span><b>LAMBORGHINI</b><small>Miami</small></span
-              ><span><b>FERRARI</b><small>Miami</small></span
-              ><span><b>BENTLEY</b><small>Miami</small></span
-              ><span><b>McLaren</b><small>Miami</small></span
-              ><span><b>PORSCHE</b><small>Miami</small></span
-              ><span><b>MAYBACH</b><small>Miami</small></span>
+          <div class="hero-bottom">
+            <div class="hero-controls">
+              <div class="story-dots">
+                <button
+                  aria-label="01 — The collection"
+                  aria-pressed="true"
+                  data-slide="0"
+                >
+                  01<i></i></button
+                ><button
+                  aria-label="02 — Sell your vehicle"
+                  aria-pressed="false"
+                  data-slide="1"
+                >
+                  02<i></i></button
+                ><button
+                  aria-label="03 — Concierge &amp; delivery"
+                  aria-pressed="false"
+                  data-slide="2"
+                >
+                  03<i></i></button
+                ><button
+                  aria-label="04 — Service &amp; detailing"
+                  aria-pressed="false"
+                  data-slide="3"
+                >
+                  04<i></i></button
+                ><button
+                  aria-label="05 — Heritage"
+                  aria-pressed="false"
+                  data-slide="4"
+                >
+                  05<i></i></button
+                ><button
+                  aria-label="06 — Private viewings"
+                  aria-pressed="false"
+                  data-slide="5"
+                >
+                  06<i></i>
+                </button>
+              </div>
+              <div class="arrows">
+                <button aria-label="Previous story" id="prev">
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewbox="0 0 24 24"
+                  >
+                    <path d="M20 12H5m6-6-6 6 6 6"></path>
+                  </svg></button
+                ><button aria-label="Next story" id="next">
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewbox="0 0 24 24"
+                  >
+                    <path d="M4 12h15m-6-6 6 6-6 6"></path>
+                  </svg></button
+                ><button
+                  aria-label="Pause motion"
+                  aria-pressed="false"
+                  id="pause"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewbox="0 0 24 24"
+                  >
+                    <path d="M8 5v14m8-14v14"></path>
+                  </svg>
+                </button>
+              </div>
             </div>
-            <div aria-hidden="true">
-              <span><b>ROLLS-ROYCE</b><small>Miami</small></span
-              ><span><b>LAMBORGHINI</b><small>Miami</small></span
-              ><span><b>FERRARI</b><small>Miami</small></span
-              ><span><b>BENTLEY</b><small>Miami</small></span
-              ><span><b>McLaren</b><small>Miami</small></span
-              ><span><b>PORSCHE</b><small>Miami</small></span
-              ><span><b>MAYBACH</b><small>Miami</small></span>
+            <div class="chips">
+              <a href="tel:+13055550147"
+                ><svg
+                  aria-hidden="true"
+                  class="icon"
+                  focusable="false"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    d="m6 3 4 4-2 3a14 14 0 0 0 6 6l3-2 4 4-2 3C10 21 3 14 3 5Z"
+                  ></path></svg
+                >+1 305-555-0147</a
+              ><a
+                href="https://www.google.com/maps/search/?api=1&amp;query=2100+Collins+Ave+Miami+Beach+FL"
+                ><svg
+                  aria-hidden="true"
+                  class="icon"
+                  focusable="false"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0ZM14 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"
+                  ></path></svg
+                >2100 Collins Ave, Miami Beach, FL</a
+              >
+            </div>
+          </div>
+          <div
+            aria-label="Featured marques"
+            class="hero-marques"
+            role="region"
+            tabindex="0"
+          >
+            <div class="marque-run">
+              <div>
+                <span><b>ROLLS-ROYCE</b><small>Miami</small></span
+                ><span><b>LAMBORGHINI</b><small>Miami</small></span
+                ><span><b>FERRARI</b><small>Miami</small></span
+                ><span><b>BENTLEY</b><small>Miami</small></span
+                ><span><b>MCLAREN</b><small>Miami</small></span
+                ><span><b>PORSCHE</b><small>Miami</small></span
+                ><span><b>MAYBACH</b><small>Miami</small></span>
+              </div>
+              <div aria-hidden="true">
+                <span><b>ROLLS-ROYCE</b><small>Miami</small></span
+                ><span><b>LAMBORGHINI</b><small>Miami</small></span
+                ><span><b>FERRARI</b><small>Miami</small></span
+                ><span><b>BENTLEY</b><small>Miami</small></span
+                ><span><b>MCLAREN</b><small>Miami</small></span
+                ><span><b>PORSCHE</b><small>Miami</small></span
+                ><span><b>MAYBACH</b><small>Miami</small></span>
+              </div>
             </div>
           </div>
         </div>
@@ -488,7 +536,31 @@
               <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
           ></a>
         </div>
-        <div class="cards">
+        <div class="showcase-paging">
+          <span aria-live="polite" id="showcase-count">01 / 06</span
+          ><button
+            aria-controls="showcase"
+            aria-label="Previous featured vehicle"
+            data-showcase="-1"
+            type="button"
+          >
+            ←</button
+          ><button
+            aria-controls="showcase"
+            aria-label="Next featured vehicle"
+            data-showcase="1"
+            type="button"
+          >
+            →
+          </button>
+        </div>
+        <div
+          aria-label="Featured vehicles. Use the arrow keys to browse."
+          class="cards"
+          id="showcase"
+          role="region"
+          tabindex="0"
+        >
           <article
             class="car"
             data-brand="Rolls-Royce"
@@ -541,20 +613,6 @@
                   >8-speed automatic</span
                 >
               </p>
-              <a
-                aria-label="Enquire about the Rolls-Royce Cullinan"
-                class="text-link"
-                data-car="Rolls-Royce Cullinan"
-                href="#viewing"
-                >Enquire
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  focusable="false"
-                  viewbox="0 0 24 24"
-                >
-                  <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
-              ></a>
             </div>
           </article>
           <article
@@ -613,20 +671,6 @@
                   >7-speed dual-clutch</span
                 >
               </p>
-              <a
-                aria-label="Enquire about the Lamborghini Huracán Tecnica"
-                class="text-link"
-                data-car="Lamborghini Huracán Tecnica"
-                href="#viewing"
-                >Enquire
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  focusable="false"
-                  viewbox="0 0 24 24"
-                >
-                  <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
-              ></a>
             </div>
           </article>
           <article
@@ -683,20 +727,6 @@
                   >8-speed dual-clutch</span
                 >
               </p>
-              <a
-                aria-label="Enquire about the Ferrari Roma"
-                class="text-link"
-                data-car="Ferrari Roma"
-                href="#viewing"
-                >Enquire
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  focusable="false"
-                  viewbox="0 0 24 24"
-                >
-                  <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
-              ></a>
             </div>
           </article>
           <article
@@ -755,20 +785,6 @@
                   >8-speed dual-clutch</span
                 >
               </p>
-              <a
-                aria-label="Enquire about the Bentley Continental GT Speed"
-                class="text-link"
-                data-car="Bentley Continental GT Speed"
-                href="#viewing"
-                >Enquire
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  focusable="false"
-                  viewbox="0 0 24 24"
-                >
-                  <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
-              ></a>
             </div>
           </article>
           <article
@@ -827,20 +843,6 @@
                   >7-speed dual-clutch</span
                 >
               </p>
-              <a
-                aria-label="Enquire about the McLaren 720S"
-                class="text-link"
-                data-car="McLaren 720S"
-                href="#viewing"
-                >Enquire
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  focusable="false"
-                  viewbox="0 0 24 24"
-                >
-                  <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
-              ></a>
             </div>
           </article>
           <article
@@ -897,20 +899,6 @@
                   >9-speed automatic</span
                 >
               </p>
-              <a
-                aria-label="Enquire about the Mercedes-Maybach S 680"
-                class="text-link"
-                data-car="Mercedes-Maybach S 680"
-                href="#viewing"
-                >Enquire
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  focusable="false"
-                  viewbox="0 0 24 24"
-                >
-                  <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
-              ></a>
             </div>
           </article>
         </div>
@@ -918,56 +906,35 @@
       <section class="house section">
         <div class="wrap">
           <p class="label">The house</p>
-          <h2>Seven Marques.<span class="tone">One Floor.</span></h2>
-          <div class="brand-row">
-            <a data-marque="Rolls-Royce" href="#collection"
-              ><b>ROLLS-ROYCE</b><small>Miami</small
-              ><span class="explore">Explore →</span></a
-            ><a data-marque="Lamborghini" href="#collection"
-              ><b>LAMBORGHINI</b><small>Miami</small
-              ><span class="explore">Explore →</span></a
-            ><a data-marque="Ferrari" href="#collection"
-              ><b>FERRARI</b><small>Miami</small
-              ><span class="explore">Explore →</span></a
-            ><a data-marque="Bentley" href="#collection"
-              ><b>BENTLEY</b><small>Miami</small
-              ><span class="explore">Explore →</span></a
-            ><a data-marque="McLaren" href="#collection"
-              ><b>McLaren</b><small>Miami</small
-              ><span class="explore">Explore →</span></a
-            ><a data-marque="Porsche" href="#collection"
-              ><b>PORSCHE</b><small>Miami</small
-              ><span class="explore">Explore →</span></a
-            ><a data-marque="Maybach" href="#collection"
-              ><b>MAYBACH</b><small>Miami</small
-              ><span class="explore">Explore →</span></a
-            >
+          <h2>Seven Marques. One Floor.</h2>
+          <div class="brand-frame">
+            <div class="brand-row">
+              <a data-marque="Rolls-Royce" href="#collection"
+                ><b>ROLLS-ROYCE</b><small>Miami</small
+                ><span class="explore">Explore →</span></a
+              ><a data-marque="Lamborghini" href="#collection"
+                ><b>LAMBORGHINI</b><small>Miami</small
+                ><span class="explore">Explore →</span></a
+              ><a data-marque="Ferrari" href="#collection"
+                ><b>FERRARI</b><small>Miami</small
+                ><span class="explore">Explore →</span></a
+              ><a data-marque="Bentley" href="#collection"
+                ><b>BENTLEY</b><small>Miami</small
+                ><span class="explore">Explore →</span></a
+              ><a data-marque="McLaren" href="#collection"
+                ><b>MCLAREN</b><small>Miami</small
+                ><span class="explore">Explore →</span></a
+              ><a data-marque="Porsche" href="#collection"
+                ><b>PORSCHE</b><small>Miami</small
+                ><span class="explore">Explore →</span></a
+              ><a data-marque="Maybach" href="#collection"
+                ><b>MAYBACH</b><small>Miami</small
+                ><span class="explore">Explore →</span></a
+              >
+            </div>
           </div>
         </div>
       </section>
-      <aside aria-labelledby="weekly-title" class="weekly wrap">
-        <div>
-          <p class="label">Collins Avenue</p>
-          <h2 id="weekly-title">This week in the showroom</h2>
-        </div>
-        <p id="weekly-note">
-          The Ferrari Roma seats two up front with two small seats in the rear.
-        </p>
-        <a
-          class="text-link"
-          data-car="Ferrari Roma"
-          href="#viewing"
-          id="weekly-link"
-          >Enquire about the Roma
-          <svg
-            aria-hidden="true"
-            class="icon"
-            focusable="false"
-            viewbox="0 0 24 24"
-          >
-            <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
-        ></a>
-      </aside>
       <section class="section wrap" id="collection">
         <div class="section-heading">
           <div>
@@ -1077,15 +1044,15 @@
                 </dl>
               </details>
               <dl class="prices">
-                <div>
+                <div id="fee-cull-0">
                   <dt>Price</dt>
                   <dd>$389,000</dd>
                 </div>
-                <div>
+                <div id="fee-cull-1">
                   <dt>Dealer fee</dt>
                   <dd>$995</dd>
                 </div>
-                <div>
+                <div id="fee-cull-2">
                   <dt>Electronic filing fee</dt>
                   <dd>$299</dd>
                 </div>
@@ -1094,20 +1061,14 @@
                   <dd>$390,294</dd>
                 </div>
               </dl>
-              <a
-                aria-label="Enquire about the Rolls-Royce Cullinan"
-                class="text-link"
-                data-car="Rolls-Royce Cullinan"
-                href="#viewing"
-                >Enquire
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  focusable="false"
-                  viewbox="0 0 24 24"
-                >
-                  <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
-              ></a>
+              <button
+                aria-controls="fee-cull-0 fee-cull-1 fee-cull-2"
+                aria-expanded="false"
+                class="fee-switch"
+                type="button"
+              >
+                Price details
+              </button>
               <div class="stock-tools">
                 <button data-open="cull">
                   Viewing room <span aria-hidden="true">↗</span></button
@@ -1208,15 +1169,15 @@
                 </dl>
               </details>
               <dl class="prices">
-                <div>
+                <div id="fee-tec-0">
                   <dt>Price</dt>
                   <dd>$279,000</dd>
                 </div>
-                <div>
+                <div id="fee-tec-1">
                   <dt>Dealer fee</dt>
                   <dd>$995</dd>
                 </div>
-                <div>
+                <div id="fee-tec-2">
                   <dt>Electronic filing fee</dt>
                   <dd>$299</dd>
                 </div>
@@ -1225,20 +1186,14 @@
                   <dd>$280,294</dd>
                 </div>
               </dl>
-              <a
-                aria-label="Enquire about the Lamborghini Huracán Tecnica"
-                class="text-link"
-                data-car="Lamborghini Huracán Tecnica"
-                href="#viewing"
-                >Enquire
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  focusable="false"
-                  viewbox="0 0 24 24"
-                >
-                  <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
-              ></a>
+              <button
+                aria-controls="fee-tec-0 fee-tec-1 fee-tec-2"
+                aria-expanded="false"
+                class="fee-switch"
+                type="button"
+              >
+                Price details
+              </button>
               <div class="stock-tools">
                 <button data-open="tec">
                   Viewing room <span aria-hidden="true">↗</span></button
@@ -1337,15 +1292,15 @@
                 </dl>
               </details>
               <dl class="prices">
-                <div>
+                <div id="fee-roma-0">
                   <dt>Price</dt>
                   <dd>$247,000</dd>
                 </div>
-                <div>
+                <div id="fee-roma-1">
                   <dt>Dealer fee</dt>
                   <dd>$995</dd>
                 </div>
-                <div>
+                <div id="fee-roma-2">
                   <dt>Electronic filing fee</dt>
                   <dd>$299</dd>
                 </div>
@@ -1354,20 +1309,14 @@
                   <dd>$248,294</dd>
                 </div>
               </dl>
-              <a
-                aria-label="Enquire about the Ferrari Roma"
-                class="text-link"
-                data-car="Ferrari Roma"
-                href="#viewing"
-                >Enquire
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  focusable="false"
-                  viewbox="0 0 24 24"
-                >
-                  <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
-              ></a>
+              <button
+                aria-controls="fee-roma-0 fee-roma-1 fee-roma-2"
+                aria-expanded="false"
+                class="fee-switch"
+                type="button"
+              >
+                Price details
+              </button>
               <div class="stock-tools">
                 <button data-open="roma">
                   Viewing room <span aria-hidden="true">↗</span></button
@@ -1468,15 +1417,15 @@
                 </dl>
               </details>
               <dl class="prices">
-                <div>
+                <div id="fee-gt-0">
                   <dt>Price</dt>
                   <dd>$312,000</dd>
                 </div>
-                <div>
+                <div id="fee-gt-1">
                   <dt>Dealer fee</dt>
                   <dd>$995</dd>
                 </div>
-                <div>
+                <div id="fee-gt-2">
                   <dt>Electronic filing fee</dt>
                   <dd>$299</dd>
                 </div>
@@ -1485,20 +1434,14 @@
                   <dd>$313,294</dd>
                 </div>
               </dl>
-              <a
-                aria-label="Enquire about the Bentley Continental GT Speed"
-                class="text-link"
-                data-car="Bentley Continental GT Speed"
-                href="#viewing"
-                >Enquire
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  focusable="false"
-                  viewbox="0 0 24 24"
-                >
-                  <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
-              ></a>
+              <button
+                aria-controls="fee-gt-0 fee-gt-1 fee-gt-2"
+                aria-expanded="false"
+                class="fee-switch"
+                type="button"
+              >
+                Price details
+              </button>
               <div class="stock-tools">
                 <button data-open="gt">
                   Viewing room <span aria-hidden="true">↗</span></button
@@ -1597,20 +1540,20 @@
                 </dl>
               </details>
               <dl class="prices">
-                <div>
+                <div id="fee-720-0">
                   <dt>
                     Price
-                    <s class="old-price" aria-label="Previously $309,000"
+                    <s aria-label="Previously $309,000" class="old-price"
                       >$309,000</s
                     >
                   </dt>
                   <dd>$299,000</dd>
                 </div>
-                <div>
+                <div id="fee-720-1">
                   <dt>Dealer fee</dt>
                   <dd>$995</dd>
                 </div>
-                <div>
+                <div id="fee-720-2">
                   <dt>Electronic filing fee</dt>
                   <dd>$299</dd>
                 </div>
@@ -1619,20 +1562,14 @@
                   <dd>$300,294</dd>
                 </div>
               </dl>
-              <a
-                aria-label="Enquire about the McLaren 720S"
-                class="text-link"
-                data-car="McLaren 720S"
-                href="#viewing"
-                >Enquire
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  focusable="false"
-                  viewbox="0 0 24 24"
-                >
-                  <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
-              ></a>
+              <button
+                aria-controls="fee-720-0 fee-720-1 fee-720-2"
+                aria-expanded="false"
+                class="fee-switch"
+                type="button"
+              >
+                Price details
+              </button>
               <div class="stock-tools">
                 <button data-open="720">
                   Viewing room <span aria-hidden="true">↗</span></button
@@ -1731,15 +1668,15 @@
                 </dl>
               </details>
               <dl class="prices">
-                <div>
+                <div id="fee-may-0">
                   <dt>Price</dt>
                   <dd>$229,000</dd>
                 </div>
-                <div>
+                <div id="fee-may-1">
                   <dt>Dealer fee</dt>
                   <dd>$995</dd>
                 </div>
-                <div>
+                <div id="fee-may-2">
                   <dt>Electronic filing fee</dt>
                   <dd>$299</dd>
                 </div>
@@ -1748,20 +1685,14 @@
                   <dd>$230,294</dd>
                 </div>
               </dl>
-              <a
-                aria-label="Enquire about the Mercedes-Maybach S 680"
-                class="text-link"
-                data-car="Mercedes-Maybach S 680"
-                href="#viewing"
-                >Enquire
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  focusable="false"
-                  viewbox="0 0 24 24"
-                >
-                  <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
-              ></a>
+              <button
+                aria-controls="fee-may-0 fee-may-1 fee-may-2"
+                aria-expanded="false"
+                class="fee-switch"
+                type="button"
+              >
+                Price details
+              </button>
               <div class="stock-tools">
                 <button data-open="may">
                   Viewing room <span aria-hidden="true">↗</span></button
@@ -1858,15 +1789,15 @@
                 </dl>
               </details>
               <dl class="prices">
-                <div>
+                <div id="fee-911-0">
                   <dt>Price</dt>
                   <dd>$232,000</dd>
                 </div>
-                <div>
+                <div id="fee-911-1">
                   <dt>Dealer fee</dt>
                   <dd>$995</dd>
                 </div>
-                <div>
+                <div id="fee-911-2">
                   <dt>Electronic filing fee</dt>
                   <dd>$299</dd>
                 </div>
@@ -1875,20 +1806,14 @@
                   <dd>$233,294</dd>
                 </div>
               </dl>
-              <a
-                aria-label="Enquire about the Porsche 911 Turbo S"
-                class="text-link"
-                data-car="Porsche 911 Turbo S"
-                href="#viewing"
-                >Enquire
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  focusable="false"
-                  viewbox="0 0 24 24"
-                >
-                  <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
-              ></a>
+              <button
+                aria-controls="fee-911-0 fee-911-1 fee-911-2"
+                aria-expanded="false"
+                class="fee-switch"
+                type="button"
+              >
+                Price details
+              </button>
               <div class="stock-tools">
                 <button data-open="911">
                   Viewing room <span aria-hidden="true">↗</span></button
@@ -1987,15 +1912,15 @@
                 </dl>
               </details>
               <dl class="prices">
-                <div>
+                <div id="fee-rover-0">
                   <dt>Price</dt>
                   <dd>$158,000</dd>
                 </div>
-                <div>
+                <div id="fee-rover-1">
                   <dt>Dealer fee</dt>
                   <dd>$995</dd>
                 </div>
-                <div>
+                <div id="fee-rover-2">
                   <dt>Electronic filing fee</dt>
                   <dd>$299</dd>
                 </div>
@@ -2004,20 +1929,14 @@
                   <dd>$159,294</dd>
                 </div>
               </dl>
-              <a
-                aria-label="Enquire about the Range Rover Autobiography"
-                class="text-link"
-                data-car="Range Rover Autobiography"
-                href="#viewing"
-                >Enquire
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  focusable="false"
-                  viewbox="0 0 24 24"
-                >
-                  <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
-              ></a>
+              <button
+                aria-controls="fee-rover-0 fee-rover-1 fee-rover-2"
+                aria-expanded="false"
+                class="fee-switch"
+                type="button"
+              >
+                Price details
+              </button>
               <div class="stock-tools">
                 <button data-open="rover">
                   Viewing room <span aria-hidden="true">↗</span></button
@@ -2116,15 +2035,15 @@
                 </dl>
               </details>
               <dl class="prices">
-                <div>
+                <div id="fee-evo-0">
                   <dt>Price</dt>
                   <dd>$268,000</dd>
                 </div>
-                <div>
+                <div id="fee-evo-1">
                   <dt>Dealer fee</dt>
                   <dd>$995</dd>
                 </div>
-                <div>
+                <div id="fee-evo-2">
                   <dt>Electronic filing fee</dt>
                   <dd>$299</dd>
                 </div>
@@ -2133,20 +2052,14 @@
                   <dd>$269,294</dd>
                 </div>
               </dl>
-              <a
-                aria-label="Enquire about the Lamborghini Huracán EVO Spyder"
-                class="text-link"
-                data-car="Lamborghini Huracán EVO Spyder"
-                href="#viewing"
-                >Enquire
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  focusable="false"
-                  viewbox="0 0 24 24"
-                >
-                  <path d="M4 12h15m-6-6 6 6-6 6"></path></svg
-              ></a>
+              <button
+                aria-controls="fee-evo-0 fee-evo-1 fee-evo-2"
+                aria-expanded="false"
+                class="fee-switch"
+                type="button"
+              >
+                Price details
+              </button>
               <div class="stock-tools">
                 <button data-open="evo">
                   Viewing room <span aria-hidden="true">↗</span></button
@@ -2160,22 +2073,29 @@
         <p class="empty" hidden=""></p>
       </section>
       <section class="sell dark" id="sell">
-        <img
-          alt="Leather steering wheel and metal instrument surrounds inside a Rolls-Royce Cullinan."
-          class="scene"
-          height="1280"
-          loading="lazy"
-          sizes="100vw"
-          src="images/valuation-1920.webp"
-          srcset="
-            images/valuation-720.webp   720w,
-            images/valuation-1920.webp 1920w
-          "
-          width="1920"
-        />
+        <div class="sell-media">
+          <img
+            alt="A black sports car in profile under the canopy of a glass-fronted showroom."
+            class="scene"
+            height="1331"
+            loading="lazy"
+            sizes="100vw"
+            src="images/valuation-1920.webp"
+            srcset="
+              images/valuation-720.webp   720w,
+              images/valuation-1920.webp 1920w
+            "
+            width="1920"
+          />
+        </div>
         <div class="wrap">
           <p class="label">Sell your vehicle</p>
-          <h2>Selling a<span class="tone">Luxury or Exotic Vehicle?</span></h2>
+          <h2>
+            <span class="line-mask"><span>Selling a</span></span>
+            <span class="line-mask"
+              ><span>Luxury or Exotic Vehicle?</span></span
+            >
+          </h2>
           <p>
             Receive a written valuation within one business day. Enclosed pickup
             is available anywhere in South Florida.
@@ -2188,7 +2108,7 @@
       <section class="section wrap services" id="services">
         <div>
           <p class="label">Services</p>
-          <h2>Beyond<span class="tone">the Sale.</span></h2>
+          <h2>Beyond the Sale.</h2>
           <p class="lede">
             Appointments at the Collins Avenue service desk start at 8 AM on
             weekdays.
@@ -2208,14 +2128,16 @@
               >
                 <path d="M5 19 19 5M6 5h13v13"></path>
               </svg>
-              <img
-                alt=""
-                decoding="async"
-                height="160"
-                loading="lazy"
-                src="images/desk-1.webp"
-                width="240"
-              />
+              <div class="service-thumb">
+                <img
+                  alt=""
+                  decoding="async"
+                  height="160"
+                  loading="lazy"
+                  src="images/desk-1.webp"
+                  width="240"
+                />
+              </div>
               <h3>Concierge Pickup, Delivery &amp; Enclosed Transport</h3>
               <p>
                 Reserve a two-way enclosed pickup from Miami Beach to your South
@@ -2235,14 +2157,16 @@
               >
                 <path d="M5 19 19 5M6 5h13v13"></path>
               </svg>
-              <img
-                alt=""
-                decoding="async"
-                height="160"
-                loading="lazy"
-                src="images/desk-2.webp"
-                width="240"
-              />
+              <div class="service-thumb">
+                <img
+                  alt=""
+                  decoding="async"
+                  height="160"
+                  loading="lazy"
+                  src="images/desk-2.webp"
+                  width="240"
+                />
+              </div>
               <h3>Paint Protection &amp; Concours Detailing</h3>
               <p>
                 Ask the Collins Avenue desk about film coverage for the Roma’s
@@ -2262,14 +2186,16 @@
               >
                 <path d="M5 19 19 5M6 5h13v13"></path>
               </svg>
-              <img
-                alt=""
-                decoding="async"
-                height="160"
-                loading="lazy"
-                src="images/desk-3.webp"
-                width="240"
-              />
+              <div class="service-thumb">
+                <img
+                  alt=""
+                  decoding="async"
+                  height="160"
+                  loading="lazy"
+                  src="images/desk-3.webp"
+                  width="240"
+                />
+              </div>
               <h3>Genuine OEM Parts</h3>
               <p>
                 Send the 17-character VIN so the parts desk can match the
@@ -2289,14 +2215,16 @@
               >
                 <path d="M5 19 19 5M6 5h13v13"></path>
               </svg>
-              <img
-                alt=""
-                decoding="async"
-                height="160"
-                loading="lazy"
-                src="images/desk-4.webp"
-                width="240"
-              />
+              <div class="service-thumb">
+                <img
+                  alt=""
+                  decoding="async"
+                  height="160"
+                  loading="lazy"
+                  src="images/desk-4.webp"
+                  width="240"
+                />
+              </div>
               <h3>Warranty Options</h3>
               <p>
                 Bring the 911’s in-service date and mileage for a written
@@ -2314,7 +2242,7 @@
         </div>
         <div class="service-pic">
           <img
-            alt="Overhead lights and parallel tie-down tracks inside the empty enclosed transporter."
+            alt="A blue vintage roadster on the central display floor of a car gallery."
             class="scene"
             height="800"
             loading="lazy"
@@ -2331,9 +2259,7 @@
       <section class="stats" id="about">
         <div class="wrap">
           <div id="team">
-            <h2>
-              Two generations.<span class="tone">On Collins since 2008.</span>
-            </h2>
+            <h2>Two generations. On Collins since 2008.</h2>
             <p class="team-note">
               The family handles viewings at 2100 Collins. The weekday service
               desk matches parts orders by VIN.
@@ -2358,23 +2284,31 @@
           <ol>
             <li>
               <b>2008</b>
-              <p>The family opens its first showroom on Collins Avenue.</p>
+              <p>
+                The family opens its first showroom on Collins Avenue. A paper
+                ledger records each chassis number and handover date.
+              </p>
             </li>
             <li>
               <b>2014</b>
-              <p>The second generation takes the keys to 2100 Collins.</p>
+              <p>
+                The second generation takes the keys to 2100 Collins. The
+                handover desk moves beside the showroom entrance.
+              </p>
             </li>
             <li>
               <b>2019</b>
               <p>
                 Our first enclosed delivery leaves Miami Beach for Coral Gables.
+                Four wheel straps are checked before the ramp goes up.
               </p>
             </li>
             <li>
               <b>2026</b>
               <p>
                 The 240th car leaves the floor, a Continental GT Speed bound for
-                Brickell.
+                Brickell. A second key and the owner’s handbook travel with the
+                Bentley.
               </p>
             </li>
           </ol>
@@ -2382,29 +2316,31 @@
       </section>
       <section class="section wrap news" id="news">
         <article>
-          <img
-            alt="A grey 911 Turbo S parked beneath a canopy of roadside trees."
-            class="scene"
-            height="800"
-            loading="lazy"
-            sizes="(max-width: 650px) 94vw, (max-width: 1000px) 48vw, 32vw"
-            src="images/event-1200.webp"
-            srcset="images/event-720.webp 720w, images/event-1200.webp 1200w"
-            width="1200"
-          />
-          <p class="dateline">February 20, 2027 · News</p>
+          <div class="news-frame">
+            <img
+              alt="A grey 911 Turbo S parked beneath a canopy of roadside trees."
+              class="scene"
+              height="800"
+              loading="lazy"
+              sizes="(max-width: 650px) 94vw, (max-width: 1000px) 48vw, 32vw"
+              src="images/event-1200.webp"
+              srcset="images/event-720.webp 720w, images/event-1200.webp 1200w"
+              width="1200"
+            />
+          </div>
+          <p class="dateline">December 5, 2026 · News</p>
           <h3>Collins Avenue to the Design District</h3>
           <p>
-            Meet at 2100 Collins at 9 AM for the Miami concours weekend walk.
+            The December 26 walk starts at 2100 Collins at 9 AM, ahead of the
+            Design District showroom visit.
           </p>
         </article>
         <div>
           <p class="label">News &amp; events</p>
-          <h2>From the Paddock<span class="tone">to the Showroom.</span></h2>
-          <p class="event-notice">Illustrative 2026–27 showroom calendar.</p>
+          <h2>From the Paddock to the Showroom.</h2>
           <details class="event">
             <summary>
-              <small>Dec 19, 2026</small><b>Cars &amp; coffee on Collins</b
+              <small>Dec 12, 2026</small><b>Cars &amp; coffee on Collins</b
               ><svg
                 aria-hidden="true"
                 class="icon"
@@ -2418,7 +2354,7 @@
           </details>
           <details class="event">
             <summary>
-              <small>Jan 16, 2027</small><b>The V12 viewing hour</b
+              <small>Dec 19, 2026</small><b>The V12 viewing hour</b
               ><svg
                 aria-hidden="true"
                 class="icon"
@@ -2432,7 +2368,7 @@
           </details>
           <details class="event">
             <summary>
-              <small>Feb 20, 2027</small><b>Design District concours walk</b
+              <small>Dec 26, 2026</small><b>Design District concours walk</b
               ><svg
                 aria-hidden="true"
                 class="icon"
@@ -2449,7 +2385,7 @@
           </details>
           <details class="event">
             <summary>
-              <small>Mar 13, 2027</small><b>Paint under morning light</b
+              <small>Jan 2, 2027</small><b>Paint under morning light</b
               ><svg
                 aria-hidden="true"
                 class="icon"
@@ -2465,86 +2401,97 @@
           </details>
         </div>
       </section>
-
       <section class="reviews dark" id="reviews">
         <div class="wrap">
           <div class="review-head">
             <div>
               <p class="label">What people say</p>
-              <h2>Notes from delivery.</h2>
+              <h2>
+                <span class="line-mask"><span>Notes from</span></span>
+                <span class="line-mask"><span>delivery.</span></span>
+              </h2>
               <p class="rating">
                 4.9 <span aria-label="5 stars">★★★★★</span> | Google reviews
               </p>
             </div>
-            <small>Illustrative reviews for this fictional dealership.</small>
           </div>
           <p class="reservation-note">
             Most recently reserved: Continental GT Speed — Brickell.
           </p>
-          <div
-            aria-label="Client reviews, swipe or use arrow keys"
-            class="reviews-track"
-            role="region"
-            tabindex="0"
-          >
-            <figure>
-              <figcaption><b>Elena M.</b><small>2 weeks ago</small></figcaption>
-              <span aria-label="5 stars" class="stars">★★★★★</span>
-              <blockquote>
-                “I came from Coral Gables to try the Cullinan’s back seat. I
-                drove it home myself.”
-              </blockquote>
-              <small class="google">Google</small>
-            </figure>
-            <figure>
-              <figcaption>
-                <b>Daniel R.</b><small>3 weeks ago</small>
-              </figcaption>
-              <span aria-label="5 stars" class="stars">★★★★★</span>
-              <blockquote>
-                “The trade allowance on my Continental GT Speed matched the
-                written appraisal I received in Brickell, down to the dollar.”
-              </blockquote>
-              <small class="google">Google</small>
-            </figure>
-            <figure>
-              <figcaption><b>Sofia B.</b><small>1 month ago</small></figcaption>
-              <span aria-label="5 stars" class="stars">★★★★★</span>
-              <blockquote>
-                “The driver called before lowering my 911 Turbo S onto our
-                street in Coconut Grove. I was there for the handover.”
-              </blockquote>
-              <small class="google">Google</small>
-            </figure>
-            <figure>
-              <figcaption><b>Mateo A.</b><small>1 month ago</small></figcaption>
-              <span aria-label="5 stars" class="stars">★★★★★</span>
-              <blockquote>
-                “I measured the Roma’s trunk on Collins Avenue before taking it
-                back to Key Biscayne with both of our weekend bags.”
-              </blockquote>
-              <small class="google">Google</small>
-            </figure>
-            <figure>
-              <figcaption><b>Ana P.</b><small>2 months ago</small></figcaption>
-              <span aria-label="5 stars" class="stars">★★★★★</span>
-              <blockquote>
-                “In South Beach I have a steep garage ramp. We tested the front
-                lift on the Tecnica before I signed.”
-              </blockquote>
-              <small class="google">Google</small>
-            </figure>
-            <figure>
-              <figcaption>
-                <b>Julian C.</b><small>2 months ago</small>
-              </figcaption>
-              <span aria-label="5 stars" class="stars">★★★★★</span>
-              <blockquote>
-                “The S 680 arrived in Pinecrest at the agreed time. The second
-                key and rear-seat tablet were waiting in the console.”
-              </blockquote>
-              <small class="google">Google</small>
-            </figure>
+          <div class="review-frame">
+            <div
+              aria-label="Client reviews, swipe or use arrow keys"
+              class="reviews-track"
+              role="region"
+              tabindex="0"
+            >
+              <figure>
+                <figcaption>
+                  <b>Elena M.</b><small>2 weeks ago</small>
+                </figcaption>
+                <span aria-label="5 stars" class="stars">★★★★★</span>
+                <blockquote>
+                  “I came from Coral Gables to try the Cullinan’s back seat. I
+                  drove it home myself.”
+                </blockquote>
+                <small class="google">Google</small>
+              </figure>
+              <figure>
+                <figcaption>
+                  <b>Daniel R.</b><small>3 weeks ago</small>
+                </figcaption>
+                <span aria-label="5 stars" class="stars">★★★★★</span>
+                <blockquote>
+                  “The trade allowance on my Continental GT Speed matched the
+                  written appraisal I received in Brickell, down to the dollar.”
+                </blockquote>
+                <small class="google">Google</small>
+              </figure>
+              <figure>
+                <figcaption>
+                  <b>Sofia B.</b><small>1 month ago</small>
+                </figcaption>
+                <span aria-label="5 stars" class="stars">★★★★★</span>
+                <blockquote>
+                  “The driver called before lowering my 911 Turbo S onto our
+                  street in Coconut Grove. I was there for the handover.”
+                </blockquote>
+                <small class="google">Google</small>
+              </figure>
+              <figure>
+                <figcaption>
+                  <b>Mateo A.</b><small>1 month ago</small>
+                </figcaption>
+                <span aria-label="5 stars" class="stars">★★★★★</span>
+                <blockquote>
+                  “I measured the Roma’s trunk on Collins Avenue before taking
+                  it back to Key Biscayne with both of our weekend bags.”
+                </blockquote>
+                <small class="google">Google</small>
+              </figure>
+              <figure>
+                <figcaption>
+                  <b>Ana P.</b><small>2 months ago</small>
+                </figcaption>
+                <span aria-label="5 stars" class="stars">★★★★★</span>
+                <blockquote>
+                  “In South Beach I have a steep garage ramp. We tested the
+                  front lift on the Tecnica before I signed.”
+                </blockquote>
+                <small class="google">Google</small>
+              </figure>
+              <figure>
+                <figcaption>
+                  <b>Julian C.</b><small>2 months ago</small>
+                </figcaption>
+                <span aria-label="5 stars" class="stars">★★★★★</span>
+                <blockquote>
+                  “The S 680 arrived in Pinecrest at the agreed time. The second
+                  key and rear-seat tablet were waiting in the console.”
+                </blockquote>
+                <small class="google">Google</small>
+              </figure>
+            </div>
           </div>
           <div aria-label="Choose a review" class="review-dots" role="group">
             <button
@@ -2590,7 +2537,7 @@
       <section class="section wrap viewing" id="viewing">
         <div>
           <p class="label">2100 Collins Avenue</p>
-          <h2>Arrange a<span class="tone">Private Viewing.</span></h2>
+          <h2>Arrange a Private Viewing.</h2>
           <p class="lede">
             Tell the Miami Beach desk which car you’d like to see and what date
             works for you.
@@ -2848,7 +2795,7 @@
     </footer>
     <aside aria-label="Vehicle comparison" class="compare-bar" hidden="">
       <span id="selected-count"></span><button id="compare-open">Compare</button
-      ><button id="clear-selection">Clear</button>
+      ><button aria-label="Clear comparison" id="clear-selection">×</button>
     </aside>
     <dialog aria-labelledby="room-title" id="room">
       <div class="room-shell">

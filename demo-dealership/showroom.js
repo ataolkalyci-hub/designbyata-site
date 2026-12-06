@@ -4,7 +4,7 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   let paused = false;
   const calm = () => paused || reduce.matches;
-  const ease = "cubic-bezier(.2,.7,.2,1)";
+  const ease = "cubic-bezier(.22,1,.36,1)";
   const intro = $(".intro");
   try {
     if (
@@ -68,24 +68,7 @@
     minute: "2-digit",
     hourCycle: "h23",
   });
-  const picks = [
-    [
-      "Ferrari Roma",
-      "Roma",
-      "The Roma’s rear glass slopes over two small seats behind the front pair.",
-    ],
-    [
-      "Rolls-Royce Cullinan",
-      "Cullinan",
-      "The Cullinan’s rear-hinged doors put the handles together at the center pillar.",
-    ],
-    [
-      "Lamborghini Huracán Tecnica",
-      "Tecnica",
-      "Look below the Tecnica’s fixed wing for the two hexagonal exhaust tips.",
-    ],
-  ];
-  let clockTimer, lastWeek;
+  let clockTimer;
   function updateClock() {
     clearTimeout(clockTimer);
     const now = new Date(),
@@ -105,25 +88,6 @@
       " ET";
     $("#clock-state").textContent = open ? "Open now" : "By appointment";
     $("#clock-state").classList.toggle("open", open);
-    date.setUTCDate(date.getUTCDate() - ((day + 6) % 7));
-    const week = Math.floor(
-      (date.getTime() - Date.UTC(1970, 0, 5)) / 604800000,
-    );
-    if (week !== lastWeek) {
-      const [model, name, note] = picks[week % 3];
-      $(".weekly .label").textContent =
-        "Week of " +
-        date.toLocaleDateString("en-US", {
-          month: "short",
-          day: "numeric",
-          timeZone: "UTC",
-        });
-      $("#weekly-note").textContent = note;
-      $("#weekly-link").dataset.car = model;
-      $("#weekly-link").firstChild.textContent =
-        "Enquire about the " + name + " ";
-      lastWeek = week;
-    }
     if (!document.hidden)
       clockTimer = setTimeout(updateClock, 60000 - (now.getTime() % 60000));
   }
@@ -131,149 +95,25 @@
   document.addEventListener("visibilitychange", updateClock);
   window.addEventListener("pageshow", updateClock);
 
-  const stories = all(".story"),
-    storyDots = all("[data-slide]"),
-    pause = $("#pause");
-  let current = 0,
-    sequence = 0,
-    progress,
-    zoom,
-    fades = [],
-    heroVisible = true,
-    reviewsVisible = false;
-  const duration = 7000;
+  const pause = $("#pause");
+  let reviewsVisible = false;
   function syncMotion() {
     document.body.classList.toggle("paused", calm());
-    pause.setAttribute("aria-pressed", String(paused));
     pause.hidden = reduce.matches;
+    pause.setAttribute("aria-pressed", String(paused));
     pause.setAttribute("aria-label", paused ? "Resume motion" : "Pause motion");
     $("path", pause).setAttribute(
       "d",
       paused ? "m8 4 12 8-12 8Z" : "M8 5v14m8-14v14",
     );
-    for (const a of [progress, zoom, ...fades]) {
-      if (!a || a.playState === "finished") continue;
-      if (calm() || document.hidden || !heroVisible || $("#room").open)
-        a.pause();
-      else a.play();
-    }
-    const film = $("#collection-film");
-    const playFilm =
-      current === 0 &&
-      heroVisible &&
-      !document.hidden &&
-      !calm() &&
-      !$("#room").open;
-    if (playFilm) {
-      if (!film.hasAttribute("src")) film.src = film.dataset.src;
-      film.play().catch(() => {});
-    } else film.pause();
-    film.hidden = !playFilm || film.readyState < 2;
+    document.dispatchEvent(new Event("motionpreference"));
     scheduleReviews();
   }
-  $("#collection-film").addEventListener("loadeddata", syncMotion);
-  document.addEventListener("roomchange", syncMotion);
-  function slideClock() {
-    progress?.cancel();
-    zoom?.cancel();
-    zoom = $("img", stories[current]).animate(
-      [{ transform: "scale(1)" }, { transform: "scale(1.024)" }],
-      { duration, fill: "both" },
-    );
-    progress = $("i", storyDots[current]).animate(
-      [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
-      { duration, fill: "both" },
-    );
-    progress.onfinish = () => {
-      if (!calm()) go(current + 1);
-    };
-    syncMotion();
-  }
-  async function go(index) {
-    const next = (index + stories.length) % stories.length,
-      ticket = ++sequence;
-    if (next === current) return;
-    const img = $("img", stories[next]);
-    img.loading = "eager";
-    // A responsive source can change during decode (for example on rotation).
-    // Wait for the selected resource before exposing the next story.
-    if (!img.complete) {
-      await new Promise((resolve) => {
-        const done = () => {
-          img.removeEventListener("load", done);
-          img.removeEventListener("error", done);
-          resolve();
-        };
-        img.addEventListener("load", done);
-        img.addEventListener("error", done);
-        if (img.complete) done();
-      });
-    }
-    if (!img.naturalWidth) {
-      if (ticket === sequence) slideClock();
-      return;
-    }
-    try {
-      await img.decode();
-    } catch {
-      if (!img.naturalWidth) {
-        if (ticket === sequence) slideClock();
-        return;
-      }
-    }
-    if (ticket !== sequence) return;
-    const previous = stories[current],
-      incoming = stories[next];
-    for (const a of fades) a.cancel();
-    fades = [];
-    stories.forEach((s) => s.classList.remove("outgoing"));
-    previous.classList.replace("current", "outgoing");
-    previous.inert = true;
-    incoming.classList.add("current");
-    incoming.inert = false;
-    storyDots[current].setAttribute("aria-pressed", "false");
-    storyDots[next].setAttribute("aria-pressed", "true");
-    current = next;
-    if (!calm()) {
-      // Both text and photograph belong to the same layer. A brief dip between
-      // subjects makes two different silhouettes impossible to superimpose.
-      const timing = { duration: 560, easing: ease, fill: "both" };
-      fades = [
-        previous.animate(
-          [{ opacity: 1 }, { opacity: 0, offset: 0.48 }, { opacity: 0 }],
-          timing,
-        ),
-        incoming.animate(
-          [{ opacity: 0 }, { opacity: 0, offset: 0.48 }, { opacity: 1 }],
-          timing,
-        ),
-      ];
-      fades[1].onfinish = () => {
-        previous.classList.remove("outgoing");
-        for (const a of fades) a.cancel();
-        fades = [];
-      };
-    } else previous.classList.remove("outgoing");
-    slideClock();
-  }
-  storyDots.forEach((b, i) => b.addEventListener("click", () => go(i)));
-  $("#prev").onclick = () => go(current - 1);
-  $("#next").onclick = () => go(current + 1);
   pause.onclick = () => {
     paused = !paused;
     syncMotion();
   };
-  reduce.addEventListener("change", () => {
-    if (reduce.matches) {
-      for (const a of fades) a.finish();
-    }
-    syncMotion();
-  });
-  new IntersectionObserver(([entry]) => {
-    heroVisible = entry.isIntersecting;
-    syncMotion();
-  }).observe($(".hero"));
-
+  reduce.addEventListener("change", syncMotion);
   const track = $(".reviews-track"),
     reviews = all("figure", track),
     reviewDots = all("[data-review]");
@@ -410,53 +250,7 @@
     { threshold: 0.3 },
   ).observe(track);
   document.addEventListener("visibilitychange", syncMotion);
-  slideClock();
-
-  const reveals = all(
-    ".section-heading,.car,.house .wrap,.weekly,.sell .wrap,.services>div,.news>*,.stats .wrap,.review-head,.reviews-track,.viewing>*,.filters,.heritage",
-  );
-  const observer = new IntersectionObserver(
-    (entries) => {
-      let i = 0;
-      for (const entry of entries)
-        if (entry.isIntersecting) {
-          const el = entry.target;
-          el.style.setProperty("--delay", Math.min(i++ * 50, 150) + "ms");
-          el.classList.add("seen");
-          observer.unobserve(el);
-        }
-    },
-    { threshold: 0.035 },
-  );
-  reveals.forEach((el) => {
-    el.classList.add("reveal");
-    observer.observe(el);
-  });
-  document.body.classList.add("motion-ready");
-  const stats = all("[data-stat]");
-  const statsObserver = new IntersectionObserver(
-    ([entry]) => {
-      if (!entry.isIntersecting) return;
-      statsObserver.disconnect();
-      const start = performance.now();
-      function tick(t) {
-        const p = calm() ? 1 : Math.min(1, (t - start) / 950);
-        for (const el of stats) {
-          const val = el.dataset.stat,
-            end = parseFloat(val),
-            from = val === "2008" ? 2000 : 0;
-          el.textContent =
-            (from + (end - from) * (1 - (1 - p) ** 2)).toFixed(
-              val.includes(".") ? 1 : 0,
-            ) + (val.endsWith("+") ? "+" : "");
-        }
-        if (p < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    },
-    { threshold: 0.3 },
-  );
-  statsObserver.observe($(".stats"));
+  syncMotion();
 
   const inventory = all(".inventory-grid .car"),
     typeButtons = all("[data-filter]");
