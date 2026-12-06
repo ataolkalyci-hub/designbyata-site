@@ -1,23 +1,65 @@
 (() => {
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
-  const curtain = document.querySelector(".curtain");
-  let visited = false;
+  const $ = (s, el = document) => el.querySelector(s);
+  const all = (s, el = document) => [...el.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let paused = false;
+  const calm = () => paused || reduce.matches;
+  const ease = "cubic-bezier(.2,.7,.2,1)";
+  const intro = $(".intro");
   try {
-    visited = sessionStorage.getItem("aurelo-intro") === "seen";
-    sessionStorage.setItem("aurelo-intro", "seen");
+    if (
+      !sessionStorage.getItem("aurelo-collins-intro") &&
+      !location.hash &&
+      !reduce.matches
+    ) {
+      intro.hidden = false;
+      setTimeout(() => (intro.hidden = true), 820);
+    }
+    sessionStorage.setItem("aurelo-collins-intro", "seen");
   } catch {}
-  function enter() {
-    curtain.hidden = true;
-    document.body.classList.add("arrived");
-  }
-  if (!visited && !reduced.matches && !location.hash) {
-    curtain.hidden = false;
-    curtain.addEventListener("click", enter, { once: true });
-    setTimeout(enter, 875);
-  } else enter();
 
-  const miami = new Intl.DateTimeFormat("en-US", {
+  const mast = $(".mast"),
+    topLink = $("#to-top"),
+    menu = $("#menu"),
+    mobileNav = $("#mobile-nav");
+  function closeMenu() {
+    mobileNav.hidden = true;
+    menu.setAttribute("aria-expanded", "false");
+    menu.setAttribute("aria-label", "Open navigation");
+  }
+  menu.addEventListener("click", () => {
+    if (!mobileNav.hidden) return closeMenu();
+    mobileNav.hidden = false;
+    menu.setAttribute("aria-expanded", "true");
+    menu.setAttribute("aria-label", "Close navigation");
+  });
+  mobileNav.addEventListener("click", closeMenu);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !mobileNav.hidden) {
+      closeMenu();
+      menu.focus();
+    }
+  });
+  matchMedia("(min-width:1211px)").addEventListener("change", closeMenu);
+  function trackScroll() {
+    const y = Math.max(window.scrollY, document.body.scrollTop);
+    mast.classList.toggle("compact", y > 48);
+    topLink.hidden = y <= 600;
+  }
+  document.addEventListener("scroll", trackScroll, {
+    capture: true,
+    passive: true,
+  });
+  topLink.addEventListener("click", (e) => {
+    e.preventDefault();
+    const options = { top: 0, behavior: calm() ? "instant" : "smooth" };
+    document.body.scrollTo(options);
+    window.scrollTo(options);
+    $(".mast .wordmark").focus({ preventScroll: true });
+  });
+  trackScroll();
+
+  const timeFormat = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/New_York",
     year: "numeric",
     month: "2-digit",
@@ -26,304 +68,514 @@
     minute: "2-digit",
     hourCycle: "h23",
   });
-  const weeklyPicks = [
+  const picks = [
     [
       "Ferrari Roma",
       "Roma",
-      "In the Ferrari Roma, the passenger sits behind the front axle, with the V8 set well back under the hood.",
+      "The Roma’s rear glass slopes over two small seats behind the front pair.",
     ],
     [
       "Rolls-Royce Cullinan",
       "Cullinan",
-      "Viewed side-on, the Cullinan’s rear door handles meet the front pair at the center pillar.",
+      "The Cullinan’s rear-hinged doors put the handles together at the center pillar.",
     ],
     [
       "Lamborghini Huracán Tecnica",
       "Tecnica",
-      "From behind the Huracán Tecnica, look just below the fixed wing for the two hexagonal exhaust tips.",
+      "Look below the Tecnica’s fixed wing for the two hexagonal exhaust tips.",
     ],
   ];
-  const clockTime = document.querySelector("#miami-time");
-  const clockState = document.querySelector("#showroom-state");
-  const weeklyLink = document.querySelector("#weekly-link");
-  let lastMonday;
-  let clockTimer;
-  function refreshShowroom() {
+  let clockTimer, lastWeek;
+  function updateClock() {
     clearTimeout(clockTimer);
-    const now = new Date();
-    const parts = Object.fromEntries(
-      miami.formatToParts(now).map((p) => [p.type, p.value]),
-    );
-    // Work with Miami's calendar date. UTC arithmetic keeps every week seven days across DST.
-    const date = new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day));
-    const weekday = date.getUTCDay();
-    const hour = Number(parts.hour);
-    const open = weekday !== 0 && hour >= 10 && hour < 19;
-    clockTime.textContent =
+    const now = new Date(),
+      p = Object.fromEntries(
+        timeFormat.formatToParts(now).map((v) => [v.type, v.value]),
+      );
+    const date = new Date(Date.UTC(+p.year, +p.month - 1, +p.day)),
+      day = date.getUTCDay(),
+      hour = +p.hour;
+    const open = day !== 0 && hour >= 10 && hour < (day === 6 ? 18 : 19);
+    $("#clock-time").textContent =
+      "Miami · " +
       (hour % 12 || 12) +
       ":" +
-      parts.minute +
+      p.minute +
       (hour < 12 ? " AM" : " PM") +
       " ET";
-    clockTime.dateTime = now.toISOString();
-    clockState.textContent = open ? "Showroom open now" : "By appointment";
-    clockState.classList.toggle("open", open);
-
-    date.setUTCDate(date.getUTCDate() - ((weekday + 6) % 7));
-    const monday = date.getTime();
-    if (lastMonday !== monday) {
-      const index =
-        Math.floor((monday - Date.UTC(1970, 0, 5)) / 604800000) %
-        weeklyPicks.length;
-      const [model, shortName, note] = weeklyPicks[index];
-      const weekOf = date.toLocaleDateString("en-US", {
-        timeZone: "UTC",
-        month: "short",
-        day: "numeric",
-      });
-      document.querySelector("#weekly-date").textContent =
-        "Week of " + weekOf + " · Miami Beach";
-      document.querySelector("#weekly-note").textContent = note;
-      weeklyLink.dataset.car = model;
-      weeklyLink.firstChild.textContent =
-        "Enquire about the " + shortName + " ";
-      lastMonday = monday;
+    $("#clock-state").textContent = open ? "Open now" : "By appointment";
+    $("#clock-state").classList.toggle("open", open);
+    date.setUTCDate(date.getUTCDate() - ((day + 6) % 7));
+    const week = Math.floor(
+      (date.getTime() - Date.UTC(1970, 0, 5)) / 604800000,
+    );
+    if (week !== lastWeek) {
+      const [model, name, note] = picks[week % 3];
+      $(".weekly .label").textContent =
+        "Week of " +
+        date.toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          timeZone: "UTC",
+        });
+      $("#weekly-note").textContent = note;
+      $("#weekly-link").dataset.car = model;
+      $("#weekly-link").firstChild.textContent =
+        "Enquire about the " + name + " ";
+      lastWeek = week;
     }
     if (!document.hidden)
-      clockTimer = setTimeout(refreshShowroom, 60000 - (now.getTime() % 60000));
+      clockTimer = setTimeout(updateClock, 60000 - (now.getTime() % 60000));
   }
-  refreshShowroom();
-  document.addEventListener("visibilitychange", refreshShowroom);
-  window.addEventListener("pageshow", refreshShowroom);
+  updateClock();
+  document.addEventListener("visibilitychange", updateClock);
+  window.addEventListener("pageshow", updateClock);
 
-  const slides = [...document.querySelectorAll(".slide")];
-  const pause = document.querySelector("#pause"),
-    bar = document.querySelector(".track i");
-  const names = document.querySelector(".slide-name");
-  names.replaceChildren(
-    ...slides.map((slide, index) => {
-      const label = document.createElement("span");
-      label.textContent = slide.dataset.title;
-      label.classList.toggle("active", index === 0);
-      label.setAttribute("aria-hidden", String(index !== 0));
-      return label;
-    }),
-  );
+  const stories = all(".story"),
+    storyDots = all("[data-slide]"),
+    pause = $("#pause");
   let current = 0,
-    paused = false,
-    visible = true,
-    revision = 0,
+    sequence = 0,
     progress,
-    zoom;
+    zoom,
+    fades = [],
+    heroVisible = true,
+    reviewsVisible = false;
   const duration = 7000;
-  const calm = () => paused || reduced.matches;
-  function sync() {
-    const stopped = calm() || document.hidden || !visible;
+  function syncMotion() {
     document.body.classList.toggle("paused", calm());
-    pause.hidden = reduced.matches;
     pause.setAttribute("aria-pressed", String(paused));
+    pause.hidden = reduce.matches;
     pause.setAttribute("aria-label", paused ? "Resume motion" : "Pause motion");
-    for (const animation of [progress, zoom]) {
-      if (!animation) continue;
-      if (stopped) animation.pause();
-      else animation.play();
-    }
-  }
-  function startSlide() {
-    progress?.cancel();
-    const img = slides[current].querySelector("img");
-    img.getAnimations().forEach((a) => a.cancel());
-    zoom = img.animate(
-      [
-        { transform: "translate(0,0) scale(1)" },
-        { transform: "translate(-.65%,.28%) scale(1.08)" },
-      ],
-      { duration, fill: "both", easing: "linear" },
+    $("path", pause).setAttribute(
+      "d",
+      paused ? "m8 4 12 8-12 8Z" : "M8 5v14m8-14v14",
     );
-    progress = bar.animate(
+    for (const a of [progress, zoom, ...fades]) {
+      if (!a || a.playState === "finished") continue;
+      if (calm() || document.hidden || !heroVisible) a.pause();
+      else a.play();
+    }
+    scheduleReviews();
+  }
+  function slideClock() {
+    progress?.cancel();
+    zoom?.cancel();
+    zoom = $("img", stories[current]).animate(
+      [{ transform: "scale(1)" }, { transform: "scale(1.045)" }],
+      { duration, fill: "both" },
+    );
+    progress = $("i", storyDots[current]).animate(
       [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
       { duration, fill: "both" },
     );
-    progress.onfinish = advance;
-    sync();
+    progress.onfinish = () => {
+      if (!calm()) go(current + 1);
+    };
+    syncMotion();
   }
-  async function advance() {
-    const ticket = ++revision,
-      next = (current + 1) % slides.length;
-    const img = slides[next].querySelector("img");
+  async function go(index) {
+    const next = (index + stories.length) % stories.length,
+      ticket = ++sequence;
+    if (next === current) return;
+    const img = $("img", stories[next]);
+    img.loading = "eager";
+    // A responsive source can change during decode (for example on rotation).
+    // Wait for the selected resource before exposing the next story.
+    if (!img.complete) {
+      await new Promise((resolve) => {
+        const done = () => {
+          img.removeEventListener("load", done);
+          img.removeEventListener("error", done);
+          resolve();
+        };
+        img.addEventListener("load", done);
+        img.addEventListener("error", done);
+        if (img.complete) done();
+      });
+    }
+    if (!img.naturalWidth) {
+      if (ticket === sequence) slideClock();
+      return;
+    }
     try {
       await img.decode();
     } catch {
-      return;
+      if (!img.naturalWidth) {
+        if (ticket === sequence) slideClock();
+        return;
+      }
     }
-    if (ticket !== revision) return;
-    zoom?.pause();
-    for (const index of [current, next]) {
-      const active = index === next;
-      slides[index].classList.toggle("active", active);
-      slides[index].setAttribute("aria-hidden", String(!active));
-      names.children[index].classList.toggle("active", active);
-      names.children[index].setAttribute("aria-hidden", String(!active));
-    }
+    if (ticket !== sequence) return;
+    const previous = stories[current],
+      incoming = stories[next];
+    for (const a of fades) a.cancel();
+    fades = [];
+    stories.forEach((s) => s.classList.remove("outgoing"));
+    previous.classList.replace("current", "outgoing");
+    previous.inert = true;
+    incoming.classList.add("current");
+    incoming.inert = false;
+    storyDots[current].setAttribute("aria-pressed", "false");
+    storyDots[next].setAttribute("aria-pressed", "true");
     current = next;
-    const number = String(current + 1).padStart(2, "0");
-    document.querySelector("#counter").textContent = number;
-    document
-      .querySelector(".slide-next")
-      .setAttribute("aria-label", number + " — 03, next photograph");
-    startSlide();
+    if (!calm()) {
+      // Both text and photograph belong to the same layer. A brief dip between
+      // subjects makes two different silhouettes impossible to superimpose.
+      const timing = { duration: 560, easing: ease, fill: "both" };
+      fades = [
+        previous.animate(
+          [{ opacity: 1 }, { opacity: 0, offset: 0.48 }, { opacity: 0 }],
+          timing,
+        ),
+        incoming.animate(
+          [{ opacity: 0 }, { opacity: 0, offset: 0.48 }, { opacity: 1 }],
+          timing,
+        ),
+      ];
+      fades[1].onfinish = () => {
+        previous.classList.remove("outgoing");
+        for (const a of fades) a.cancel();
+        fades = [];
+      };
+    } else previous.classList.remove("outgoing");
+    slideClock();
   }
-  document.querySelector(".slide-next").addEventListener("click", advance);
-  pause.addEventListener("click", () => {
+  storyDots.forEach((b, i) => b.addEventListener("click", () => go(i)));
+  $("#prev").onclick = () => go(current - 1);
+  $("#next").onclick = () => go(current + 1);
+  pause.onclick = () => {
     paused = !paused;
-    sync();
-    schedulePaint();
+    syncMotion();
+  };
+  reduce.addEventListener("change", () => {
+    if (reduce.matches) {
+      for (const a of fades) a.finish();
+    }
+    syncMotion();
   });
-  reduced.addEventListener("change", () => {
-    if (reduced.matches) enter();
-    sync();
-    schedulePaint();
-  });
-  document.addEventListener("visibilitychange", sync);
   new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    sync();
-  }).observe(document.querySelector(".hero"));
-  startSlide();
+    heroVisible = entry.isIntersecting;
+    syncMotion();
+  }).observe($(".hero"));
 
-  document.documentElement.classList.add("motion-ready");
-  const ease = "cubic-bezier(.2,.7,.2,1)";
-  const reveals = new IntersectionObserver(
+  const track = $(".reviews-track"),
+    reviews = all("figure", track),
+    reviewDots = all("[data-review]");
+  let manual = false,
+    timer,
+    pointerStart,
+    reviewIndex = 0,
+    scrollFrame = 0;
+  // Extra cards fill the viewport past the final snap point. They are
+  // presentation-only and map back to their original review and dot.
+  for (const review of reviews) {
+    const copy = review.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    track.append(copy);
+  }
+  const visualCards = all("figure", track);
+  function updateDots() {
+    scrollFrame = 0;
+    const origin = track.getBoundingClientRect().left;
+    let closest = Infinity;
+    visualCards.forEach((r, i) => {
+      const d = Math.abs(r.getBoundingClientRect().left - origin);
+      if (d < closest) {
+        closest = d;
+        reviewIndex = i % reviews.length;
+      }
+    });
+    reviewDots.forEach((d, i) =>
+      d.setAttribute("aria-pressed", String(i === reviewIndex)),
+    );
+  }
+  function showReview(i) {
+    const index = (i + reviews.length) % reviews.length;
+    const target =
+      i === reviews.length ? visualCards[reviews.length] : reviews[index];
+    track.scrollBy({
+      left:
+        target.getBoundingClientRect().left -
+        track.getBoundingClientRect().left,
+      behavior: calm() ? "instant" : "smooth",
+    });
+  }
+  track.addEventListener("scrollend", () => {
+    const cycle =
+      visualCards[reviews.length].offsetLeft - reviews[0].offsetLeft;
+    if (cycle > 0 && track.scrollLeft >= cycle - 1)
+      track.scrollBy({ left: -cycle, behavior: "instant" });
+  });
+  function stopReviews() {
+    manual = true;
+    clearTimeout(timer);
+  }
+  function scheduleReviews() {
+    clearTimeout(timer);
+    if (
+      !manual &&
+      reviewsVisible &&
+      !calm() &&
+      !document.hidden &&
+      !track.matches(":hover,:focus-within")
+    ) {
+      timer = setTimeout(() => {
+        showReview(reviewIndex + 1);
+        scheduleReviews();
+      }, 6000);
+    }
+  }
+  track.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollFrame) scrollFrame = requestAnimationFrame(updateDots);
+    },
+    { passive: true },
+  );
+  track.addEventListener(
+    "wheel",
+    (e) => {
+      if (Math.abs(e.deltaX) > 1 || e.shiftKey) stopReviews();
+    },
+    { passive: true },
+  );
+  track.addEventListener("touchmove", stopReviews, { passive: true });
+  track.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    pointerStart = { x: e.clientX, left: track.scrollLeft };
+    track.setPointerCapture(e.pointerId);
+  });
+  track.addEventListener("pointermove", (e) => {
+    if (!pointerStart) return;
+    const dx = e.clientX - pointerStart.x;
+    if (Math.abs(dx) > 4 || track.classList.contains("dragging")) {
+      stopReviews();
+      track.classList.add("dragging");
+      track.scrollLeft = pointerStart.left - dx;
+    }
+  });
+  function endDrag() {
+    if (track.classList.contains("dragging")) {
+      updateDots();
+      track.classList.remove("dragging");
+      showReview(reviewIndex);
+    }
+    pointerStart = null;
+  }
+  track.addEventListener("pointerup", endDrag);
+  track.addEventListener("lostpointercapture", endDrag);
+  track.addEventListener("keydown", (e) => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+    e.preventDefault();
+    stopReviews();
+    showReview(
+      e.key === "Home"
+        ? 0
+        : e.key === "End"
+          ? reviews.length - 1
+          : reviewIndex + (e.key === "ArrowLeft" ? -1 : 1),
+    );
+  });
+  ["mouseenter", "mouseleave", "focusin", "focusout"].forEach((ev) =>
+    track.addEventListener(ev, () => requestAnimationFrame(scheduleReviews)),
+  );
+  reviewDots.forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        stopReviews();
+        showReview(i);
+      }),
+  );
+  new IntersectionObserver(
+    ([entry]) => {
+      reviewsVisible = entry.isIntersecting;
+      scheduleReviews();
+    },
+    { threshold: 0.3 },
+  ).observe(track);
+  document.addEventListener("visibilitychange", syncMotion);
+  slideClock();
+
+  const reveals = all(
+    ".section-heading,.car,.house .wrap,.weekly,.sell .wrap,.services>div,.news>*,.stats .wrap,.review-head,.reviews-track,.viewing>*,.hours-band,.filters",
+  );
+  const observer = new IntersectionObserver(
     (entries) => {
       let i = 0;
       for (const entry of entries)
         if (entry.isIntersecting) {
           const el = entry.target;
-          el.style.setProperty("--stagger", Math.min(i++ * 65, 195) + "ms");
+          el.style.setProperty("--delay", Math.min(i++ * 50, 150) + "ms");
           el.classList.add("seen");
-          reveals.unobserve(el);
+          observer.unobserve(el);
         }
     },
-    { threshold: 0.09, rootMargin: "0px 0px -3% 0px" },
+    { threshold: 0.035 },
   );
-  document.querySelectorAll(".reveal").forEach((el) => reveals.observe(el));
-  const numbers = [...document.querySelectorAll("[data-stat]")];
-  const writeStats = (fraction) =>
-    numbers.forEach((el) => {
-      const original = el.dataset.stat;
-      el.textContent =
-        (parseFloat(original) * fraction).toFixed(
-          original.includes(".") ? 1 : 0,
-        ) + (original.endsWith("+") ? "+" : "");
-    });
-  if (!calm()) writeStats(0);
-  const stats = new IntersectionObserver(
+  reveals.forEach((el) => {
+    el.classList.add("reveal");
+    observer.observe(el);
+  });
+  document.body.classList.add("motion-ready");
+  const stats = all("[data-stat]");
+  const statsObserver = new IntersectionObserver(
     ([entry]) => {
       if (!entry.isIntersecting) return;
-      stats.disconnect();
-      const start = performance.now() + (curtain.hidden ? 0 : 875);
-      function count(now) {
-        const ratio = calm()
-          ? 1
-          : Math.max(0, Math.min(1, (now - start) / 1250));
-        writeStats(1 - (1 - ratio) ** 2);
-        if (ratio < 1) requestAnimationFrame(count);
+      statsObserver.disconnect();
+      const start = performance.now();
+      function tick(t) {
+        const p = calm() ? 1 : Math.min(1, (t - start) / 950);
+        for (const el of stats) {
+          const val = el.dataset.stat,
+            end = parseFloat(val),
+            from = val === "2008" ? 2000 : 0;
+          el.textContent =
+            (from + (end - from) * (1 - (1 - p) ** 2)).toFixed(
+              val.includes(".") ? 1 : 0,
+            ) + (val.endsWith("+") ? "+" : "");
+        }
+        if (p < 1) requestAnimationFrame(tick);
       }
-      requestAnimationFrame(count);
+      requestAnimationFrame(tick);
     },
-    { threshold: 0.45 },
+    { threshold: 0.3 },
   );
-  stats.observe(document.querySelector(".stats"));
-  const mast = document.querySelector("#mast"),
-    inView = new Set();
-  const photos = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (e.isIntersecting) inView.add(e.target);
-      else inView.delete(e.target);
+  statsObserver.observe($(".stats"));
+
+  const inventory = all(".inventory-grid .car"),
+    typeButtons = all("[data-filter]");
+  const allowedIds = new Set(inventory.map((c) => c.dataset.id));
+  let saved = new Set();
+  try {
+    const stored = JSON.parse(localStorage.getItem("aurelo-saved") || "[]");
+    if (Array.isArray(stored))
+      saved = new Set(stored.filter((k) => allowedIds.has(k)));
+  } catch {}
+  const mode = { type: "All", brand: "", stock: "All", saved: false };
+  function showInventory() {
+    let count = 0;
+    for (const card of inventory) {
+      const visible =
+        (mode.type === "All" || card.dataset.type === mode.type) &&
+        (!mode.brand || card.dataset.brand === mode.brand) &&
+        (!mode.saved || saved.has(card.dataset.id)) &&
+        ["All", "Pre-owned"].includes(mode.stock);
+      card.hidden = !visible;
+      if (visible) count++;
     }
-    schedulePaint();
-  });
-  document
-    .querySelectorAll(".feature-photo")
-    .forEach((el) => photos.observe(el));
-  let frame = 0;
-  function paint() {
-    frame = 0;
-    mast.classList.toggle(
-      "compact",
-      (scrollY || document.querySelector(".page-flow").scrollTop) > 42,
+    $(".inventory-grid").classList.toggle("single", count === 1);
+    typeButtons.forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.filter === mode.type)),
     );
-    if (calm()) return;
-    const positions = Array.from(inView, (el) => [
-      el,
-      el.getBoundingClientRect(),
-    ]);
-    for (const [el, rect] of positions) {
-      const ratio =
-        (innerHeight / 2 - rect.top - rect.height / 2) /
-        (innerHeight / 2 + rect.height / 2);
-      el.style.setProperty(
-        "--pan",
-        (Math.max(-1, Math.min(1, ratio)) * 3.4).toFixed(2) + "%",
-      );
-    }
-  }
-  function schedulePaint() {
-    if (!frame) frame = requestAnimationFrame(paint);
-  }
-  window.addEventListener("scroll", schedulePaint, {
-    passive: true,
-    capture: true,
-  });
-  paint();
-  for (const photo of document.querySelectorAll(".car-photo")) {
-    photo.addEventListener("pointermove", (event) => {
-      if (calm() || !finePointer.matches) return;
-      const rect = photo.getBoundingClientRect();
-      const position = (event.clientX - rect.left) / rect.width;
-      photo.style.setProperty("--focal-x", 35 + position * 30 + "%");
+    const context = [
+      mode.brand,
+      mode.saved ? "Saved" : "",
+      mode.stock === "All" ? "" : mode.stock,
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    $("#count").textContent =
+      (context ? context + " · " : "") +
+      count +
+      (count === 1 ? " vehicle" : " vehicles");
+    $("#filter-clear").hidden = !context && mode.type === "All";
+    $(".empty").hidden = count !== 0;
+    $(".empty").textContent = mode.saved
+      ? "No saved vehicles match this view."
+      : "No vehicles match this selection in the nine-car collection.";
+    all("[data-save]").forEach((b) => {
+      const on = saved.has(b.dataset.save);
+      b.setAttribute("aria-pressed", String(on));
+      b.textContent = on ? "Saved" : "Save";
     });
-    photo.addEventListener("pointerleave", () =>
-      photo.style.removeProperty("--focal-x"),
+    $("[data-saved] span").textContent = saved.size;
+    $("[data-saved]").setAttribute(
+      "aria-label",
+      "Saved vehicles, " + saved.size,
     );
   }
-  const filters = document.querySelector(".filters"),
-    cards = [...document.querySelectorAll(".car")];
-  filters.hidden = false;
-  filters.addEventListener("click", (e) => {
-    const active = e.target.closest("[data-filter]");
-    if (!active || active.getAttribute("aria-pressed") === "true") return;
-    const filter = active.dataset.filter;
-    filters
-      .querySelectorAll("button")
-      .forEach((btn) =>
-        btn.setAttribute("aria-pressed", String(btn === active)),
-      );
-    let shown = 0;
-    cards.forEach((card) => {
-      card.hidden = filter !== "All" && card.dataset.type !== filter;
-      if (!card.hidden) {
-        shown++;
-        if (!calm())
-          card.animate(
-            [
-              { opacity: 0.12, transform: "scale(.977)" },
-              { opacity: 1, transform: "none" },
-            ],
-            { duration: 240, easing: ease },
-          );
+  const reset = () =>
+    Object.assign(mode, { type: "All", brand: "", stock: "All", saved: false });
+  $("#filter-clear").onclick = () => {
+    reset();
+    showInventory();
+    typeButtons[0].focus();
+  };
+  let suggestedMessage = "";
+  function suggestMessage(value) {
+    const field = $("#enquiry").elements.Message;
+    if (!field.value || field.value === suggestedMessage) {
+      field.value = value;
+      suggestedMessage = value;
+    }
+  }
+  $("#enquiry").elements.Car.addEventListener("change", () =>
+    suggestMessage(""),
+  );
+  let noticeTimer;
+  function notify(t) {
+    clearTimeout(noticeTimer);
+    $("#notice").textContent = t;
+    noticeTimer = setTimeout(() => ($("#notice").textContent = ""), 3500);
+  }
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("a,button");
+    if (!b || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (b.dataset.save) {
+      const id = b.dataset.save;
+      if (saved.has(id)) saved.delete(id);
+      else saved.add(id);
+      try {
+        localStorage.setItem("aurelo-saved", JSON.stringify([...saved]));
+      } catch {}
+      showInventory();
+      notify(saved.has(id) ? "Vehicle saved" : "Vehicle removed from saved");
+    } else if (b.dataset.share) {
+      const url = new URL(location.href);
+      url.hash = "stock-" + b.dataset.share;
+      try {
+        await navigator.clipboard.writeText(url.href);
+        notify("Link copied");
+      } catch {
+        window.prompt("Copy this vehicle link", url.href);
       }
-    });
-    document.querySelector("#filter-status").textContent =
-      shown + (shown === 1 ? " vehicle" : " vehicles");
-    document.querySelector(".cars").classList.toggle("single", shown === 1);
-    for (const card of cards) {
-      card.querySelector("img").sizes =
-        shown === 1
-          ? "(max-width: 740px) 92vw, 58vw"
-          : "(max-width: 600px) 92vw, (max-width: 980px) 44vw, 34vw";
+    } else if (b.dataset.filter) {
+      mode.type = b.dataset.filter;
+      showInventory();
+    } else if (
+      b.dataset.marque ||
+      b.dataset.stock ||
+      b.hasAttribute("data-saved") ||
+      b.getAttribute("href") === "#collection"
+    ) {
+      reset();
+      mode.brand = b.dataset.marque || "";
+      mode.stock = b.dataset.stock || "All";
+      mode.saved = b.hasAttribute("data-saved");
+      showInventory();
+    } else if (b.dataset.request) {
+      const f = $("#enquiry"),
+        request = b.dataset.request;
+      f.elements.Car.value =
+        request === "valuation"
+          ? "My vehicle — valuation"
+          : request === "service"
+            ? "Service appointment"
+            : "General enquiry";
+      if (request === "valuation")
+        suggestMessage("I would like a valuation for my vehicle");
+      if (request === "service")
+        suggestMessage(
+          b.dataset.topic
+            ? "I would like to discuss " + b.dataset.topic + "."
+            : "I would like to book a service appointment.",
+        );
+      if (request === "contact") suggestMessage("");
+      f.querySelector(".form-status").textContent = "";
     }
   });
+  showInventory();
   const form = document.querySelector("#enquiry"),
     select = form.elements.Car,
     status = form.querySelector(".form-status"),
@@ -336,6 +588,7 @@
     link.addEventListener("click", (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
       select.value = link.dataset.car;
+      suggestMessage("");
       resetMessage();
     });
   });
