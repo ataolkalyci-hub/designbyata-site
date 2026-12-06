@@ -175,14 +175,21 @@ form.addEventListener("submit", async event => {
   try {
     const response = await fetch("https://formsubmit.co/ajax/" + CONTENT.email, {
       method: "POST",
-      headers: { "Accept": "application/json", "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
       body: JSON.stringify(payload),
       signal: controller.signal
     });
     const result = await response.json();
-    if (!response.ok || ![true, "true"].includes(result.success)) throw new Error("Unconfirmed submission");
-    form.reset();
-    formState = "success";
+    if (response.ok && (result?.success === true || result?.success === "true")) {
+      form.reset();
+      formState = "success";
+    } else {
+      // FormSubmit can return HTTP 200 for an unactivated form. Keep the draft for retry.
+      formState = "error";
+    }
   } catch {
     formState = "error";
   } finally {
