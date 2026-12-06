@@ -18,7 +18,7 @@
     />
     <meta
       property="og:image"
-      content="https://designbyata.com/demo-seven-barbershop/images/sillon-1280.webp"
+      content="https://designbyata.com/demo-seven-barbershop/images/fachada-1680.webp"
     />
     <link rel="icon" href="images/logo-96.webp" type="image/webp" />
     <link
@@ -27,6 +27,15 @@
       type="font/woff2"
       crossorigin
       href="../fonts/baskervville-regular.woff2"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="images/fachada-1680.webp"
+      imagesrcset="images/fachada-480.webp 480w, images/fachada-1680.webp 1680w"
+      imagesizes="(max-width: 740px) 90vw, 50vw"
+      fetchpriority="high"
     />
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
@@ -96,16 +105,7 @@
       <header class="mast dark" id="inicio">
         <div class="wrap mast-inner">
           <a href="#inicio" class="brand"
-            ><img
-              src="images/logo-96.webp"
-              srcset="images/logo-96.webp 96w, images/logo-200.webp 200w"
-              sizes="65px"
-              width="200"
-              height="226"
-              alt=""
-              loading="eager"
-              decoding="async"
-            /><span
+            ><span
               >Seven<span class="brand-sub"
                 >Barbershop Corp · Unisex</span
               ></span
@@ -192,40 +192,27 @@
             </div>
             <figure class="hero-photo">
               <img
-                src="images/sillon-480.webp"
+                src="images/fachada-480.webp"
                 srcset="
-                  images/sillon-480.webp   480w,
-                  images/sillon-1280.webp 1280w
+                  images/fachada-480.webp   480w,
+                  images/fachada-1680.webp 1680w
                 "
-                sizes="(max-width: 740px) 100vw, 51vw"
-                width="1280"
-                height="767"
-                alt="Un barbero de Seven da los últimos toques al corte de un cliente."
+                sizes="(max-width: 740px) 90vw, 50vw"
+                width="1680"
+                height="1447"
+                alt="La fachada de Seven en West Flagler, con el letrero sobre las ventanas y la entrada al 11361."
                 loading="eager"
                 fetchpriority="high"
                 decoding="async"
               />
               <figcaption>
-                <span class="photo-credit"
-                  ><img
-                    src="images/logo-96.webp"
-                    srcset="images/logo-96.webp 96w, images/logo-200.webp 200w"
-                    sizes="65px"
-                    width="200"
-                    height="226"
-                    alt=""
-                    loading="eager"
-                    decoding="async"
-                  />
-                  Seven Barbershop Corp</span
-                ><em>Unisex</em>
+                <span>11361 W Flagler St</span><em>Miami, Florida</em>
               </figcaption>
             </figure>
           </div>
           <div class="promo">
             <div class="wrap promo-inner">
-              <span class="kicker">Promoción</span>
-              <p>Cortes <strong>$25</strong>, cualquier estilo</p>
+              <p>Promoción: cortes $25 — cualquier estilo</p>
               <a
                 href="https://wa.me/13052238478"
                 aria-label="Consultar la promoción por WhatsApp"
@@ -237,25 +224,22 @@
           </div>
         </section>
         <section class="menu-section section" id="servicios">
-          <div class="wrap split">
+          <div class="wrap menu-layout">
             <div>
               <p class="kicker">La carta de Seven</p>
-              <h2>Servicios<br /><em>y precios.</em></h2>
-              <p class="intro">
-                Elige lo que te gustaría hacerte y escríbenos para coordinar tu
-                visita.
-              </p>
-              <p class="note">
-                El corte regular figura a $30. Consulta la promoción de $25 al
-                reservar. Los demás precios son orientativos para esta demo y
-                están sujetos a confirmación.
-              </p>
+              <h2>Servicios <em>y precios.</em></h2>
+              <p class="intro">Elige tu servicio.</p>
             </div>
             <div class="menu-list">
               <div class="tabs" hidden aria-label="Categorías de servicios">
                 <button id="t-bar" aria-controls="bar">Barbería</button
                 ><button id="t-beauty" aria-controls="beauty">Belleza</button>
               </div>
+              <p class="note">
+                El corte regular figura a $30. Consulta la promoción de $25 al
+                reservar. Los demás precios son orientativos para esta demo y
+                están sujetos a confirmación.
+              </p>
               <div id="bar">
                 <h3 class="panel-title">Barbería</h3>
                 <dl class="prices">
@@ -346,17 +330,17 @@
                 <a
                   class="photo"
                   data-title="Degradado al ras"
-                  href="images/degradado-900.webp"
+                  href="images/degradado-1280.webp"
                   aria-label="Ampliar: Degradado al ras"
                   ><img
                     src="images/degradado-480.webp"
                     srcset="
-                      images/degradado-480.webp 480w,
-                      images/degradado-900.webp 900w
+                      images/degradado-480.webp   480w,
+                      images/degradado-1280.webp 1280w
                     "
-                    sizes="(max-width: 640px) 90vw, 38vw"
-                    width="900"
-                    height="1266"
+                    sizes="(max-width: 520px) 88vw, (max-width: 900px) 42vw, 24vw"
+                    width="1280"
+                    height="1914"
                     alt="Vista de perfil del degradado y la raya marcada a navaja."
                     loading="lazy"
                     decoding="async" /><span class="enlarge"
@@ -368,18 +352,41 @@
               <figure>
                 <a
                   class="photo"
+                  data-title="Corte en el sillón"
+                  href="images/sillon-1600.webp"
+                  aria-label="Ampliar: Corte en el sillón"
+                  ><img
+                    src="images/sillon-480.webp"
+                    srcset="
+                      images/sillon-480.webp   480w,
+                      images/sillon-1600.webp 1600w
+                    "
+                    sizes="(max-width: 520px) 88vw, (max-width: 900px) 42vw, 24vw"
+                    width="1600"
+                    height="959"
+                    alt="El barbero perfila el corte de un cliente en Seven."
+                    loading="lazy"
+                    decoding="async" /><span class="enlarge"
+                    ><svg class="ic" aria-hidden="true" focusable="false">
+                      <use href="#i-plus" /></svg></span
+                ></a>
+                <figcaption>Corte en el sillón</figcaption>
+              </figure>
+              <figure>
+                <a
+                  class="photo"
                   data-title="Manicura con diseño"
-                  href="images/manicura-960.webp"
+                  href="images/manicura-1600.webp"
                   aria-label="Ampliar: Manicura con diseño"
                   ><img
                     src="images/manicura-480.webp"
                     srcset="
-                      images/manicura-480.webp 480w,
-                      images/manicura-960.webp 960w
+                      images/manicura-480.webp   480w,
+                      images/manicura-1600.webp 1600w
                     "
-                    sizes="(max-width: 640px) 90vw, 38vw"
-                    width="960"
-                    height="1200"
+                    sizes="(max-width: 520px) 88vw, (max-width: 900px) 42vw, 24vw"
+                    width="1600"
+                    height="2000"
                     alt="Uñas rosadas con trazos blancos y detalles dorados."
                     loading="lazy"
                     decoding="async" /><span class="enlarge"
@@ -392,17 +399,17 @@
                 <a
                   class="photo"
                   data-title="Keratina, antes y después"
-                  href="images/keratina-1080.webp"
+                  href="images/keratina-1800.webp"
                   aria-label="Ampliar: Keratina, antes y después"
                   ><img
                     src="images/keratina-480.webp"
                     srcset="
                       images/keratina-480.webp   480w,
-                      images/keratina-1080.webp 1080w
+                      images/keratina-1800.webp 1800w
                     "
-                    sizes="(max-width: 640px) 90vw, 38vw"
-                    width="1080"
-                    height="845"
+                    sizes="(max-width: 520px) 88vw, (max-width: 900px) 42vw, 24vw"
+                    width="1800"
+                    height="1445"
                     alt="Comparación del cabello antes y después del tratamiento de keratina."
                     loading="lazy"
                     decoding="async" /><span class="enlarge"
@@ -443,11 +450,11 @@
                 src="images/salon-480.webp"
                 srcset="
                   images/salon-480.webp   480w,
-                  images/salon-1200.webp 1200w
+                  images/salon-1360.webp 1360w
                 "
                 sizes="(max-width: 740px) 90vw, 52vw"
-                width="1200"
-                height="494"
+                width="1360"
+                height="653"
                 alt="Interior de Seven con los barberos trabajando en sus estaciones."
                 loading="lazy"
                 decoding="async"
@@ -457,151 +464,135 @@
           </div>
         </section>
         <section class="reviews-section section" id="resenas">
-          <div class="wrap">
-            <p class="kicker">Reseñas de Google</p>
+          <div class="wrap reviews">
             <div class="review-head">
+              <p class="kicker">Reseñas de Google</p>
               <h2>Lo que <em>cuentan.</em></h2>
               <p>
                 <svg class="ic" aria-hidden="true" focusable="false">
                   <use href="#i-star" />
                 </svg>
-                <b>4.8</b> de 5 · 79 reseñas
+                <span>4.8 de 5 · 79 reseñas</span>
               </p>
             </div>
-            <div class="reviews">
-              <figure class="quote">
-                <span class="stars" role="img" aria-label="5 de 5 estrellas"
-                  ><svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-star" /></svg
-                  ><svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-star" /></svg
-                  ><svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-star" /></svg
-                  ><svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-star" /></svg
-                  ><svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-star" /></svg
-                ></span>
-                <blockquote lang="en-US">
-                  Richard is pretty much the only reason i go here, taking an
-                  hour drive just to get him to cut me. Been doing it for years.
-                  Amazing barber, really puts effort on his cuts and takes
-                  proper care of his tools.
-                </blockquote>
-                <figcaption>Efren Sanchez</figcaption>
-              </figure>
-              <figure class="quote">
-                <span class="stars" role="img" aria-label="5 de 5 estrellas"
-                  ><svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-star" /></svg
-                  ><svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-star" /></svg
-                  ><svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-star" /></svg
-                  ><svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-star" /></svg
-                  ><svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-star" /></svg
-                ></span>
-                <blockquote lang="en-US">
-                  My favorite barbershop, I have already seen all the barbers in
-                  the place, all of them very professional and have a good vibe,
-                  good energy.
-                </blockquote>
-                <figcaption>Orlando Pitti</figcaption>
-              </figure>
-              <figure class="quote">
-                <span class="stars" role="img" aria-label="5 de 5 estrellas"
-                  ><svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-star" /></svg
-                  ><svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-star" /></svg
-                  ><svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-star" /></svg
-                  ><svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-star" /></svg
-                  ><svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-star" /></svg
-                ></span>
-                <blockquote lang="en-US">
-                  Excellent attention! Richard is super nice and very attentive
-                  to the details of each cut.
-                </blockquote>
-                <figcaption>Roger Silva</figcaption>
-              </figure>
-              <figure class="quote">
-                <span class="stars" role="img" aria-label="5 de 5 estrellas"
-                  ><svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-star" /></svg
-                  ><svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-star" /></svg
-                  ><svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-star" /></svg
-                  ><svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-star" /></svg
-                  ><svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-star" /></svg
-                ></span>
-                <blockquote lang="en-US">
-                  Carlos did a great job really attentive to details. Will
-                  recommend enthusiastic
-                </blockquote>
-                <figcaption>juan jimenez</figcaption>
-              </figure>
-              <figure class="quote">
-                <span class="stars" role="img" aria-label="5 de 5 estrellas"
-                  ><svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-star" /></svg
-                  ><svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-star" /></svg
-                  ><svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-star" /></svg
-                  ><svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-star" /></svg
-                  ><svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-star" /></svg
-                ></span>
-                <blockquote lang="en-US">
-                  Excellent attention. Very professional, excellent prices...
-                </blockquote>
-                <figcaption>Luis Camino</figcaption>
-              </figure>
-            </div>
+            <figure class="quote">
+              <span class="stars" role="img" aria-label="5 de 5 estrellas"
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-star" /></svg
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-star" /></svg
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-star" /></svg
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-star" /></svg
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-star" /></svg
+              ></span>
+              <blockquote lang="en-US">
+                Richard is pretty much the only reason i go here, taking an hour
+                drive just to get him to cut me. Been doing it for years.
+                Amazing barber, really puts effort on his cuts and takes proper
+                care of his tools.
+              </blockquote>
+              <figcaption>Efren Sanchez</figcaption>
+            </figure>
+            <figure class="quote">
+              <span class="stars" role="img" aria-label="5 de 5 estrellas"
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-star" /></svg
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-star" /></svg
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-star" /></svg
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-star" /></svg
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-star" /></svg
+              ></span>
+              <blockquote lang="en-US">
+                My favorite barbershop, I have already seen all the barbers in
+                the place, all of them very professional and have a good vibe,
+                good energy.
+              </blockquote>
+              <figcaption>Orlando Pitti</figcaption>
+            </figure>
+            <figure class="quote">
+              <span class="stars" role="img" aria-label="5 de 5 estrellas"
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-star" /></svg
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-star" /></svg
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-star" /></svg
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-star" /></svg
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-star" /></svg
+              ></span>
+              <blockquote lang="en-US">
+                Excellent attention! Richard is super nice and very attentive to
+                the details of each cut.
+              </blockquote>
+              <figcaption>Roger Silva</figcaption>
+            </figure>
+            <figure class="quote">
+              <span class="stars" role="img" aria-label="5 de 5 estrellas"
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-star" /></svg
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-star" /></svg
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-star" /></svg
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-star" /></svg
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-star" /></svg
+              ></span>
+              <blockquote lang="en-US">
+                Carlos did a great job really attentive to details. Will
+                recommend enthusiastic
+              </blockquote>
+              <figcaption>juan jimenez</figcaption>
+            </figure>
+            <figure class="quote">
+              <span class="stars" role="img" aria-label="5 de 5 estrellas"
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-star" /></svg
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-star" /></svg
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-star" /></svg
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-star" /></svg
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-star" /></svg
+              ></span>
+              <blockquote lang="en-US">
+                Excellent attention. Very professional, excellent prices...
+              </blockquote>
+              <figcaption>Luis Camino</figcaption>
+            </figure>
           </div>
         </section>
         <section class="follow section" id="redes">
           <div class="wrap follow-grid">
-            <img
-              src="images/pestanas-480.webp"
-              srcset="
-                images/pestanas-480.webp 480w,
-                images/pestanas-900.webp 900w
-              "
-              sizes="(max-width: 640px) 90vw, 36vw"
-              width="900"
-              height="981"
-              alt="Herramientas y materiales para extensiones de pestañas en Seven."
-              loading="lazy"
-              decoding="async"
-            />
             <div>
               <p class="kicker">Seven en redes</p>
               <h2><em>Síguenos.</em></h2>
               <p class="intro">
-                Aquí compartimos cortes recién hechos, diseños de uñas y
-                promociones del salón.
+                Cortes, diseños de uñas y promociones del salón.
               </p>
-              <div class="textlinks">
-                <a href="https://www.instagram.com/sevenbarbershopcorp"
-                  >Instagram
-                  <svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-up" /></svg></a
-                ><a href="https://www.facebook.com/1688824438071107"
-                  >Facebook
-                  <svg class="ic" aria-hidden="true" focusable="false">
-                    <use href="#i-up" /></svg
-                ></a>
-              </div>
+            </div>
+            <div class="textlinks">
+              <a href="https://www.instagram.com/sevenbarbershopcorp"
+                >Instagram
+                <svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-up" /></svg></a
+              ><a href="https://www.facebook.com/1688824438071107"
+                >Facebook
+                <svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-up" /></svg
+              ></a>
             </div>
           </div>
         </section>
@@ -633,11 +624,11 @@
               src="images/fachada-480.webp"
               srcset="
                 images/fachada-480.webp   480w,
-                images/fachada-1080.webp 1080w
+                images/fachada-1680.webp 1680w
               "
               sizes="(max-width: 740px) 90vw, 41vw"
-              width="1080"
-              height="1284"
+              width="1680"
+              height="1447"
               alt="Fachada de Seven Barbershop en el 11361 de West Flagler Street."
               loading="lazy"
               decoding="async"
@@ -648,7 +639,10 @@
           <div class="wrap split">
             <div>
               <p class="kicker">Reservas</p>
-              <h2>¿Te guardamos<br /><em>un espacio?</em></h2>
+              <h2>
+                <span class="opening-question">¿</span>Te guardamos
+                <em>un lugar?</em>
+              </h2>
             </div>
             <div>
               <p class="lead">
@@ -677,11 +671,11 @@
             ><img
               src="images/logo-96.webp"
               srcset="images/logo-96.webp 96w, images/logo-200.webp 200w"
-              sizes="65px"
+              sizes="90px"
               width="200"
               height="226"
               alt=""
-              loading="eager"
+              loading="lazy"
               decoding="async"
             /><span
               >Seven<span class="brand-sub"
@@ -696,11 +690,15 @@
               >Instagram</a
             ><a href="https://www.facebook.com/1688824438071107">Facebook</a>
           </div>
-          <a class="credit" href="https://designbyata.com/"
-            ><svg aria-hidden="true" viewBox="0 0 122 71">
-              <use href="#studio-ata" /></svg
-            ><span>Concepto web<br />Volver a DesignByAta</span></a
-          >
+          <div class="credit">
+            <svg aria-hidden="true" viewBox="0 0 122 71">
+              <use href="#studio-ata" />
+            </svg>
+            <div>
+              <p>Concepto web por DesignByAta</p>
+              <a href="https://designbyata.com/">Volver a DesignByAta</a>
+            </div>
+          </div>
         </div>
       </footer>
     </div>
@@ -724,7 +722,19 @@
         </button>
       </form>
       <img id="viewer-image" alt="" />
-      <p id="viewer-title"></p>
+      <div class="viewer-tools">
+        <button class="iconlink prev" aria-label="Fotografía anterior">
+          <svg class="ic" aria-hidden="true" focusable="false">
+            <use href="#i-arrow" />
+          </svg>
+        </button>
+        <p id="viewer-title" aria-live="polite"></p>
+        <button class="iconlink next" aria-label="Fotografía siguiente">
+          <svg class="ic" aria-hidden="true" focusable="false">
+            <use href="#i-arrow" />
+          </svg>
+        </button>
+      </div>
     </dialog>
   </body>
 </html>

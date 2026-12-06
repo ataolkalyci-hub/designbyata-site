@@ -72,8 +72,28 @@
 
   const viewer = document.querySelector("dialog");
   const image = document.getElementById("viewer-image");
+  const photos = [...document.querySelectorAll(".photo")];
   let trigger;
-  document.querySelectorAll(".photo").forEach((link) => {
+  let current = 0;
+  function showPhoto(index) {
+    current = (index + photos.length) % photos.length;
+    const link = photos[current];
+    image.src = link.href;
+    image.alt = link.querySelector("img").alt;
+    document.getElementById("viewer-title").textContent = link.dataset.title;
+  }
+  viewer
+    .querySelector(".prev")
+    .addEventListener("click", () => showPhoto(current - 1));
+  viewer
+    .querySelector(".next")
+    .addEventListener("click", () => showPhoto(current + 1));
+  viewer.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    showPhoto(current + (event.key === "ArrowLeft" ? -1 : 1));
+  });
+  photos.forEach((link, index) => {
     link.addEventListener("click", (event) => {
       if (
         !viewer.showModal ||
@@ -85,9 +105,7 @@
         return;
       event.preventDefault();
       trigger = link;
-      image.src = link.href;
-      image.alt = link.querySelector("img").alt;
-      document.getElementById("viewer-title").textContent = link.dataset.title;
+      showPhoto(index);
       viewer.showModal();
     });
   });
