@@ -1,0 +1,7 @@
+# Publishing is paused at the owner's request. Revert this commit to reopen.
+include:
+  - CNAME
+exclude:
+  - '*'
+readme_index:
+  enabled: false
