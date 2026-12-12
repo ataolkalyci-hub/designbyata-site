@@ -1,0 +1,25 @@
+@media (max-width: 900px) {
+  body:not(.ready) header {
+    position: relative;
+    color: black !important;
+    background: white !important;
+  }
+  body:not(.ready) header .wrap {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+  body:not(.ready) header :is(.languages, nav) {
+    display: flex;
+  }
+  body:not(.ready) header nav {
+    order: 3;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 10px;
+  }
+}
+body:not(.ready) .openMenu {
+  display: none;
+}

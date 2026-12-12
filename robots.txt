@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://designbyata.com/sitemap.xml
