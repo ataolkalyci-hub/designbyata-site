@@ -13,7 +13,7 @@
 <link rel="icon" href="/demo-astra/emblem.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="/demo-astra/media/land.webp" fetchpriority="high"><link rel="preload" as="image" href="/demo-astra/media/coast.webp">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/demo-astra/type/display.woff2">
-<link rel="stylesheet" href="/demo-astra/astra.css?v=tour2">
+<link rel="stylesheet" href="/demo-astra/astra.css?v=sections1">
 <script>
 const root=document.documentElement;
 if (new URLSearchParams(location.search).get('lang')==='en') root.lang='en';
@@ -26,16 +26,14 @@ if (root.dataset.current==='home' && !matchMedia('(prefers-reduced-motion: reduc
   }
 }
 </script>
-<script defer src="/demo-astra/construction.js?v=tour2"></script><script defer src="/demo-astra/elements.js?v=tour2"></script><script defer src="/demo-astra/tour.js?v=tour2"></script><script defer src="/demo-astra/astra.js?v=tour2"></script>
+<script defer src="/demo-astra/construction.js?v=sections1"></script><script defer src="/demo-astra/elements.js?v=sections1"></script><script defer src="/demo-astra/tour.js?v=sections1"></script><script defer src="/demo-astra/astra.js?v=sections1"></script>
 </head>
 <body>
 <header>
-<div class="brand-rail"><a class="brand" href="/demo-astra/" data-page="home" data-shot="coast"><img src="/demo-astra/emblem.svg" width="46" height="46" alt="">ASTRA</a><a id="back" href="/demo-astra/" hidden><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M1 10h29M21 1l9 9-9 9"/></svg><span  data-en="Back">Geri</span></a></div>
-<nav aria-label="Sayfalar" data-label="Pages"><a href="/demo-astra/" data-page="home" data-shot="coast" aria-current="page"><span  data-en="Project">Proje</span></a><a href="/demo-astra/architecture/" data-page="architecture" data-shot="pool" ><span  data-en="Architecture">Mimari</span></a><a href="/demo-astra/interiors/" data-page="interiors" data-shot="room" ><span  data-en="Interiors">İç mekânlar</span></a><a href="/demo-astra/location/" data-page="location" data-shot="roof" ><span  data-en="Location">Konum</span></a><a href="#tour" data-tour-link><span  data-en="3D tour">3D inceleme</span></a></nav>
+<a class="brand" href="/demo-astra/" data-page="home" data-shot="coast"><img src="/demo-astra/emblem.svg" width="46" height="46" alt="">ASTRA</a>
 <div class="tools">
 <a class="lang" href="?lang=en" hreflang="en" lang="en" aria-label="English">EN</a>
-<a href="/demo-astra/contact/" data-page="contact" data-shot="loggia" ><span  data-en="Contact">İletişim</span></a>
-<button id="menu" aria-controls="directory" aria-expanded="false" aria-label="Menü" data-label="Menu"><i></i><i></i></button>
+<button id="menu" aria-controls="directory" aria-haspopup="dialog" aria-expanded="false"><span  data-en="Sections">Bölümler</span><i aria-hidden="true"></i></button>
 </div>
 </header>
 <main data-view="home" tabindex="-1">
@@ -68,12 +66,13 @@ if (root.dataset.current==='home' && !matchMedia('(prefers-reduced-motion: reduc
     </section>
 <footer>
 <div class="row"><a class="brand" href="/demo-astra/" data-page="home" data-shot="coast"><img src="/demo-astra/emblem.svg" width="46" height="46" alt="">ASTRA</a><div class="sitemap"><a href="/demo-astra/" data-page="home" data-shot="coast" aria-current="page"><span  data-en="Project">Proje</span></a><a href="/demo-astra/architecture/" data-page="architecture" data-shot="pool" ><span  data-en="Architecture">Mimari</span></a><a href="/demo-astra/interiors/" data-page="interiors" data-shot="room" ><span  data-en="Interiors">İç mekânlar</span></a><a href="/demo-astra/location/" data-page="location" data-shot="roof" ><span  data-en="Location">Konum</span></a><a href="/demo-astra/contact/" data-page="contact" data-shot="loggia" ><span  data-en="Contact">İletişim</span></a><a href="#tour" data-tour-link><span  data-en="3D tour">3D inceleme</span></a></div></div>
-<div class="row"><p  data-en="Villa Astra is a fictional residential concept by DesignByAta for Miami. All views are illustrative.">Villa Astra, DesignByAta’nın Miami için hazırladığı kurgusal bir konut projesidir. Görseller temsilidir.</p><a class="studio-back" href="/tr/projects/#selected"><span  data-en="Back to DesignByAta projects">DesignByAta projelerine dön</span><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M1 10h29M21 1l9 9-9 9"/></svg></a></div>
+<div class="row"><p  data-en="Villa Astra is a fictional residential concept by DesignByAta for Miami. All views are illustrative.">Villa Astra, DesignByAta’nın Miami için hazırladığı kurgusal bir konut projesidir. Görseller temsilidir.</p><a class="studio-back" href="/tr/projects/#selected"><span  data-en="DesignByAta projects">DesignByAta projeleri</span><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M1 10h29M21 1l9 9-9 9"/></svg></a></div>
 </footer>
-<dialog id="directory" aria-label="Menü" data-label="Menu">
-<div class="directory-top"><a class="brand" href="/demo-astra/" data-page="home" data-shot="coast"><img src="/demo-astra/emblem.svg" width="46" height="46" alt="">ASTRA</a><button id="close" aria-label="Kapat" data-label="Close"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 4l22 22M26 4 4 26"/></svg></button></div>
-<div class="routes"><a href="/demo-astra/" data-page="home" data-shot="coast" aria-current="page"><span  data-en="Project">Proje</span></a><a href="/demo-astra/architecture/" data-page="architecture" data-shot="pool" ><span  data-en="Architecture">Mimari</span></a><a href="/demo-astra/interiors/" data-page="interiors" data-shot="room" ><span  data-en="Interiors">İç mekânlar</span></a><a href="/demo-astra/location/" data-page="location" data-shot="roof" ><span  data-en="Location">Konum</span></a><a href="/demo-astra/contact/" data-page="contact" data-shot="loggia" ><span  data-en="Contact">İletişim</span></a><a href="#tour" data-tour-link><span  data-en="3D tour">3D inceleme</span></a></div>
-<a class="studio-back" href="/tr/projects/#selected"><span  data-en="Back to DesignByAta projects">DesignByAta projelerine dön</span><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M1 10h29M21 1l9 9-9 9"/></svg></a>
+<dialog id="directory" aria-label="Bölümler" data-label="Sections">
+<div class="directory-top"><span  data-en="Sections">Bölümler</span><button id="close" autofocus aria-label="Kapat" data-label="Close"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 4l22 22M26 4 4 26"/></svg></button></div>
+<nav class="routes" aria-label="Sayfalar" data-label="Pages"><a href="/demo-astra/" data-page="home" data-shot="coast" aria-current="page"><img src="/demo-astra/media/coast-760.webp" alt="" loading="lazy" width="80" height="54"><span  data-en="Project">Proje</span></a><a href="/demo-astra/architecture/" data-page="architecture" data-shot="pool" ><img src="/demo-astra/media/pool-760.webp" alt="" loading="lazy" width="80" height="54"><span  data-en="Architecture">Mimari</span></a><a href="/demo-astra/interiors/" data-page="interiors" data-shot="room" ><img src="/demo-astra/media/room-760.webp" alt="" loading="lazy" width="80" height="54"><span  data-en="Interiors">İç mekânlar</span></a><a href="/demo-astra/location/" data-page="location" data-shot="roof" ><img src="/demo-astra/media/roof-760.webp" alt="" loading="lazy" width="80" height="54"><span  data-en="Location">Konum</span></a><a href="/demo-astra/contact/" data-page="contact" data-shot="loggia" ><img src="/demo-astra/media/loggia-760.webp" alt="" loading="lazy" width="80" height="54"><span  data-en="Contact">İletişim</span></a>
+<a href="#tour" data-tour-link><span class="degrees" aria-hidden="true">360°</span><span  data-en="3D tour">3D inceleme</span></a></nav>
+<a class="studio-back" href="/tr/projects/#selected"><span  data-en="DesignByAta projects">DesignByAta projeleri</span><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M1 10h29M21 1l9 9-9 9"/></svg></a>
 </dialog>
 <div id="notice" role="status" hidden></div>
 <template data-route="architecture"><main data-view="architecture" tabindex="-1">

@@ -15,6 +15,7 @@ def check_tour(browser):
 
     def menu(selector):
         page.locator('#menu').tap()
+        expect(page.locator('#directory .routes a')).to_have_count(6)
         page.locator('#directory ' + selector).tap()
 
     def expect_view(key):
@@ -39,17 +40,17 @@ def check_tour(browser):
         expect_view(key)
         assert f'/{key}/' in page.url
     for key in reversed(PAGES[:-1]):
-        page.locator('#back').tap()
+        page.go_back()
         expect_view(key)
-    expect(page.locator('#back')).to_be_hidden()
+    expect(page.locator('#back')).to_have_count(0)
 
-    # A deep link should never send Back outside the project.
+    # Every direct entry offers all destinations, including the local tour.
     for key in PAGES[1:]:
         page.goto(BASE + key + '/#tour')
         expect(page.locator('#look canvas')).to_be_in_viewport()
-        page.locator('#back').tap()
+        menu('[data-page=home]')
         expect(page).to_have_url(BASE)
-        expect(page.locator('#back')).to_be_hidden()
+        expect(page.locator('#back')).to_have_count(0)
     assert not errors, errors
     page.close()
 
