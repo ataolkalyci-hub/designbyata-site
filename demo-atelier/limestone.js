@@ -73,7 +73,6 @@
     canvas.setAttribute("aria-hidden","true");
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    frame.append(canvas);
     const grains = [];
     let plate, left, width, height, previous = 0, clock = 0, lastDust = -1, due = 0;
     let preparing=false, ruby, diamond, sequenceStart=0;
@@ -102,6 +101,7 @@
       grains.length = due = 0;
       // Pre-roll so the very first exposed frame already has dust in flight.
       for (let t = -5; t < 0; t += .04) step(.04,t);
+      if (!canvas.isConnected) frame.append(canvas);
     }
     function release(t) {
       const [,,cx,y,span,depth,slope,ground] = plate;
