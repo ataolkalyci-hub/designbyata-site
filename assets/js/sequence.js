@@ -20,7 +20,7 @@
     Array.from({ length: 33 }, (_, i) => ((1 - Math.cos((i * Math.PI) / 32)) / 2).toFixed(5)).join(",") +
     ")";
   const easing = CSS.supports("animation-timing-function", sine) ? sine : "cubic-bezier(.22,1,.36,1)";
-  const frames = (pose, anchor = 0) => [0, 1].map((t) => pose(compact ? anchor + (t - anchor) * 0.32 : t));
+  const frames = (pose, anchor = 0) => [0, 1].map((t) => pose(compact ? anchor + (t - anchor) * 0.55 : t));
   const observer =
     "IntersectionObserver" in window &&
     new IntersectionObserver((entries) => {
@@ -37,7 +37,7 @@
     else if (stop && anim.playState === "running") anim.pause();
     else if (!stop && anim.playState !== "running") anim.play();
     if (track.node === filmFrame) {
-      if (stop || compact) film.pause();
+      if (stop) film.pause();
       else if (film.paused) film.play().catch(() => {}); // The animated poster remains on autoplay denial.
     }
   }
@@ -54,9 +54,9 @@
     sync(track);
     if (observer) observer.observe(node);
   }
-  function drift(node, seconds, direction = 1, amount = 0.038) {
+  function drift(node, seconds, direction = 1, amount = 0.05) {
     loop(node, seconds, (t) => ({
-      transform: `translate3d(${direction * t * 0.95}%,${-t * 0.55}%,0) scale(${1 + amount * t})`,
+      transform: `translate3d(${direction * t * 2.6}%,${-t * 1.4}%,0) scale(${1 + amount * t})`,
     }));
   }
   function layer(parent, kind) {
@@ -81,7 +81,6 @@
       const anchor = animation.effect.getComputedTiming().progress || 0;
       animation.effect.setKeyframes(frames(pose, anchor));
     }
-    film?.pause();
   }
   function sample() {
     cancelAnimationFrame(sampleId);
@@ -98,9 +97,9 @@
         count++;
       }
       if (elapsed >= 1200) {
-        slow = (count * 1000) / elapsed < 48 ? slow + 1 : 0;
+        slow = (count * 1000) / elapsed < 32 ? slow + 1 : 0;
         count = elapsed = 0;
-        if (slow >= 2) {
+        if (slow >= 4) {
           soften();
           return;
         }
@@ -111,7 +110,7 @@
   }
   function setScene() {
     for (const img of scenes.querySelectorAll("img")) {
-      drift(img, 28, 1, 0.04);
+      drift(img, 22, 1, 0.055);
       const track = tracks.get(img);
       track.inactive = !img.classList.contains("active");
       sync(track);
@@ -134,7 +133,7 @@
     film.preload = "metadata";
     film.poster = still.src;
     film.addEventListener("playing", () => {
-      if (disabled() || compact || tracks.get(filmFrame).outside) {
+      if (disabled() || tracks.get(filmFrame).outside) {
         film.pause();
         return;
       }
@@ -150,7 +149,7 @@
     // Keep the decoded video surface independent of the camera transform.
     filmFrame = layer(scenes, "film-frame");
     filmFrame.append(film);
-    drift(filmFrame, 28, 1, 0.04);
+    drift(filmFrame, 22, 1, 0.055);
   }
   if (scenes) {
     setScene();
@@ -161,7 +160,7 @@
   }
   document.querySelectorAll(".chapter,footer").forEach((section, i) => {
     const pictures = section.querySelectorAll(".photo img, .gallery img");
-    pictures.forEach((img, j) => drift(img, 26 + (((i + j) * 3) % 14), (i + j) % 2 ? -1 : 1));
+    pictures.forEach((img, j) => drift(img, 22 + (((i + j) * 3) % 12), (i + j) % 2 ? -1 : 1, 0.045));
     // Keep a quiet play of light in type-only chapters and beside panoramic pictures.
     if (!pictures.length || section.matches(".intro,.walk,.residence,.amenity,.selected,.method,.split")) {
       const dark = section.matches("footer,.walk");
