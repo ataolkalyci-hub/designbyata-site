@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr" data-base="../" data-current="location">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b1e1b">
+<meta name="robots" content="noindex,follow">
+<title>Biscayne Körfezi · Villa Astra Miami</title>
+<meta name="description" content="Biscayne Körfezi, Miami şehir merkezi ile Miami Beach arasına uzanıyor. Villa Astra’nın yerleşiminde bu su yolu belirleyici oldu. İskele suya en yakın noktada, çatıdaki oturma alanı ise şehir silüetine dönük.">
+<meta property="og:title" content="Biscayne Körfezi · Villa Astra Miami">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://designbyata.com/demo-astra/media/roof.webp">
+<link rel="icon" href="../emblem.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="../media/roof.webp">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../type/display.woff2">
+<link rel="stylesheet" href="../astra.css">
+<script>
+const root=document.documentElement;
+if (new URLSearchParams(location.search).get('lang')==='en') root.lang='en';
+if (root.dataset.current==='home' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const origin=document.referrer && new URL(document.referrer);
+  const internal=origin && origin.origin===location.origin && origin.pathname.includes('/demo-astra/');
+  if (!internal || performance.getEntriesByType('navigation')[0]?.type==='reload') {
+    root.classList.add('assemble');
+    window.astraTimeout=setTimeout(()=>root.classList.remove('assemble'),9000);
+  }
+}
+</script>
+<script defer src="../elements.js"></script><script defer src="../astra.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="../" data-page="home" data-shot="coast"><img src="../emblem.svg" width="46" height="46" alt="">ASTRA</a>
+<nav aria-label="Sayfalar" data-label="Pages"><a href="../" data-page="home" data-shot="coast" ><span  data-en="Project">Proje</span></a><a href="../architecture/" data-page="architecture" data-shot="pool" ><span  data-en="Architecture">Mimari</span></a><a href="../interiors/" data-page="interiors" data-shot="room" ><span  data-en="Interiors">İç mekânlar</span></a><a href="../location/" data-page="location" data-shot="roof" aria-current="page"><span  data-en="Location">Konum</span></a></nav>
+<div class="tools">
+<a class="lang" href="?lang=en" hreflang="en" lang="en" aria-label="English">EN</a>
+<a href="../contact/" data-page="contact" data-shot="loggia" ><span  data-en="Contact">İletişim</span></a>
+<button id="menu" aria-controls="directory" aria-expanded="false" aria-label="Menü" data-label="Menu"><i></i><i></i></button>
+</div>
+</header>
+<main>
+<section class="hero" aria-labelledby="name">
+<div class="window"><div class="lens"><div class="scene roof" data-scene="roof"><img class="plate" width="1671" height="941" src="../media/roof.webp"  fetchpriority="high" alt="Biscayne Körfezi’ne bakan çatı terası ve ateş çanağı" data-alt="The fire bowl on the rooftop terrace overlooking Biscayne Bay"></div></div></div>
+<div class="shade"></div>
+<div class="heading"><p class="place" data-en="Miami, Florida">Miami, Florida</p><h1 id="name" data-en="Biscayne Bay">Biscayne Körfezi</h1><a class="primary"  href="#story"><span  data-en="Explore the bay">Çevreyi keşfet</span><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M1 10h29M21 1l9 9-9 9"/></svg></a></div>
+
+</section>
+<div class="chapters"><section class="story" id="story">
+    <figure class="photograph bay"><img class="plate" width="1672" height="941" src="../media/bay.webp" srcset="../media/bay-760.webp 760w, ../media/bay.webp 1672w" sizes="(max-width: 800px) 95vw, 51vw" loading="lazy" decoding="async" alt="Körfezdeki adaların üzerinden Miami şehir merkezi" data-alt="Downtown Miami beyond the islands of Biscayne Bay"></figure>
+    <div class="prose"><p class="rubric" data-en="Miami, Florida">Miami, Florida</p><h2  data-en="Across the bay from downtown">Şehrin karşı kıyısında</h2><p  data-en="Biscayne Bay stretches between downtown Miami and Miami Beach. The waterway guided the layout of Villa Astra, from the jetty at the water’s edge to the rooftop seating turned towards the skyline.">Biscayne Körfezi, Miami şehir merkezi ile Miami Beach arasına uzanıyor. Villa Astra’nın yerleşiminde bu su yolu belirleyici oldu. İskele suya en yakın noktada, çatıdaki oturma alanı ise şehir silüetine dönük.</p><a class="link" data-page="contact" data-shot="loggia" href="../contact/"><span  data-en="Get the project brochure">Proje dosyasına ulaş</span><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M1 10h29M21 1l9 9-9 9"/></svg></a></div>
+    </section></div>
+</main>
+<footer>
+<div class="row"><a class="brand" href="../" data-page="home" data-shot="coast"><img src="../emblem.svg" width="46" height="46" alt="">ASTRA</a><div class="sitemap"><a href="../" data-page="home" data-shot="coast" ><span  data-en="Project">Proje</span></a><a href="../architecture/" data-page="architecture" data-shot="pool" ><span  data-en="Architecture">Mimari</span></a><a href="../interiors/" data-page="interiors" data-shot="room" ><span  data-en="Interiors">İç mekânlar</span></a><a href="../location/" data-page="location" data-shot="roof" aria-current="page"><span  data-en="Location">Konum</span></a><a href="../contact/" data-page="contact" data-shot="loggia" ><span  data-en="Contact">İletişim</span></a></div></div>
+<div class="row"><p  data-en="Villa Astra is a fictional residential concept by DesignByAta for Miami. All views are illustrative.">Villa Astra, DesignByAta’nın Miami için hazırladığı kurgusal bir konut projesidir. Görseller temsilidir.</p><a class="studio-back" href="/tr/projects/#selected"><span  data-en="Back to DesignByAta projects">DesignByAta projelerine dön</span><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M1 10h29M21 1l9 9-9 9"/></svg></a></div>
+</footer>
+<dialog id="directory" aria-label="Menü" data-label="Menu">
+<div class="directory-top"><a class="brand" href="../" data-page="home" data-shot="coast"><img src="../emblem.svg" width="46" height="46" alt="">ASTRA</a><button id="close" aria-label="Kapat" data-label="Close"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 4l22 22M26 4 4 26"/></svg></button></div>
+<div class="routes"><a href="../" data-page="home" data-shot="coast" ><span  data-en="Project">Proje</span></a><a href="../architecture/" data-page="architecture" data-shot="pool" ><span  data-en="Architecture">Mimari</span></a><a href="../interiors/" data-page="interiors" data-shot="room" ><span  data-en="Interiors">İç mekânlar</span></a><a href="../location/" data-page="location" data-shot="roof" aria-current="page"><span  data-en="Location">Konum</span></a><a href="../contact/" data-page="contact" data-shot="loggia" ><span  data-en="Contact">İletişim</span></a></div>
+<a class="studio-back" href="/tr/projects/#selected"><span  data-en="Back to DesignByAta projects">DesignByAta projelerine dön</span><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M1 10h29M21 1l9 9-9 9"/></svg></a>
+</dialog>
+</body></html>

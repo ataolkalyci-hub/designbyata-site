@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr" data-base="../" data-current="interiors">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b1e1b">
+<meta name="robots" content="noindex,follow">
+<title>İç mekânlar · Villa Astra Miami</title>
+<meta name="description" content="Ceviz yatak başlığı duvar boyunca uzanıyor. Odanın körfeze bakan yanında, keten perdenin ardında küçük bir teras var. Terasın taş korkuluğu, yataktan bakıldığında ufuk çizgisinin altında kalıyor.">
+<meta property="og:title" content="İç mekânlar · Villa Astra Miami">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://designbyata.com/demo-astra/media/room.webp">
+<link rel="icon" href="../emblem.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="../media/room.webp">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../type/display.woff2">
+<link rel="stylesheet" href="../astra.css">
+<script>
+const root=document.documentElement;
+if (new URLSearchParams(location.search).get('lang')==='en') root.lang='en';
+if (root.dataset.current==='home' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const origin=document.referrer && new URL(document.referrer);
+  const internal=origin && origin.origin===location.origin && origin.pathname.includes('/demo-astra/');
+  if (!internal || performance.getEntriesByType('navigation')[0]?.type==='reload') {
+    root.classList.add('assemble');
+    window.astraTimeout=setTimeout(()=>root.classList.remove('assemble'),9000);
+  }
+}
+</script>
+<script defer src="../elements.js"></script><script defer src="../astra.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="../" data-page="home" data-shot="coast"><img src="../emblem.svg" width="46" height="46" alt="">ASTRA</a>
+<nav aria-label="Sayfalar" data-label="Pages"><a href="../" data-page="home" data-shot="coast" ><span  data-en="Project">Proje</span></a><a href="../architecture/" data-page="architecture" data-shot="pool" ><span  data-en="Architecture">Mimari</span></a><a href="../interiors/" data-page="interiors" data-shot="room" aria-current="page"><span  data-en="Interiors">İç mekânlar</span></a><a href="../location/" data-page="location" data-shot="roof" ><span  data-en="Location">Konum</span></a></nav>
+<div class="tools">
+<a class="lang" href="?lang=en" hreflang="en" lang="en" aria-label="English">EN</a>
+<a href="../contact/" data-page="contact" data-shot="loggia" ><span  data-en="Contact">İletişim</span></a>
+<button id="menu" aria-controls="directory" aria-expanded="false" aria-label="Menü" data-label="Menu"><i></i><i></i></button>
+</div>
+</header>
+<main>
+<section class="hero" aria-labelledby="name">
+<div class="window"><div class="lens"><div class="scene room" data-scene="room"><img class="plate" width="1672" height="941" src="../media/room.webp"  fetchpriority="high" alt="Şömineli salondan Miami silüetine bakış" data-alt="The fireplace and the Miami skyline from the living room"></div></div></div>
+<div class="shade"></div>
+<div class="heading"><p class="place" data-en="Villa Astra">Villa Astra</p><h1 id="name" data-en="Interiors">İç mekânlar</h1><a class="primary" data-page="location" data-shot="roof" href="../location/"><span  data-en="Step onto the terrace">Terasa çık</span><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M1 10h29M21 1l9 9-9 9"/></svg></a></div>
+<a class="down" href="#story" aria-label="Devam et" data-label="Continue"><svg viewBox="0 0 24 36" aria-hidden="true"><path d="M12 1v31M3 23l9 9 9-9"/></svg></a>
+</section>
+<div class="chapters"><section class="story" id="story">
+    <figure class="photograph suite"><img class="plate" width="1536" height="1024" src="../media/suite.webp" srcset="../media/suite-760.webp 760w, ../media/suite.webp 1536w" sizes="(max-width: 800px) 95vw, 51vw" loading="lazy" decoding="async" alt="Özel terasa açılan yatak odası" data-alt="Bedroom with a private terrace"></figure>
+    <div class="prose"><p class="rubric" data-en="Upper floor">Üst kat</p><h2  data-en="A room with its own terrace">Özel bir terasa açılan oda</h2><p  data-en="A walnut headboard runs the length of the wall. Behind the linen curtain, a small terrace faces the bay. Its stone parapet sits below the horizon when viewed from the bed.">Ceviz yatak başlığı duvar boyunca uzanıyor. Odanın körfeze bakan yanında, keten perdenin ardında küçük bir teras var. Terasın taş korkuluğu, yataktan bakıldığında ufuk çizgisinin altında kalıyor.</p><a class="link"  href="#salon"><span  data-en="Visit the living room">Salona geç</span><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M1 10h29M21 1l9 9-9 9"/></svg></a></div>
+    </section><section class="story" id="salon">
+    <figure class="photograph pool"><img class="plate" width="1672" height="941" src="../media/pool.webp" srcset="../media/pool-760.webp 760w, ../media/pool.webp 1672w" sizes="(max-width: 800px) 95vw, 51vw" loading="lazy" decoding="async" alt="Havuzdan açık salon kapılarına bakış" data-alt="Open living room doors beyond the pool"></figure>
+    <div class="prose"><p class="rubric" data-en="Ground floor">Giriş katı</p><h2  data-en="An open threshold">Açık bir eşik</h2><p  data-en="One seating area spans the space between the fireplace wall and the pool. Light reflected off the water runs along the timber ceiling and into the room.">Şömine duvarı ile havuz arasında tek parça bir oturma alanı yer alıyor. Suyun yansımaları ahşap tavanın altından salonun içine kadar ulaşıyor.</p><a class="link" data-page="location" data-shot="roof" href="../location/"><span  data-en="See Miami from the terrace">Terastan Miami’ye bak</span><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M1 10h29M21 1l9 9-9 9"/></svg></a></div>
+    </section></div>
+</main>
+<footer>
+<div class="row"><a class="brand" href="../" data-page="home" data-shot="coast"><img src="../emblem.svg" width="46" height="46" alt="">ASTRA</a><div class="sitemap"><a href="../" data-page="home" data-shot="coast" ><span  data-en="Project">Proje</span></a><a href="../architecture/" data-page="architecture" data-shot="pool" ><span  data-en="Architecture">Mimari</span></a><a href="../interiors/" data-page="interiors" data-shot="room" aria-current="page"><span  data-en="Interiors">İç mekânlar</span></a><a href="../location/" data-page="location" data-shot="roof" ><span  data-en="Location">Konum</span></a><a href="../contact/" data-page="contact" data-shot="loggia" ><span  data-en="Contact">İletişim</span></a></div></div>
+<div class="row"><p  data-en="Villa Astra is a fictional residential concept by DesignByAta for Miami. All views are illustrative.">Villa Astra, DesignByAta’nın Miami için hazırladığı kurgusal bir konut projesidir. Görseller temsilidir.</p><a class="studio-back" href="/tr/projects/#selected"><span  data-en="Back to DesignByAta projects">DesignByAta projelerine dön</span><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M1 10h29M21 1l9 9-9 9"/></svg></a></div>
+</footer>
+<dialog id="directory" aria-label="Menü" data-label="Menu">
+<div class="directory-top"><a class="brand" href="../" data-page="home" data-shot="coast"><img src="../emblem.svg" width="46" height="46" alt="">ASTRA</a><button id="close" aria-label="Kapat" data-label="Close"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 4l22 22M26 4 4 26"/></svg></button></div>
+<div class="routes"><a href="../" data-page="home" data-shot="coast" ><span  data-en="Project">Proje</span></a><a href="../architecture/" data-page="architecture" data-shot="pool" ><span  data-en="Architecture">Mimari</span></a><a href="../interiors/" data-page="interiors" data-shot="room" aria-current="page"><span  data-en="Interiors">İç mekânlar</span></a><a href="../location/" data-page="location" data-shot="roof" ><span  data-en="Location">Konum</span></a><a href="../contact/" data-page="contact" data-shot="loggia" ><span  data-en="Contact">İletişim</span></a></div>
+<a class="studio-back" href="/tr/projects/#selected"><span  data-en="Back to DesignByAta projects">DesignByAta projelerine dön</span><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M1 10h29M21 1l9 9-9 9"/></svg></a>
+</dialog>
+</body></html>

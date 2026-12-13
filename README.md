@@ -40,7 +40,7 @@ The Projects page supports `?work=property`, `art`, `leisure`, `retail` and `gro
 
 | Demo | Languages | Checks when editing |
 | --- | --- | --- |
-| `/demo-astra/` | TR, EN | Check the automatic build, four camera views, seven stages, sunset and night. Use `?lang=en` for English. |
+| `/demo-astra/` | TR, EN | Run `python3 studio/astra.py` for its five documents. Check the opening, architecture stages, English and Turkish brochures, and the return link. English uses `?lang=en`. |
 | `/demo-residences/` | EN, TR, ES | Match seven homes to the façade, plans, areas, comparison and print view. Check the five panoramas and Miami visit times. |
 | `/demo-atelier/` | EN, TR, ES | Try both metals and all three stones. Check ring size, engraving and the downloaded design card. Keep engraving out of the URL. |
 | `/demo-sailing/` | EN, TR, ES | Match all three itineraries to the map, party size, picnic, estimate and printout. Test all four views and Miami sunsets near both daylight saving changes. |
