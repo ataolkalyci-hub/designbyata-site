@@ -18,4 +18,4 @@ The Skyscraper Center, zemin üstü kat sayısını 67 olarak kaydediyor. Sitede
 
 ## Temsil sınırı
 
-Kamera hareketi, cephe modeli, manzara, gün ışığı, mobilyalar, malzemeler ve üç iç mekân bakış açısı bağımsız bir yorumdur. Doğrulanmış daire planı, satılık konut, randevu garantisi veya satış yetkisi sunulmaz. Stüdyo hizmetleri, Miami pazarı, e-posta ve WhatsApp bilgileri iş sahibinin 12 Aralık 2026 tarihli DesignByAta V2.0 metninden gelir. İstanbul pazarı, müşteri listesi, fiyat ve referans eklenmedi.
+Kamera hareketi, cephe görseli, manzara, gün ışığı, mobilyalar, malzemeler ve salon panoraması bağımsız bir yorumdur. Doğrulanmış daire planı, satılık konut, randevu garantisi veya satış yetkisi sunulmaz. Stüdyo hizmetleri, Miami pazarı, e-posta ve WhatsApp bilgileri iş sahibinin 12 Aralık 2026 tarihli DesignByAta V2.0 metninden gelir. İstanbul pazarı, müşteri listesi, fiyat ve referans eklenmedi.

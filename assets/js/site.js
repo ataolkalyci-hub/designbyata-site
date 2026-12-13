@@ -1,4 +1,13 @@
 (() => {
+  // Historic demo pages manage their own navigation and do not opt into
+  // cross-document transitions. A cancelled transition still navigates.
+  window.addEventListener("pageswap", (event) => {
+    const transition = event.viewTransition;
+    if (!transition) return;
+    transition.ready.catch(() => {});
+    if (event.activation?.entry?.url && new URL(event.activation.entry.url).pathname.startsWith("/demo-"))
+      transition.skipTransition();
+  });
   const menus = [...document.querySelectorAll("header details")];
   for (const menu of menus)
     menu.ontoggle = () => {
@@ -23,7 +32,6 @@
   const form = document.querySelector("form");
   const pack = !!form && new URLSearchParams(location.search).has("package");
   document.querySelectorAll(".locales a").forEach((link) => {
-    if (pack) link.search = "?package";
     link.addEventListener("click", () => {
       link.hash = location.hash;
     });
@@ -34,16 +42,24 @@
     status = document.querySelector("[role=status]"),
     button = form.querySelector("button");
   form.noValidate = true;
-  function interest() {
-    const selected = fields.interest.selectedIndex === 3;
-    fields.project.value = selected && pack ? "Aston Martin Residences Miami" : "";
-    button.textContent = selected ? copy.package : initial;
-  }
   const initial = button.textContent;
-  if (pack) {
-    fields.interest.selectedIndex = 3;
-    document.querySelector(".guidance").textContent = "Aston Martin Residences Miami · " + copy.notice;
-    fields.source.value = location.pathname + "?package";
+  const guidance = document.querySelector(".guidance");
+  const general = guidance.textContent;
+  const dossier = fields.interest.querySelector('[data-kind="dossier"]');
+  if (pack) dossier.selected = true;
+  function interest() {
+    const selected = dossier.selected;
+    fields.project.value = selected ? "Aston Martin Residences Miami" : "";
+    guidance.textContent = selected ? fields.project.value + " — " + copy.notice : general;
+    const current = new URL(location.href);
+    if (selected) current.searchParams.set("package", "");
+    else current.searchParams.delete("package");
+    const query = current.search.replace(/([?&]package)=(?=&|$)/, "$1");
+    fields.source.value = location.pathname + (selected ? "?package" : "");
+    if (query !== location.search)
+      history.replaceState(history.state, "", location.pathname + query + location.hash);
+    document.querySelectorAll(".locales a").forEach((link) => (link.search = selected ? "?package" : ""));
+    if (!button.disabled) button.textContent = selected ? copy.package : initial;
   }
   fields.interest.onchange = interest;
   interest();

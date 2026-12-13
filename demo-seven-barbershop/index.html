@@ -8,7 +8,7 @@
       Seven Barbershop Corp — Unisex | Barbería y belleza en Miami
     </title>
     <meta
-      content="Cortes, degradados, uñas y pestañas en West Flagler. Consulta precios y horarios, reserva en línea o pasa sin cita."
+      content="Cortes, degradados, uñas y pestañas en West Flagler. Consulta precios y horarios, prueba la demo o pasa sin cita."
       data-copy-content="meta"
       name="description"
     />
@@ -22,7 +22,7 @@
       property="og:description"
     />
     <meta
-      content="https://designbyata.com/demo-seven-barbershop/images/fachada-1680.webp"
+      content="https://designbyata.com/demo-seven-barbershop/images/sillon-1600.webp"
       property="og:image"
     />
     <link href="images/logo-96.webp" rel="icon" type="image/webp" />
@@ -36,17 +36,18 @@
     <link
       as="image"
       fetchpriority="high"
-      href="images/fachada-1680.webp"
+      href="images/sillon-1600.webp"
       imagesizes="(max-width: 740px) 90vw, 50vw"
-      imagesrcset="images/fachada-480.webp 480w, images/fachada-1680.webp 1680w"
+      imagesrcset="images/sillon-480.webp 480w, images/sillon-1600.webp 1600w"
       rel="preload"
       type="image/webp"
     />
-    <link href="styles.css?v=seven-book-1" rel="stylesheet" />
-    <script blocking="render" defer="" src="content.js?v=seven-book-1"></script>
-    <script blocking="render" defer="" src="script.js?v=seven-book-1"></script>
-    <link href="booking.css?v=1" rel="stylesheet" />
-    <script defer src="booking.js?v=1"></script>
+    <link href="styles.css?v=seven-preview" rel="stylesheet" />
+    <script blocking="render" defer="" src="content.js?v=seven-preview"></script>
+    <script blocking="render" defer="" src="script.js?v=seven-preview"></script>
+    <link href="booking.css?v=2" rel="stylesheet" />
+    <script defer src="booking.js?v=2"></script>
+    <script defer src="/assets/js/demos.js"></script>
   </head>
   <body>
     <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -212,7 +213,7 @@
               </p>
               <div class="ctas">
                 <button type="button" hidden data-book class="btn book-primary">
-                  <span data-copy="book">Reservar</span
+                  <span data-copy="book">Ver demo</span
                   ><svg aria-hidden="true" class="ic">
                     <use href="#i-arrow"></use>
                   </svg>
@@ -232,21 +233,21 @@
               >
             </div>
             <figure class="hero-photo">
-              <img
-                alt="La fachada de Seven en West Flagler, con el letrero sobre las ventanas y la entrada al 11361."
-                data-copy-alt="heroAlt"
+              <div class="shop-view"><img
+                alt="El barbero perfila el corte de un cliente en Seven."
+                data-copy-alt="chairAlt"
                 decoding="async"
                 fetchpriority="high"
-                height="1447"
+                height="959"
                 loading="eager"
                 sizes="(max-width: 740px) 90vw, 50vw"
-                src="images/fachada-480.webp"
+                src="images/sillon-480.webp"
                 srcset="
-                  images/fachada-480.webp   480w,
-                  images/fachada-1680.webp 1680w
+                  images/sillon-480.webp   480w,
+                  images/sillon-1600.webp 1600w
                 "
-                width="1680"
-              />
+                width="1600"
+              /></div>
               <figcaption>
                 <span>11361 W Flagler St</span><em>Miami, Florida</em>
               </figcaption>
@@ -757,12 +758,12 @@
             </div>
             <div>
               <p class="lead" data-copy="bookIntro">
-                Solicita tu cita en línea o llama al 305-223-8478. También te
+                Prueba la reserva de muestra. También te
                 atendemos sin cita.
               </p>
               <div class="ctas">
                 <button type="button" hidden data-book class="btn book-primary">
-                  <span data-copy="book">Reservar</span
+                  <span data-copy="book">Ver demo</span
                   ><svg aria-hidden="true" class="ic">
                     <use href="#i-arrow"></use>
                   </svg>
@@ -807,7 +808,7 @@
             </svg>
             <div>
               <p data-copy="credit">Concepto web por DesignByAta</p>
-              <a data-copy="back" href="https://designbyata.com/"
+              <a data-copy="back" href="/projects/#selected"
                 >Volver a DesignByAta</a
               >
             </div>
@@ -821,7 +822,7 @@
       data-copy-aria-label="contact"
     >
       <button type="button" hidden data-book class="btn book-primary">
-        <span data-copy="book">Reservar</span
+        <span data-copy="book">Ver demo</span
         ><svg aria-hidden="true" class="ic"><use href="#i-arrow"></use></svg>
       </button>
       <a class="btn book-call" href="tel:+13052238478"
@@ -878,7 +879,7 @@
         </button>
       </div>
       <div class="ap-progress" aria-hidden="true">
-        <i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i>
       </div>
       <div class="ap-body">
         <p class="ap-step" id="ap-step"></p>

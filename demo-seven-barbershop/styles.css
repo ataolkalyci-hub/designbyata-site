@@ -831,11 +831,11 @@ body:has(dialog[open]) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(2rem, 4.8vw, 4.5rem);
 }
-.hero-photo > img {
+.shop-view > img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: auto;
+  aspect-ratio: 1.2;
   background: var(--oat);
 }
 .hero-photo figcaption {
@@ -1485,5 +1485,21 @@ dialog img {
   }
   .enhanced .navlinks {
     transition: none;
+  }
+}
+
+.shop-view {overflow:hidden}
+@media(max-width:900px) {
+  .hero .ctas, .booking .ctas {display:none}
+  .shop-view img {width:100%;aspect-ratio:1.4;object-fit:cover;object-position:50% 30%}
+}
+
+.shop-view {overflow:hidden}
+@media (prefers-reduced-motion:no-preference) {
+  .shop-view img {animation: daylight 21s ease-in-out infinite alternate;animation-play-state:paused}
+  .shop-view.in-view img {animation-play-state:running}
+  @keyframes daylight {
+    from {transform:scale(1.008)}
+    to {transform:translateX(1.1%) scale(1.045)}
   }
 }

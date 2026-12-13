@@ -17,10 +17,10 @@ paths = dict(
 domain = "https://designbyata.com"
 title = "Aston Martin Residences Miami"
 demo = {
-    "aurelo": ("Aurelo Motors", "dealership", "aurelo-motors"),
-    "seven": ("Seven Barbershop", "seven-barbershop", "seven-barbershop"),
-    "fade": ("Fade & Co.", "barbershop", "fade-and-co"),
-    "olive": ("Olive & Ember", "restaurant", "olive-and-ember"),
+    "aurelo": ("Aurelo Motors", "dealership", 720),
+    "seven": ("Seven Barbershop", "seven-barbershop", 480),
+    "fade": ("Fade & Co.", "barbershop", 736),
+    "olive": ("Olive & Ember", "restaurant", 736),
 }
 
 
@@ -39,15 +39,19 @@ for line in (root / "studio/copy.txt").read_text().splitlines():
 
 
 def photo(name, alt=None, kind="photo", size="50vw", early=False):
+    if name == "entry":
+        return f'<span data-drift="0" class="photo entry"><img src="/assets/media/entry.webp" width="1672" height="941" loading="lazy" alt="{escape(c[name])}"></span>'
     hero = name in ["shore", "sail"]
-    widths = [1280, 1920, 2116] if hero else [768, 1280]
+    widths = [1280, 1920, 2116] if hero else [768, 1280, 1920]
     w, h = (2116, 743) if hero else (1280, 853 if name == "detail" else (640 if name == "bay" else 720))
     sizes = "(max-width:760px) 100vw, " + size if kind != "base" else "max(100vw, 260svh)"
     srcset = ", ".join(f"/assets/media/{name}-{i}.webp {i}w" for i in widths)
     load = (
         'fetchpriority="high"' if kind == "base" else ("" if early else 'loading="lazy" fetchpriority="low"')
     )
-    return f'<span class="{kind} {name if name!="hero" else "shot-hero"}"><img src="/assets/media/{name}-{w}.webp" width="{w}" height="{h}" srcset="{srcset}" sizes="{sizes}" alt="{escape(alt or c[name])}" {load}></span>'
+    scene = dict(shore="shore", sail="sail", bay="bay", hero="terrace", pool="pool").get(name)
+    motion = 'data-drift="0" data-parallax="0"' if not scene else f'data-drift="0.05" data-parallax="0.02" data-shimmer="{scene}"'
+    return f'<span {motion} class="{kind} {name if name!="hero" else "shot-hero"}"><img src="/assets/media/{name}-{w}.webp" width="{w}" height="{h}" srcset="{srcset}" sizes="{sizes}" alt="{escape(alt or c[name])}" {load}></span>'
 
 
 def action(kind="info", ghost=False):
@@ -119,13 +123,9 @@ def cinema(flag=False):
     label = "Downtown Miami" if flag else c["tag"]
     content = f"<h1><span>Aston Martin</span> <em>Residences Miami</em></h1>" if flag else heading("headline")
     elements = '<i class="veil"></i><i class="sky-a"></i><i class="sky-b"></i><i class="glass"></i>'
-    if not flag:
-        elements += """<i class="lights"></i><i class="tide"></i><i class="wake"></i><i class="glints"></i>"""
-    marine = (
-        ""
-        if flag
-        else """<i class="yacht"></i><i class="yacht distant"></i><canvas class="flock" width="480" height="180"></canvas>"""
-    )
+    elements += '<i class="tide"></i><i class="wake"></i><i class="glints"></i>'
+    marine = '<i class="yacht"></i><canvas class="flock" width="480" height="180"></canvas>'
+    cta = action("package", True) if flag else f'<a class="btn ghost" href="#walkthrough">{c["explore"]}</a>'
     return f"""<section class="hero {'flag' if flag else 'home'}" id="start">
     <div class="scene"><div class="camera"><div class="plate">
     {photo('sail' if flag else 'shore',kind='base')}
@@ -134,21 +134,24 @@ def cinema(flag=False):
     <div class="rail"><div class="caption">
     <p class="kicker">{label}</p>{content}
     <p class="lead">{c['notice' if flag else 'lead']}</p>
-    {action('package' if flag else 'info',True)}
+    {cta}
     </div></div></section>"""
 
 
 def card(k):
-    if k == "am":
-        name = title
-        dest = link("flag")
-        pic = photo("sail", kind="frame", size="32vw", early=page == "projects")
-    else:
-        name, slug, stem = demo[k]
-        dest = f"/demo-{slug}/"
-        pic = f"""<span class="frame preview {k}"><img width="960" height="570" alt="{escape(c[k+'Alt'])}" src="/images/{stem}-960.webp" srcset="/images/{stem}-608.webp 608w, /images/{stem}-960.webp 960w" sizes="(max-width:760px) 100vw, 38vw" {'loading="lazy"' if page=="home" else ''}></span>"""
-    return f"""<a class="card" href="{dest}">{pic}
-    <span class="tag">{c['concept' if k=='am' else 'demo']}</span>
+    name, slug, low = demo[k]
+    small, large, width, height = {
+        "aurelo": ("story-2-720", "story-2-1920", 1920, 1200),
+        "olive": ("hero-small", "hero", 1440, 960),
+        "fade": ("hero-small", "hero", 1440, 960),
+        "seven": ("sillon-480", "sillon-1600", 1600, 959),
+    }[k]
+    base = f"/demo-{slug}/images/"
+    return f"""<a class="card" href="/demo-{slug}/">
+    <span data-drift="0.04" class="frame {k}"><img width="{width}" height="{height}" alt="{escape(c[k+'Alt'])}"
+    src="{base}{large}.webp" srcset="{base}{small}.webp {low}w, {base}{large}.webp {width}w"
+    sizes="(max-width:760px) 100vw, 44vw" loading="lazy"></span>
+    <span class="tag">{c['demo']}</span>
     <h3>{escape(name)}</h3><p>{c[k]}</p></a>"""
 
 
@@ -173,43 +176,58 @@ def intro(label, h, body):
     {heading(h)}</div><p>{c[body]}</p></div></section>"""
 
 
+def feature():
+    return f"""<section class="chapter split feature" id="residences"><div class="rail grid">
+    <a class="feature-photo" href="{link('flag')}" aria-label="{title}">{photo('sail',size='58vw',early=page=='projects')}</a>
+    <div class="copy"><p class="kicker">{c['concept']}</p>
+    <h2>Aston Martin <em>Residences Miami</em></h2>
+    <p>{c['am']}</p><a class="textlink" href="{link('flag')}">{c['viewProject']}</a></div>
+    </div></section>"""
+
+
+def websites(all_projects=False):
+    works = ['aurelo','olive','fade','seven'] if all_projects else ['aurelo','olive']
+    more = "" if all_projects else f'<a class="textlink" href="{link("projects")}#selected">{c["projects"]}</a>'
+    return f"""<section class="chapter" id="selected"><div class="rail">
+    <div class="row"><h2>{c["selected"]}</h2>{more}</div>
+    {collection(works)}</div></section>"""
+
+
 def home():
-    return (
-        cinema()
-        + f"""<section class="chapter" id="selected"><div class="rail">
-    <div class="row"><h2>{c["selected"]}</h2><a class="textlink" href="{link('projects')}">{c["projects"]}</a></div>
-    {collection(['am','aurelo','seven'])}</div></section>"""
-        + split(
-            "room",
-            "method",
-            "question",
-            "answer",
-            "method",
-            f'<a class="textlink" href="{link("flag")}#walkthrough">{c["walk"]}</a>',
-            "linen",
-        )
-        + invitation()
-    )
+    return cinema() + walkthrough() + feature() + websites() + invitation()
 
 
 def projects():
-    return f"""<section class="chapter archive" id="start"><div class="rail">
+    return f"""<section class="archive" id="start"><div class="rail">
     <div class="row"><h1>{c["projects"]}</h1><p>{c["workIntro"]}</p></div>
-    {collection(['am',*demo])}</div></section>"""
+    </div></section>""" + feature() + websites(True) + invitation()
 
 
 def walkthrough():
-    tabs = ["entrance", "living", "terrace"]
-    return f"""<section class="chapter tour" id="walkthrough"><div class="rail">
-    <p class="kicker">{c['walk']}</p><div class="row"><h2>{c['walkTitle']}</h2><p>{c['directions']}</p></div>
-    <div id="tourStage" data-sky="/assets/media/bay-1280.webp" data-loading="{c['loading']}" data-error="{c['error3d']}">
-    <button class="start" aria-label="{c['walk']}" hidden>{photo('room',size="100vw")}<span class="tag">{c["walk"]}</span></button>
-    <p role="status"></p>
-    <div class="live" hidden><canvas tabindex="0" aria-label="{c["walk"]}"></canvas>
-    <div class="bar">{''.join('<button class="go">'+c[t]+'</button>' for t in tabs)}
-    <button class="exit">{c["close"]}</button></div></div>
-    <div class="gallery">{''.join(f'<a href="/assets/media/view{i}-1920.webp">{photo("view"+str(i),c[t],size="32vw")}<span>{c[t]}</span></a>' for i,t in enumerate(tabs))}</div>
-    </div></div></section>"""
+    buttons = "".join(f'<button data-angle="{angle}" aria-pressed="{str(key=="living").lower()}">{c[key]}</button>'
+                      for key, angle in [("entrance", .19), ("living", .48), ("dining", .775)])
+    return f"""<section id="walkthrough" aria-label="{c['walk']}">
+    <span id="tower" aria-hidden="true"></span>
+    <div class="suite">
+    <div class="look" role="group" aria-label="{c['directions']}">
+      <div class="surround"><img src="/assets/media/salon.webp" width="2172" height="724" loading="lazy" alt="{c['room']}"></div>
+      <i class="room-light" aria-hidden="true"></i>
+      <img class="portal" src="/assets/media/entry.webp" width="1672" height="941" fetchpriority="low" alt="" hidden>
+    </div>
+    <div class="room-label tag">360° <i></i> {c["illustration"]}</div>
+    <button class="expand" aria-label="{c['expand']}" data-open="{c['expand']}" data-close="{c['close']}" hidden>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/><path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/></svg>
+    </button>
+    <div class="room-guide" hidden>
+      <span class="drag-hint"><svg width="36" height="22" viewBox="0 0 36 22" fill="none" stroke="currentColor" aria-hidden="true">
+      <path d="M13 15C-6 14 -1 4 18 4S42 14 23 15m5-4-5 4 5 3"/></svg>{c["drag"]}</span>
+      <div class="bar" role="group" aria-label="{c["walk"]}">{buttons}</div>
+      <button class="again" aria-label="{c["again"]}" title="{c["again"]}">
+       <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+       <path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg></button>
+    </div>
+    </div><dialog aria-label="{c['walk']}"></dialog></section>"""
 
 
 def flag():
@@ -226,10 +244,10 @@ def flag():
     )
     return (
         cinema(True)
+        + walkthrough()
         + f"""<section class="chapter" id="facts"><div class="rail grid facts">
     <div><p class="kicker">{c['facts']}</p><h2>{c['flagLead']}</h2></div>
     <dl>{specs}</dl></div></section>"""
-        + walkthrough()
         + split("pool", "concept", "terraceTitle", "terraceText", "amenities", style="reverse")
         + invitation(True)
     )
@@ -254,7 +272,8 @@ def about():
     return (
         intro("about", "aboutTitle", "aboutLead")
         + f"""<section class="wide"><div class="rail">{photo("bay",kind="band",size="100vw",early=True)}</div></section>"""
-        + split("detail", "studio", "sample", "approach", "approach", style="reverse")
+        + split("entry", "studio", "sample", "approach", "approach",
+                f'<a class="textlink" href="{link("flag")}#walkthrough">{c["explore"]}</a>', style="reverse")
         + invitation()
     )
 
@@ -276,7 +295,7 @@ def enquiry():
         attrs = f'id="{field}" name="{field}" aria-describedby="err{i}"' + (" required" if req else "")
         if kind == "select":
             values = ["mainTitle", "walk", "private", "dossier", "intros", "list", "web", "media"]
-            options = "".join(f"<option>{c[k]}</option>" for k in values)
+            options = "".join(f'<option data-kind="{k}">{c[k]}</option>' for k in values)
             elem = f"<select {attrs}>{options}</select>"
         elif kind == "textarea":
             elem = f'<textarea rows="3" {attrs}></textarea>'
@@ -314,7 +333,7 @@ def document(missing=False):
         )[page]
     ]
     heading_text = (
-        c["mainTitle"] if page == "home" else title + " · " + c["concept"] if page == "flag" else c[page]
+        c["mainTitle"] if page == "home" else title + (" — " if lang=="tr" else " · ") + c["concept"] if page == "flag" else c[page]
     )
     if page in ["projects", "services", "about", "enquiry"]:
         heading_text += " · " + c["mainTitle"]
@@ -363,6 +382,7 @@ def document(missing=False):
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="page-type" content="service"><meta name="site-kind" content="other">
 <title>{name}</title>
+<style>@view-transition {{navigation:auto}}</style>
 <link rel="icon" href="/assets/mark.svg"><link rel="apple-touch-icon" href="/assets/touch.png">
 {preload}
 <link rel="preload" href="/assets/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
@@ -371,9 +391,9 @@ def document(missing=False):
 {meta}
 <script defer src="/assets/js/site.js"></script>
 <script defer src="/assets/js/sequence.js"></script>
-{'<script defer src="/assets/js/walkthrough.js"></script>' if page=='flag' else ''}
+{'<script defer src="/assets/js/panorama.js"></script>' if page in ("home","flag") and not missing else ''}
 </head>
-<body>{header()}<main>{content}</main>{footer()}</body>
+<body><div class="reading" aria-hidden="true"></div>{header()}<main>{content}</main>{footer()}</body>
 </html>
 """
 

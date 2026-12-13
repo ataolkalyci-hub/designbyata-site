@@ -1,10 +1,10 @@
 // Seven Barbershop interface, metadata, and accessible labels.
 const SEVEN_COPY = {
   es: {
-    book: "Reservar",
+    book: "Ver demo",
     bookClose: "Cerrar reserva",
     bookIntro:
-      "Solicita tu cita en línea o llama al 305-223-8478. También te atendemos sin cita.",
+      "Prueba la reserva de muestra. Para solicitar una cita real, llama al salón.",
     skip: "Saltar al contenido",
     services: "Servicios",
     gallery: "Galería",
@@ -99,7 +99,7 @@ const SEVEN_COPY = {
     nailAlt: "Uñas rosadas con trazos blancos y detalles dorados.",
     fadeAlt: "Vista de perfil del degradado y la raya marcada a navaja.",
     pageTitle: "Seven Barbershop Corp — Unisex | Barbería y belleza en Miami",
-    meta: "Cortes, degradados, uñas y pestañas en West Flagler. Consulta precios y horarios, reserva en línea o pasa sin cita.",
+    meta: "Cortes, degradados, uñas y pestañas en West Flagler. Consulta precios y horarios, prueba la demo o pasa sin cita.",
     share: "Barbería y belleza en West Flagler, Miami.",
     skinFadeZoom: "Ampliar: Degradado al ras",
     inChairZoom: "Ampliar: Corte en el sillón",
@@ -108,10 +108,10 @@ const SEVEN_COPY = {
     heroStart: "Barbería",
   },
   en: {
-    book: "Book",
+    book: "Try booking",
     bookClose: "Close booking",
     bookIntro:
-      "Request an appointment online or call 305-223-8478. Walk-ins are welcome, too.",
+      "Try the booking demo. For an appointment, call the shop directly.",
     skip: "Skip to content",
     services: "Services",
     gallery: "Gallery",
@@ -119,7 +119,7 @@ const SEVEN_COPY = {
     haircuts: "Barbering",
     heroFinish: "& beauty.",
     heroText:
-      "Fades, nails, and lashes on West Flagler. Book online or walk in any day of the week.",
+      "Fades, nails, and lashes on West Flagler. Walk-ins are welcome every day.",
     callNow: "Call now",
     call: "Call",
     ratingCount: "79 Google reviews",
@@ -207,7 +207,7 @@ const SEVEN_COPY = {
     nailAlt: "Pink nails with white linework and gold accents.",
     fadeAlt: "Side profile of a skin fade with a razor-defined part.",
     pageTitle: "Seven Barbershop Corp — Unisex | Barbering & Beauty in Miami",
-    meta: "Haircuts, fades, nails, and lashes on West Flagler. Check prices and hours, book online, or stop by.",
+    meta: "Haircuts, fades, nails, and lashes on West Flagler. Check prices and hours, try the booking demo, or stop by.",
     share: "Barbering and beauty on West Flagler in Miami.",
     skinFadeZoom: "Enlarge: Skin fade",
     inChairZoom: "Enlarge: In the barber’s chair",
