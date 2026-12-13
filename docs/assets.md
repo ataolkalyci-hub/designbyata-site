@@ -22,10 +22,16 @@
 | sail.webp, sail-desktop.mp4, sail-mobile.mp4 | Aynı özgün kule modelinden yeniden oluşturulan 24 saniyelik sessiz kamera döngüsü ve ilk karesi. Masaüstü 1280 × 720, mobil 528 × 608, H.264 ve 30 kare/sn. |
 | share.jpg | Ana görselin sosyal medya için 1200 × 630 sürümü. |
 
-İki yeni açılış görseli özgün çözünürlükte veya küçültülerek sunulur. Eski arşivde büyütülmüş 1920 piksel sürümler var. Yeni sayfalarda bu dosyalar açılış görseli olarak kullanılmaz. Dört demo kartının fotoğrafları ilgili demo klasöründen gelir. Eski sail videoları ve rise kareleri bu sürümde yüklenmez. Yapay zekâ çıktıları ilgili OpenAI kullanım koşullarına tabidir. Bağımsız çalışma herhangi bir üçüncü tarafın onayını içermez. A harfi simgesi, dokunmatik ekran simgesi ve kule çizimi bu çalışma için çizildi.
+İki yeni açılış görseli özgün çözünürlükte veya küçültülerek sunulur. Eski arşivde büyütülmüş 1920 piksel sürümler var. Yeni sayfalarda bu dosyalar açılış görseli olarak kullanılmaz. Beş demo kartının fotoğrafları ilgili demo klasöründen gelir. Eski sail videoları ve rise kareleri bu sürümde yüklenmez. Yapay zekâ çıktıları ilgili OpenAI kullanım koşullarına tabidir. Bağımsız çalışma herhangi bir üçüncü tarafın onayını içermez. A harfi simgesi, dokunmatik ekran simgesi ve kule çizimi bu çalışma için çizildi.
 
 ## Yazı ve yazılım
 
 - [Cormorant Garamond](https://github.com/google/fonts/tree/main/ofl/cormorantgaramond) ve [Inter](https://github.com/google/fonts/tree/main/ofl/inter) Google Fonts üzerinden alındı. Latin ve Türkçe karakterleri içeren WOFF2 alt kümelerine dönüştürüldü. SIL Open Font License 1.1 metinleri assets/fonts dizinindedir.
 - Eski kule ve daire modelleri kaldırıldı. Görsel tur, tarayıcının kendi animasyon ve dokunma desteğini kullanır.
 - [Taste Skill](https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0) 2.5.1 tasarım incelemesinde kullanıldı. Sitenin çalışması için gerekli değildir.
+
+## Caliza Gallery
+
+Little River, Miami’de geçen sergi, galeri, sanatçı ve eserler kurgusaldır. Caliza için 13 Aralık 2026 tarihinde OpenAI ImageGen ile yedi özgün görsel üretildi. `demo-gallery/images` dizininde açılış, giriş, 360° salon, iki eser detayı görseli, atölye ve cephe yer alır. `studies.webp` yan yana iki tabloyu içerir. İngilizce ve İspanyolca PDF rehberleri de bu görselleri kullanır. İçerik, gerçek bir sergi duyurusu veya rezervasyon teklifi değildir.
+
+Galeri başlıklarında [Baskervville](https://github.com/anrt-type/ANRT-Baskervville), metinlerde Inter kullanıldı. Lisanslar `fonts/OFL.txt` ve `assets/fonts/inter-OFL.txt` dosyalarında.

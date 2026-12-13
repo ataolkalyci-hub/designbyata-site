@@ -17,6 +17,7 @@ paths = dict(
 domain = "https://designbyata.com"
 title = "Aston Martin Residences Miami"
 demo = {
+    "caliza": ("Caliza Gallery", "gallery", 920),
     "aurelo": ("Aurelo Motors", "dealership", 720),
     "seven": ("Seven Barbershop", "seven-barbershop", 480),
     "fade": ("Fade & Co.", "barbershop", 736),
@@ -141,16 +142,19 @@ def cinema(flag=False):
 def card(k):
     name, slug, low = demo[k]
     small, large, width, height = {
+        "caliza": ("opening-920", "opening", 1672, 941),
         "aurelo": ("story-2-720", "story-2-1920", 1920, 1200),
         "olive": ("hero-small", "hero", 1440, 960),
         "fade": ("hero-small", "hero", 1440, 960),
         "seven": ("sillon-480", "sillon-1600", 1600, 959),
     }[k]
     base = f"/demo-{slug}/images/"
-    return f"""<a class="card" href="/demo-{slug}/">
+    sizes = "100vw" if k == "caliza" else "(max-width:760px) 100vw, 44vw"
+    landing = "?lang=es" if k == "caliza" and lang == "es" else ""
+    return f"""<a class="card" href="/demo-{slug}/{landing}">
     <span data-drift="0.04" class="frame {k}"><img width="{width}" height="{height}" alt="{escape(c[k+'Alt'])}"
     src="{base}{large}.webp" srcset="{base}{small}.webp {low}w, {base}{large}.webp {width}w"
-    sizes="(max-width:760px) 100vw, 44vw" loading="lazy"></span>
+    sizes="{sizes}" loading="lazy"></span>
     <span class="tag">{c['demo']}</span>
     <h3>{escape(name)}</h3><p>{c[k]}</p></a>"""
 
@@ -186,7 +190,7 @@ def feature():
 
 
 def websites(all_projects=False):
-    works = ['aurelo','olive','fade','seven'] if all_projects else ['aurelo','olive']
+    works = ['caliza','aurelo','olive','fade','seven'] if all_projects else ['aurelo','olive']
     more = "" if all_projects else f'<a class="textlink" href="{link("projects")}#selected">{c["projects"]}</a>'
     return f"""<section class="chapter" id="selected"><div class="rail">
     <div class="row"><h2>{c["selected"]}</h2>{more}</div>

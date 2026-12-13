@@ -203,7 +203,7 @@
   // remains usable if scripting or the entrance image is unavailable.
   Promise.allSettled([photo.decode(), door.decode()]).then(() => {
     if (!photo.naturalWidth) {
-      photo.src = "/assets/media/room-1920.webp";
+      photo.src = photo.dataset.fallback || "/assets/media/room-1920.webp";
       track.style.cssText = "inset:0;width:100%;height:100%;transform:none;aspect-ratio:auto";
       return;
     }
