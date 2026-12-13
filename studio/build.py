@@ -97,7 +97,7 @@ def header():
       <details class="picker"><summary aria-label="{c['language']} · {languages[lang]}">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>{lang.upper()}</summary>
       {langlist()}</details>
-      {action('enquiry') if page!='enquiry' else ''}
+{'      '+action('enquiry') if page!='enquiry' else ''}
       <details class="menu"><summary aria-label="{c['menu']}"><span></span></summary>
       <div class="panel"><nav>{nav(["home","projects","services","about","enquiry"])}</nav>{langlist()}</div></details>
     </div></div></header>"""
