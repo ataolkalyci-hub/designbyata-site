@@ -118,13 +118,13 @@
       if (wants)
         video.play().catch(() => {
           videoRunning = false;
-          video.hidden = true;
+          video.style.opacity = "0";
         });
       else video.pause();
     }
     const needsPoster =
       reduced.matches || video.readyState < 2 || !!video.error;
-    if (video.hidden !== needsPoster) video.hidden = needsPoster;
+    video.style.opacity = needsPoster ? "0" : "1";
   }
   function schedule() {
     if (!frame && canRun()) frame = requestAnimationFrame(tick);
@@ -219,12 +219,20 @@
     const src = matchMedia("(max-width:800px)").matches
       ? "images/collection-film-mobile.mp4"
       : video.dataset.src;
+    video.style.opacity = "0";
+    video.hidden = false;
     video.preload = "auto";
     // Keep this short clip local. WebKit can stall on a second HTTP range seek.
     try {
       const response = await fetch(src);
       if (!response.ok) throw new Error("Film unavailable");
-      video.src = URL.createObjectURL(await response.blob());
+      const clip = await response.blob();
+      video.src = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(clip);
+      });
     } catch {
       video.src = src;
     }
