@@ -6,7 +6,7 @@ Villa Astra, Miami’de Biscayne Körfezi kıyısı için hazırlanan kurgusal b
 
 | Adres | İçerik |
 | --- | --- |
-| `/demo-astra/` | Proje, otomatik inşaat, mimari, iç mekânlar ve 3D inceleme |
+| `/demo-astra/` | Proje, otomatik inşaat, mimari ve iç mekânlar |
 | `/demo-astra/architecture/` | Havuz, cephe ve beş yapım aşaması |
 | `/demo-astra/interiors/` | Salon, yatak odası ve özel teras |
 | `/demo-astra/location/` | Çatı terası ve dört duraklı Biscayne Körfezi gezisi |
@@ -16,19 +16,19 @@ Her adres doğrudan bir HTML belgesi sunar. Varsayılan dil Türkçedir. `?lang=
 
 ## Geçişler ve gezinme
 
-Her belgede diğer dört sayfanın içeriği etkisiz HTML şablonları olarak bulunur. Bağlantılar doğrudan açılabilir. Normal gezinmede görüntü çözüldükten sonra önceki sahne yenisinin üzerinde saydamlaşır. Görüntü yüklenemezse mevcut sayfa ekranda kalır. Geçmiş kaydında seçili durak, yapı aşaması ve kaydırma konumu tutulur. Dil değişimi açık bölümü korur.
+Her belgede diğer dört sayfanın içeriği etkisiz HTML şablonları olarak bulunur. Bağlantılar doğrudan açılabilir. Normal gezinmede görüntü çözüldükten sonra önceki sahne yenisinin üzerinde saydamlaşır. Görüntü yüklenemezse mevcut sayfa ekranda kalır. Geçmiş kaydında seçili durak, yapı aşaması ve kaydırma konumu tutulur. Üst çubuktaki Geri bağlantısı önceki sayfaya döner. Alt sayfaya doğrudan girenleri proje ana sayfasına götürür. Dil değişimi ve sayfa içi bağlantılar geçmişe yeni bir adım eklemez.
 
 Konum sayfasındaki `#story` bölümünde dört durak düğmeyle, yatay kaydırmayla veya klavyeyle seçilebilir. Harita bağlantıları halka açık yerlere gider. Kurgusal konutun konumu işaretlenmez. `elements.js` içindeki kıyı çizgileri, iskele ve tekneleri su hareketinin dışında tutar.
 
 ## 3D inceleme
 
-Ana sayfanın sonundaki `/demo-astra/#tour` bölümü dış cephe, havuz, salon ve çatı terasını dört sabit bakış noktasından gösterir. `tour.js` küresel panoramaları WebGL ile yansıtır. WebGL yoksa Canvas 2D devreye girer. Bu temsili turda görüş yönü ve yakınlık değişir. Ölçülü bir CAD modeli veya serbest yürüyüş yoktur.
+Beş sayfanın sonunda da bulunan `#tour` bölümü dış cephe, havuz, salon ve çatı terasını dört sabit bakış noktasından gösterir. `tour.js` küresel panoramaları WebGL ile yansıtır. WebGL yoksa Canvas 2D devreye girer. Bu temsili turda görüş yönü ve yakınlık değişir. Ölçülü bir CAD modeli veya serbest yürüyüş yoktur.
 
-Mekân adı ya da görüntü içindeki ok ile konum değiştirilebilir. Kamera sürüklemeyi, iki parmakla yakınlaştırmayı, çift dokunmayı ve yön tuşlarını destekler. Artı ve eksi yakınlığı değiştirir, sıfır ilk kadrajı geri getirir. Panoramalar bölüme yaklaşıldığında ve yeni bir mekân seçildiğinde yüklenir. Görüş yönü tarayıcı geçmişinde saklanır.
+Mekân adı ya da görüntü içindeki ok ile konum değiştirilebilir. Kamera sürüklemeyi, iki parmakla yakınlaştırmayı, çift dokunmayı ve yön tuşlarını destekler. Artı ve eksi yakınlığı değiştirir, sıfır ilk kadrajı geri getirir. Panoramalar bölüme yaklaşıldığında ve yeni bir mekân seçildiğinde yüklenir. Tur, sayfa değişiminde yenilenen `main` öğesinin dışında kalır. Böylece görüntüleyici, seçili mekân, bakış açısı ve yakınlaştırma korunur.
 
 ## Bakım
 
-`studio/astra.py` dosyasında sayfa metinleri, bağlantılar ve şablon bulunur. Değişiklikten sonra depo kökünde `python3 studio/astra.py` çalıştırıp oluşan HTML belgelerini kaydedin. Projeler listesinin altı dildeki metinleri `studio/copy.txt` ve `studio/build.py` ile yönetilir. Sunucu tarafında derleme yapılmaz. Yerel test için depo kökünde `python3 -m http.server 3000` çalıştırılabilir.
+`studio/astra.py` dosyasında sayfa metinleri, bağlantılar ve şablon bulunur. Değişiklikten sonra depo kökünde `python3 studio/astra.py` çalıştırıp oluşan HTML belgelerini kaydedin. Projeler listesinin altı dildeki metinleri `studio/copy.txt` ve `studio/build.py` ile yönetilir. Sunucu tarafında derleme yapılmaz. Yerel test için depo kökünde `python3 -m http.server 3000` çalıştırılabilir. Python Playwright ve Chromium kuruluysa aynı sunucu açıkken `python3 studio/test_astra.py` komutu beş sayfadaki turu, Geri düğmesini ve doğrudan girişleri doğrular.
 
 Açılış çizimi yaklaşık 4,65 saniye sürer. `construction.js` içindeki kolonlar, donatılar ve katlar 1672 × 941 piksel referans düzleminde yerleştirilmiştir. Aşamalar arasında geçen süreyi `duration` belirler. İlk girişte bina otomatik yükselir. Alt sayfalardan dönüşte ve hareketi azaltma açıkken tamamlanmış villa gösterilir. `elements.js` su, ateş, ışık ve rüzgâr hareketlerini işler. Sahne ekran dışındayken hesaplar durur. `astra.js` sayfalar arasında geçişleri ve katman seçimini yönetir.
 
