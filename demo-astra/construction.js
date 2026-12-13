@@ -1,4 +1,4 @@
-// Astra · the construction clock is in seconds. All the geometry uses the same
+// Astra · the assembly uses a 17.2-unit drawing timeline. All the geometry uses the same
 // calibrated 1672 × 941 camera. Seeking redraws the actual parts at that instant.
 window.AstraSite = (() => {
   const W = 1672,
@@ -9,44 +9,42 @@ window.AstraSite = (() => {
     return x * x * (3 - 2 * x);
   };
   const at = (t, start, span) => s((t - start) / span);
-  const steps = [0, 2.45, 5.05, 7.65, 10.25, 14.45, 17.35],
-    end = 20;
-  // [back left, front right, base, soffit] in depth order, including rear piers.
+  const end = 17.2;
+  const duration = 4650;
+  // Projected pier width, base and soffit from rear to front, in camera pixels.
   const piers = [
     [
-      [758, 777, 535, 455],
-      [874, 897, 535, 453],
-      [968, 994, 532, 448],
-      [998, 1019, 532, 450],
-      [1129, 1146, 531, 454],
-      [1148, 1177, 533, 442],
-      [1233, 1257, 534, 444],
-      [1279, 1343, 533, 435],
-      [1412, 1518, 532, 426],
-      [825, 857, 539, 431],
-      [1051, 1086, 544, 422],
-      [1365, 1402, 544, 413],
+      [833, 868, 524, 451],
+      [929, 956, 522, 450],
+      [1068, 1094, 520, 453],
+      [1140, 1148, 521, 461],
+      [1231, 1250, 519, 453],
+      [1342, 1360, 521, 452],
+      [1444, 1460, 521, 447],
+      [804, 826, 524, 439],
+      [1038, 1068, 524, 435],
+      [1266, 1297, 525, 421],
+      [1419, 1442, 525, 415],
+      [1506, 1535, 520, 420],
     ],
     [
-      [755, 775, 421, 355],
-      [873, 894, 414, 360],
-      [970, 995, 405, 335],
-      [1006, 1026, 405, 373],
-      [1150, 1177, 401, 329],
-      [1313, 1348, 394, 320],
-      [1523, 1548, 396, 293],
-      [824, 854, 415, 310],
-      [1049, 1084, 401, 287],
-      [1363, 1398, 396, 275],
+      [926, 958, 402, 359],
+      [1076, 1095, 392, 348],
+      [1261, 1285, 384, 356],
+      [1501, 1528, 379, 347],
+      [804, 827, 405, 344],
+      [902, 930, 400, 337],
+      [1056, 1086, 393, 315],
+      [1420, 1449, 383, 296],
+      [1508, 1552, 389, 295],
     ],
     [
-      [1004, 1024, 271, 240],
-      [1150, 1172, 266, 217],
-      [1293, 1337, 255, 191],
-      [1520, 1544, 275, 199],
-      [962, 987, 272, 198],
-      [1052, 1082, 265, 171],
-      [1364, 1396, 258, 163],
+      [952, 976, 264, 218],
+      [1088, 1117, 256, 187],
+      [1248, 1256, 244, 172],
+      [1358, 1366, 240, 172],
+      [1434, 1462, 247, 165],
+      [1523, 1541, 249, 180],
     ],
   ];
   // Real slab silhouettes. Front fascia, soffit and upper deck are cast separately.
@@ -95,13 +93,13 @@ window.AstraSite = (() => {
     new Path2D('M665 335 V281 Q770 259 1043 249 L1497 219 1550 267 Q799 318 665 335Z'),
     new Path2D('M845 215 Q849 128 1007 117 L1473 119 1486 159 Q877 150 845 215Z'),
   ];
-  const tree = new Path2D('M912 126 V8 H1464 V128 L1387 133 1175 129Z');
+
   const golden = '#ffe5ae';
   function painter(canvas, assets) {
     canvas.width = W;
     canvas.height = H;
     const c = canvas.getContext('2d'),
-      { frame, land, coast, dusk } = assets;
+      { frame, land, coast } = assets;
     const photo = (img, a = 1) => {
       if (a <= 0) return;
       c.globalAlpha = clamp(a);
@@ -216,12 +214,12 @@ window.AstraSite = (() => {
         start = 2.17 + level * 2.6;
       group.forEach(([x, u, y, top], i) => {
         let width = u - x;
-        const offset = i * 0.074 + Math.sin(i * 2.4) * 0.034;
+        const offset = (i / (group.length - 1)) * 0.79 + Math.sin(i * 2.4) * 0.034;
         const bar = at(t, start + offset, 0.59),
           cast = at(t, start + 0.26 + offset, 0.63);
         if (!bar) return;
         const h = (y - top) * cast;
-        if (width < 40) cage(x + 3, width - 6, y, (y - top + 15) * bar, 1, 1 - at(t, start + 1.65, 0.5));
+        if (width > 9) cage(x + 3, width - 6, y, (y - top + 15) * bar, 1, 1 - at(t, start + 1.65, 0.5));
         if (h <= 0) return;
         if (cast < 1) {
           line(x - 2, y, x + width * 1.9, y - 1, '#34220f', 4, 0.48 * cast);
@@ -278,7 +276,6 @@ window.AstraSite = (() => {
       mask(intervals[i], () => {
         if (p > 0) rect(605, 48, 1035 * p, 612, () => photo(frame));
       });
-      if (i === 2) mask(tree, () => photo(land));
     }
     function fitout(t, i) {
       const time = t - (10.27 + i * 0.66);
@@ -369,15 +366,6 @@ window.AstraSite = (() => {
         rect(615, 573 - fill * 74, 530, 90, () => photo(coast));
       });
       photo(coast, at(t, 15.98, 1.18));
-      if (t > 17.25) {
-        const dark = at(t, 17.38, 2.62);
-        photo(dusk, dark);
-        for (let i = 1; i < 4; i++) {
-          const light = at(t, 17.39 + (i - 1) * 0.46, 0.87);
-          if (light)
-            mask(decks[i], () => rect(602, 43, 952 * light, 580, () => photo(dusk, light * (1 - dark))));
-        }
-      }
     }
     // Reuse the registered shell while installing glass, louvers and landscaping.
     // The cache is independent of time, including when seeking backwards.
@@ -393,6 +381,7 @@ window.AstraSite = (() => {
       }
     }
     return function draw(t) {
+      if (t >= end) return photo(coast);
       if (t < 10.25) return structure(t);
       if (!shell) {
         structure(10.25);
@@ -413,5 +402,5 @@ window.AstraSite = (() => {
       landscape(t);
     };
   }
-  return { steps, end, painter };
+  return { duration, end, painter };
 })();

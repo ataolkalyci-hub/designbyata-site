@@ -1,0 +1,197 @@
+"""Render the five separate documents for Villa Astra, including their English copy."""
+from pathlib import Path
+from html import escape as esc
+
+ROOT = Path(__file__).resolve().parents[1] / "demo-astra"
+# Page name, hero image, headline, primary destination and link text
+pages = {
+    'home': (('Proje','Project'), 'coast', ('Villa Astra','Villa Astra'), 'architecture', ('Binaya yaklaş','Approach the villa')),
+    'architecture': (('Mimari','Architecture'), 'pool', ('Mimari','Architecture'), 'interiors', ('Salona gir','Enter the living room')),
+    'interiors': (('İç mekânlar','Interiors'), 'room', ('İç mekânlar','Interiors'), 'location', ('Terasa çık','Step onto the terrace')),
+    'location': (('Konum','Location'), 'roof', ('Biscayne Körfezi','Biscayne Bay'), '#story', ('Çevreyi keşfet','Explore the bay')),
+    'contact': (('İletişim','Contact'), 'loggia', ('İletişim','Contact'), '#studio', ('Stüdyoya ulaş','Contact the studio')),
+}
+photos = {
+    'coast': ('Miami silüetine bakan kavisli Villa Astra cephesi ve iskele', 'The curved façade and jetty of Villa Astra facing the Miami skyline'),
+    'pool': ('Havuzdan açık salon kapılarına bakış', 'Open living room doors beyond the pool'),
+    'room': ('Şömineli salondan Miami silüetine bakış', 'The fireplace and the Miami skyline from the living room'),
+    'roof': ('Biscayne Körfezi’ne bakan çatı terası ve ateş çanağı', 'The fire bowl on the rooftop terrace overlooking Biscayne Bay'),
+    'loggia': ('Traverten döşemede sedir kanatların gölgeleri', 'Cedar fins casting shadows across travertine'),
+    'bay': ('Körfezdeki adaların üzerinden Miami şehir merkezi', 'Downtown Miami beyond the islands of Biscayne Bay'),
+    'suite': ('Özel terasa açılan yatak odası', 'Bedroom with a private terrace'),
+}
+stories = {
+  'home': [
+    ('loggia', ('Mimari','Architecture'), ('Kıyının kıvrımını izleyen bir ev','A house shaped by the shoreline'),
+     ('Villa Astra, Miami’de Biscayne Körfezi kıyısı için tasarlandı. İskelede başlayan kavis, havuzun cam kenarından geçip üst katların teraslarına uzanıyor.', 'Villa Astra was designed for the shore of Biscayne Bay in Miami. A curve begins at the jetty, traces the glass edge of the pool and continues along the upper terraces.'),
+     'architecture', ('Mimariyi incele','Explore the architecture')),
+    ('room', ('İç mekânlar','Interiors'), ('Salondan suya','From the living room to the water'),
+     ('Cam kapılar yana çekildiğinde salonun taş zemini havuz başına kadar kesintisiz devam ediyor. Oturma alanından bakınca havuzun ötesinde şehrin silüeti görünüyor.', 'When the glass doors slide aside, the stone floor of the living room continues to the pool. From the sofa, the skyline rises just beyond the water.'),
+     'interiors', ('İçeri gir','Step inside'))],
+  'architecture': [
+    ('loggia', ('Cephe','Façade'), ('Gölgeyi çizen kanatlar','Fins that draw the shade'),
+     ('Her katın döşemesi cam cephenin ötesine uzanarak altındaki terası gölgeliyor. Kavis boyunca dizilen sedir kanatlar, öğleden sonra ışığını traverten üzerinde ince çizgilere ayırıyor.', 'Each floor extends beyond the glazing to shade the terrace below. Along the curve, vertical cedar fins cast narrow bands of afternoon light across the travertine.'),
+     '#structure', ('Yapı katmanlarını incele','Explore the structure'))],
+  'interiors': [
+    ('suite', ('Üst kat','Upper floor'), ('Özel bir terasa açılan oda','A room with its own terrace'),
+     ('Ceviz yatak başlığı duvar boyunca uzanıyor. Odanın körfeze bakan yanında, keten perdenin ardında küçük bir teras var. Terasın taş korkuluğu, yataktan bakıldığında ufuk çizgisinin altında kalıyor.', 'A walnut headboard runs the length of the wall. Behind the linen curtain, a small terrace faces the bay. Its stone parapet sits below the horizon when viewed from the bed.'),
+     '#salon', ('Salona geç','Visit the living room')),
+    ('pool', ('Giriş katı','Ground floor'), ('Açık bir eşik','An open threshold'),
+     ('Şömine duvarı ile havuz arasında tek parça bir oturma alanı yer alıyor. Suyun yansımaları ahşap tavanın altından salonun içine kadar ulaşıyor.', 'One seating area spans the space between the fireplace wall and the pool. Light reflected off the water runs along the timber ceiling and into the room.'),
+     'location', ('Terastan Miami’ye bak','See Miami from the terrace'))],
+  'location': [
+    ('bay', ('Miami, Florida','Miami, Florida'), ('Şehrin karşı kıyısında','Across the bay from downtown'),
+     ('Biscayne Körfezi, Miami şehir merkezi ile Miami Beach arasına uzanıyor. Villa Astra’nın yerleşiminde bu su yolu belirleyici oldu. İskele suya en yakın noktada, çatıdaki oturma alanı ise şehir silüetine dönük.', 'Biscayne Bay stretches between downtown Miami and Miami Beach. The waterway guided the layout of Villa Astra, from the jetty at the water’s edge to the rooftop seating turned towards the skyline.'),
+     'contact', ('Proje dosyasına ulaş','Get the project brochure'))],
+}
+back=('DesignByAta projelerine dön','Back to DesignByAta projects')
+credit=('Villa Astra, DesignByAta’nın Miami için hazırladığı kurgusal bir konut projesidir. Görseller temsilidir.',
+        'Villa Astra is a fictional residential concept by DesignByAta for Miami. All views are illustrative.')
+stages=[
+    (2.3,('Temel','Base'),('Kıyı duvarının arkasında havuz ve zemin döşemesi şekilleniyor.','The pool and the ground slab take shape behind the seawall.')),
+    (4.96,('Kolonlar','Columns'),('Betonarme kolonlar ilk terasın kavisli döşemesini taşıyor.','Reinforced concrete columns carry the curved slab of the first terrace.')),
+    (10.2,('Karkas','Frame'),('Üst katlar geri çekildikçe teraslar körfeze açılıyor.','The upper floors step back to open the terraces to the bay.')),
+    (14.4,('Cephe','Façade'),('Cam panellerin önüne sedir güneş kırıcılar yerleşiyor.','Cedar fins shade the glazed façade.')),
+    (17.2,('Peyzaj','Garden'),('Havuz, çatı ağacı ve teras bitkileri yapıyı tamamlıyor.','The pool, the rooftop tree and the terrace gardens complete the residence.')),
+]
+def txt(pair,tag="span",attrs=""):
+    tr,en=pair
+    return f'<{tag} {attrs} data-en="{esc(en)}">{esc(tr)}</{tag}>'
+
+def path(dest):
+    return prefix+('' if dest=='home' else dest+'/')
+
+arrow='<svg aria-hidden="true" viewBox="0 0 32 20"><path d="M1 10h29M21 1l9 9-9 9"/></svg>'
+def link(dest,label,cls="link"):
+    href=dest
+    meta=''
+    if dest in pages:
+        href=path(dest)
+        meta=f'data-page="{dest}" data-shot="{pages[dest][1]}"'
+    return f'<a class="{cls}" {meta} href="{href}">{txt(label)}{arrow}</a>'
+
+def nav(dest):
+    current='aria-current="page"' if dest==key else ''
+    return f'<a href="{path(dest)}" data-page="{dest}" data-shot="{pages[dest][1]}" {current}>{txt(pages[dest][0])}</a>'
+
+def photo(name,hero=False):
+    w,h=(1536,1024) if name in ('suite','loggia') else ((1671,941) if name=='roof' else (1672,941))
+    url=prefix+'media/'+name
+    loading='fetchpriority="high"' if hero else 'loading="lazy" decoding="async"'
+    sizes='' if hero else f'srcset="{url}-760.webp 760w, {url}.webp {w}w" sizes="(max-width: 800px) 95vw, 51vw"'
+    return f'<img class="plate" width="{w}" height="{h}" src="{url}.webp" {sizes} {loading} alt="{esc(photos[name][0])}" data-alt="{esc(photos[name][1])}">'
+
+def story(s,i):
+    name,label,title,copy,dest,cta=s
+    return f"""<section class="story" id="{'salon' if i else 'story'}">
+    <figure class="photograph {name}">{photo(name)}</figure>
+    <div class="prose">{txt(label,'p','class="rubric"')}{txt(title,'h2')}{txt(copy,'p')}{link(dest,cta)}</div>
+    </section>"""
+
+def stages_section():
+    buttons=''.join(f'<button data-at="{t}" aria-pressed="{str(t==17.2).lower()}">{txt(label)}</button>' for t,label,_ in stages)
+    captions=''.join(txt(pair,'p','hidden' if t!=17.2 else '') for t,_,pair in stages)
+    return f"""<section id="structure">
+    {txt(('Yapının katmanları','Layers of the villa'),'h2')}
+    <div class="section-image">{photo("coast")}<canvas hidden width="1672" height="941" aria-hidden="true"></canvas></div>
+    <div class="stages" role="group" aria-label="Villa Astra">{buttons}</div>
+    <div class="captions" aria-live="polite">{captions}</div>
+    {link('interiors', ('İç mekânları keşfet','Explore the interiors'))}</section>"""
+
+def contact():
+    return f"""<section id="studio" class="studio">
+    <div>{txt(('Proje dosyası','Project brochure'),'h2')}
+    {txt(('Villa Astra’nın mimarisini, odalarını ve körfez manzarasını tek dosyada inceleyin.', 'Explore the architecture, rooms and bay views of Villa Astra in one document.'),'p')}
+    <a href="villa-astra-tr.pdf" data-brochure download class="link">{txt(('Dosyayı indir (PDF)','Download brochure (PDF)'))}{arrow}</a></div>
+    <div><h2>DesignByAta</h2>
+    {txt(('Projenin mimari sunumu hakkında stüdyoya yazabilirsiniz.', 'Contact the studio about this architectural presentation.'),'p')}
+    <a class="link" href="mailto:hello@designbyata.com?subject=Villa%20Astra%20Miami"><span>hello@designbyata.com</span>{arrow}</a></div>
+    </section>"""
+
+def document():
+    _,image,title,dest,cta=pages[key]
+    page_title='Villa Astra · Miami, Florida' if key=='home' else f'{title[0]} · Villa Astra Miami'
+    intro=stories[key][0][3][0] if key in stories else credit[0]
+    media=prefix+'media/'+image+'.webp'
+    brand=f'<a class="brand" href="{prefix}" data-page="home" data-shot="coast"><img src="{prefix}emblem.svg" width="46" height="46" alt="">ASTRA</a>'
+    home=key=='home'
+    kicker=('Miami, Florida','Miami, Florida') if home or key=='location' else ('Villa Astra','Villa Astra')
+    scripts=['construction'] if key in ('home','architecture') else []
+    scripts+=['elements','astra']
+    js=''.join(f'<script defer src="{prefix}{script}.js"></script>' for script in scripts)
+    preload=f'<link rel="preload" as="image" href="{prefix}media/land.webp" fetchpriority="high">' if home else ''
+    content=''.join(story(item,i) for i,item in enumerate(stories.get(key,[])))
+    if key=='architecture':
+        content+=stages_section()
+    if key=='contact':
+        content=contact()
+    terrain=f'<img class="terrain" src="{prefix}media/land.webp" width="1672" height="941" fetchpriority="high" alt=""><canvas class="building" width="1672" height="941" hidden aria-hidden="true"></canvas>' if home else ''
+    anchor="studio" if key=='contact' else "story"
+    scroll=f'<a class="down" href="#{anchor}" aria-label="Devam et" data-label="Continue"><svg viewBox="0 0 24 36" aria-hidden="true"><path d="M12 1v31M3 23l9 9 9-9"/></svg></a>' if dest in pages else ''
+    return f"""<!doctype html>
+<html lang="tr" data-base="{prefix}" data-current="{key}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b1e1b">
+<meta name="robots" content="noindex,follow">
+<title>{esc(page_title)}</title>
+<meta name="description" content="{esc(intro)}">
+<meta property="og:title" content="{esc(page_title)}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://designbyata.com/demo-astra/media/{image}.webp">
+<link rel="icon" href="{prefix}emblem.svg" type="image/svg+xml">
+{preload}<link rel="preload" as="image" href="{media}">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{prefix}type/display.woff2">
+<link rel="stylesheet" href="{prefix}astra.css">
+<script>
+const root=document.documentElement;
+if (new URLSearchParams(location.search).get('lang')==='en') root.lang='en';
+if (root.dataset.current==='home' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {{
+  const origin=document.referrer && new URL(document.referrer);
+  const internal=origin && origin.origin===location.origin && origin.pathname.includes('/demo-astra/');
+  if (!internal || performance.getEntriesByType('navigation')[0]?.type==='reload') {{
+    root.classList.add('assemble');
+    window.astraTimeout=setTimeout(()=>root.classList.remove('assemble'),9000);
+  }}
+}}
+</script>
+{js}
+</head>
+<body>
+<header>
+{brand}
+<nav aria-label="Sayfalar" data-label="Pages">{''.join(nav(k) for k in pages if k!='contact')}</nav>
+<div class="tools">
+<a class="lang" href="?lang=en" hreflang="en" lang="en" aria-label="English">EN</a>
+{nav("contact")}
+<button id="menu" aria-controls="directory" aria-expanded="false" aria-label="Menü" data-label="Menu"><i></i><i></i></button>
+</div>
+</header>
+<main>
+<section class="hero" aria-labelledby="name">
+<div class="window"><div class="lens"><div class="scene {image}" data-scene="{image}">{photo(image,True)}{terrain}</div></div></div>
+<div class="shade"></div>
+<div class="heading">{txt(kicker,'p','class="place"')}{txt(title,"h1",'id="name"')}{link(dest,cta,"primary")}</div>
+{scroll}
+</section>
+<div class="chapters">{content}</div>
+</main>
+<footer>
+<div class="row">{brand}<div class="sitemap">{''.join(nav(k) for k in pages)}</div></div>
+<div class="row">{txt(credit,'p')}<a class="studio-back" href="/tr/projects/#selected">{txt(back)}{arrow}</a></div>
+</footer>
+<dialog id="directory" aria-label="Menü" data-label="Menu">
+<div class="directory-top">{brand}<button id="close" aria-label="Kapat" data-label="Close"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 4l22 22M26 4 4 26"/></svg></button></div>
+<div class="routes">{''.join(nav(k) for k in pages)}</div>
+<a class="studio-back" href="/tr/projects/#selected">{txt(back)}{arrow}</a>
+</dialog>
+</body></html>
+"""
+
+if __name__=='__main__':
+    for key in pages:
+        prefix='../' if key!='home' else './'
+        folder=ROOT if key=='home' else ROOT/key
+        folder.mkdir(exist_ok=True)
+        (folder/'index.html').write_text(document())

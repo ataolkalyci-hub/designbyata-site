@@ -9,12 +9,19 @@ window.AstraClimate = (() => {
       [
         0,
         490,
-        1260,
+        W,
         451,
         1.85,
-        'M0 496H580L551 560 476 656 505 683 555 705 553 721 686 764 802 782 829 827 1144 873 1264 942H0Z',
+        'M0 499H613L595 529 545 542 531 581V655Q537 678 798 686V709L1036 727V744L1074 738 1309 749V759L1345 761 1584 773 1624 786 1672 760V941H0Z',
       ],
-      [624, 510, 490, 61, 0.76, 'M631 527Q684 504 829 516L1111 536 1095 565Q642 564 631 541Z'],
+      [
+        624,
+        510,
+        810,
+        65,
+        0.96,
+        'M631 527Q684 504 829 516L1427 532 1427 555Q1200 582 699 559Q630 554 631 541Z',
+      ],
       [903, 0, 380, 127, 1.18, 'M908 0H1275V102L1113 92 1098 109 1012 102 913 94Z', 'crown'],
     ],
     [
@@ -40,19 +47,12 @@ window.AstraClimate = (() => {
         1.34,
         'M642 544L839 534 1090 542 1398 555V611L635 571ZM1456 562L1532 566V573H1456Z M865 527H879V602H865ZM902 531H914V603H902Z',
       ],
-      [913, 460, 632, 110, 0.68, 'M914 463H1405V552L1076 539 914 501ZM1453 464H1534V559L1453 554Z'],
+      [913, 460, 632, 110, 0.68, 'M914 474H1405V552L1076 539 914 504ZM1453 474H1534V559L1453 554Z'],
       [55, 524, 229, 99, 1.75, 'M59 537H279V578L58 620Z', 'stove'],
       [590, 214, 283, 145, 0.94, 'M600 266L851 220 864 350 686 320 596 346Z', 'crown'],
     ],
     [
-      [
-        406,
-        454,
-        1115,
-        208,
-        1.08,
-        'M493 465L1403 455 1513 532 1432 613 1405 645 931 607 577 581 497 553 546 516Z',
-      ],
+      [406, 454, 1115, 208, 1.08, 'M420 470H1490L1513 532 1432 613 1405 639 931 607 577 581 417 568Z'],
       [592, 684, 96, 82, 1.8, 'M604 684H680V760H604Z', 'stove'],
       [0, 0, 1284, 347, 1.9, 'M0 0H1233L1279 277 685 337 495 303 332 319 124 237 0 213Z', 'hanging'],
     ],
@@ -65,11 +65,16 @@ window.AstraClimate = (() => {
     const out = document.createElement('canvas');
     out.width = Math.round(w * scale);
     out.height = Math.round(h * scale);
-    Object.assign(out.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+    Object.assign(out.style, {
+      left: (100 * x) / W + '%',
+      top: (100 * y) / H + '%',
+      width: (100 * w) / W + '%',
+      height: (100 * h) / H + '%',
+    });
     node.append(out);
     return out;
   }
-  function surface(node, base, night, def) {
+  function surface(node, base, def) {
     const [l, t, width, height, amplitude, contour, kind] = def;
     const scale = min(1, Math.sqrt((kind ? 168000 : 206000) / (width * height)));
     const pane = makeCanvas(node, l, t, width, height, scale);
@@ -102,28 +107,14 @@ window.AstraClimate = (() => {
       }
       rows.push(spans);
     }
-    let source,
-      level = -1;
-    function sample(n) {
-      read.globalAlpha = 1;
-      read.drawImage(base, l, t, width, height, 0, 0, w, h);
-      if (n > 0) {
-        read.globalAlpha = n;
-        read.drawImage(night, l, t, width, height, 0, 0, w, h);
-      }
-      source = new Uint32Array(read.getImageData(0, 0, w, h).data.buffer);
-    }
+    read.drawImage(base, l, t, width, height, 0, 0, w, h);
+    const source = new Uint32Array(read.getImageData(0, 0, w, h).data.buffer);
     const chamber = kind === 'stove',
       branch = kind === 'crown' || kind === 'hanging',
       reflection = kind === 'reflected';
-    return function draw(time, light, gain) {
+    return function draw(time, gain) {
       pane.style.opacity = String(gain);
       if (!gain) return;
-      const exposure = night.naturalWidth ? Math.round(light * 32) / 32 : 0;
-      if (exposure !== level) {
-        level = exposure;
-        sample(level);
-      }
       const power = amplitude * scale;
       for (let y = 0; y < h; y++) {
         if (!rows[y].length) continue;
@@ -226,12 +217,12 @@ window.AstraClimate = (() => {
     }
     c.restore();
   }
-  function sky(c, t, scene, night, portrait) {
+  function sky(c, t, scene, portrait) {
     const a = (t + 3) % 31;
-    if (a > 15 || night > 0.94) return;
+    if (a > 15) return;
     c.globalCompositeOperation = 'source-over';
     c.fillStyle = '#2d2a29';
-    c.globalAlpha = 0.84 * (1 - night) * min(1, a / 2, (15 - a) / 2);
+    c.globalAlpha = 0.84 * min(1, a / 2, (15 - a) / 2);
     for (let i = 0; i < 5; i++) {
       const r = (a - i * 0.32) / 15;
       const x = scene === 0 ? (portrait ? 381 : 40) + r * 695 : r * 1566;
@@ -257,40 +248,25 @@ window.AstraClimate = (() => {
     }
     c.globalAlpha = 1;
   }
-  // One independent scene graph for each location. Only the two sides of a flight
-  // can draw at the same time. Offscreen views keep their buffers, with no simulation cost.
-  return function climate(node, id, day, night) {
-    const patches = regions[id].map((def) => surface(node, day, night, def));
-    let allowSampling = true;
+  // Material patches share one clock and keep the photograph as their source.
+  return function climate(node, id, base) {
+    const patches = regions[id].map((def) => surface(node, base, def));
     const air = makeCanvas(node, 0, 0, W, H, 0.86),
       c = air.getContext('2d');
     c.scale(air.width / W, air.height / H);
     let previous = -1;
-    return function tick(t, dark, build, low, portrait, motion) {
-      if (!motion) {
-        if (air.style.visibility !== 'hidden')
-          for (const el of node.children) el.style.visibility = 'hidden';
-        return;
-      }
-      if (air.style.visibility === 'hidden') for (const el of node.children) el.style.visibility = '';
+    return function tick(t, build, low, portrait) {
       if (t - previous < (low ? 0.045 : 0.029)) return;
       previous = t;
-      for (let p = 0; allowSampling && p < patches.length; p++) {
+      for (let p = 0; p < patches.length; p++) {
         let gain = 1;
         if (id === 0 && p > 0) gain = min(1, max(0, build - 16.1));
         const type = regions[id][p][5];
         if (low && (type === 'crown' || type === 'hanging' || type === 'reflected')) gain = 0;
-        try {
-          patches[p](t, dark, gain);
-        } catch (error) {
-          // Sandboxed file viewers can deny texture reads. Retain atmosphere and camera.
-          if (error.name !== 'SecurityError') throw error;
-          allowSampling = false;
-          for (const pane of node.children) if (pane !== air) pane.hidden = true;
-        }
+        patches[p](t, gain);
       }
       c.clearRect(0, 0, W, H);
-      if (id === 0 || id === 3) sky(c, t, id, dark, portrait);
+      if (id === 0 || id === 3) sky(c, t, id, portrait);
       c.globalCompositeOperation = 'screen';
       if (id === 0) {
         sparkle(c, 280, 515, 392, 305, t, 160, 0.92);
@@ -298,7 +274,7 @@ window.AstraClimate = (() => {
         if (build >= 16.9) {
           sparkle(c, 858, 519, 286, 14, t * 1.4, 90, 1.22);
           const g = (1 + sin(t * 0.8)) * 0.12;
-          glow(c, 925 + 118 * cos(t * 0.24), 377, 125, 74, '#ffbf79', 0.08 + g * (1 - dark));
+          glow(c, 925 + 118 * cos(t * 0.24), 377, 125, 74, '#ffbf79', 0.08 + g);
           for (let i = 0; i < 8; i++)
             glow(
               c,
@@ -310,40 +286,19 @@ window.AstraClimate = (() => {
               0.055 + 0.033 * cos(t * 0.76 + i),
             );
         }
-        // Shore break. Bursts run along the rock in the direction of the swell.
-        for (const [x, y, a, h] of [
-          [510, 671, 42, 13],
-          [682, 759, 61, 9],
-          [803, 810, 60, 19],
-          [1025, 861, 104, 21],
-          [1247, 905, 85, 40],
+        sparkle(c, 1094, 780, 1050, 150, t, 186, 1.09);
+        for (const [x, y] of [
+          [618, 672],
+          [700, 689],
+          [821, 718],
+          [1056, 744],
+          [1320, 760],
+          [1607, 790],
         ]) {
-          const f = (t * 0.27 + x * 0.041) % 1,
-            energy = sin(f * PI) ** 3;
-          glow(c, x, y, a, h, '#f8ffff', 0.35 * energy);
-          c.fillStyle = '#f0faff';
-          for (let i = 0; i < 90; i++) {
-            const k = f - noise(i) * 0.34;
-            if (k < 0 || k > 0.64) continue;
-            c.globalAlpha = energy * noise(i + 21) * 0.85;
-            const distance = (noise(i + 68) - 0.5) * a;
-            c.fillRect(
-              x + distance - 19 * k,
-              y + 0.18 * distance - h * k * (2.9 + 2 * noise(i + 58) - 7 * k),
-              1.5,
-              1.7,
-            );
-          }
+          const wave = sin(t * 1.27 + x) * 0.5 + 0.5;
+          glow(c, x + sin(t + x) * 5, y + 42, 14 + 5 * wave, 89, '#ffac46', 0.11 + 0.08 * wave);
         }
-        glow(
-          c,
-          516 + 56 * sin(t * 0.29),
-          278,
-          440,
-          300,
-          '#ffd4ac',
-          (0.085 + 0.05 * sin(t * 0.55)) * (1 - dark),
-        );
+        glow(c, 516 + 56 * sin(t * 0.29), 278, 440, 300, '#ffd4ac', 0.085 + 0.05 * sin(t * 0.55));
       } else if (id === 1) {
         sparkle(c, 690, 693, 374, 216, t, 282, 1.45);
         sparkle(c, 154, 666, 307, 164, t, 117, 1.17);
@@ -359,7 +314,7 @@ window.AstraClimate = (() => {
             0.055 + 0.05 * sin(i * 3.7 + t * 1.28),
           );
         }
-        glow(c, 732, 487, 133, 92, '#ffe4ae', (0.21 + 0.1 * sin(t * 0.81)) * (1 - dark));
+        glow(c, 732, 487, 133, 92, '#ffe4ae', 0.21 + 0.1 * sin(t * 0.81));
       } else {
         const room = id === 2,
           x = room ? 177 : 638,
@@ -390,12 +345,12 @@ window.AstraClimate = (() => {
           );
         }
         if (room) {
-          glow(c, 1244, 404, 310, 187, '#ffc17b', (0.24 + 0.068 * sin(t * 0.77)) * (1 - dark));
+          glow(c, 1244, 404, 310, 187, '#ffc17b', 0.24 + 0.068 * sin(t * 0.77));
           sparkle(c, 1240, 466, 151, 127, t, 138, 1.5);
           glow(c, 301, 679, 154, 37, '#ffa34b', 0.102 + 0.049 * sin(t * 7.4));
         } else {
           sparkle(c, 584, 466, 214, 108, t, 134, 1.18);
-          glow(c, 550, 380, 310, 184, '#ffb176', (0.18 + 0.09 * cos(t * 0.64)) * (1 - dark));
+          glow(c, 550, 380, 310, 184, '#ffb176', 0.18 + 0.09 * cos(t * 0.64));
         }
         // A moving pool of dappled light through the canopy.
         if (id === 3)
@@ -407,7 +362,7 @@ window.AstraClimate = (() => {
               58,
               16,
               '#ffcb94',
-              (0.05 + 0.038 * sin(t * 1.4 + i)) * (1 - dark),
+              0.05 + 0.038 * sin(t * 1.4 + i),
             );
           }
       }
