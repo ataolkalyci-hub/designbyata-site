@@ -6,6 +6,9 @@ about|About|Hakkımızda|Über uns|Estudio|À propos|Estúdio
 enquiry|Enquire|İletişime geçin|Anfragen|Consultar|Nous contacter|Contactar
 menu|Menu|Menü|Menü|Menú|Menu|Menu
 close|Close|Kapat|Schließen|Cerrar|Fermer|Fechar
+skip|Skip to content|İçeriğe geç|Zum Inhalt|Saltar al contenido|Aller au contenu|Saltar para o conteúdo
+mainNav|Main navigation|Ana gezinme|Hauptnavigation|Navegación principal|Navigation principale|Navegação principal
+footerNav|Footer links|Alt bağlantılar|Fußnavigation|Enlaces al pie|Liens de pied de page|Ligações do rodapé
 language|Language|Dil|Sprache|Idioma|Langue|Idioma
 info|Request Information|Bilgi talep edin|Informationen anfordern|Solicitar información|Demander des informations|Pedir informações
 package|Request the Presentation Package|Sunum paketini talep edin|Präsentationspaket anfordern|Pedir el paquete de presentación|Demander le dossier|Pedir pacote de apresentação
@@ -79,7 +82,7 @@ list|List a project|Proje ekleme|Projekt eintragen|Publicar un proyecto|Publier 
 media|Media production|Medya prodüksiyonu|Medienproduktion|Producción audiovisual|Production audiovisuelle|Produção audiovisual
 consent|I agree to be contacted by DesignByAta about this request.|DesignByAta’nın bu talep hakkında benimle iletişime geçmesini kabul ediyorum.|DesignByAta darf mich zu dieser Anfrage kontaktieren.|Acepto que DesignByAta me contacte sobre esta consulta.|J’accepte que DesignByAta me contacte au sujet de cette demande.|Aceito que a DesignByAta me contacte sobre este pedido.
 privacy|FormSubmit processes your details to forward this request to DesignByAta.|FormSubmit, talebinizi DesignByAta’ya iletmek için bilgilerinizi işler.|FormSubmit verarbeitet Ihre Daten zur Weiterleitung an DesignByAta.|FormSubmit procesa sus datos para enviar esta solicitud a DesignByAta.|FormSubmit traite vos données pour transmettre la demande à DesignByAta.|O FormSubmit trata os seus dados para enviar o pedido à DesignByAta.
-sent|DesignByAta has received your request.|Talebiniz DesignByAta’ya ulaştı.|DesignByAta hat Ihre Anfrage erhalten.|DesignByAta ha recibido su solicitud.|DesignByAta a reçu votre demande.|A DesignByAta recebeu o seu pedido.
+sent|Your request was submitted. Thank you.|Talebiniz gönderildi. Teşekkür ederiz.|Ihre Anfrage wurde übermittelt. Vielen Dank.|Tu solicitud se ha enviado. Gracias.|Votre demande a été envoyée. Merci.|O seu pedido foi enviado. Obrigado.
 sending|Sending…|Gönderiliyor…|Wird gesendet…|Enviando…|Envoi en cours…|A enviar…
 failed|Delivery could not be confirmed. Email hello@designbyata.com.|Gönderim doğrulanamadı. hello@designbyata.com adresine yazabilirsiniz.|Versand unbestätigt. Schreiben Sie an hello@designbyata.com.|Envío sin confirmar. Escriba a hello@designbyata.com.|Envoi non confirmé. Écrivez à hello@designbyata.com.|Envio por confirmar. Escreva para hello@designbyata.com.
 required|Required field.|Zorunlu alan.|Pflichtfeld.|Campo obligatorio.|Champ obligatoire.|Campo obrigatório.

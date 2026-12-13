@@ -96,15 +96,15 @@ def langlist():
 
 
 def header():
-    return f"""<header><div class="rail head">{brand()}
-    <nav>{nav(["projects","services","about"])}</nav>
+    return f"""<header><a class="skip" href="#main">{c['skip']}</a><div class="rail head">{brand()}
+    <nav aria-label="{c['mainNav']}">{nav(["projects","services","about"])}</nav>
     <div class="tools">
-      <details class="picker"><summary aria-label="{c['language']} · {languages[lang]}">
+      <details class="picker"><summary aria-label="{lang.upper()} · {c['language']} · {languages[lang]}">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>{lang.upper()}</summary>
       {langlist()}</details>
 {'      '+action('enquiry') if page!='enquiry' else ''}
       <details class="menu"><summary aria-label="{c['menu']}"><span></span></summary>
-      <div class="panel"><nav>{nav(["home","projects","services","about","enquiry"])}</nav>{langlist()}</div></details>
+      <div class="panel"><nav aria-label="{c['menu']}">{nav(["home","projects","services","about","enquiry"])}</nav>{langlist()}</div></details>
     </div></div></header>"""
 
 
@@ -115,8 +115,8 @@ def contact():
 
 def footer():
     return f"""<footer><div class="rail">
-    <div class="bottom">{brand()}{contact()}<nav>{nav(["projects","services","about","enquiry"])}</nav></div>
-    <div class="legal"><small>© 2026 DesignByAta</small><small>Miami, FL</small></div>
+    <div class="bottom">{brand()}{contact()}<nav aria-label="{c['footerNav']}">{nav(["projects","services","about","enquiry"])}</nav></div>
+    <div class="legal"><small>© <span data-year>2026</span> DesignByAta</small><small>Miami, FL</small></div>
     </div></footer>"""
 
 
@@ -302,11 +302,11 @@ def enquiry():
             options = "".join(f'<option data-kind="{k}">{c[k]}</option>' for k in values)
             elem = f"<select {attrs}>{options}</select>"
         elif kind == "textarea":
-            elem = f'<textarea rows="3" {attrs}></textarea>'
+            elem = f'<textarea rows="3" maxlength="4000" {attrs}></textarea>'
         elif kind == "checkbox":
             elem = f'<input {attrs} type="checkbox">'
         else:
-            elem = f'<input {attrs} autocomplete="{field}" type="{kind}">'
+            elem = f'<input {attrs} autocomplete="{field}" type="{kind}" maxlength="{254 if field=="email" else 40 if field=="tel" else 100}">'
         label = f'<span>{c[key]}{" *" if req else ""}</span>'
         fields += f'<div class="field {"full" if i>=4 else ""}"><label for="{field}">{elem+label if i==6 else label+elem}</label><small id="err{i}"></small></div>'
     attrs = " ".join(
@@ -321,7 +321,7 @@ def enquiry():
     <input type="hidden" name="project" value="">
     {fields}<small class="full">{c['privacy']}</small>
     <div class="send full"><button type="submit" class="btn">{c['info']}</button></div></form>
-    <p role="status"></p></div></div></section>"""
+    <p role="status" tabindex="-1" aria-atomic="true"></p></div></div></section>"""
 
 
 def document(missing=False):
@@ -364,10 +364,13 @@ def document(missing=False):
         },
     }
     social = domain + "/assets/media/" + ("sail-2116.webp" if page == "flag" else "shore-2116.webp")
-    meta += f"""<meta name="description" content="{description}"><meta property="og:type" content="website">
+    meta += f"""<meta name="description" content="{escape(description)}"><meta property="og:type" content="website">
     <meta property="og:url" content="{canonical}"><meta property="og:title" content="{name}">
-    <meta property="og:description" content="{description}"><meta property="og:image" content="{social}">
+    <meta property="og:description" content="{escape(description)}"><meta property="og:image" content="{social}"><meta property="og:image:alt" content="{escape(c['sail' if page == 'flag' else 'shore'])}">
+    <meta property="og:site_name" content="DesignByAta">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{escape(name)}"><meta name="twitter:description" content="{escape(description)}">
+    <meta name="twitter:image" content="{social}">
     <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>"""
     if missing:
         meta = '<meta name="robots" content="noindex">'
@@ -397,7 +400,7 @@ def document(missing=False):
 <script defer src="/assets/js/sequence.js"></script>
 {'<script defer src="/assets/js/panorama.js"></script>' if page in ("home","flag") and not missing else ''}
 </head>
-<body><div class="reading" aria-hidden="true"></div>{header()}<main>{content}</main>{footer()}</body>
+<body><div class="reading" aria-hidden="true"></div>{header()}<main id="main">{content}</main>{footer()}</body>
 </html>
 """
 
