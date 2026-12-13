@@ -1,14 +1,11 @@
 # DesignByAta · designbyata.com
 
-Static architectural presentation studio. English pages live at the root, with matching Turkish pages under `tr/`. Edit each HTML file directly. The section IDs match across locales. Keep the independence notices in both the project invitation and footer. Research and image credits are in [docs/sources.md](docs/sources.md) and [docs/assets.md](docs/assets.md).
+The studio site ships as static HTML at the domain root. Use `python3 -m http.server 3000` from this directory and visit http://localhost:3000/. No dependencies are required for the site build. The 3D interior requests Three.js r170 from jsDelivr when selected.
 
-## Preview
+## Editing
 
-Run `python3 -m http.server 3000` in this folder and visit `http://localhost:3000/`. No install or build step is required. The server provided by Python uses its default error pages. GitHub Pages uses the root 404.html for missing URLs. The ordinary pages also have relative links to explicit index files for offline reading.
-
-## Maintenance
-
-- Shared CSS and static fallbacks live under assets/css. Shared navigation and enquiry logic live in assets/js/site.js. All pages use sequence.js for ambient motion. The project tour uses walkthrough.js.
-- The project hero uses sail-desktop.mp4 or sail-mobile.mp4 with sail.webp as the poster. The old rise frames are archived and no longer requested. Motion follows the document clock and pauses offscreen or when the tab is hidden. With reduced motion the poster stays visible and the film is never requested on load. If the interior changes, regenerate the three viewpoint images from the same scene.
-- The enquiry form makes a real request to FormSubmit when submitted. Use request interception in tests. Activation and email delivery require independent verification by the account holder.
-- GitHub Pages serves the root of main. A push to main can publish the website. Keep CNAME, the existing DNS configuration and all legacy demos intact. The older root content.js, styles.css, script.js, fonts and images remain available to the old work. The new pages load assets only from the new assets directory and the pinned Three.js module on jsDelivr.
+- Edit page templates and route definitions in [studio/build.py](studio/build.py). Edit [studio/copy.txt](studio/copy.txt) for parallel text in English, Turkish, German, Spanish, French and Portuguese, in that order. Run `python3 studio/build.py` to regenerate all 36 pages, the English 404 and the sitemap. Keep the outputs in version control.
+- The model and artwork are independent interpretations. Keep the developer disclaimer, the presentation package enquiry and its independent status together. See [research](docs/sources.md) and [asset credits](docs/assets.md).
+- The contact forms submit to FormSubmit. Intercept the endpoint in tests. A package request starts at `/enquiry/?package` or its language equivalent. Email activation and inbox delivery are separate from browser validation.
+- Shared layout is in `assets/css/system.css`. Navigation and form logic are in `assets/js/site.js`. The scene in `assets/js/sequence.js` uses the native 2116 × 743 composition and CSS alignment in the shared stylesheet. Changing these images requires registering the waterline and façade masks again. The older numbered frames and MP4s are retained for reference.
+- All four demo directories are independent historic sites with their own content and assets. Their paths, CNAME and DNS configuration must be preserved. GitHub Pages publishes the root of main. Review new versions on a separate branch before publishing.

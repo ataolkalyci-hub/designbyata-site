@@ -7,16 +7,13 @@
     stops = [...stage.querySelectorAll(".go")],
     status = stage.querySelector("[role=status]"),
     motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const tr = document.documentElement.lang === "tr";
-  const fallback = tr
-    ? "3D tur açılamadı. Aynı mekânı aşağıdaki üç açıdan inceleyebilirsiniz."
-    : "3D unavailable. Explore the same space in the three views below.";
+  const fallback = stage.dataset.error;
   let destroy;
   if (!window.WebGL2RenderingContext) return;
   start.hidden = false;
   start.onclick = async () => {
     start.disabled = true;
-    status.textContent = tr ? "3D tur yükleniyor…" : "Loading the walkthrough…";
+    status.textContent = stage.dataset.loading;
     try {
       const T = await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js");
       const sky = await new T.TextureLoader().loadAsync(stage.dataset.sky);
@@ -289,10 +286,7 @@
       frame = 0;
       if (!visible || disposed || document.hidden) return;
       if (from) {
-        let t =
-          motion.matches || document.body.classList.contains("paused")
-            ? 1
-            : Math.max(0, Math.min(1, (now - begin) / 600));
+        let t = motion.matches ? 1 : Math.max(0, Math.min(1, (now - begin) / 600));
         t = (1 - Math.cos(Math.PI * t)) / 2;
         point = from.map((v, i) => v + (views[index][i] - v) * t);
         if (t === 1) from = null;

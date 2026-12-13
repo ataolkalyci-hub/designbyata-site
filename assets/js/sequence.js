@@ -1,265 +1,265 @@
-// The timeline runs on the document clock. Scrolling never sets a frame or a start time.
+// The compositor owns every continuous transform except the flight and marine sprites.
+// Each chapter keeps a local clock. No scroll offset is read by the motion system.
 (() => {
-  "use strict";
-  const body = document.body;
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const tr = document.documentElement.lang === "tr";
-  const scenes = document.querySelector(".scenes");
-  const tracks = new Map();
-  const paused = () => body.classList.contains("paused");
-  const disabled = () => document.hidden || reduce.matches || paused();
-  let film,
-    filmFrame,
-    sampleId,
-    compact = false;
-
-  // Sample a half cosine once. Alternate direction to join both ends at
-  // zero velocity. Only the compositor interpolates the two endpoints.
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let noMotion = reduced.matches;
+  const ease = "cubic-bezier(.22,1,.36,1)";
   const sine =
     "linear(" +
-    Array.from({ length: 33 }, (_, i) => ((1 - Math.cos((i * Math.PI) / 32)) / 2).toFixed(5)).join(",") +
+    Array.from({ length: 49 }, (_, i) => ((1 - Math.cos((Math.PI * i) / 48)) / 2).toFixed(6)).join(",") +
     ")";
-  const easing = CSS.supports("animation-timing-function", sine) ? sine : "cubic-bezier(.22,1,.36,1)";
-  const frames = (pose, anchor = 0) => [0, 1].map((t) => pose(compact ? anchor + (t - anchor) * 0.55 : t));
-  const observer =
-    "IntersectionObserver" in window &&
-    new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        const track = tracks.get(e.target);
-        track.outside = !e.isIntersecting;
-        sync(track);
-      }
-    });
-  function sync(track) {
-    const stop = disabled() || track.outside || track.inactive;
-    const anim = track.animation;
-    if (reduce.matches) anim.cancel();
-    else if (stop && anim.playState === "running") anim.pause();
-    else if (!stop && anim.playState !== "running") anim.play();
-    if (track.node === filmFrame) {
-      if (stop) film.pause();
-      else if (film.paused) film.play().catch(() => {}); // The animated poster remains on autoplay denial.
-    }
-  }
-  function loop(node, seconds, pose) {
-    if (tracks.has(node)) return;
-    const animation = node.animate(frames(pose), {
-      duration: seconds * 500,
+  const easing = CSS.supports("animation-timing-function", sine) ? sine : ease;
+  const groups = new Map();
+  const hero = document.querySelector("section.hero");
+  const canvas = document.querySelector(".flock");
+  const fleet = [...document.querySelectorAll(".yacht")];
+  let ctx;
+  let strength = 1,
+    target = 1,
+    startStrength = 1,
+    changed = 0;
+  let raf,
+    sceneTime = 0,
+    last = 0,
+    elapsed = 0,
+    frames = 0,
+    slow = 0,
+    fast = 0;
+  const disabled = () => document.hidden || noMotion;
+  const canRun = (group) => !disabled() && !group.outside;
+
+  function layer(group, el, period, pose) {
+    if (!el) return;
+    const animation = el.animate([pose(0), pose(1)], {
+      duration: period * 500,
       direction: "alternate",
-      easing,
       iterations: Infinity,
+      easing,
     });
-    const track = { node, pose, animation };
-    tracks.set(node, track);
-    sync(track);
-    if (observer) observer.observe(node);
+    group.layers.push({ animation, pose });
   }
-  function drift(node, seconds, direction = 1, amount = 0.05) {
-    loop(node, seconds, (t) => ({
-      transform: `translate3d(${direction * t * 2.6}%,${-t * 1.4}%,0) scale(${1 + amount * t})`,
-    }));
-  }
-  function layer(parent, kind) {
-    const el = document.createElement("span");
-    el.className = kind;
-    el.setAttribute("aria-hidden", "true");
-    parent.append(el);
-    return el;
-  }
-  function light(parent, kind, seconds, direction, range) {
-    const el = layer(parent, "daylight " + kind);
-    loop(el, seconds, (t) => ({
-      opacity: 0.13 + 0.68 * t,
-      transform: `translate3d(${direction * (t - 0.5) * range}px,${(t - 0.5) * 12}px,0)`,
-    }));
-  }
-  // Keep the existing phase when lowering amplitude, even mid-cycle.
-  function soften() {
-    compact = true;
-    body.classList.add("quiet-motion");
-    for (const { animation, pose } of tracks.values()) {
-      const anchor = animation.effect.getComputedTiming().progress || 0;
-      animation.effect.setKeyframes(frames(pose, anchor));
+  function sync(group) {
+    for (const { animation } of group.layers) {
+      if (noMotion) animation.cancel();
+      else if (!canRun(group) && animation.playState === "running") animation.pause();
+      else if (canRun(group) && animation.playState !== "running") animation.play();
     }
   }
-  function sample() {
-    cancelAnimationFrame(sampleId);
-    if (disabled() || compact) return;
-    let previous = 0,
-      elapsed = 0,
-      count = 0,
-      slow = 0;
-    function frame(now) {
-      const delta = now - previous;
-      previous = now;
-      if (delta > 0 && delta < 250) {
-        elapsed += delta;
-        count++;
-      }
-      if (elapsed >= 1200) {
-        slow = (count * 1000) / elapsed < 32 ? slow + 1 : 0;
-        count = elapsed = 0;
-        if (slow >= 4) {
-          soften();
-          return;
-        }
-      }
-      sampleId = requestAnimationFrame(frame);
-    }
-    sampleId = requestAnimationFrame(frame);
-  }
-  function setScene() {
-    for (const img of scenes.querySelectorAll("img")) {
-      drift(img, 22, 1, 0.055);
-      const track = tracks.get(img);
-      track.inactive = !img.classList.contains("active");
-      sync(track);
-    }
-    const sunset = !!scenes.querySelector(".shot-hero.active");
-    scenes.classList.toggle("sunset", sunset);
-    const water = tracks.get(scenes.querySelector(".water"));
-    if (water) {
-      water.inactive = !sunset;
-      sync(water);
-    }
-  }
-  function mountFilm() {
-    if (!document.querySelector(".film") || film || disabled() || compact || navigator.connection?.saveData)
-      return;
-    const still = scenes.querySelector("img");
-    film = document.createElement("video");
-    film.setAttribute("aria-hidden", "true");
-    film.muted = film.defaultMuted = film.autoplay = film.loop = film.playsInline = true;
-    film.preload = "metadata";
-    film.poster = still.src;
-    film.addEventListener("playing", () => {
-      if (disabled() || tracks.get(filmFrame).outside) {
-        film.pause();
-        return;
-      }
-      film.classList.add("playing");
-    });
-    film.addEventListener("error", () => film.classList.remove("playing"));
-    film.src = new URL(
-      matchMedia("(max-width: 760px) and (orientation: portrait)").matches
-        ? "sail-mobile.mp4"
-        : "sail-desktop.mp4",
-      still.src,
-    ).href;
-    // Keep the decoded video surface independent of the camera transform.
-    filmFrame = layer(scenes, "film-frame");
-    filmFrame.append(film);
-    drift(filmFrame, 22, 1, 0.055);
-  }
-  if (scenes) {
-    setScene();
-    scenes.addEventListener("scenechange", setScene);
-    mountFilm();
-    light(scenes, "glazing", 18, 1, 54);
-    if (document.querySelector(".homeHero")) light(scenes, "water", 24, -1, 34);
-  }
-  document.querySelectorAll(".chapter,footer").forEach((section, i) => {
-    const pictures = section.querySelectorAll(".photo img, .gallery img");
-    pictures.forEach((img, j) => drift(img, 22 + (((i + j) * 3) % 12), (i + j) % 2 ? -1 : 1, 0.045));
-    // Keep a quiet play of light in type-only chapters and beside panoramic pictures.
-    if (!pictures.length || section.matches(".intro,.walk,.residence,.amenity,.selected,.method,.split")) {
-      const dark = section.matches("footer,.walk");
-      light(section, dark ? "reflection" : "shade", 20 + ((i * 3) % 17), i % 2 ? 1 : -1, 56);
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const group = groups.get(entry.target);
+      group.outside = !entry.isIntersecting;
+      sync(group);
     }
   });
-
-  // The native line boxes keep their original widths and semantic text.
-  // Temporary visual copies account for font metrics and responsive wrapping.
-  function introduce() {
-    const titles = [...document.querySelectorAll("main h1,main h2,main h3")];
-    const metrics = titles.map((title) => {
-      const rect = title.getBoundingClientRect();
-      const line = parseFloat(getComputedStyle(title).lineHeight);
-      return {
-        title,
-        line,
-        lines: rect.top < innerHeight && rect.bottom > 0 ? Math.round(rect.height / line) : 0,
-      };
+  const glide =
+    (x, y, lo = 1, hi = 1) =>
+    (v) => ({
+      transform: "translate3d(" + x * (v - 0.5) + "%," + y * (v - 0.5) + "%,0)",
+      opacity: lo + (hi - lo) * v,
     });
-    body.classList.remove("entering");
-    if (disabled()) return;
-    for (const { title, line, lines } of metrics) {
-      if (!lines) continue;
-      const source = document.createElement("span");
-      source.append(...title.childNodes);
-      title.append(source);
-      source.style.opacity = 0;
-      const masks = [];
-      const finish = () => {
-        masks.forEach((mask) => mask.remove());
-        if (source.isConnected) source.replaceWith(...source.childNodes);
-      };
-      const ac = new AbortController();
-      function clear() {
-        finish();
-        ac.abort();
+  for (const section of document.querySelectorAll("main section,footer")) {
+    const group = { layers: [], outside: false };
+    groups.set(section, group);
+    const find = (sel) => section.querySelector(sel);
+    const loop = (sel, period, pose) => layer(group, find(sel), period, pose);
+    if (section === hero) {
+      // Start the scene on the first decoded frame. The poster and headline have priority.
+      const poster = find(".base img");
+      function mount() {
+        section.classList.add("ready");
+        ctx = canvas?.getContext("2d");
+        loop(".camera", 40, (v) => ({
+          transform: "translate3d(" + v * 0.83 + "%,0,0) scale(" + (1 + 0.045 * v) + ")",
+        }));
+        loop(".sky-a", 106, glide(22, 3, 0.24, 0.66));
+        loop(".sky-b", 142, glide(35, -3, 0.56, 0.18));
+        loop(".veil", 120, (v) => ({ opacity: 0.03 + 0.35 * v }));
+        loop(".glass", 30, glide(24, 0, 0.18, 0.91));
+        loop(".tide", 14, glide(0.94, 3.2, 0.3, 0.9));
+        loop(".wake", 19, glide(-1.38, 5.6, 0.73, 0.12));
+        loop(".glints", 12, glide(0.74, -5, 0.18, 0.98));
+        sync(group);
+        if (canvas) {
+          shipping(0);
+          birds(0);
+        }
       }
-      window.addEventListener("resize", clear, { signal: ac.signal });
-      reduce.addEventListener("change", clear, { signal: ac.signal });
-      for (let j = 0; j < lines; j++) {
-        const mask = layer(title, "line-mask");
-        masks.push(mask);
-        const copy = source.cloneNode(true);
-        copy.style.opacity = "";
-        copy.style.marginTop = -j * line + "px";
-        mask.style.top = j * line + "px";
-        mask.style.height = line + "px";
-        mask.append(copy);
-        const a = copy.animate(
-          [
-            { opacity: 0, transform: "translateY(14px)" },
-            { opacity: 1, transform: "translateY(0)" },
-          ],
-          { duration: 950, delay: j * 110, easing: "cubic-bezier(.22,1,.36,1)", fill: "both" },
-        );
-        if (j === lines - 1) a.onfinish = clear;
-      }
+      if (poster.complete) requestAnimationFrame(mount);
+      else poster.addEventListener("load", () => requestAnimationFrame(mount), { once: true });
+    } else {
+      const shade = document.createElement("i");
+      shade.setAttribute("aria-hidden", "true");
+      shade.className = "sunlight";
+      section.append(shade);
+      layer(group, shade, 24 + ((groups.size * 2) % 16), (v) => ({
+        opacity: 0.08 + 0.82 * v,
+        transform: "translate3d(" + (v - 0.5) * 48 + "px,0,0)",
+      }));
+      section.querySelectorAll("img").forEach((el, i) => {
+        const amount = el.closest(".frame.sail") ? 0.018 : 0.038;
+        layer(group, el, 28 + (((groups.size + i) * 3) % 13), (v) => ({
+          transform: "scale(" + (1 + amount * v) + ") translate3d(" + v * 0.58 + "%,0,0)",
+        }));
+      });
+    }
+    sync(group);
+    io.observe(section);
+  }
+
+  // A flock alternates between short wing strokes and gliding. Draw only its small
+  // transparent tile. Moving the tile does not invalidate the full sky.
+  const offsets = [
+    [380, 80, 1],
+    [329, 99, 0.89],
+    [277, 117, 0.73],
+    [307, 59, 0.78],
+    [256, 54, 1],
+    [199, 77, 0.74],
+    [122, 95, 0.94],
+    [66, 124, 0.78],
+    [166, 44, 0.68],
+  ];
+  function birds(t) {
+    const phase = (t + 2.35) % 34;
+    if (phase > 13.4) {
+      if (!canvas.hidden) canvas.hidden = true;
+      return;
+    }
+    canvas.hidden = false;
+    const x = 104 - (108 * phase) / 13.4;
+    canvas.style.transform =
+      "translate3d(calc(" +
+      x +
+      "vw - " +
+      (phase / 13.4) * 100 +
+      "%)," +
+      Math.sin(phase * 0.54) * 12 * strength +
+      "px,0)";
+    ctx.clearRect(0, 0, 480, 180);
+    ctx.fillStyle = "rgba(33,26,22,.86)";
+    for (const [i, [px, py, size]] of offsets.entries()) {
+      const beat = t * (8.6 + 0.36 * i) + 2 * i;
+      const glide = 0.52 + 0.48 * Math.sin(t * 1.34 + i);
+      const wing = 3 + Math.sin(beat) * 11 * glide;
+      ctx.save();
+      ctx.translate(
+        px + Math.sin(t * 0.85 + i) * 10,
+        py + Math.sin(t * 1.1 + i * 3) * 13 + 2 * Math.cos(beat) * glide,
+      );
+      ctx.scale(size, size);
+      ctx.rotate(0.17 * Math.cos(i * 2 + t * 0.9));
+      ctx.beginPath();
+      ctx.moveTo(-6, 0);
+      ctx.lineTo(-2, -1.9);
+      ctx.quadraticCurveTo(-8, -6 - wing * 0.65, -16, -wing);
+      ctx.quadraticCurveTo(-9, -9 - wing * 0.72, 0, -2);
+      ctx.quadraticCurveTo(8, -9 - wing * 0.55, 16, -wing + 1);
+      ctx.quadraticCurveTo(8, -5 - wing * 0.65, 2, 0);
+      ctx.lineTo(5, 2.5);
+      ctx.lineTo(-3, 1.3);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
     }
   }
-  // Read line geometry once after the first layout, then perform all writes.
-  // Never replay the entrance if local fonts arrive late.
-  if (!disabled()) {
-    body.classList.add("entering");
-    const fallback = setTimeout(() => body.classList.remove("entering"), 500);
-    requestAnimationFrame(() =>
-      document.fonts.ready.then(() => {
-        if (!body.classList.contains("entering")) return;
-        clearTimeout(fallback);
-        introduce();
-      }),
-    );
+  const phone = matchMedia("(max-width:760px), (max-aspect-ratio:4/5) and (max-width:1050px)");
+  function shipping(t) {
+    fleet.forEach((el, i) => {
+      const x = i ? 126 - (144 * ((t + 7) % 132)) / 88 : (phone.matches ? 21 : 49) + (138 * t) / 82;
+      const pos = i ? x : ((x + 12) % 138) - 12;
+      el.style.transform =
+        "translate3d(calc(" +
+        pos +
+        "vw - 80%)," +
+        0.8 * Math.sin(t * 1.4) * strength +
+        "px,0) scaleX(" +
+        (i ? -1 : 1) +
+        ")";
+    });
   }
-  // No on-screen motion controls anywhere: the cinema runs on its own.
-  function refresh() {
-    mountFilm();
-    for (const track of tracks.values()) sync(track);
-    if (reduce.matches) film?.classList.remove("playing");
-    sample();
+
+  // Re-map the endpoints around the neutral pose over 1.2 seconds. Keep the
+  // phase of each animation even if the device changes speed repeatedly.
+  function tune(now) {
+    if (strength === target) return;
+    const t = Math.min((now - changed) / 1200, 1);
+    strength =
+      t === 1 ? target : startStrength + ((target - startStrength) * (1 - Math.cos(Math.PI * t))) / 2;
+    for (const group of groups.values()) {
+      if (group.outside && t !== 1) continue;
+      for (const { animation, pose } of group.layers)
+        animation.effect.setKeyframes([pose((1 - strength) / 2), pose((1 + strength) / 2)]);
+    }
   }
-  // Finite entrances and CSS transitions also retain their position across a tab switch.
+  function tick(now) {
+    const dt = last ? Math.min(now - last, 220) : 0;
+    last = now;
+    if (ctx && canRun(groups.get(hero))) {
+      sceneTime += dt / 1000;
+      shipping(sceneTime);
+      birds(sceneTime);
+    }
+    if (dt > 0) {
+      frames++;
+      elapsed += dt;
+    }
+    if (elapsed >= 1200) {
+      const fps = (frames * 1000) / elapsed;
+      slow = fps < 48 ? slow + 1 : 0;
+      fast = fps >= 54 ? fast + 1 : 0;
+      const next = slow >= 2 ? 0.44 : fast >= 2 ? 1 : target;
+      if (next !== target) {
+        startStrength = strength;
+        target = next;
+        changed = now;
+        document.documentElement.classList.toggle("quiet-motion", target < 1);
+      }
+      frames = elapsed = 0;
+    }
+    tune(now);
+    raf = requestAnimationFrame(tick);
+  }
   let suspended = [];
+  function refresh() {
+    cancelAnimationFrame(raf);
+    last = frames = elapsed = slow = fast = 0;
+    for (const group of groups.values()) sync(group);
+    if (!disabled()) raf = requestAnimationFrame(tick);
+    if (noMotion)
+      document.getAnimations().forEach((a) => {
+        if (a.effect.getTiming().iterations !== Infinity) a.finish();
+      });
+  }
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       suspended = document
         .getAnimations()
-        .filter(
-          (animation) =>
-            animation.playState === "running" && animation.effect.getTiming().iterations !== Infinity,
-        );
-      suspended.forEach((animation) => animation.pause());
+        .filter((a) => a.playState === "running" && a.effect.getTiming().iterations !== Infinity);
+      suspended.forEach((a) => a.pause());
     } else {
-      for (const animation of suspended) {
-        if (animation.playState === "paused" && animation.effect.target?.isConnected) animation.play();
-      }
+      suspended.forEach((a) => {
+        if (a.playState === "paused" && a.effect.target?.isConnected) a.play();
+      });
       suspended = [];
     }
     refresh();
   });
-  reduce.addEventListener("change", refresh);
+  reduced.addEventListener("change", (event) => {
+    noMotion = event.matches;
+    refresh();
+  });
+  if (!disabled()) {
+    const lines = document.querySelectorAll("h1 > span,h1 > em,h1:not(:has(>span))");
+    lines.forEach((line, i) =>
+      line.animate(
+        [
+          { opacity: 0, transform: "translateY(14px)" },
+          { opacity: 1, transform: "translateY(0)" },
+        ],
+        { duration: 1000, delay: i * 130, easing: ease, fill: "backwards" },
+      ),
+    );
+  }
   refresh();
 })();

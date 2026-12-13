@@ -1,6 +1,6 @@
 # Aston Martin Residences Miami · doğrulama notları
 
-İngilizce ve Türkçe sayfalar aynı kaynaklara dayanır. Erişim tarihi 12 Aralık 2026.
+Altı dildeki sayfalar aynı kaynaklara dayanır. Erişim tarihi 12 Aralık 2026.
 
 | Kaynak | Yayın tarihi | Kullanılan bilgi |
 | --- | --- | --- |

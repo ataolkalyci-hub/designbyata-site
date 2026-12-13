@@ -2,10 +2,14 @@
 
 ## Üretim
 
-Tüm mimari görseller 12 Aralık 2026 tarihinde bu çalışma için üretildi. Projenin yayımlanmış görselleri, üçüncü taraf marka işaretleri ve satış materyalleri kullanılmadı. Yelken silueti, beyaz balkon bantları, ince profilli cam, sıcak taş, ceviz ve körfeze açılan salon ortak görsel dili oluşturuyor. Kadrajlar tasarım yorumudur. Gerçek binanın belgelenmiş fotoğrafları olarak kullanılamaz.
+İlk sürümün mimari görselleri 12 Aralık 2026 tarihinde bu çalışma için üretildi. Projenin yayımlanmış görselleri, üçüncü taraf marka işaretleri ve satış materyalleri kullanılmadı. Yelken silueti, beyaz balkon bantları, ince profilli cam, sıcak taş, ceviz ve körfeze açılan salon ortak görsel dili oluşturuyor. Kadrajlar tasarım yorumudur. Gerçek binanın belgelenmiş fotoğrafları olarak kullanılamaz.
 
 | assets/media dosya kökü | İçerik ve kaynak |
 | --- | --- |
+| shore-1280, shore-1920, shore-2116 | Ana sahne. Körfez, gün batımı, kavisli balkonlar ve palmiyeler. OpenAI ImageGen ile bu sürüm için üretilen özgün 2116 × 743 görselin WebP sürümleri. |
+| sail-1280, sail-1920, sail-2116 | Konsept sahnesi. Miami kıyısındaki yelken silüetinin bağımsız yorumu. OpenAI ImageGen ile bu sürüm için üretilen özgün 2116 × 743 görselin WebP sürümleri. |
+| cirrus, swell | Bulut ve su için yönlü gürültü ve perspektifli dalga örnekleriyle hesaplanan saydam dokular. |
+| yacht.svg | Kodla çizilmiş güverte, kabin, gövde, yansıma ve iz. Uzak kuşlar küçük bir Canvas yüzeyine çizilir. |
 | hero | Kavisli cephe, gün batımı ve tekne izi. OpenAI ImageGen ile özgün üretim. |
 | tower | Kıyıdan yelken silueti. OpenAI ImageGen ile özgün üretim. |
 | room | Salon ve teras kompozisyonu. OpenAI ImageGen ile özgün üretim. |
@@ -17,7 +21,7 @@ Tüm mimari görseller 12 Aralık 2026 tarihinde bu çalışma için üretildi. 
 | sail.webp, sail-desktop.mp4, sail-mobile.mp4 | Aynı özgün kule modelinden yeniden oluşturulan 24 saniyelik sessiz kamera döngüsü ve ilk karesi. Masaüstü 1280 × 720, mobil 528 × 608, H.264 ve 30 kare/sn. |
 | share.jpg | Ana görselin sosyal medya için 1200 × 630 sürümü. |
 
-Her fotoğraf ve tur karesi için 768, 1280 ve 1920 piksel genişlikte WebP sunulur. Üretilen görsellerin bazılarının 1920 sürümü kaynak çözünürlüğünden büyütüldü. Yapay zekâ çıktıları ilgili OpenAI kullanım koşullarına tabidir. Bağımsız çalışma herhangi bir üçüncü tarafın onayını içermez. A harfi simgesi, dokunmatik ekran simgesi ve kule çizimi bu çalışma için çizildi.
+İki yeni açılış görseli özgün çözünürlükte veya küçültülerek sunulur. Eski arşivde büyütülmüş 1920 piksel sürümler var. Yeni sayfalarda bu dosyalar açılış görseli olarak kullanılmaz. Kartlardaki dört demo küçük resmi deponun images dizininden gelir. Üçü demo ekranı, biri Aurelo Motors araç görselidir. Eski sail videoları ve rise kareleri bu sürümde yüklenmez. Yapay zekâ çıktıları ilgili OpenAI kullanım koşullarına tabidir. Bağımsız çalışma herhangi bir üçüncü tarafın onayını içermez. A harfi simgesi, dokunmatik ekran simgesi ve kule çizimi bu çalışma için çizildi.
 
 ## Yazı ve yazılım
 
