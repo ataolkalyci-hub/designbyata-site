@@ -46,9 +46,34 @@
       $("#count").textContent = "0" + (index + 1);
       $(".track").style.setProperty("--amount", String((index + 1) / slides.length));
     }
-    $(".prev").onclick = () => slide(-1);
-    $(".next").onclick = () => slide(1);
+    $(".prev").onclick = () => {
+      slide(-1);
+      scheduleAuto();
+    };
+    $(".next").onclick = () => {
+      slide(1);
+      scheduleAuto();
+    };
     $(".controls").hidden = false;
+    // Autoplay: the hero advances on its own clock — no touch, no scroll.
+    let heroInView = true;
+    new IntersectionObserver(([e]) => (heroInView = e.isIntersecting), { threshold: 0.2 }).observe(scenes);
+    let autoTimer;
+    const tick = () => {
+      if (
+        heroInView &&
+        !document.hidden &&
+        !body.classList.contains("paused") &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+      )
+        slide(1);
+      scheduleAuto();
+    };
+    function scheduleAuto() {
+      clearTimeout(autoTimer);
+      autoTimer = setTimeout(tick, 6500);
+    }
+    scheduleAuto();
   }
   all(".languages a").forEach((el) => {
     const route = el.href;
