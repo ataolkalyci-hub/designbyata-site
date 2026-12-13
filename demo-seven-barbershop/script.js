@@ -6,6 +6,8 @@
   } catch {
     /* Language switching also works without storage. */
   }
+  const requested = new URL(location.href).searchParams.get("lang");
+  if (requested === "en" || requested === "es") language = requested;
   const nav = document.querySelector(".navlinks");
   const toggle = document.querySelector(".toggle");
   const narrow = matchMedia("(max-width: 900px)");
@@ -58,6 +60,9 @@
     const button = event.target.closest("button[data-lang]");
     if (!button) return;
     setLanguage(button.dataset.lang);
+    const current = new URL(location.href);
+    current.searchParams.set("lang", language);
+    history.replaceState(history.state, "", current);
     try {
       localStorage.setItem(storageKey, language);
     } catch {
@@ -85,6 +90,13 @@
     }
   });
 
+  document.addEventListener("focusin", (event) => {
+    if (
+      !event.target.closest(".mast") &&
+      toggle.getAttribute("aria-expanded") === "true"
+    )
+      setMenu(false);
+  });
   const tablist = document.querySelector(".tabs");
   const tabs = [...tablist.querySelectorAll("button")];
   function selectTab(selected) {
@@ -122,7 +134,9 @@
   selectTab(tabs[0]);
   tablist.hidden = false;
 
-  const viewer = document.querySelector('dialog[aria-labelledby="viewer-title"]');
+  const viewer = document.querySelector(
+    'dialog[aria-labelledby="viewer-title"]',
+  );
   const image = document.getElementById("viewer-image");
   const photos = [...document.querySelectorAll(".photo")];
   let trigger;
@@ -145,6 +159,27 @@
     event.preventDefault();
     showPhoto(current + (event.key === "ArrowLeft" ? -1 : 1));
   });
+  let start;
+  image.addEventListener(
+    "touchstart",
+    (event) => {
+      start = event.touches.length === 1 ? event.touches[0] : null;
+    },
+    { passive: true },
+  );
+  image.addEventListener(
+    "touchend",
+    (event) => {
+      if (!start || event.touches.length) return;
+      const end = event.changedTouches[0];
+      const x = end.clientX - start.clientX;
+      const y = end.clientY - start.clientY;
+      if (Math.abs(x) > Math.max(48, Math.abs(y) * 1.6))
+        showPhoto(current + (x < 0 ? 1 : -1));
+      start = null;
+    },
+    { passive: true },
+  );
   photos.forEach((link, index) => {
     link.addEventListener("click", (event) => {
       if (

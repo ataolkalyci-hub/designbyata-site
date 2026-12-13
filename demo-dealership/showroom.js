@@ -21,6 +21,11 @@
     menu.setAttribute("aria-label", "Close navigation");
   });
   mobileNav.addEventListener("click", closeMenu);
+  for (const event of ["focusin", "pointerdown"])
+    document.addEventListener(event, (e) => {
+      if (!mobileNav.hidden && !mast.contains(e.target)) closeMenu();
+    });
+  window.addEventListener("pageshow", closeMenu);
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !mobileNav.hidden) {
       closeMenu();
@@ -29,7 +34,7 @@
   });
   matchMedia("(min-width:1211px)").addEventListener("change", closeMenu);
   function trackScroll() {
-    const y = Math.max(window.scrollY, document.body.scrollTop);
+    const y = Math.max(0, window.scrollY);
     mast.classList.toggle("compact", y > 48);
     if (topLink.hidden !== y <= 600) topLink.hidden = y <= 600;
   }
@@ -40,7 +45,6 @@
   topLink.addEventListener("click", (e) => {
     e.preventDefault();
     const options = { top: 0, behavior: calm() ? "instant" : "smooth" };
-    document.body.scrollTo(options);
     window.scrollTo(options);
     $(".mast .wordmark").focus({ preventScroll: true });
   });
@@ -153,7 +157,7 @@
     if (cycle > 0 && track.scrollLeft >= cycle - 1)
       track.scrollBy({ left: -cycle, behavior: "instant" });
   });
-  function scheduleReviews(delay = 5000) {
+  function scheduleReviews(delay = 10000) {
     clearTimeout(timer);
     if (
       !reviewsVisible ||
@@ -161,6 +165,7 @@
       document.hidden ||
       hovering ||
       holding ||
+      $("#room").open ||
       track.matches(":focus-visible") ||
       track.querySelector(":focus-visible")
     )
@@ -172,7 +177,7 @@
   }
   function interact() {
     lastInteraction = performance.now();
-    scheduleReviews(3000);
+    scheduleReviews(12000);
   }
   track.addEventListener(
     "scroll",
@@ -267,6 +272,7 @@
     },
     { threshold: 0.3 },
   ).observe(track);
+  document.addEventListener("roomchange", () => scheduleReviews());
   document.addEventListener("visibilitychange", syncMotion);
   syncMotion();
 
@@ -279,15 +285,14 @@
     if (Array.isArray(stored))
       saved = new Set(stored.filter((k) => allowedIds.has(k)));
   } catch {}
-  const mode = { type: "All", brand: "", stock: "All", saved: false };
+  const mode = { type: "All", brand: "", saved: false };
   function showInventory() {
     let count = 0;
     for (const card of inventory) {
       const visible =
         (mode.type === "All" || card.dataset.type === mode.type) &&
         (!mode.brand || card.dataset.brand === mode.brand) &&
-        (!mode.saved || saved.has(card.dataset.id)) &&
-        ["All", "Pre-owned"].includes(mode.stock);
+        (!mode.saved || saved.has(card.dataset.id));
       card.hidden = !visible;
       if (visible) count++;
     }
@@ -295,11 +300,7 @@
     typeButtons.forEach((b) =>
       b.setAttribute("aria-pressed", String(b.dataset.filter === mode.type)),
     );
-    const context = [
-      mode.brand,
-      mode.saved ? "Saved" : "",
-      mode.stock === "All" ? "" : mode.stock,
-    ]
+    const context = [mode.brand, mode.saved ? "Saved" : ""]
       .filter(Boolean)
       .join(" · ");
     $("#count").textContent =
@@ -315,6 +316,11 @@
       const on = saved.has(b.dataset.save);
       b.setAttribute("aria-pressed", String(on));
       b.textContent = on ? "Saved" : "Save";
+      const car = b.closest(".car");
+      b.setAttribute(
+        "aria-label",
+        b.textContent + " · " + $("h3", car).textContent.trim(),
+      );
     });
     $("[data-saved] span").textContent = saved.size;
     $("[data-saved]").toggleAttribute("data-empty", saved.size === 0);
@@ -324,7 +330,7 @@
     );
   }
   const reset = () =>
-    Object.assign(mode, { type: "All", brand: "", stock: "All", saved: false });
+    Object.assign(mode, { type: "All", brand: "", saved: false });
   $("#filter-clear").onclick = () => {
     reset();
     showInventory();
@@ -338,9 +344,10 @@
       suggestedMessage = value;
     }
   }
-  $("#enquiry").elements.Car.addEventListener("change", () =>
-    suggestMessage(""),
-  );
+  $("#enquiry").elements.Car.addEventListener("change", () => {
+    suggestMessage("");
+    updateHours();
+  });
   let noticeTimer;
   function notify(t) {
     clearTimeout(noticeTimer);
@@ -358,6 +365,8 @@
         localStorage.setItem("aurelo-saved", JSON.stringify([...saved]));
       } catch {}
       showInventory();
+      if (mode.saved && !saved.has(id))
+        $("#filter-clear").focus({ preventScroll: true });
       notify(saved.has(id) ? "Vehicle saved" : "Vehicle removed from saved");
     } else if (b.dataset.share) {
       const url = new URL(location.href);
@@ -369,17 +378,18 @@
         window.prompt("Copy this vehicle link", url.href);
       }
     } else if (b.dataset.filter) {
+      mode.brand = "";
+      if (b.dataset.filter === "All") reset();
       mode.type = b.dataset.filter;
       showInventory();
     } else if (
       b.dataset.marque ||
-      b.dataset.stock ||
       b.hasAttribute("data-saved") ||
       b.getAttribute("href") === "#collection"
     ) {
       reset();
       mode.brand = b.dataset.marque || "";
-      mode.stock = b.dataset.stock || "All";
+
       mode.saved = b.hasAttribute("data-saved");
       showInventory();
     } else if (b.dataset.request) {
@@ -401,6 +411,7 @@
         );
       if (request === "contact") suggestMessage("");
       f.querySelector(".form-status").textContent = "";
+      updateHours();
     }
   });
   showInventory();
@@ -415,34 +426,61 @@
     link.addEventListener("click", (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
       select.value = link.dataset.car;
+      updateHours();
       suggestMessage("");
       resetMessage();
     });
   });
-  const setDateMin = () => {
-    const parts = new Intl.DateTimeFormat("en-US", {
-      timeZone: "America/New_York",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    }).formatToParts();
-    const values = Object.fromEntries(parts.map((p) => [p.type, p.value]));
-    form.elements.Date.min =
-      values.year + "-" + values.month + "-" + values.day;
-  };
-  setDateMin();
-  form.elements.Date.addEventListener("focus", setDateMin);
+  const dayKey = (d) => d.toISOString().slice(0, 10);
+  function updateHours() {
+    const date = form.elements.Date;
+    const p = Object.fromEntries(
+      timeFormat.formatToParts().map((part) => [part.type, part.value]),
+    );
+    const first = new Date(Date.UTC(+p.year, +p.month - 1, +p.day, 12));
+    const service = select.value === "Service appointment";
+    const weekday = first.getUTCDay();
+    const minutes = +p.hour * 60 + +p.minute;
+    // The date-only demo accepts Sundays by arrangement. The service desk keeps weekday hours.
+    const closing = service ? 1050 : weekday === 6 ? 1080 : 1140;
+    if (minutes >= closing) first.setUTCDate(first.getUTCDate() + 1);
+    while (service && [0, 6].includes(first.getUTCDay()))
+      first.setUTCDate(first.getUTCDate() + 1);
+    date.min = dayKey(first);
+    const chosen = new Date(date.value + "T12:00:00Z");
+    const weekend = service && [0, 6].includes(chosen.getUTCDay());
+    date.setCustomValidity(weekend ? "Choose a weekday for service." : "");
+    $("#date-hint").textContent = service
+      ? "Service is open weekdays only."
+      : "Miami time. Sundays by appointment.";
+  }
+  updateHours();
+  window.addEventListener("pageshow", updateHours);
+  form.elements.Date.addEventListener("focus", updateHours);
+  form.elements.Date.addEventListener("change", updateHours);
   form.addEventListener("input", (e) => {
-    e.target.setCustomValidity?.("");
+    updateHours();
     resetMessage();
   });
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    setDateMin();
+    updateHours();
     if (!form.reportValidity()) return;
-    const day = new Date(form.elements.Date.value + "T12:00:00").toLocaleDateString("en-US", {
-      weekday: "long", month: "long", day: "numeric"
+    const day = new Date(
+      form.elements.Date.value + "T12:00:00",
+    ).toLocaleDateString("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      year: "numeric",
     });
-    status.textContent = select.value + " · " + day + ". Demo only. No booking was made or data sent.";
+    status.textContent =
+      select.value +
+      " · " +
+      day +
+      ". Demo only. No booking was made or data sent.";
+    status.tabIndex = -1;
+    status.focus({ preventScroll: true });
+    status.scrollIntoView({ block: "nearest" });
   });
 })();

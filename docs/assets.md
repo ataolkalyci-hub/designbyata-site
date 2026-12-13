@@ -35,3 +35,11 @@
 Little River, Miami’de geçen sergi, galeri, sanatçı ve eserler kurgusaldır. Caliza için 13 Aralık 2026 tarihinde OpenAI ImageGen ile yedi özgün görsel üretildi. `demo-gallery/images` dizininde açılış, giriş, 360° salon, iki eser detayı görseli, atölye ve cephe yer alır. `studies.webp` yan yana iki tabloyu içerir. İngilizce ve İspanyolca PDF rehberleri de bu görselleri kullanır. İçerik, gerçek bir sergi duyurusu veya rezervasyon teklifi değildir.
 
 Galeri başlıklarında [Baskervville](https://github.com/anrt-type/ANRT-Baskervville), metinlerde Inter kullanıldı. Lisanslar `fonts/OFL.txt` ve `assets/fonts/inter-OFL.txt` dosyalarında.
+
+## Icarus, Odysseus, Nácar, Miralba ve Nella
+
+Bu beş çalışma için görseller OpenAI ImageGen ile üretildi. WebP boyutları her projenin kendi `images/` klasöründedir. Hikâyelerdeki Türkçe ve İngilizce metinler, kitapçıklar ve isteğe bağlı sesler bu sunum için hazırlandı. Sesler sentezlendi. Mitolojik öyküler serbest yorumdur.
+
+Nácar'daki yapının görüntüleri, 360° salonu, birim numaraları, üç şematik SVG kat planı ve fiyatlar kurguya aittir. Aston Martin Residences sunumundan ayrıdır. Miralba'daki iki metal ve üç taş altı ayrı görselle temsil edilir. Tasarım kartını tarayıcı oluşturur. Nella'nın üç rotası için çizilen SVG harita şematiktir. Gün batımı hesabı yaklaşık yerel saati verir. Planlar ve harita inşaat veya seyir amacıyla kullanılamaz.
+
+Yazı karakterleri yerel dosyalardan yüklenir. Inter, Cormorant Garamond ve EB Garamond lisansları `assets/fonts/` klasöründeki OFL metinlerindedir. Yeni otomobil görseli `demo-dealership/images/roma-bay-*.webp` de üretilmiş bir temsildir.

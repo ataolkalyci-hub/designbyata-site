@@ -331,13 +331,13 @@ h3 {
 #menu {
   display: flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 48px;
 }
 
 .saved-link {
   gap: 5px;
   justify-content: center;
-  min-width: 44px;
+  min-width: 48px;
   font-size: 12px;
 }
 .clock {
@@ -582,7 +582,7 @@ h3 {
   flex: 1;
   display: grid;
   place-items: center;
-  min-height: 44px;
+  min-height: 48px;
   color: inherit;
   font: inherit;
   text-transform: inherit;
@@ -656,7 +656,7 @@ h3 {
 }
 .filters button {
   font-size: 13px;
-  min-height: 44px;
+  min-height: 48px;
   padding: 0 16px;
   border: 1px solid var(--hair);
 }
@@ -688,7 +688,7 @@ h3 {
 }
 .spec summary {
   cursor: pointer;
-  min-height: 44px;
+  min-height: 48px;
   padding-block: 12px;
 }
 .spec dl > div,
@@ -958,11 +958,12 @@ h3 {
   letter-spacing: 0.12em;
   margin: 8px 0 16px;
 }
-.reviews-track blockquote {
+.reviews-track p {
+  margin-block: 16px 0;
   font-size: 15px;
   line-height: 1.55;
 }
-.reviews-track .google {
+.reviews-track .model {
   margin-top: auto;
   padding-top: 16px;
   font-weight: 700;
@@ -996,7 +997,7 @@ h3 {
 .viewing address a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 48px;
 }
 .enquiry-form {
   min-width: 0;
@@ -1068,32 +1069,7 @@ footer {
 .legal a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-}
-.socials {
-  display: flex;
-  gap: 4px;
-  flex-wrap: wrap;
-  margin-top: 16px;
-}
-.socials a {
-  display: grid;
-  place-items: center;
-  position: relative;
-  width: 44px;
-  height: 44px;
-  isolation: isolate;
-}
-.socials a::before {
-  content: "";
-  position: absolute;
-  inset: 2px;
-  border: 1px solid rgb(245 243 239/0.3);
-  border-radius: 50%;
-  z-index: -1;
-}
-.socials .icon {
-  width: 16px;
+  min-height: 48px;
 }
 .foot-col {
   display: flex;
@@ -1201,12 +1177,6 @@ footer {
   .brand-row a:hover {
     background: var(--light);
   }
-  .socials a:hover {
-    color: var(--ink);
-  }
-  .socials a:hover::before {
-    background: var(--ivory);
-  }
 }
 @media (hover: none) {
   .card-actions {
@@ -1221,7 +1191,7 @@ footer {
     display: grid;
     place-items: center;
     width: 44px;
-    min-width: 44px;
+    min-width: 48px;
   }
 
   .hours-band {
@@ -1491,8 +1461,16 @@ footer {
     padding-bottom: calc(52px + env(safe-area-inset-bottom));
   }
   #to-top {
-    bottom: calc(64px + env(safe-area-inset-bottom));
-    right: 12px;
+    bottom: env(safe-area-inset-bottom);
+    right: 0;
+    height: 51px;
+    width: 52px;
+    z-index: 11;
+    border-radius: 0;
+    border-left: 1px solid var(--hair-dark);
+  }
+  body:has(#to-top:not([hidden])):not(.film-onstage) .call-dock {
+    right:52px;
   }
   .notice {
     bottom: 70px;
@@ -1566,24 +1544,10 @@ footer {
   max-width: 65ch;
 }
 @media (max-width: 650px) {
-  html {
-    height: 100%;
-    overflow: hidden;
-  }
-  body {
-    height: calc(100dvh - 52px - env(safe-area-inset-bottom));
-    overflow: auto;
-    padding-bottom: 0;
-    scroll-behavior: smooth;
-    scroll-padding-top: 80px;
-  }
+  html {scroll-padding-bottom:calc(64px + env(safe-area-inset-bottom));}
+  html:has(.has-compare) {scroll-padding-bottom:calc(116px + env(safe-area-inset-bottom));}
+  body:has(.credits) {padding-bottom:0;}
 }
-@media (max-width: 650px) and (prefers-reduced-motion: reduce) {
-  body {
-    scroll-behavior: auto;
-  }
-}
-
 .team-note {
   max-width: 42ch;
   color: var(--muted);
@@ -1596,7 +1560,7 @@ footer {
 .form-status a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 48px;
 }
 @media (max-width: 650px) {
   .mast-inner {
@@ -1620,7 +1584,7 @@ footer {
 }
 .filters button,
 .foot-col a {
-  min-width: 44px;
+  min-width: 48px;
 }
 
 /* Collection film and scroll-bound opening sequence */
@@ -1696,7 +1660,7 @@ body:has(.saved-link span:empty) .saved-link {
   display: block;
   position: relative;
   width: 100%;
-  min-height: 44px;
+  min-height: 48px;
   padding: 0;
   touch-action: pan-y;
   cursor: zoom-in;
@@ -1995,7 +1959,7 @@ html.room-open body {
 .finance input,
 .finance select {
   width: 100%;
-  min-height: 44px;
+  min-height: 48px;
   accent-color: var(--ivory);
 }
 .finance select {
@@ -2074,7 +2038,7 @@ html.room-open body {
 }
 @media (max-width: 650px) {
   body.has-compare {
-    height: calc(100dvh - 104px - env(safe-area-inset-bottom));
+    padding-bottom: calc(104px + env(safe-area-inset-bottom));
   }
   .compare-bar {
     bottom: calc(52px + env(safe-area-inset-bottom));
@@ -2083,9 +2047,7 @@ html.room-open body {
     justify-content: center;
     min-height: 52px;
   }
-  .has-compare #to-top {
-    bottom: calc(116px + env(safe-area-inset-bottom));
-  }
+
   .finance-fields {
     grid-template-columns: 1fr;
     gap: 12px;
@@ -2327,8 +2289,8 @@ html.room-open body {
 }
 .showcase-paging button,
 .fee-switch {
-  min-height: 44px;
-  min-width: 44px;
+  min-height: 48px;
+  min-width: 48px;
   border: 1px solid var(--hair);
   font: inherit;
 }
@@ -2341,7 +2303,6 @@ html.room-open body {
   display: flex;
   gap: var(--gap);
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   padding: 12px 0 4px;
@@ -2353,13 +2314,16 @@ html.room-open body {
 #showcase .car {
   flex: 0 0 calc((100% - var(--gap) * 2) / 3);
   scroll-snap-align: start;
+  scroll-snap-stop: always;
   align-self: stretch;
   transform: translateY(calc(var(--arc-y, 0) * 1px))
     rotate(calc(var(--arc-r, 0) * 1deg));
   transform-origin: 50% 90%;
 }
+#showcase.browsing:not(.dragging) {
+  scroll-snap-type: x mandatory;
+}
 #showcase.dragging {
-  scroll-snap-type: none;
   cursor: grabbing;
   user-select: none;
 }
@@ -2645,7 +2609,7 @@ html.room-open body {
 .compare-bar #clear-selection {
   font-size: 24px;
   text-decoration: none;
-  min-width: 44px;
+  min-width: 48px;
 }
 @media (hover: none), (pointer: coarse), (max-width: 800px) {
   .car .card-actions {
@@ -2661,9 +2625,10 @@ html.room-open body {
     aspect-ratio: 3/2;
     height: auto;
   }
-  .car .gallery-caption {
-    bottom: 48px;
+  .car .gallery-caption, .car .gallery-line {
+    bottom: 59px;
   }
+  .car .gallery-caption {max-width:calc(100% - 96px)}
 }
 @media (max-width: 800px) {
   .hero {
@@ -2691,7 +2656,7 @@ html.room-open body {
     margin: 0 0 10px;
   }
   .hero .btn {
-    min-height: 46px;
+    min-height: 48px;
     padding: 10px 16px;
   }
 
@@ -2846,7 +2811,7 @@ html.room-open body {
   }
 }
 .desktop-nav a {
-  min-width: 44px;
+  min-width: 48px;
 }
 @media (max-width: 350px) {
   .mast-inner {
@@ -2866,7 +2831,7 @@ html.room-open body {
     letter-spacing: 0;
   }
   .mast .saved-link {
-    min-width: 44px;
+    min-width: 48px;
   }
 
   #menu {
@@ -3271,7 +3236,7 @@ footer .wordmark span {
 .text-link:hover {
   position: relative;
   letter-spacing: 0.12em;
-  min-height: 46px;
+  min-height: 48px;
   width: fit-content;
   font-size: 11px;
   color: inherit;
@@ -3308,7 +3273,7 @@ footer .wordmark span {
   border-radius: 0;
   background: none;
   color: inherit;
-  min-height: 44px;
+  min-height: 48px;
   margin: 0;
 }
 .card-actions > * + * {
@@ -3357,7 +3322,7 @@ footer .wordmark span {
   background: none;
   border: 0;
   font: inherit;
-  min-height: 44px;
+  min-height: 48px;
   width: auto;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -3423,14 +3388,11 @@ footer .wordmark span {
   height: clamp(480px, 65vw, 840px);
 }
 @media (max-width: 1050px) {
-  .brand-row {
-    grid-template-columns: repeat(7, minmax(112px, 1fr));
-    overflow: auto;
-    scrollbar-width: thin;
-    scroll-snap-type: x proximity;
-  }
   .brand-row a {
-    scroll-snap-align: start;
+    padding-inline: 6px;
+  }
+  .brand-row img {
+    height: clamp(30px, 4.25vw, 44px);
   }
   .services {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.7fr);
@@ -3663,7 +3625,7 @@ footer .wordmark span {
     font-size: 17px;
   }
   .fee-switch {
-    min-height: 44px;
+    min-height: 48px;
   }
   .car .spec {
     margin-top: 8px;
@@ -3706,4 +3668,46 @@ footer .wordmark span {
     visibility: hidden;
     will-change: auto;
   }
+}
+
+/* Keep the full car in view on portrait displays. */
+.hero .story:first-child .hero-photo img.cover-car {
+  object-position: 71% 50%;
+  object-fit: cover;
+}
+@media (max-aspect-ratio: 5/4) {
+  .hero .story:first-child .hero-photo img.cover-car { object-position: 50% 18%; }
+}
+@media (min-aspect-ratio: 3/4) and (max-aspect-ratio: 5/4) {
+  .hero .story:first-child .story-text { bottom: 19% }
+  .hero .story:first-child .story-text h2 {font-size:clamp(45px,6.3vw,83px)}
+}
+.car .stock-tools button,.car .fee-switch,.card-actions > *,
+.review-dots button,.filters button { min-height:48px; }
+.review-dots button { min-width:48px; }
+.fields label, .enquiry-form input, .enquiry-form select {min-width:0;max-width:100%}
+.credits li {overflow-wrap:anywhere}
+.credits li a {display:inline-flex;align-items:center;min-height:48px;padding-right:.4em}
+.credits p {margin-block:1em;font-size:1.04rem;line-height:1.62}
+.credits .text-link {min-height:48px}
+.credits ul {margin-top:3rem}
+
+@media(max-height:640px) and (orientation:portrait){
+  .hero .story-text h2, .hero .story:first-child .story-text h2 {
+    font-size:clamp(30px, 5.5svh,36px);
+  }
+  .hero .story-text .deck { margin-top:8px;font-size:14px;line-height:1.34; }
+  .hero .story-text .label { margin-bottom:5px; }
+  .hero .story:first-child .hero-photo img.cover-car {object-position:50% 34%;}
+}
+#room { overscroll-behavior:contain; }
+#room::backdrop { touch-action:none; }
+
+
+/* Keep the showroom credits and visit links as easy to tap as the card actions. */
+.identity > a:not(.wordmark), .legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  min-width: 48px;
 }

@@ -10,6 +10,7 @@
   const captions = stories.map((s) => s.querySelector(".story-text"));
   const marks = hero.querySelector(".marque-signatures"),
     video = hero.querySelector("video");
+  const videoIndex = stories.indexOf(video.closest(".story"));
   const reduced = matchMedia("(prefers-reduced-motion: reduce)"),
     phone = matchMedia("(max-width:650px)");
   const count = stories.length,
@@ -24,7 +25,7 @@
     autoplay,
     lastTime = 0,
     frame = 0,
-    firstVisible = true,
+    clipVisible = false,
     videoRunning = false;
 
   function select(index) {
@@ -96,9 +97,9 @@
     marks.style.opacity = (
       index === 0 ? 1 - blend : next === 0 ? blend : 0
     ).toFixed(4);
-    const firstExposed = index === 0 || (next === 0 && t > 0);
-    if (firstExposed !== firstVisible) {
-      firstVisible = firstExposed;
+    const clipExposed = index === videoIndex || (next === videoIndex && t > 0);
+    if (clipExposed !== clipVisible) {
+      clipVisible = clipExposed;
       syncVideo();
     }
   }
@@ -107,13 +108,19 @@
   const automatic = () =>
     canRun() && !document.body.classList.contains("paused");
   function syncVideo() {
-    const wants = automatic() && firstVisible;
+    const wants = automatic() && clipVisible;
+    if (wants) prepareVideo();
     if (wants !== videoRunning) {
       videoRunning = wants;
-      if (wants) video.play().catch(() => {});
+      if (wants && video.hasAttribute("src"))
+        video.play().catch(() => {
+          videoRunning = false;
+          video.hidden = true;
+        });
       else video.pause();
     }
-    const needsPoster = reduced.matches || video.readyState < 2;
+    const needsPoster =
+      reduced.matches || video.readyState < 2 || !!video.error;
     if (video.hidden !== needsPoster) video.hidden = needsPoster;
   }
   function schedule() {
@@ -128,7 +135,7 @@
     const dt = lastTime ? Math.max(0, now - lastTime) : 0;
     lastTime = now;
     if (automatic()) {
-      playhead = (playhead + Math.min(80,dt) / dwell) % count;
+      playhead = (playhead + Math.min(80, dt) / dwell) % count;
       paint(playhead);
       schedule();
     }
@@ -196,21 +203,25 @@
           : clamp(active + (e.key === "ArrowRight" ? 1 : -1), 0, count - 1);
     stage.scrollTo({ left: i * stage.clientWidth, behavior: "instant" });
   });
-  new ResizeObserver(layout).observe(mast);
+  new ResizeObserver(() => requestAnimationFrame(layout)).observe(mast);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     document.body.classList.toggle("film-onstage", visible);
     resetClock();
   }).observe(shell);
   function prepareVideo() {
-    if (reduced.matches || video.hasAttribute("src")) return;
+    if (
+      reduced.matches ||
+      navigator.connection?.saveData ||
+      video.hasAttribute("src")
+    )
+      return;
     video.preload = "auto";
     video.src = matchMedia("(max-width:800px)").matches
       ? "images/collection-film-mobile.mp4"
       : video.dataset.src;
   }
   reduced.addEventListener("change", () => {
-    prepareVideo();
     layout();
   });
   window.addEventListener("resize", layout);
@@ -223,5 +234,4 @@
   // Show text and the primary exposure immediately, including on slow networks.
   ready = true;
   resetClock();
-  prepareVideo();
 })();

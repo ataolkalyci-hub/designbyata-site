@@ -154,6 +154,7 @@ footer :focus-visible {
 .row p {
   max-width: min(35%, 484px);
 }
+.textlink { min-width: 48px; }
 .tag,
 .kicker,
 .textlink,
@@ -295,7 +296,22 @@ footer nav {
   min-width: 48px;
   justify-content: center;
 }
+.skip {
+  position: fixed;
+  top: 8px;
+  left: var(--gutter);
+  z-index: 8;
+  padding-inline: 18px;
+  color: white;
+  background: var(--ink);
+  transform: translateY(-160%);
+}
+.skip:not(:focus) { clip-path: inset(50%); pointer-events: none; }
+.skip:focus { transform: none; }
 .picker .locales {
+  max-height: calc(100dvh - var(--head) - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   position: absolute;
   top: calc(100% + 8px);
   right: -24px;
@@ -501,7 +517,7 @@ footer {
 .wake,
 .glints {
   inset: 78.8% -2% -3%;
-  background: url(../media/swell.webp) center/100% 100%;
+  background: var(--water-texture, none) center/100% 100%;
   opacity: 0.7;
 }
 .wake {
@@ -585,19 +601,14 @@ footer {
 .frame {
   aspect-ratio: 16/10;
 }
-.collection .card:has(.caliza) {
-  grid-column: 1 / -1;
+.frame.caliza img, .frame.aurelo img {
+  object-position: 86% center;
 }
-.frame.caliza {
-  aspect-ratio: 2.2;
+.frame.icarus img, .frame.miralba img {
+  object-position: 73% 42%;
 }
-.frame.caliza img {
-  object-position: 92% 56%;
-}
-@media (max-width: 760px) {
-  .frame.caliza {
-    aspect-ratio: 1.24;
-  }
+.frame.odysseus img {
+  object-position: center 38%;
 }
 .card .tag {
   display: block;
@@ -751,7 +762,8 @@ footer .sunlight {
   overflow: visible;
 }
 .enquiry .sunlight {
-  inset: 0;
+  /* Let the 3.5% lateral sweep finish inside the form section. */
+  inset: 0 4%;
 }
 .enquiry .grid {
   align-items: start;
@@ -1287,6 +1299,9 @@ small {
     display: none;
   }
 }
+.hero :is(.traffic, .effects) {
+  transition: opacity 1s var(--ease);
+}
 .hero:not(.ready) :is(.traffic, .effects) {
   opacity: 0;
 }
@@ -1341,6 +1356,27 @@ small {
 }
 .sail .horizon {
   mask-image: radial-gradient(ellipse 44% 58% at 37% 27%, #111 42%, transparent 63%);
+}
+/* Keep the hero's original source coordinates, but leave transparent
+   pixels outside the sky and moving light off the compositor surfaces. */
+.base.shore .horizon {
+  inset: 0 22% 30% 0;
+  transform-origin: 64.103% 71.429%;
+  background-size: 128.205% 142.857%;
+  mask-image: radial-gradient(ellipse 62.82% 80% at 48.718% 34.286%, #111 54%, transparent 80%);
+}
+.base.sail .horizon {
+  inset: 0 35% 36% 9%;
+  transform-origin: 73.214% 78.125%;
+  background-size: 178.571% 156.25%;
+  background-position: 20.455% 0;
+  mask-image: radial-gradient(ellipse 78.571% 90.625% at 50% 42.188%, #111 42%, transparent 63%);
+}
+.base .daylight {
+  inset: -3% -3% -3% 6%;
+  background-size: 144.33% 132.075%;
+  background-position: 60.465% 50%;
+  background-repeat: no-repeat;
 }
 .bay .horizon {
   mask-image: linear-gradient(#111 0 39%, transparent 64%);
@@ -1521,24 +1557,6 @@ main :is(h1, h2, h3) {
     from {
       opacity: 0;
     }
-  }
-}
-@media (max-width: 520px) {
-  .presets:not([hidden]),
-  .viewport[data-state="loading"] + .presets[hidden] {
-    display: grid !important;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 0;
-  }
-
-  .presets button {
-    grid-column: span 2;
-    justify-self: center;
-    max-width: 100%;
-    line-height: 1.24;
-  }
-  .presets button:nth-child(4) {
-    grid-column: 2 / 4;
   }
 }
 .exposure {
@@ -1839,7 +1857,140 @@ html:has(#walkthrough dialog[open]) {
   background: linear-gradient(108deg, transparent 38%, #ffe2b311 47%, transparent 60%);
 }
 @media (prefers-reduced-motion: no-preference) {
-  html:has(.hero.home) {
+  html:has(.hero.home):not(:has(:focus-visible)) {
     scroll-behavior: smooth;
   }
+}
+
+
+/* Keep both the image and action in view on compact phones and landscape screens. */
+@media (max-width: 480px) and (max-height: 740px) {
+  :root { --head: 64px; }
+  .hero .rail {
+    margin-top: min(68vw, 34svh);
+    padding-block: 12px max(18px, env(safe-area-inset-bottom));
+  }
+  .hero .lead { margin: 14px 0 24px; line-height: 1.46; }
+  .hero .kicker { margin-bottom: 14px; }
+  .scene:after {
+    background: linear-gradient(0deg, #101010, #100e0bba 30%, transparent 60%);
+  }
+}
+@media (max-height: 580px) and (min-width: 481px) {
+  :root { --head: 56px; --gutter: clamp(20px, 4vw, 72px); }
+  .hero { display: grid; grid-template-rows: auto; align-items: center; }
+  .hero .rail { grid-row: 1; margin-top: 0; padding-block: 16px; display: block; }
+  .hero .caption { width: 61%; }
+  .hero .kicker { font-size: 10px; margin-bottom: 12px; }
+  .hero h1, .flag h1 { font-size: clamp(35px, min(6.7vw,12.8svh),80px); }
+  .hero .lead { font-size: clamp(14px, 1.75vw, 17px); margin: 13px 0 20px; line-height: 1.4; max-width: 28em; }
+  .hero .btn { width: auto; padding-inline: 18px; }
+  .scene { height: 100%; }
+  .scene:after {
+    inset: 0;
+    width: 81%;
+    background: linear-gradient(90deg, #0c0b0add 0%, #0d0b09a3 52%, transparent);
+  }
+  .hero .plate { left: 84%; transform: translateX(-84%); }
+  .flag .plate { left: 54%; transform: translateX(-54%); }
+  .suite { height: max(264px, 100svh - var(--head)); }
+  .room-guide { bottom: 8px; }
+  .drag-hint { display: none; }
+  .bar button { font-size: 22px; }
+}
+@media (max-width: 600px) and (max-height: 475px) {
+  .hero .caption { width: 68%; }
+  .hero .btn { font-size: 10px; letter-spacing: .14em; height: 48px; }
+  .hero h1, .flag h1 { font-size: 6.4vw; }
+  .hero .lead { margin: 10px 0 13px; }
+  .hero .kicker { margin-bottom: 9px; }
+  .hero .rail { padding-block: 10px; }
+}
+@media print {
+  header, footer nav, .reading, .room-guide, .expand, .portal, .sunlight { display: none !important; }
+  .waiting { opacity: 1; }
+  .card, .copy, .facts, dl { break-inside: avoid; }
+  * { print-color-adjust: exact; }
+}
+
+
+/* Portfolio index. The full list remains available without JavaScript. */
+.archive .scope {
+  max-width: min(43%, 500px);
+}
+.archive .scope > p {
+  max-width: none;
+}
+.archive .scope a {
+  margin-top: 15px;
+}
+#selected .row:has(#found) {
+  align-items: baseline;
+  margin-bottom: 26px;
+}
+#found {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .14em;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(26px, 3.35vw, 72px);
+  align-items: center;
+  border-block: 1px solid #17130f36;
+  margin-bottom: clamp(38px, 4vw, 76px);
+  padding-block: 6px;
+}
+.filters button {
+  min-width: 48px;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  font-size: clamp(14px, 1vw, 18px);
+  font-weight: 400;
+  line-height: 1.35;
+}
+.filters button:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 4px;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .35s var(--ease);
+}
+.filters button[aria-pressed="true"]:after, .filters button:focus-visible:after {
+  transform: scaleX(1);
+}
+.card .available {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 1.1em;
+  gap: 1.1em;
+  letter-spacing: .13em;
+}
+.card .available:before {
+  content: "";
+  width: 2em;
+  height: 1px;
+  background: var(--gold);
+}
+@media (hover:hover) {
+  .filters button:hover:after { transform:scaleX(1) }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) and (max-width: 1050px) {
+  .archive .scope { max-width: 35em }
+  .archive .scope a { margin-top: 6px }
+  .filters { column-gap: 20px; padding-block: 4px }
+  .filters button { font-size: 14px }
+}
+@media (max-width: 400px) {
+  .filters { column-gap: 16px }
+  .filters button { font-size: 13px }
+  .card .available { gap: .7em; margin-left: .7em }
+  .card .available:before { width: 1.5em }
+}
+@media print {
+  .filters, #found { display: none !important }
 }

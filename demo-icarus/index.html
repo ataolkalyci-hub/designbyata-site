@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title data-tr="İkarus düşerken güldü · Mythos">Icarus laughed as he fell · Mythos</title>
+    <meta
+      name="description"
+      content="Four paintings follow a father and his son from a workshop in Crete to the surface of the sea. An illustrated retelling in English and Turkish."
+    />
+    <meta name="theme-color" content="#15130e" />
+    <meta name="robots" content="noindex,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Icarus laughed as he fell · Mythos" />
+    <meta
+      property="og:description"
+      content="Four paintings follow a father and his son from a workshop in Crete to the surface of the sea. An illustrated retelling in English and Turkish."
+    />
+    <meta property="og:image" content="https://designbyata.com/demo-icarus/images/fall-1672.webp" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/eb-roman.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/eb-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      as="image"
+      imagesrcset="images/fall-900.webp 900w, images/fall-1672.webp 1672w"
+      imagesizes="(max-width:670px) 195vw, 115vw"
+      fetchpriority="high"
+    />
+    <link rel="stylesheet" href="../assets/css/editions.css" />
+    <link rel="stylesheet" href="../assets/css/myths.css" />
+    <link rel="stylesheet" href="icarus.css" />
+    <script defer src="../assets/js/demos.js"></script>
+    <script defer src="../assets/js/editions.js"></script>
+    <script defer src="../assets/js/inspection.js"></script>
+    <script defer src="../assets/js/myths.js"></script>
+  </head>
+  <body>
+    <svg aria-hidden="true" class="offscreen" width="0" height="0" focusable="false">
+      <defs>
+        <symbol id="close" viewBox="0 0 24 24"><path d="M4 4L20 20M4 20L20 4" /></symbol>
+        <symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18" /></symbol>
+        <symbol id="less-icon" viewBox="0 0 24 24"><path d="M3 12h18" /></symbol>
+        <symbol id="next-arrow" viewBox="0 0 30 24"><path d="M1 12H29M20 3l9 9-9 9" /></symbol>
+        <symbol id="prev-arrow" viewBox="0 0 30 24"><path d="M29 12H1M10 3l-9 9 9 9" /></symbol>
+        <symbol id="look" viewBox="0 0 24 24">
+          <path d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7M8 12h8m-4-4v8" />
+        </symbol>
+        <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v20M5 15l7 7 7-7" /></symbol>
+        <symbol id="chap" viewBox="0 0 26 24"><path d="M2 9H24M2 15H24" /></symbol>
+      </defs>
+    </svg>
+    <a class="bypass" href="#wax" data-tr="Öyküye geç">Skip to the story</a>
+    <header class="mast">
+      <a class="word" href="#cover"
+        ><svg aria-hidden="true" class="seal" viewBox="0 0 80 80" width="52" height="52">
+          <circle cx="40" cy="40" r="16" stroke-width="1.8" />
+          <circle cx="40" cy="40" r="12" stroke-width="0.8" />
+          <path d="M60.00 40.00L78.00 40.00" />
+          <path d="M59.83 42.61L67.76 43.65" />
+          <path d="M59.32 45.18L71.88 48.54" />
+          <path d="M58.48 47.65L65.87 50.72" />
+          <path d="M57.32 50.00L72.91 59.00" />
+          <path d="M55.87 52.18L62.21 57.05" />
+          <path d="M54.14 54.14L63.33 63.33" />
+          <path d="M52.18 55.87L57.05 62.21" />
+          <path d="M50.00 57.32L59.00 72.91" />
+          <path d="M47.65 58.48L50.72 65.87" />
+          <path d="M45.18 59.32L48.54 71.88" />
+          <path d="M42.61 59.83L43.65 67.76" />
+          <path d="M40.00 60.00L40.00 78.00" />
+          <path d="M37.39 59.83L36.35 67.76" />
+          <path d="M34.82 59.32L31.46 71.88" />
+          <path d="M32.35 58.48L29.28 65.87" />
+          <path d="M30.00 57.32L21.00 72.91" />
+          <path d="M27.82 55.87L22.95 62.21" />
+          <path d="M25.86 54.14L16.67 63.33" />
+          <path d="M24.13 52.18L17.79 57.05" />
+          <path d="M22.68 50.00L7.09 59.00" />
+          <path d="M21.52 47.65L14.13 50.72" />
+          <path d="M20.68 45.18L8.12 48.54" />
+          <path d="M20.17 42.61L12.24 43.65" />
+          <path d="M20.00 40.00L2.00 40.00" />
+          <path d="M20.17 37.39L12.24 36.35" />
+          <path d="M20.68 34.82L8.12 31.46" />
+          <path d="M21.52 32.35L14.13 29.28" />
+          <path d="M22.68 30.00L7.09 21.00" />
+          <path d="M24.13 27.82L17.79 22.95" />
+          <path d="M25.86 25.86L16.67 16.67" />
+          <path d="M27.82 24.13L22.95 17.79" />
+          <path d="M30.00 22.68L21.00 7.09" />
+          <path d="M32.35 21.52L29.28 14.13" />
+          <path d="M34.82 20.68L31.46 8.12" />
+          <path d="M37.39 20.17L36.35 12.24" />
+          <path d="M40.00 20.00L40.00 2.00" />
+          <path d="M42.61 20.17L43.65 12.24" />
+          <path d="M45.18 20.68L48.54 8.12" />
+          <path d="M47.65 21.52L50.72 14.13" />
+          <path d="M50.00 22.68L59.00 7.09" />
+          <path d="M52.18 24.13L57.05 17.79" />
+          <path d="M54.14 25.86L63.33 16.67" />
+          <path d="M55.87 27.82L62.21 22.95" />
+          <path d="M57.32 30.00L72.91 21.00" />
+          <path d="M58.48 32.35L65.87 29.28" />
+          <path d="M59.32 34.82L71.88 31.46" />
+          <path d="M59.83 37.39L67.76 36.35" /></svg
+        >Mythos</a
+      >
+
+      <div class="tools">
+        <button id="sound" type="button" aria-pressed="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 11v2m4-5v8m4-6v4m4-9v14m4-12v10m4-7v4" />
+            <path d="M2 12h20" /></svg
+          ><span>Sound off</span>
+        </button>
+        <div class="langs" role="group" data-attr="aria-label" aria-label="Language" data-tr="Dil">
+          <button type="button" lang="en" aria-pressed="true" aria-label="EN · English" data-lang="en">
+            EN</button
+          ><button type="button" lang="tr" aria-pressed="false" aria-label="TR · Türkçe" data-lang="tr">
+            TR
+          </button>
+        </div>
+        <button
+          type="button"
+          data-chapters
+          aria-controls="chapters"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          data-attr="aria-label"
+          aria-label="Chapters"
+          data-tr="Bölümler"
+        >
+          <span data-tr="Bölümler">Chapters</span
+          ><svg aria-hidden="true" focusable="false" width="26" height="24"><use href="#chap" /></svg>
+        </button>
+      </div>
+      <span id="sound-note" role="status"></span>
+    </header>
+    <main>
+      <section class="cover" id="cover" data-live aria-labelledby="title">
+        <div class="sky">
+          <img
+            class="float-photo"
+            alt="Icarus laughs, his head thrown back as his wings come apart above the sea."
+            data-tr="Kanatları denizin üstünde çözülürken İkarus başını geriye atıp gülüyor."
+            fetchpriority="high"
+            width="1672"
+            height="941"
+            src="images/fall-1672.webp"
+            srcset="images/fall-900.webp 900w, images/fall-1672.webp 1672w"
+            sizes="(max-width:670px) 195vw, 115vw"
+          />
+          <div class="sunlight"></div>
+        </div>
+        <div class="front">
+          <p class="mini label" data-tr="Dört tabloda bir efsane">A myth in four paintings</p>
+          <h1 id="title">
+            <span data-tr="İkarus">Icarus</span> <em data-tr="düşerken">laughed</em>
+            <span data-tr="güldü.">as he fell.</span>
+          </h1>
+          <a class="start" href="#wax"
+            ><i
+              ><svg aria-hidden="true" focusable="false" width="22" height="22">
+                <use href="#down" /></svg></i
+            ><span data-tr="Öyküye başla">Begin the story</span></a
+          >
+        </div>
+        <button
+          type="button"
+          data-inspect="2"
+          class="cover-detail"
+          aria-label="View painting"
+          data-tr="Tabloyu incele"
+          data-attr="aria-label"
+        >
+          <svg aria-hidden="true" focusable="false" width="21" height="21"><use href="#look" /></svg
+          ><span data-tr="Tabloyu incele">View painting</span>
+        </button>
+      </section>
+      <section class="wax page" id="wax" tabindex="-1" data-plate>
+        <div class="copy" data-reveal>
+          <p class="mini label" data-tr="Tablo I">Painting I</p>
+          <h2 data-tr="Düğüm.">The binding.</h2>
+          <p
+            data-tr="Daidalos oğlunu bir tabureye oturttu, kanatların kayışlarını göğsünde bağladı. Bir zamanlar tek omzunda taşıdığı çocuk artık bir adamdı."
+          >
+            Daedalus sat his son on a stool and fastened the wings across his chest. The boy he used to
+            carry on one shoulder was a man now.
+          </p>
+          <p
+            data-tr="Yine de son düğümü atmadan önce derinin altına iki parmağını soktu. Biraz daha büyürse diye."
+          >
+            Still, before he tied the last knot, he slipped two fingers under the leather to leave a little
+            room for growing.
+          </p>
+        </div>
+        <figure>
+          <button
+            class="canvas"
+            data-live
+            data-inspect="0"
+            data-attr="aria-label"
+            aria-label="Enlarge The binding"
+            data-tr="Büyüt · Düğüm"
+          >
+            <img
+              loading="lazy"
+              decoding="async"
+              width="1536"
+              height="1024"
+              class="float-photo"
+              src="images/wax-1536.webp"
+              srcset="images/wax-720.webp 720w, images/wax-1536.webp 1536w"
+              sizes="(max-width:850px) 100vw, 52vw"
+              alt="Daedalus ties the last row of feathers while Icarus watches his hands."
+              data-tr="Daidalos son tüyleri bağlarken İkarus babasının ellerini izliyor."
+            /><span class="inspect"
+              ><svg aria-hidden="true" focusable="false" width="24" height="24"><use href="#look" /></svg
+            ></span>
+          </button>
+          <figcaption>
+            <span class="mini">I.</span><span data-title data-tr="Düğüm">The binding</span>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="light" id="light" tabindex="-1" data-plate>
+        <figure>
+          <button
+            class="canvas"
+            data-live
+            data-inspect="1"
+            data-attr="aria-label"
+            aria-label="Enlarge Above Crete"
+            data-tr="Büyüt · Girit’in üzerinde"
+          >
+            <img
+              loading="lazy"
+              decoding="async"
+              width="1672"
+              height="941"
+              class="float-photo"
+              src="images/light-1672.webp"
+              srcset="images/light-900.webp 900w, images/light-1672.webp 1672w"
+              sizes="100vw"
+              alt="Above Crete, Icarus rises into a cloud of gold. His father is a speck below him."
+              data-tr="Girit’in üstünde İkarus altın renkli bulutlara yükseliyor. Babası aşağıda bir nokta kadar."
+            /><span class="inspect"
+              ><svg aria-hidden="true" focusable="false" width="24" height="24"><use href="#look" /></svg
+            ></span>
+          </button>
+          <figcaption>
+            <span class="mini">II.</span><span data-title data-tr="Girit’in üzerinde">Above Crete</span>
+          </figcaption>
+        </figure>
+        <div class="copy" data-reveal>
+          <p class="mini label" data-tr="Tablo II">Painting II</p>
+          <h2 data-tr="Girit’in üzerinde.">Above Crete.</h2>
+          <p
+            data-tr="Hapishanenin damları birer oyun taşı kadar küçüldü. Babası seslendi. Sonra bir daha. İkarus el sallamak için döndü."
+          >
+            The roofs of the prison shrank to the size of playing pieces. His father called out to him once,
+            then again. Icarus turned to wave.
+          </p>
+          <p class="aside">
+            <em data-tr="Rüzgâr açık avucunu yakaladı ve onu daha da yukarı kaldırdı."
+              >The wind caught his open palm and lifted him higher.</em
+            >
+          </p>
+        </div>
+      </section>
+      <section id="fall" tabindex="-1" class="fall page" data-plate>
+        <figure>
+          <button
+            class="canvas"
+            data-live
+            data-inspect="2"
+            data-attr="aria-label"
+            aria-label="Enlarge The fall"
+            data-tr="Büyüt · Düşüş"
+          >
+            <img
+              loading="lazy"
+              decoding="async"
+              width="1672"
+              height="941"
+              class="float-photo"
+              src="images/fall-1672.webp"
+              srcset="images/fall-900.webp 900w, images/fall-1672.webp 1672w"
+              sizes="(max-width:850px) 130vw, 82vw"
+              alt="Icarus laughs, his head thrown back as his wings come apart above the sea."
+              data-tr="Kanatları denizin üstünde çözülürken İkarus başını geriye atıp gülüyor."
+            /><span class="inspect"
+              ><svg aria-hidden="true" focusable="false" width="24" height="24"><use href="#look" /></svg
+            ></span>
+          </button>
+          <figcaption>
+            <span class="mini">III.</span><span data-title data-tr="Düşüş">The fall</span>
+          </figcaption>
+        </figure>
+        <div class="copy" data-reveal>
+          <p class="mini label" data-tr="Tablo III">Painting III</p>
+          <h2 data-tr="Düşüş.">The fall.</h2>
+          <p
+            data-tr="Bileğinden ılık bir damla balmumu süzüldü. Yüzünün yanından bir tüy yükseldi. Öyle yavaştı ki kendi diktiği o eğri tüyü tanımaya vakti oldu."
+          >
+            A warm drop of wax ran down his wrist. Then a feather rose past his face, so slowly that he had
+            time to recognise the crooked one he had sewn in himself.
+          </p>
+          <p data-tr="Babasının iki parmağını düşündü. Burada bile biraz yer vardı.">
+            He thought of his father’s two fingers. Even here, a little room.
+          </p>
+          <p class="aside"><em data-tr="Ve İkarus düşerken güldü.">And Icarus laughed as he fell.</em></p>
+        </div>
+      </section>
+      <section class="thread" id="thread" tabindex="-1" data-plate>
+        <div class="copy" data-reveal>
+          <p class="mini label" data-tr="Tablo IV">Painting IV</p>
+          <h2 data-tr="Kırmızı iplik.">The red thread.</h2>
+          <p data-tr="Akşamüstü deniz, kayalıklara bir tüy getirdi. Daidalos düğümü tanıdı.">
+            At dusk the sea brought a feather to the rocks. Daedalus knew the knot.
+          </p>
+        </div>
+        <figure>
+          <button
+            class="canvas"
+            data-live
+            data-inspect="3"
+            data-attr="aria-label"
+            aria-label="Enlarge The red thread"
+            data-tr="Büyüt · Kırmızı iplik"
+          >
+            <img
+              loading="lazy"
+              decoding="async"
+              width="1536"
+              height="1024"
+              class="float-photo"
+              src="images/thread-1536.webp"
+              srcset="images/thread-720.webp 720w, images/thread-1536.webp 1536w"
+              sizes="(max-width:850px) 100vw, 78vw"
+              alt="A solitary Daedalus reaches into the waves for a white feather tied with red thread."
+              data-tr="Yalnız kalan Daidalos, kırmızı iple bağlı beyaz tüye ulaşmak için elini suya uzatıyor."
+            /><span class="inspect"
+              ><svg aria-hidden="true" focusable="false" width="24" height="24"><use href="#look" /></svg
+            ></span>
+          </button>
+          <figcaption>
+            <span class="mini">IV.</span><span data-title data-tr="Kırmızı iplik">The red thread</span>
+          </figcaption>
+        </figure>
+        <div class="ending" data-reveal>
+          <svg aria-hidden="true" class="seal" viewBox="0 0 80 80" width="52" height="52">
+            <circle cx="40" cy="40" r="16" stroke-width="1.8" />
+            <circle cx="40" cy="40" r="12" stroke-width="0.8" />
+            <path d="M60.00 40.00L78.00 40.00" />
+            <path d="M59.83 42.61L67.76 43.65" />
+            <path d="M59.32 45.18L71.88 48.54" />
+            <path d="M58.48 47.65L65.87 50.72" />
+            <path d="M57.32 50.00L72.91 59.00" />
+            <path d="M55.87 52.18L62.21 57.05" />
+            <path d="M54.14 54.14L63.33 63.33" />
+            <path d="M52.18 55.87L57.05 62.21" />
+            <path d="M50.00 57.32L59.00 72.91" />
+            <path d="M47.65 58.48L50.72 65.87" />
+            <path d="M45.18 59.32L48.54 71.88" />
+            <path d="M42.61 59.83L43.65 67.76" />
+            <path d="M40.00 60.00L40.00 78.00" />
+            <path d="M37.39 59.83L36.35 67.76" />
+            <path d="M34.82 59.32L31.46 71.88" />
+            <path d="M32.35 58.48L29.28 65.87" />
+            <path d="M30.00 57.32L21.00 72.91" />
+            <path d="M27.82 55.87L22.95 62.21" />
+            <path d="M25.86 54.14L16.67 63.33" />
+            <path d="M24.13 52.18L17.79 57.05" />
+            <path d="M22.68 50.00L7.09 59.00" />
+            <path d="M21.52 47.65L14.13 50.72" />
+            <path d="M20.68 45.18L8.12 48.54" />
+            <path d="M20.17 42.61L12.24 43.65" />
+            <path d="M20.00 40.00L2.00 40.00" />
+            <path d="M20.17 37.39L12.24 36.35" />
+            <path d="M20.68 34.82L8.12 31.46" />
+            <path d="M21.52 32.35L14.13 29.28" />
+            <path d="M22.68 30.00L7.09 21.00" />
+            <path d="M24.13 27.82L17.79 22.95" />
+            <path d="M25.86 25.86L16.67 16.67" />
+            <path d="M27.82 24.13L22.95 17.79" />
+            <path d="M30.00 22.68L21.00 7.09" />
+            <path d="M32.35 21.52L29.28 14.13" />
+            <path d="M34.82 20.68L31.46 8.12" />
+            <path d="M37.39 20.17L36.35 12.24" />
+            <path d="M40.00 20.00L40.00 2.00" />
+            <path d="M42.61 20.17L43.65 12.24" />
+            <path d="M45.18 20.68L48.54 8.12" />
+            <path d="M47.65 21.52L50.72 14.13" />
+            <path d="M50.00 22.68L59.00 7.09" />
+            <path d="M52.18 24.13L57.05 17.79" />
+            <path d="M54.14 25.86L63.33 16.67" />
+            <path d="M55.87 27.82L62.21 22.95" />
+            <path d="M57.32 30.00L72.91 21.00" />
+            <path d="M58.48 32.35L65.87 29.28" />
+            <path d="M59.32 34.82L71.88 31.46" />
+            <path d="M59.83 37.39L67.76 36.35" />
+          </svg>
+          <p
+            data-tr="Ömrünün sonuna dek o kahkahanın sesini hatırladı. Bir tek kendisinin de gülüp gülmediğini hatırlayamadı."
+          >
+            For the rest of his life he could remember the sound of that laugh. He could never remember
+            whether he had laughed back.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="endpaper">
+        <div>
+          <p class="mini">Mythos &nbsp; / &nbsp; I</p>
+          <p
+            data-tr="Daidalos ile İkarus’un uçuşu üzerine özgün bir anlatı. Yapay zekâ destekli dört tablo ve özgün müzikle hazırlanan bir DesignByAta yayını."
+          >
+            An original retelling of the flight of Daedalus and Icarus, with four AI-assisted paintings and
+            an original score. A digital edition by DesignByAta.
+          </p>
+          <a download href="icarus-en.pdf" class="under book" data-attr="href" data-tr="icarus-tr.pdf"
+            ><span data-tr="Öyküyü indir · PDF">Download the story · PDF</span
+            ><svg aria-hidden="true" width="18" height="18"><use href="#down" /></svg
+          ></a>
+        </div>
+        <a data-edition href="/demo-odysseus/" class="turn"
+          ><span class="mini" data-tr="Sonraki öykü">Next story</span
+          ><span
+            ><em data-tr="Odysseus">Odysseus</em
+            ><svg aria-hidden="true" focusable="false" width="30" height="24">
+              <use href="#next-arrow" /></svg></span
+        ></a>
+      </div>
+      <div class="foot">
+        <a href="/projects/#selected" class="under">DesignByAta</a
+        ><a href="#cover" class="under"
+          ><span data-tr="Kapağa dön">Back to the cover</span
+          ><svg aria-hidden="true" focusable="false" width="18" height="18"><use href="#down" /></svg
+        ></a>
+      </div>
+    </footer>
+
+    <dialog id="chapters" data-dismiss aria-labelledby="chapter-title">
+      <header>
+        <h2 id="chapter-title" data-tr="Bölümler">Chapters</h2>
+        <button
+          type="button"
+          class="close"
+          data-close
+          data-attr="aria-label"
+          aria-label="Close menu"
+          data-tr="Menüyü kapat"
+        >
+          <svg aria-hidden="true" focusable="false" width="24" height="24"><use href="#close" /></svg>
+        </button>
+      </header>
+      <nav data-attr="aria-label" aria-label="Chapters" data-tr="Bölümler">
+        <a href="#wax"
+          ><small>I</small
+          ><img loading="lazy" alt="" width="224" height="150" src="images/wax-720.webp" /><span
+            data-tr="Düğüm"
+            >The binding</span
+          ></a
+        ><a href="#light"
+          ><small>II</small
+          ><img loading="lazy" alt="" width="224" height="150" src="images/light-900.webp" /><span
+            data-tr="Girit’in üzerinde"
+            >Above Crete</span
+          ></a
+        ><a href="#fall"
+          ><small>III</small
+          ><img loading="lazy" alt="" width="224" height="150" src="images/fall-900.webp" /><span
+            data-tr="Düşüş"
+            >The fall</span
+          ></a
+        ><a href="#thread"
+          ><small>IV</small
+          ><img loading="lazy" alt="" width="224" height="150" src="images/thread-720.webp" /><span
+            data-tr="Kırmızı iplik"
+            >The red thread</span
+          ></a
+        >
+      </nav>
+    </dialog>
+    <dialog id="detail" aria-labelledby="detail-title">
+      <div class="detail-top">
+        <span id="detail-plate" class="mini"></span>
+        <h2 id="detail-title" aria-live="polite"></h2>
+        <button
+          type="button"
+          class="close"
+          data-close
+          data-attr="aria-label"
+          aria-label="Close artwork"
+          data-tr="Eseri kapat"
+        >
+          <svg aria-hidden="true" focusable="false" width="24" height="24"><use href="#close" /></svg>
+        </button>
+      </div>
+      <div
+        class="surface"
+        tabindex="0"
+        role="group"
+        data-attr="aria-label"
+        aria-label="Swipe to change pictures. Pinch or use plus and minus to zoom. Use arrows to pan."
+        data-tr="Resmi değiştirmek için kaydırın. İki parmakla veya artı ve eksiyle yakınlaştırın. Oklarla gezinin."
+      ></div>
+      <div class="detail-tools">
+        <div class="zoom">
+          <button type="button" id="less" data-attr="aria-label" aria-label="Zoom out" data-tr="Uzaklaştır">
+            <svg aria-hidden="true" focusable="false" width="21" height="21"><use href="#less-icon" /></svg>
+          </button>
+          <button type="button" id="fit" aria-label="100% · Reset zoom">100%</button>
+          <button type="button" id="more" data-attr="aria-label" aria-label="Zoom in" data-tr="Yakınlaştır">
+            <svg aria-hidden="true" focusable="false" width="21" height="21"><use href="#plus" /></svg>
+          </button>
+        </div>
+        <div class="browse">
+          <button
+            type="button"
+            class="previous"
+            data-attr="aria-label"
+            aria-label="Previous work"
+            data-tr="Önceki eser"
+          >
+            <svg aria-hidden="true" focusable="false" width="30" height="24">
+              <use href="#prev-arrow" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="next"
+            data-attr="aria-label"
+            aria-label="Next work"
+            data-tr="Sonraki eser"
+          >
+            <svg aria-hidden="true" focusable="false" width="30" height="24">
+              <use href="#next-arrow" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <audio data-src="wax.mp3" loop preload="none"></audio>
+  </body>
+</html>

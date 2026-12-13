@@ -32,19 +32,20 @@
         "El salón te asignará a alguien del equipo que atienda este servicio.",
       date: "Fecha",
       time: "Hora",
+      duration: "Duración estimada de",
       zone: "Horarios de ejemplo en hora local de Miami.",
       today: "Hoy",
       empty: "Ya no quedan horarios para hoy. Elige otro día.",
       service: "Servicio",
       staff: "Profesional",
       price: "Precio",
-      check:
-        "Esta demostración no envía datos ni reserva una cita.",
+      check: "Esta demostración no envía datos ni reserva una cita.",
       pickService: "Elige un servicio para continuar.",
       pickTime: "Elige una hora para continuar.",
       expired: "Ese horario ya pasó. Elige una nueva fecha u hora.",
       sent: "Ejemplo de cita",
-      sentNote: "No se ha reservado ninguna cita. Para pedir una, llama al salón.",
+      sentNote:
+        "No se ha reservado ninguna cita. Para pedir una, llama al salón.",
       receipt: "Demo",
     },
     en: {
@@ -68,14 +69,14 @@
       match: "The shop will match you with a specialist for this service.",
       date: "Date",
       time: "Time",
+      duration: "Estimated duration of",
       zone: "Sample times, shown in Miami local time.",
       today: "Today",
       empty: "There are no more times today. Choose another day.",
       service: "Service",
       staff: "Professional",
       price: "Price",
-      check:
-        "This is a preview only. Nothing will be sent to the shop.",
+      check: "This is a preview only. Nothing will be sent to the shop.",
       pickService: "Choose a service to continue.",
       pickTime: "Choose a time to continue.",
       expired: "That time has passed. Choose a new date or time.",
@@ -89,14 +90,35 @@
   const t = () => copy[lang()];
   const site = () => SEVEN_COPY[lang()];
   const promoCuts = ["regular", "fade", "kids"];
+  // Illustrative durations for this demo, in minutes. Real times are confirmed by phone.
+  const durations = {
+    regular: 30,
+    fade: 45,
+    beard: 30,
+    design: 15,
+    kids: 30,
+    manicure: 45,
+    pedicure: 60,
+    acrylic: 90,
+    gel: 90,
+    brows: 30,
+    classic: 90,
+    hybrid: 105,
+    volume: 120,
+    keratin: 150,
+    color: 120,
+    facial: 60,
+    wax: 30,
+  };
   const menu = [...document.querySelectorAll(".prices dt")].map((dt) => ({
     key: dt.dataset.copy,
+    duration: durations[dt.dataset.copy],
     group: dt.closest("#bar") ? "bar" : "beauty",
     list: dt.nextElementSibling.textContent.trim(),
     promo: promoCuts.includes(dt.dataset.copy),
   }));
   const fresh = () => ({
-    group: "bar",
+    group: document.getElementById("bar").hidden ? "beauty" : "bar",
     service: "",
     staff: "",
     date: "",
@@ -140,7 +162,7 @@
   function schedule(key) {
     const sunday = noon(key).getUTCDay() === 0;
     const first = sunday ? 600 : 570,
-      last = (sunday ? 960 : 1140) - 45;
+      last = (sunday ? 960 : 1140) - service().duration;
     return Array.from(
       { length: (last - first) / 15 + 1 },
       (_, i) => first + i * 15,
@@ -235,10 +257,15 @@
           site()[item.key],
           item.key === draft.service,
           () => {
+            draft.date = "";
+            draft.time = null;
             draft.service = item.key;
             draft.staff = "";
           },
         );
+        option
+          .querySelector("span")
+          .append(el("small", " ≈ " + item.duration + " min", "ap-duration"));
         const cost = el("span", undefined, "ap-cost");
         if (item.promo) {
           cost.append(el("small", t().promo));
@@ -270,10 +297,12 @@
     const clock = now(),
       range = days(clock.key);
     if (!range.includes(draft.date)) {
-      draft.date = clock.key;
+      draft.date = schedule(clock.key).some((slot) => slot > clock.minutes)
+        ? clock.key
+        : range[1];
       draft.time = null;
     }
-    hint(t().zone);
+    hint(t().zone + " " + t().duration + " " + service().duration + " min.");
     const label = el("label", t().date, "ap-field");
     const select = el("select");
     select.id = "ap-date";
@@ -299,20 +328,17 @@
     if (
       draft.date === clock.key &&
       slots.every((slot) => slot <= clock.minutes)
-    )
+    ) {
+      field.remove();
       hint(t().empty);
-    for (const slot of slots)
-      radio(
-        field,
-        "time",
-        slot,
-        clockText(slot),
-        draft.time === slot,
-        () => {
-          draft.time = slot;
-        },
-        draft.date === clock.key && slot <= clock.minutes,
-      );
+      return;
+    }
+    for (const slot of slots) {
+      if (draft.date === clock.key && slot <= clock.minutes) continue;
+      radio(field, "time", slot, clockText(slot), draft.time === slot, () => {
+        draft.time = slot;
+      });
+    }
   }
   function summary() {
     hint(sent ? t().sentNote : t().check);
@@ -321,7 +347,13 @@
       [t().service, site()[draft.service]],
       [t().staff, draft.staff || t().any],
       [t().date, dateText(draft.date)],
-      [t().time, clockText(draft.time) + " · Miami"],
+      [
+        t().time,
+        clockText(draft.time) +
+          " – " +
+          clockText(draft.time + service().duration) +
+          " · Miami",
+      ],
       [t().price, price() + (service().promo ? " · " + t().promo : "")],
     ];
     rows.forEach(([key, value]) => {
@@ -414,10 +446,18 @@
     }
     trigger?.focus({ preventScroll: true });
   };
+  document.querySelector(".tabs").addEventListener("click", syncChoice);
+  document.querySelector(".tabs").addEventListener("keydown", syncChoice);
+  function syncChoice() {
+    if (fresh().group === draft.group) return;
+    draft = fresh();
+    step = 0;
+  }
   for (const button of document.querySelectorAll("[data-book]")) {
     button.hidden = false;
     button.onclick = () => {
       trigger = button;
+      if (!draft.service) draft = fresh();
       dialog.showModal();
       render();
     };

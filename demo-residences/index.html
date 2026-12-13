@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en" data-type="place">
+  <head>
+    <meta name="page-type" content="place" />
+    <meta name="site-kind" content="other" />
+    <meta name="page-kind" content="place" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title
+      data-tr="Nácar · Miami, Coconut Grove’da yedi daire"
+      data-es="Nácar · Siete residencias en Coconut Grove, Miami"
+    >
+      Nácar · Seven residences in Coconut Grove, Miami
+    </title>
+    <meta
+      name="description"
+      content="Explore a fictional seven-home condominium on Biscayne Bay. Choose a residence, compare its floor plan and take a panoramic tour."
+    />
+    <meta name="theme-color" content="#152b21" />
+    <meta name="robots" content="noindex,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Nácar · Seven residences in Coconut Grove, Miami" />
+    <meta
+      property="og:description"
+      content="Explore a fictional seven-home condominium on Biscayne Bay. Choose a residence, compare its floor plan and take a panoramic tour."
+    />
+    <meta property="og:image" content="https://designbyata.com/demo-residences/images/bay-1672.webp" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/display.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      as="image"
+      fetchpriority="high"
+      media="(max-aspect-ratio: 9/10)"
+      imagesrcset="images/bay-vertical-640.webp 640w, images/bay-vertical-940.webp 940w"
+      imagesizes="100vw"
+    />
+    <link
+      rel="preload"
+      as="image"
+      fetchpriority="high"
+      media="(aspect-ratio > 9/10)"
+      imagesrcset="images/bay-1280.webp 1280w, images/bay-1672.webp 1672w"
+      imagesizes="100vw"
+    />
+    <link rel="stylesheet" href="../assets/css/editions.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="../assets/js/demos.js"></script>
+    <script defer src="../assets/js/editions.js"></script>
+    <script defer src="../assets/js/visits.js"></script>
+    <script defer src="../assets/js/tide.js"></script>
+    <script defer src="../assets/js/panorama.js"></script>
+    <script defer src="residences.js"></script>
+  </head>
+  <body>
+    <svg aria-hidden="true" class="offscreen" width="0" height="0" focusable="false">
+      <defs>
+        <symbol id="close" viewBox="0 0 24 24"><path d="M4 4L20 20M4 20L20 4" /></symbol>
+        <symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18" /></symbol>
+        <symbol id="minus" viewBox="0 0 24 24"><path d="M3 12h18" /></symbol>
+        <symbol id="arrow" viewBox="0 0 30 24"><path d="M1 12H29M20 3l9 9-9 9" /></symbol>
+        <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19L19 5M5 5h14v14" /></symbol>
+        <symbol id="expand" viewBox="0 0 24 24"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7" /></symbol>
+        <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v20M5 15l7 7 7-7" /></symbol>
+        <symbol id="bars" viewBox="0 0 26 24"><path d="M2 9H24M2 15H24" /></symbol>
+        <symbol id="replay" viewBox="0 0 24 24"><path d="M4 9a8.3 8.3 0 1 1 0 6M4 3v6h6" /></symbol>
+        <symbol id="printer" viewBox="0 0 24 24">
+          <path d="M6 7V2h12v5M6 17H2V7h20v10h-4M6 13h12v9H6zM17 10h1" />
+        </symbol>
+      </defs>
+    </svg>
+    <a class="bypass" href="#main" data-tr="İçeriğe geç" data-es="Saltar al contenido">Skip to content</a>
+    <header class="mast">
+      <a href="#home" class="brand" aria-label="Nácar"
+        ><svg width="56" height="56" viewBox="0 0 90 90" aria-hidden="true">
+          <g stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M35.55 69 Q22.62 57.59 4.76 45.59" />
+            <path d="M36.9 69 Q24.52 50.65 8.22 38.65" />
+            <path d="M38.25 69 Q26.98 44.42 12.69 32.42" />
+            <path d="M39.6 69 Q29.92 39.07 18.03 27.07" />
+            <path d="M40.95 69 Q33.26 34.76 24.11 22.76" />
+            <path d="M42.3 69 Q36.91 31.59 30.75 19.59" />
+            <path d="M43.65 69 Q40.78 29.65 37.78 17.65" />
+            <path d="M45.0 69 Q44.75 29 45 17" />
+            <path d="M46.35 69 Q48.72 29.65 52.22 17.65" />
+            <path d="M47.7 69 Q52.59 31.59 59.25 19.59" />
+            <path d="M49.05 69 Q56.24 34.76 65.89 22.76" />
+            <path d="M50.4 69 Q59.58 39.07 71.97 27.07" />
+            <path d="M51.75 69 Q62.52 44.42 77.31 32.42" />
+            <path d="M53.1 69 Q64.98 50.65 81.78 38.65" />
+            <path d="M54.45 69 Q66.88 57.59 85.24 45.59" />
+            <path d="M35.5 73q9.5 4 19 0" />
+          </g></svg
+      ></a>
+      <nav data-attr="aria-label" aria-label="Main menu" data-tr="Ana menü" data-es="Menú principal">
+        <a href="#residences" class="under"
+          ><span data-tr="Daireler" data-es="Residencias">Residences</span></a
+        ><a href="#walkthrough" class="under"
+          ><span data-tr="Sanal tur" data-es="Recorrido">Interior tour</span></a
+        ><a href="#spaces" class="under"><span data-tr="Yaşam" data-es="Vida diaria">Daily life</span></a
+        ><a href="#visit" class="under"
+          ><span data-tr="Özel ziyaret" data-es="Visita privada">Private visit</span></a
+        >
+      </nav>
+      <div class="tools">
+        <div
+          class="langs"
+          role="group"
+          data-attr="aria-label"
+          aria-label="Language"
+          data-tr="Dil"
+          data-es="Idioma"
+        >
+          <button type="button" lang="en" aria-pressed="true" aria-label="EN · English" data-lang="en">
+            EN</button
+          ><button type="button" lang="tr" aria-pressed="false" aria-label="TR · Türkçe" data-lang="tr">
+            TR</button
+          ><button type="button" lang="es" aria-pressed="false" aria-label="ES · Español" data-lang="es">
+            ES
+          </button>
+        </div>
+        <button
+          class="menu"
+          aria-haspopup="dialog"
+          aria-controls="menu"
+          aria-expanded="false"
+          data-attr="aria-label"
+          aria-label="Menu"
+          data-tr="Menü"
+          data-es="Menú"
+        >
+          <svg aria-hidden="true" focusable="false" width="26" height="26"><use href="#bars" /></svg>
+        </button>
+      </div>
+    </header>
+    <dialog data-dismiss id="menu" data-attr="aria-label" aria-label="Menu" data-tr="Menü" data-es="Menú">
+      <header>
+        <svg width="56" height="56" viewBox="0 0 90 90" aria-hidden="true">
+          <g stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M35.55 69 Q22.62 57.59 4.76 45.59" />
+            <path d="M36.9 69 Q24.52 50.65 8.22 38.65" />
+            <path d="M38.25 69 Q26.98 44.42 12.69 32.42" />
+            <path d="M39.6 69 Q29.92 39.07 18.03 27.07" />
+            <path d="M40.95 69 Q33.26 34.76 24.11 22.76" />
+            <path d="M42.3 69 Q36.91 31.59 30.75 19.59" />
+            <path d="M43.65 69 Q40.78 29.65 37.78 17.65" />
+            <path d="M45.0 69 Q44.75 29 45 17" />
+            <path d="M46.35 69 Q48.72 29.65 52.22 17.65" />
+            <path d="M47.7 69 Q52.59 31.59 59.25 19.59" />
+            <path d="M49.05 69 Q56.24 34.76 65.89 22.76" />
+            <path d="M50.4 69 Q59.58 39.07 71.97 27.07" />
+            <path d="M51.75 69 Q62.52 44.42 77.31 32.42" />
+            <path d="M53.1 69 Q64.98 50.65 81.78 38.65" />
+            <path d="M54.45 69 Q66.88 57.59 85.24 45.59" />
+            <path d="M35.5 73q9.5 4 19 0" />
+          </g></svg
+        ><button
+          type="button"
+          class="close"
+          data-close
+          data-attr="aria-label"
+          aria-label="Close"
+          data-tr="Kapat"
+          data-es="Cerrar"
+        >
+          <svg aria-hidden="true" focusable="false" width="24" height="24"><use href="#close" /></svg>
+        </button>
+      </header>
+      <nav>
+        <a href="#residences" class="under"
+          ><span data-tr="Daireler" data-es="Residencias">Residences</span></a
+        ><a href="#walkthrough" class="under"
+          ><span data-tr="Sanal tur" data-es="Recorrido">Interior tour</span></a
+        ><a href="#spaces" class="under"><span data-tr="Yaşam" data-es="Vida diaria">Daily life</span></a
+        ><a href="#visit" class="under"
+          ><span data-tr="Özel ziyaret" data-es="Visita privada">Private visit</span></a
+        >
+      </nav>
+    </dialog>
+    <main id="main">
+      <section id="home" class="hero" aria-labelledby="title" data-live>
+        <div class="hero-layer">
+          <div class="coast float-photo">
+            <picture>
+              <source
+                media="(max-aspect-ratio:9/10)"
+                srcset="images/bay-vertical-640.webp 640w, images/bay-vertical-940.webp 940w"
+                sizes="100vw"
+                width="940"
+                height="1672"
+              />
+              <img
+                src="images/bay-1672.webp"
+                srcset="images/bay-1280.webp 1280w, images/bay-1672.webp 1672w"
+                sizes="100vw"
+                width="1672"
+                height="941"
+                fetchpriority="high"
+                alt="Five storeys of limestone terraces rise over Biscayne Bay in evening light."
+                data-tr="Akşam ışığında Biscayne Körfezi’ne bakan beş katlı kireç taşı yapı."
+                data-es="Cinco plantas de terrazas de piedra caliza sobre la bahía de Biscayne al atardecer."
+              />
+            </picture>
+            <canvas data-water width="1024" height="170" aria-hidden="true"></canvas>
+          </div>
+        </div>
+        <div class="intro">
+          <p class="label">Coconut Grove<span></span>Miami</p>
+          <h1 id="title">Nácar</h1>
+          <p
+            class="sub"
+            data-tr="Biscayne kıyısında yedi daire."
+            data-es="Siete hogares en la bahía de Biscayne."
+          >
+            Seven homes on Biscayne Bay.
+          </p>
+          <a href="#residences" class="primary ivory"
+            ><span data-tr="Daireleri incele" data-es="Ver residencias">Explore residences</span
+            ><svg aria-hidden="true" focusable="false" width="24" height="19"><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <p
+          class="demo-tag"
+          data-tr="Kurgusal proje · Satış demosu"
+          data-es="Proyecto ficticio · Demo de venta"
+        >
+          Fictional property · Sales demo
+        </p>
+      </section>
+      <section id="residences" class="residences wrap" aria-labelledby="chooser-title" tabindex="-1">
+        <div class="chooser-header">
+          <div data-reveal>
+            <p class="label" data-tr="Daireler" data-es="Residencias">Residences</p>
+            <h2 id="chooser-title" data-tr="Dairenizi seçin." data-es="Elige tu hogar.">Choose a home.</h2>
+          </div>
+          <div
+            class="units"
+            role="group"
+            data-attr="aria-label"
+            aria-label="Unit of area"
+            data-tr="Alan birimi"
+            data-es="Unidad de superficie"
+          >
+            <button data-scale="ft" aria-pressed="true">ft²</button
+            ><button data-scale="m" aria-pressed="false">m²</button>
+          </div>
+        </div>
+        <div class="chooser">
+          <div class="building">
+            <div
+              class="facade"
+              role="group"
+              data-attr="aria-label"
+              aria-label="Select a residence on the building"
+              data-tr="Cepheden bir daire seçin"
+              data-es="Selecciona una residencia en la fachada"
+            >
+              <img
+                class="day"
+                width="1536"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+                src="images/garden-1536.webp"
+                srcset="images/garden-828.webp 828w, images/garden-1536.webp 1536w"
+                sizes="(max-width:900px) max(530px, 100vw), 53vw"
+                alt="Nácar’s four residential floors above the pool deck."
+                data-tr="Havuzun üstünde Nácar’ın dört konut katı."
+                data-es="Los cuatro pisos residenciales de Nácar sobre la piscina."
+              />
+              <div class="floor ph" style="--line: 20.6%">
+                <button data-home="PH"><span>PH</span></button>
+              </div>
+              <div class="floor" style="--line: 35.5%">
+                <button data-home="4A"><span>4A</span></button
+                ><button data-home="4B"><span>4B</span></button>
+              </div>
+              <div class="floor" style="--line: 50.1%">
+                <button data-home="3A"><span>3A</span></button
+                ><button data-home="3B"><span>3B</span></button>
+              </div>
+              <div class="floor" style="--line: 64.1%">
+                <button data-home="2A"><span>2A</span></button
+                ><button data-home="2B"><span>2B</span></button>
+              </div>
+            </div>
+            <p class="hint">
+              <svg aria-hidden="true" focusable="false" width="17" height="17"><use href="#plus" /></svg
+              ><span
+                data-tr="Plan ve fiyat için bina üzerindeki numaralara dokunun."
+                data-es="Toca un número en la fachada para ver el plano y el precio."
+                >Pick a number on the building to see the layout and price.</span
+              >
+            </p>
+          </div>
+          <div id="sheet">
+            <div aria-live="polite" aria-atomic="true">
+              <p class="label" id="wing"></p>
+              <h3 id="home-title"></h3>
+              <p id="aspect"></p>
+              <dl class="facts">
+                <div>
+                  <dt><span data-tr="Yatak odası" data-es="Dormitorios">Bedrooms</span></dt>
+                  <dd id="rooms"></dd>
+                </div>
+                <div>
+                  <dt><span data-tr="Banyo" data-es="Baños">Bathrooms</span></dt>
+                  <dd id="baths"></dd>
+                </div>
+                <div>
+                  <dt><span data-tr="İç alan" data-es="Interior">Interior</span></dt>
+                  <dd id="inside"></dd>
+                </div>
+                <div>
+                  <dt><span data-tr="Teras" data-es="Terraza">Terrace</span></dt>
+                  <dd id="outside"></dd>
+                </div>
+              </dl>
+              <div class="price">
+                <span data-tr="Örnek fiyat" data-es="Precio ilustrativo">Sample price</span>
+                <p id="price"></p>
+              </div>
+            </div>
+            <div class="actions">
+              <button class="primary" id="plan">
+                <span data-tr="Kat planı" data-es="Ver plano">Floor plan</span
+                ><svg aria-hidden="true" focusable="false" width="19" height="19">
+                  <use href="#expand" />
+                </svg>
+              </button>
+              <button class="under" id="compare">
+                <span data-tr="Karşılaştır" data-es="Comparar">Compare</span
+                ><svg aria-hidden="true" focusable="false" width="19" height="19"><use href="#plus" /></svg>
+              </button>
+            </div>
+            <noscript
+              ><p>
+                This interactive selector uses JavaScript. <a href="images/plan-a.svg">Two bedrooms</a> ·
+                <a href="images/plan-b.svg">Three bedrooms</a> · <a href="images/plan-ph.svg">Penthouse</a>
+              </p></noscript
+            >
+          </div>
+        </div>
+        <p
+          class="fine"
+          data-tr="Planlar, alanlar ve ABD doları fiyatları örnektir. Nácar kurgusal bir projedir. Satış teklifi içermez."
+          data-es="Planos, superficies y precios en dólares estadounidenses a modo de ejemplo. Nácar es un proyecto ficticio. No hay oferta de venta."
+        >
+          Illustrative plans, areas and prices in US dollars. Nácar is a fictional project. No homes are
+          offered for sale.
+        </p>
+      </section>
+      <section id="walkthrough" tabindex="-1" aria-labelledby="room-title">
+        <div class="suite">
+          <div
+            class="look"
+            role="group"
+            data-attr="aria-label"
+            aria-label="Panoramic living room. Drag or turn with the arrow keys."
+            data-tr="Panoramik salon. Sürükleyin veya ok tuşlarıyla dönün."
+            data-es="Sala panorámica. Arrastra o gira con las flechas."
+          >
+            <div class="surround">
+              <img
+                src="images/salon-2172.webp"
+                alt="The library, lounge and kitchen face a terrace overlooking Biscayne Bay."
+                data-tr="Kütüphane, salon ve mutfak, Biscayne Körfezi manzaralı terasa açılıyor."
+                data-es="La biblioteca, la sala y la cocina dan a la terraza con vistas a la bahía."
+                loading="lazy"
+                data-fallback="images/entry-1672.webp"
+                width="2172"
+                height="724"
+              />
+            </div>
+            <i class="room-light" aria-hidden="true"></i>
+            <img
+              class="portal"
+              alt=""
+              hidden
+              loading="lazy"
+              width="1672"
+              height="941"
+              src="images/entry-1672.webp"
+              srcset="images/entry-900.webp 900w, images/entry-1672.webp 1672w"
+              sizes="(max-width:700px) max(156vw, 144svh), 114vw"
+            />
+          </div>
+          <h2 id="room-title">
+            <span data-tr="4B’yi gezin" data-es="Interior de 4B">Inside 4B</span><small>360°</small>
+          </h2>
+          <div class="pan-tools">
+            <button
+              class="again"
+              hidden
+              data-attr="aria-label"
+              aria-label="Enter again"
+              data-tr="Girişi tekrarla"
+              data-es="Volver a entrar"
+            >
+              <svg aria-hidden="true" focusable="false" width="23" height="23"><use href="#replay" /></svg>
+            </button>
+            <button
+              class="expand"
+              aria-label="Full screen"
+              data-open="Full screen"
+              data-close="Close"
+              hidden
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21">
+                <use href="#expand" />
+                <use href="#close" />
+              </svg>
+            </button>
+          </div>
+          <div class="room-guide" hidden>
+            <p class="drag">
+              <span data-tr="Gezmek için sürükleyin" data-es="Arrastra para girar"
+                >Drag to look around</span
+              >
+            </p>
+            <div>
+              <button data-angle="0.145" data-tr="Kütüphane" data-es="Biblioteca">Library</button
+              ><button data-angle="0.49" data-tr="Salon" data-es="Sala">Lounge</button
+              ><button data-angle="0.84" data-tr="Mutfak" data-es="Cocina">Kitchen</button>
+            </div>
+          </div>
+        </div>
+        <dialog aria-labelledby="room-title" class="full"></dialog>
+      </section>
+
+      <section id="spaces" class="spaces wrap" tabindex="-1" aria-labelledby="spaces-title">
+        <div class="places">
+          <div id="image-suite" class="moment" data-live>
+            <img
+              class="float-photo"
+              width="1536"
+              height="1024"
+              loading="lazy"
+              decoding="async"
+              src="images/suite-1536.webp"
+              srcset="images/suite-760.webp 760w, images/suite-1536.webp 1536w"
+              sizes="(max-width:720px) 139vw, 74vw"
+              alt="Sunlight across a linen bed and the bay beyond the open doors."
+              data-tr="Güneş ışığıyla aydınlanan yatak ve açık kapıların ardındaki körfez."
+              data-es="La cama de lino y la bahía más allá de las puertas abiertas."
+            />
+          </div>
+          <div id="image-terrace" class="moment" data-live hidden>
+            <img
+              class="float-photo"
+              width="1122"
+              height="1402"
+              loading="lazy"
+              decoding="async"
+              src="images/terrace-1122.webp"
+              srcset="images/terrace-720.webp 720w, images/terrace-1122.webp 1122w"
+              sizes="(max-width:850px) 100vw, 48vw"
+              alt="The shaded penthouse terrace looking out over the palms."
+              data-tr="Palmiyelerin üstünde gölgelikli çatı katı terası."
+              data-es="Terraza cubierta del ático con vistas sobre las palmeras."
+            />
+          </div>
+          <div id="image-deck" class="moment" data-live hidden>
+            <img
+              class="float-photo"
+              width="1536"
+              height="1024"
+              loading="lazy"
+              decoding="async"
+              src="images/deck-1536.webp"
+              srcset="images/deck-760.webp 760w, images/deck-1536.webp 1536w"
+              sizes="(max-width:720px) 139vw, 74vw"
+              alt="Lights reflected in the waterfront pool at dusk."
+              data-tr="Akşam ışıklarının körfez kıyısındaki havuza yansıması."
+              data-es="Luces reflejadas en la piscina al atardecer."
+            />
+          </div>
+        </div>
+        <div class="daily">
+          <div data-reveal>
+            <p class="label" data-tr="Yaşam" data-es="Vida diaria">Daily life</p>
+            <h2 id="spaces-title" data-tr="Nácar’da bir gün." data-es="Un día en Nácar.">
+              A day at Nácar.
+            </h2>
+          </div>
+          <div
+            class="times"
+            role="group"
+            data-attr="aria-label"
+            aria-label="Change time of day"
+            data-tr="Günün saatini değiştir"
+            data-es="Cambiar la hora del día"
+          >
+            <button data-moment="0" aria-pressed="true" data-tr="Sabah" data-es="Mañana">Morning</button
+            ><button data-moment="1" aria-pressed="false" data-tr="Öğleden sonra" data-es="Tarde">
+              Afternoon</button
+            ><button data-moment="2" aria-pressed="false" data-tr="Gün batımı" data-es="Atardecer">
+              Dusk
+            </button>
+          </div>
+          <div class="storyline" aria-live="polite">
+            <p
+              class="description"
+              data-tr="Sabah ışığı yatağa ulaşmadan önce meşe duvarın üzerinden geçer. Sürgülü camlar yatak odasını özel terasa açar."
+              data-es="La luz recorre la pared de roble antes de llegar a la cama. Los ventanales abren la habitación a una terraza privada."
+            >
+              Light crosses the oak wall before it reaches the bed. Sliding glass opens the suite to a
+              private terrace.
+            </p>
+            <p
+              class="description"
+              hidden
+              data-tr="Çatı katı terasında ahşap gölgeliğin çizgileri taşa düşer. Manzara palmiyelerin üzerinden körfeze uzanır."
+              data-es="En la terraza del ático, una pérgola de madera proyecta rayas de sombra sobre la piedra. La vista se abre por encima de las palmeras."
+            >
+              On the penthouse terrace, a timber canopy casts narrow stripes of shade across the stone. The
+              view opens over the palms.
+            </p>
+            <p
+              class="description"
+              hidden
+              data-tr="Ortak havuz kıyı duvarı boyunca uzanır. Günün son kulacı körfeze karşı atılır."
+              data-es="La piscina compartida se extiende junto al malecón. El último largo del día termina frente a la bahía."
+            >
+              A shared pool runs along the seawall. As the light fades, the last swim ends with a view
+              across the bay.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="visit" class="visit wrap" tabindex="-1" aria-labelledby="visit-title">
+        <div class="invitation" data-reveal>
+          <p class="label" data-tr="Ziyaret demosu" data-es="Simulador de visita">Viewing demo</p>
+          <h2 id="visit-title" data-tr="Özel ziyaret." data-es="Una visita privada.">A private visit.</h2>
+          <p
+            class="description"
+            data-tr="45 dakikalık bir ziyaretin önizlemesi için daire ve saat seçin. Tüm saatler Miami yerel saatidir. Kişisel bilgi gerekmez."
+            data-es="Elige una residencia y una hora para simular una visita de 45 minutos. Horario local de Miami. No se requieren datos personales."
+          >
+            Choose a home and a time to preview a 45-minute visit. All times are local to Miami. No personal
+            details are needed.
+          </p>
+        </div>
+        <div class="booking">
+          <form id="viewing" method="dialog">
+            <label
+              ><span data-tr="Daire" data-es="Residencia">Residence</span
+              ><select id="residence" required></select
+            ></label>
+            <label
+              ><span data-tr="Ziyaret türü" data-es="Tipo de visita">Visit type</span>
+              <select id="visit-type">
+                <option value="in" data-tr="Yerinde" data-es="En persona">In person</option>
+                <option value="video" data-tr="Görüntülü görüşme" data-es="Videollamada">Video call</option>
+              </select></label
+            >
+            <label
+              ><span data-tr="Tarih" data-es="Fecha">Date</span
+              ><select id="day" required></select></label
+            ><label
+              ><span data-tr="Miami saati" data-es="Hora de Miami">Miami time</span
+              ><select id="hour" required></select
+            ></label>
+            <p class="error" role="alert" id="time-error"></p>
+            <button type="submit" class="primary ivory">
+              <span data-tr="Ziyareti önizle" data-es="Simular visita">Preview visit</span
+              ><svg aria-hidden="true" focusable="false" width="26" height="20"><use href="#arrow" /></svg>
+            </button>
+          </form>
+          <div class="receipt" hidden>
+            <h3 tabindex="-1" data-tr="Örnek ziyaretiniz" data-es="Tu visita de ejemplo">
+              Your sample visit
+            </h3>
+            <p class="summary" role="status"></p>
+            <button class="under" id="edit" data-tr="Bilgileri değiştir" data-es="Cambiar detalles">
+              Change details
+            </button>
+          </div>
+          <p
+            class="fine"
+            data-tr="Bu önizleme cihazınızda kalır. Talep gönderilmez ve randevu oluşturulmaz."
+            data-es="Esta simulación permanece en tu dispositivo. No se envían solicitudes ni se reservan citas."
+          >
+            This preview stays on your device. It sends no request and books no appointment.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <div>
+        <a class="brand" href="#home" aria-label="Nácar"
+          ><svg width="66" height="66" viewBox="0 0 90 90" aria-hidden="true">
+            <g stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M35.55 69 Q22.62 57.59 4.76 45.59" />
+              <path d="M36.9 69 Q24.52 50.65 8.22 38.65" />
+              <path d="M38.25 69 Q26.98 44.42 12.69 32.42" />
+              <path d="M39.6 69 Q29.92 39.07 18.03 27.07" />
+              <path d="M40.95 69 Q33.26 34.76 24.11 22.76" />
+              <path d="M42.3 69 Q36.91 31.59 30.75 19.59" />
+              <path d="M43.65 69 Q40.78 29.65 37.78 17.65" />
+              <path d="M45.0 69 Q44.75 29 45 17" />
+              <path d="M46.35 69 Q48.72 29.65 52.22 17.65" />
+              <path d="M47.7 69 Q52.59 31.59 59.25 19.59" />
+              <path d="M49.05 69 Q56.24 34.76 65.89 22.76" />
+              <path d="M50.4 69 Q59.58 39.07 71.97 27.07" />
+              <path d="M51.75 69 Q62.52 44.42 77.31 32.42" />
+              <path d="M53.1 69 Q64.98 50.65 81.78 38.65" />
+              <path d="M54.45 69 Q66.88 57.59 85.24 45.59" />
+              <path d="M35.5 73q9.5 4 19 0" />
+            </g></svg></a
+        ><strong>Nácar</strong>
+      </div>
+      <p>
+        <span data-tr="Kurgusal proje tasarımı" data-es="Un proyecto ficticio de"
+          >A fictional property by</span
+        >
+        <a href="/projects/#selected" class="under">DesignByAta</a>
+      </p>
+      <a href="#home" class="back under"
+        ><span data-tr="Başa dön" data-es="Volver arriba">Back to top</span
+        ><svg aria-hidden="true" focusable="false" width="17" height="17"><use href="#down" /></svg
+      ></a>
+    </footer>
+    <dialog id="studio" data-dismiss aria-labelledby="modal-title">
+      <div class="modal-in">
+        <header>
+          <p class="label">Nácar <span>·</span> Miami</p>
+          <button
+            type="button"
+            class="close"
+            data-close
+            data-attr="aria-label"
+            aria-label="Close"
+            data-tr="Kapat"
+            data-es="Cerrar"
+          >
+            <svg aria-hidden="true" focusable="false" width="24" height="24"><use href="#close" /></svg>
+          </button>
+        </header>
+        <div class="modal-title">
+          <h2 id="modal-title"></h2>
+          <div
+            class="units"
+            role="group"
+            data-attr="aria-label"
+            aria-label="Unit of area"
+            data-tr="Alan birimi"
+            data-es="Unidad de superficie"
+          >
+            <button data-scale="ft" aria-pressed="true">ft²</button
+            ><button data-scale="m" aria-pressed="false">m²</button>
+          </div>
+        </div>
+        <div id="floor-plan">
+          <figure>
+            <img id="drawing" alt="" src="images/plan-a.svg" width="544" height="534" loading="lazy" />
+          </figure>
+          <div>
+            <p class="stamp" id="plan-summary"></p>
+            <ol id="legend"></ol>
+          </div>
+        </div>
+        <div id="comparison" hidden>
+          <div id="pair">
+            <label
+              ><span data-tr="Birinci daire" data-es="Primera vivienda">First home</span
+              ><select id="left-home" required></select
+            ></label>
+            <label
+              ><span data-tr="İkinci daire" data-es="Segunda vivienda">Second home</span
+              ><select id="right-home" required></select
+            ></label>
+          </div>
+          <table>
+            <caption class="offscreen">
+              <span data-tr="Seçili daireler" data-es="Residencias seleccionadas">Selected residences</span>
+            </caption>
+            <thead>
+              <tr>
+                <td></td>
+                <th scope="col"></th>
+                <th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p class="delta" role="status"></p>
+          <div class="choices"></div>
+        </div>
+        <p
+          class="fine"
+          data-tr="Kavramsal çizimdir. Planlar ölçeksizdir. Fiyatlar ve alanlar örnektir."
+          data-es="Solo concepto. Planos esquemáticos sin escala. Los precios y las superficies son ilustrativos."
+        >
+          Concept only. Plans are schematic and not to scale. All prices and areas are illustrative.
+        </p>
+        <div class="modal-actions">
+          <button id="select-home" class="primary">
+            <span data-tr="Ziyaret planla" data-es="Planear visita">Plan a visit</span
+            ><svg aria-hidden="true" focusable="false" width="23" height="18"><use href="#arrow" /></svg>
+          </button>
+          <button
+            class="under"
+            id="back-pair"
+            hidden
+            data-tr="Karşılaştırmaya dön"
+            data-es="Volver a comparar"
+          >
+            Back to comparison</button
+          ><button class="under" id="print">
+            <svg aria-hidden="true" focusable="false" width="19" height="19"><use href="#printer" /></svg
+            ><span data-tr="Yazdır" data-es="Imprimir">Print</span>
+          </button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

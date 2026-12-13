@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en" data-type="service">
+  <head>
+    <meta name="page-type" content="service" />
+    <meta name="site-kind" content="other" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title
+      data-tr="Nella — Biscayne Körfezi’nde özel yelken turları"
+      data-es="Nella — Paseos privados a vela por la bahía de Biscayne"
+    >
+      Nella — Private sailing on Biscayne Bay
+    </title>
+    <meta
+      name="description"
+      content="Choose one of three sails from Coconut Grove and plan a private day on Biscayne Bay for up to six. A fictional Miami sailing experience by DesignByAta."
+    />
+    <meta name="theme-color" content="#f8f7f0" />
+    <meta name="robots" content="noindex,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Nella — Private sailing on Biscayne Bay" />
+    <meta
+      property="og:description"
+      content="Choose one of three sails from Coconut Grove and plan a private day on Biscayne Bay for up to six. A fictional Miami sailing experience by DesignByAta."
+    />
+    <meta property="og:image" content="https://designbyata.com/demo-sailing/images/deck-1672.webp" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      as="image"
+      href="images/wind-1122.webp"
+      imagesrcset="images/wind-650.webp 650w, images/wind-830.webp 830w, images/wind-1122.webp 1122w"
+      imagesizes="(max-width:760px) 100vw, 55vw"
+      fetchpriority="high"
+    />
+    <link rel="stylesheet" href="../assets/css/editions.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="../assets/js/demos.js"></script>
+    <script defer src="../assets/js/editions.js"></script>
+    <script defer src="../assets/js/visits.js"></script>
+    <script defer src="../assets/js/tide.js"></script>
+    <script defer src="nella.js"></script>
+  </head>
+  <body>
+    <svg aria-hidden="true" class="offscreen" width="0" height="0" focusable="false">
+      <defs>
+        <symbol id="close" viewBox="0 0 24 24"><path d="M4 4L20 20M4 20L20 4" /></symbol>
+        <symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18" /></symbol>
+        <symbol id="minus" viewBox="0 0 24 24"><path d="M3 12h18" /></symbol>
+        <symbol id="arrow" viewBox="0 0 30 24"><path d="M1 12H29M20 3l9 9-9 9" /></symbol>
+        <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19L19 5M5 5h14v14" /></symbol>
+        <symbol id="expand" viewBox="0 0 24 24"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7" /></symbol>
+        <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v20M5 15l7 7 7-7" /></symbol>
+        <symbol id="bars" viewBox="0 0 26 24"><path d="M2 9H24M2 15H24" /></symbol>
+        <symbol id="replay" viewBox="0 0 24 24"><path d="M4 9a8.3 8.3 0 1 1 0 6M4 3v6h6" /></symbol>
+        <symbol id="printer" viewBox="0 0 24 24">
+          <path d="M6 7V2h12v5M6 17H2V7h20v10h-4M6 13h12v9H6zM17 10h1" />
+        </symbol>
+      </defs>
+    </svg>
+    <a class="bypass" href="#main" data-tr="İçeriğe geç" data-es="Saltar al contenido">Skip to content</a>
+    <header class="mast">
+      <a class="mark" href="#home" aria-label="Nella"
+        ><svg width="46" height="46" viewBox="0 0 80 80" aria-hidden="true">
+          <g stroke="#103745" stroke-width="3">
+            <path d="M16 69V9M19 11C33 1 48 28 72 17L21 50V11Z" fill="#ac452d" stroke="none" />
+            <path d="M18 55H67M28 66H57" />
+          </g></svg
+        >Nella</a
+      >
+      <nav data-attr="aria-label" aria-label="Main" data-tr="Ana menü" data-es="Principal">
+        <a href="#sails" class="under"><span data-tr="Rotalar" data-es="Rutas">Itineraries</span></a
+        ><a href="#aboard" class="under"><span data-tr="Teknede" data-es="A bordo">On board</span></a
+        ><a href="#plan" class="under"><span data-tr="Tur planla" data-es="Planifica">Plan a sail</span></a>
+      </nav>
+      <div class="tools">
+        <div
+          class="langs"
+          role="group"
+          data-attr="aria-label"
+          aria-label="Language"
+          data-tr="Dil"
+          data-es="Idioma"
+        >
+          <button type="button" lang="en" aria-pressed="true" aria-label="EN · English" data-lang="en">
+            EN</button
+          ><button type="button" lang="tr" aria-pressed="false" aria-label="TR · Türkçe" data-lang="tr">
+            TR</button
+          ><button type="button" lang="es" aria-pressed="false" aria-label="ES · Español" data-lang="es">
+            ES
+          </button>
+        </div>
+        <button
+          class="open"
+          aria-controls="menu"
+          aria-expanded="false"
+          data-attr="aria-label"
+          aria-label="Menu"
+          data-tr="Menü"
+          data-es="Menú"
+        >
+          <svg aria-hidden="true" focusable="false" width="26" height="24"><use href="#bars" /></svg>
+        </button>
+      </div>
+    </header>
+    <dialog data-dismiss id="menu" data-attr="aria-label" aria-label="Menu" data-tr="Menü" data-es="Menú">
+      <header>
+        <a class="mark" href="#home" aria-label="Nella"
+          ><svg width="46" height="46" viewBox="0 0 80 80" aria-hidden="true">
+            <g stroke="#103745" stroke-width="3">
+              <path d="M16 69V9M19 11C33 1 48 28 72 17L21 50V11Z" fill="#ac452d" stroke="none" />
+              <path d="M18 55H67M28 66H57" />
+            </g></svg
+          >Nella</a
+        ><button
+          type="button"
+          class="close"
+          data-close
+          data-attr="aria-label"
+          aria-label="Close"
+          data-tr="Kapat"
+          data-es="Cerrar"
+        >
+          <svg aria-hidden="true" focusable="false" width="24" height="24"><use href="#close" /></svg>
+        </button>
+      </header>
+      <nav>
+        <a href="#sails" class="under"><span data-tr="Rotalar" data-es="Rutas">Itineraries</span></a
+        ><a href="#aboard" class="under"><span data-tr="Teknede" data-es="A bordo">On board</span></a
+        ><a href="#plan" class="under"><span data-tr="Tur planla" data-es="Planifica">Plan a sail</span></a>
+      </nav>
+    </dialog>
+    <main id="main">
+      <section id="home" class="hero" aria-labelledby="hero-title">
+        <div class="canvas" data-live>
+          <div class="aerial float-photo">
+            <img
+              src="images/wind-1122.webp"
+              srcset="images/wind-650.webp 650w, images/wind-830.webp 830w, images/wind-1122.webp 1122w"
+              sizes="(max-width:760px) 100vw, 55vw"
+              fetchpriority="high"
+              width="1122"
+              height="1402"
+              alt="A navy sloop under white sails cuts a wake through turquoise water."
+              data-tr="Lacivert gövdeli yelkenli turkuaz suyu yararak ilerliyor."
+              data-es="Un velero azul marino surca las aguas turquesas con las velas blancas desplegadas."
+            />
+            <canvas data-water width="610" height="720" aria-hidden="true"></canvas>
+          </div>
+        </div>
+        <div class="foreword">
+          <div class="intro">
+            <p class="label">
+              <svg aria-hidden="true" width="46" height="20" viewBox="0 0 46 20">
+                <path d="M1 6q5 4 11 0t11 0t11 0t11 0M1 14q5 4 11 0t11 0t11 0t11 0" /></svg
+              ><span data-tr="Miami, Florida" data-es="Miami, Florida">Miami, Florida</span>
+            </p>
+            <h1 id="hero-title">
+              <span data-tr="Biscayne’de" data-es="Biscayne">Biscayne Bay</span>
+              <em data-tr="yelken." data-es="a vela.">by sail.</em>
+            </h1>
+            <p
+              class="lead"
+              data-tr="Coconut Grove’dan hareket eden, altı kişiye kadar özel yelken turları."
+              data-es="Paseos privados desde Coconut Grove para un máximo de seis personas."
+            >
+              Private charters from Coconut Grove for up to six guests.
+            </p>
+            <a href="#sails" class="action"
+              ><span data-tr="Rotaları keşfet" data-es="Explorar rutas">Explore sails</span
+              ><svg aria-hidden="true" focusable="false" width="24" height="19"><use href="#arrow" /></svg
+            ></a>
+          </div>
+          <p class="credit">
+            <span data-tr="Tur demosu" data-es="Demo de paseos">Charter demo</span> <i></i>
+            <span data-tr="Miami saati" data-es="Hora de Miami">Miami time</span> <time id="clock"></time>
+          </p>
+        </div>
+      </section>
+      <section id="sails" class="section" aria-labelledby="sails-title">
+        <header data-reveal>
+          <p class="label">
+            <svg aria-hidden="true" width="46" height="20" viewBox="0 0 46 20">
+              <path d="M1 6q5 4 11 0t11 0t11 0t11 0M1 14q5 4 11 0t11 0t11 0t11 0" /></svg
+            ><span data-tr="Coconut Grove çıkışlı" data-es="Desde Coconut Grove">From Coconut Grove</span>
+          </p>
+          <h2 id="sails-title" data-tr="Körfezde üç rota." data-es="Tres rutas por la bahía.">
+            Three ways across the bay.
+          </h2>
+        </header>
+        <div
+          class="optn"
+          role="group"
+          data-attr="aria-label"
+          aria-label="Choose a route"
+          data-tr="Rota seçimi"
+          data-es="Elige una ruta"
+        >
+          <button type="button" data-route="skyline" aria-pressed="false">
+            <span class="index">01</span
+            ><span class="short"
+              ><span data-tr="Akşamüstü Miami" data-es="Miami al atardecer">Miami at dusk</span
+              ><small
+                ><span data-tr="2 saat" data-es="2 horas">2 hours</span> <b>·</b>
+                <span data-amount="640">$640</span></small
+              ></span
+            ><svg aria-hidden="true" focusable="false" width="23" height="19">
+              <use href="#arrow" />
+            </svg></button
+          ><button type="button" data-route="cape" aria-pressed="true">
+            <span class="index">02</span
+            ><span class="short"
+              ><span data-tr="Cape Florida" data-es="Cape Florida">Cape Florida</span
+              ><small
+                ><span data-tr="4 saat" data-es="4 horas">4 hours</span> <b>·</b>
+                <span data-amount="1080">$1,080</span></small
+              ></span
+            ><svg aria-hidden="true" focusable="false" width="23" height="19">
+              <use href="#arrow" />
+            </svg></button
+          ><button type="button" data-route="stilts" aria-pressed="false">
+            <span class="index">03</span
+            ><span class="short"
+              ><span data-tr="Stiltsville" data-es="Stiltsville">Stiltsville</span
+              ><small
+                ><span data-tr="6 saat" data-es="6 horas">6 hours</span> <b>·</b>
+                <span data-amount="1480">$1,480</span></small
+              ></span
+            ><svg aria-hidden="true" focusable="false" width="23" height="19"><use href="#arrow" /></svg>
+          </button>
+        </div>
+        <div class="split">
+          <div class="mapping">
+            <div class="plot" data-active="cape">
+              <svg
+                class="chart"
+                viewBox="0 0 700 608"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <defs>
+                  <pattern id="paper" width="94" height="94" patternUnits="userSpaceOnUse">
+                    <path d="M94 0H0V94" stroke="#a3c3bd" stroke-width="1.3" opacity=".7" />
+                  </pattern>
+                  <pattern
+                    id="hatch"
+                    width="12"
+                    height="12"
+                    patternUnits="userSpaceOnUse"
+                    patternTransform="rotate(32)"
+                  >
+                    <path d="M0 0V12" stroke="#e2dfca" stroke-width="2" />
+                  </pattern>
+                  <pattern id="shore" width="7" height="7" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="1.05" fill="#81aaa9" />
+                  </pattern>
+                  <pattern id="tics" width="47" height="12" patternUnits="userSpaceOnUse">
+                    <path d="M0 0v10m9-10v5m10-5v5m9-5v5m10-5v5" stroke="#426b69" />
+                  </pattern>
+                  <path
+                    id="inlet"
+                    d="M-20-20H355L349 29L334 32L336 51L323 54L322 78L304 98L287 107L262 110L252 124L240 121L237 138L217 141L212 152L193 161L189 179L171 183L172 196L161 198L161 207L141 217L150 234L132 249L122 276L118 302L111 317L120 335L105 376L91 384L87 418L61 439L55 479L11 517L9 564L-20 596Z"
+                  />
+                  <path
+                    id="virginia"
+                    d="M409 172L414 151L435 151L460 137L483 121L525 104L569 101Q588 90 601 94Q588 119 570 131L548 143L527 173L509 179L489 200L473 182L445 172L430 176Z"
+                  />
+                  <path
+                    id="key"
+                    d="M497 225L531 198L545 194Q545 242 530 277L522 313L515 350L512 372Q507 403 490 429L475 435L468 426L471 407L462 399L460 389L457 382L468 347L481 343L481 334L471 331L473 310L493 314L496 302L481 283L495 273L485 253Z"
+                  />
+                  <path
+                    id="coast"
+                    d="M646-20L609 67L632 65L650 28L700 2L720 2V-20Z M373-20L372 23L385 25L393 37L457 27L481 4L531 2L545-20Z M414 43L441 52L502 36L511 21Z M551 32L537 47L557 54L589 34L586 19Z M221 168L245 166L249 179L239 187L226 186Z M174 219L191 207L199 224L183 237L168 231Z"
+                  />
+                  <g id="land">
+                    <use href="#inlet" />
+                    <use href="#virginia" />
+                    <use href="#key" />
+                    <use href="#coast" />
+                  </g>
+                  <g id="wake">
+                    <path d="M0 0q7-6 14 0t14 0t14 0t14 0M8 8q7-6 14 0t14 0t14 0" stroke="#75a7a6" />
+                  </g>
+                </defs>
+                <path fill="#d9e9e4" stroke="none" d="M0 0h700v608H0z" />
+                <path d="M0 0h700v608H0z" fill="url(#paper)" stroke="none" />
+                <use href="#land" fill="none" stroke="#bcdbd3" stroke-width="50" />
+                <use href="#land" fill="none" stroke="#cde4de" stroke-width="33" />
+                <use href="#land" fill="#faf8ed" stroke="#527d79" stroke-width="1.2" />
+                <use href="#land" fill="url(#hatch)" stroke="none" />
+                <path
+                  d="M310 83L408 159L443 160L481 180L513 225"
+                  fill="none"
+                  stroke="#6f8e85"
+                  stroke-width="4"
+                />
+                <path
+                  d="M310 83L408 159L443 160L481 180L513 225"
+                  fill="none"
+                  stroke="#faf8ed"
+                  stroke-width="2"
+                />
+                <path
+                  d="M355 440Q372 434 405 442T449 468Q455 487 407 501Q350 525 310 503T355 440M240 253Q250 227 290 224T344 257Q310 264 298 304T227 348T240 253"
+                  fill="url(#shore)"
+                  stroke="none"
+                  opacity=".8"
+                />
+                <path
+                  d="M122 422Q177 357 179 312T222 237M252 575Q280 529 356 528T491 483Q609 396 581 264M610 248Q621 324 580 402T498 515Q457 534 398 552"
+                  stroke="#76a9a2"
+                  stroke-width="1"
+                  stroke-dasharray="2.6 6.4"
+                />
+                <use href="#wake" x="584" y="298" />
+                <use href="#wake" x="478" y="550" />
+                <use href="#wake" x="100" y="466" />
+                <g class="place" stroke="none" fill="#174045" text-anchor="middle">
+                  <text x="202" y="62" class="city">Miami</text>
+                  <text x="114" y="159">Coconut</text>
+                  <text x="114" y="183">Grove</text>
+                  <text x="555" y="203">Virginia Key</text>
+                  <text x="586" y="331">Key</text>
+                  <text x="586" y="357">Biscayne</text>
+                  <text class="sea" x="240" y="383" transform="rotate(-24 240 383)">Biscayne Bay</text>
+                  <text x="424" y="83">Brickell</text>
+                  <text x="593" y="467">Cape Florida</text>
+                  <text x="316" y="573">Stiltsville</text>
+                </g>
+                <g transform="translate(112 77)" stroke="#173a3d">
+                  <circle r="31" stroke-width="1" />
+                  <circle r="26" stroke-width="1.1" stroke-dasharray="1 5" />
+                  <path d="M0-42L5-5L38 0L5 5L0 40L-5 5L-38 0L-5-5Z" stroke-width=".9" fill="#faf8ee" />
+                  <path
+                    d="M0 0L0-42L5-5L0 0L38 0L5 5L0 0V40L-5 5L0 0H-38L-5-5Z"
+                    stroke="none"
+                    fill="#163b46"
+                  />
+                  <text y="-48" text-anchor="middle" font-size="15" fill="#082a35" stroke="none">N</text>
+                </g>
+                <g stroke="#164244" stroke-width="2">
+                  <path
+                    d="M479 425L484 384H492L497 425ZM482 384V373L488 368L494 373V384ZM477 384H499M481 405H493"
+                    fill="#fffaf1"
+                  />
+                  <path
+                    d="M376 479V464L390 455L404 464V479ZM376 479v10m28-10v10m-14-10v10"
+                    fill="#fffaf1"
+                  />
+                  <path
+                    d="M269 56V23H279V44H285V32H295V56M298 56V16H308V34H317V56M263 56H322"
+                    fill="#fffaf1"
+                  />
+                </g>
+                <g fill="none" stroke="#b13621" stroke-width="3" stroke-dasharray="9 7">
+                  <path
+                    data-course="skyline"
+                    d="M184 204C247 234 297 191 328 170S397 144 344 99C310 132 280 145 258 176S220 217 184 204Z"
+                  />
+                  <path
+                    data-course="cape"
+                    d="M184 204C260 209 385 243 417 345S431 432 473 458C405 465 381 364 325 332S256 246 184 204Z"
+                  />
+                  <path
+                    data-course="stilts"
+                    d="M184 204C305 211 418 272 417 366S503 428 461 460S369 523 319 518C208 504 231 287 184 204Z"
+                  />
+                </g>
+                <circle cx="184" cy="204" fill="#124044" stroke="#fffdf9" stroke-width="4" r="11" />
+                <g class="vessel" fill="#fffdf4" stroke="#143c42" stroke-width="2">
+                  <path d="M0 -25L19 7H-2V-25ZM-7-14L-19 7H-7Z" />
+                  <path d="M-20 12H20L14 19H-14Z" fill="#163841" />
+                </g>
+                <path d="M0 0H700V12H0ZM0 596H700V608H0Z" fill="url(#tics)" stroke="none" />
+              </svg>
+              <button
+                class="target skyline"
+                data-route="skyline"
+                data-attr="aria-label"
+                aria-label="01 · Miami at dusk"
+                data-tr="01 · Akşamüstü Miami"
+                data-es="01 · Miami al atardecer"
+                aria-pressed="false"
+              >
+                <span>01</span></button
+              ><button
+                class="target cape"
+                data-route="cape"
+                data-attr="aria-label"
+                aria-label="02 · Cape Florida"
+                data-tr="02 · Cape Florida"
+                data-es="02 · Cape Florida"
+                aria-pressed="true"
+              >
+                <span>02</span></button
+              ><button
+                class="target stilts"
+                data-route="stilts"
+                data-attr="aria-label"
+                aria-label="03 · Stiltsville"
+                data-tr="03 · Stiltsville"
+                data-es="03 · Stiltsville"
+                aria-pressed="false"
+              >
+                <span>03</span>
+              </button>
+            </div>
+            <div class="annotation">
+              <svg aria-hidden="true" width="46" height="20" viewBox="0 0 46 20">
+                <path d="M1 6q5 4 11 0t11 0t11 0t11 0M1 14q5 4 11 0t11 0t11 0t11 0" />
+              </svg>
+              <p
+                data-tr="Rotalar bu demo için çizilmiştir. Seyir amacıyla kullanmayın."
+                data-es="Rutas ilustradas solo para esta demo. No usar para navegar."
+              >
+                Illustrated routes for this demo only. Do not use for navigation.
+              </p>
+            </div>
+          </div>
+          <div class="passage">
+            <div id="current" aria-live="polite">
+              <article data-live id="skyline" data-hours="2" data-cost="640" hidden>
+                <figure>
+                  <img
+                    class="float-photo"
+                    width="960"
+                    height="640"
+                    loading="lazy"
+                    decoding="async"
+                    src="images/skyline-960.webp"
+                    srcset="images/skyline-540.webp 540w, images/skyline-960.webp 960w"
+                    sizes="(max-width:760px) 100vw, 32vw"
+                    alt="The Brickell skyline lights up beyond the causeway."
+                    data-tr="Köprünün ötesinde Brickell’in ışıkları yanıyor."
+                    data-es="Se encienden las luces de Brickell al otro lado del puente."
+                  />
+                </figure>
+                <h3><span data-tr="Akşamüstü Miami" data-es="Miami al atardecer">Miami at dusk</span></h3>
+                <p class="body">
+                  <span
+                    data-tr="Günün son ışığı Brickell kulelerine vururken kente denizden bakın. Güneş batmadan yaklaşık 90 dakika önce açılıp alacakaranlıkta dönün."
+                    data-es="Mira cómo la última luz del día se posa sobre las torres de Brickell. Sal unos 90 minutos antes de la puesta de sol y regresa al anochecer."
+                    >Look back at the towers of Brickell as the city catches the last light. Leave about 90
+                    minutes before sunset and return at blue hour.</span
+                  >
+                </p>
+              </article>
+              <article data-live id="cape" data-hours="4" data-cost="1080">
+                <figure>
+                  <img
+                    class="float-photo"
+                    width="960"
+                    height="640"
+                    loading="lazy"
+                    decoding="async"
+                    src="images/cape-960.webp"
+                    srcset="images/cape-540.webp 540w, images/cape-960.webp 960w"
+                    sizes="(max-width:760px) 100vw, 32vw"
+                    alt="The white lighthouse rises above the palms."
+                    data-tr="Beyaz deniz feneri palmiyelerin üzerinde yükseliyor."
+                    data-es="El faro blanco se alza sobre las palmeras."
+                  />
+                </figure>
+                <h3><span data-tr="Cape Florida" data-es="Cape Florida">Cape Florida</span></h3>
+                <p class="body">
+                  <span
+                    data-tr="Körfezi geçip Key Biscayne’in güney ucuna gidin. Palmiyelerin üzerindeki beyaz deniz fenerini gördükten sonra korunaklı koyda yüzme molası verin."
+                    data-es="Cruza la bahía hasta el extremo sur de Key Biscayne. Busca el faro blanco entre las palmeras y haz una pausa para nadar en la zona resguardada."
+                    >Cross the bay to the southern tip of Key Biscayne. Look for the white lighthouse above
+                    the palms, then pause for a swim on the sheltered side.</span
+                  >
+                </p>
+              </article>
+              <article data-live id="stilts" data-hours="6" data-cost="1480" hidden>
+                <figure>
+                  <img
+                    class="float-photo"
+                    width="960"
+                    height="640"
+                    loading="lazy"
+                    decoding="async"
+                    src="images/stilts-960.webp"
+                    srcset="images/stilts-540.webp 540w, images/stilts-960.webp 960w"
+                    sizes="(max-width:760px) 100vw, 32vw"
+                    alt="A yellow wooden house stands on pilings above the water."
+                    data-tr="Ahşap ayaklar üzerinde sarı bir ev."
+                    data-es="Una casa amarilla sobre pilotes en medio del agua."
+                  />
+                </figure>
+                <h3><span data-tr="Stiltsville" data-es="Stiltsville">Stiltsville</span></h3>
+                <p class="body">
+                  <span
+                    data-tr="Kıyıyı takip ederek Cape Florida’yı geçin. Sığ suların üzerinde yüzer gibi duran ahşap evleri güverteden seyredin. Piknik molasının ardından uzun yoldan dönün."
+                    data-es="Sigue la costa más allá de Cape Florida. Desde cubierta, observa las casas de madera que parecen flotar sobre los bajos. Después de la pausa para comer, regresa por la ruta larga."
+                    >Follow the coast past Cape Florida. From the deck, see the wooden houses that seem to
+                    float above the shallows. Take the long way home after a picnic stop.</span
+                  >
+                </p>
+              </article>
+            </div>
+            <a href="#plan" class="under"
+              ><span data-tr="Bu turu planla" data-es="Planificar este paseo">Plan this sail</span
+              ><svg aria-hidden="true" focusable="false" width="24" height="19"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <section id="aboard" aria-labelledby="ship-title">
+        <figure data-live>
+          <img
+            class="float-photo"
+            width="1672"
+            height="941"
+            loading="lazy"
+            decoding="async"
+            src="images/deck-1672.webp"
+            srcset="images/deck-860.webp 860w, images/deck-1672.webp 1672w"
+            sizes="100vw"
+            alt="A teak deck and a neatly wound line look out over the bow."
+            data-tr="Tik güverteden pruvaya doğru körfez manzarası."
+            data-es="La cubierta de teca y una cuerda enrollada frente a la bahía."
+          />
+        </figure>
+        <div class="ship">
+          <div data-reveal>
+            <p class="label">
+              <svg aria-hidden="true" width="46" height="20" viewBox="0 0 46 20">
+                <path d="M1 6q5 4 11 0t11 0t11 0t11 0M1 14q5 4 11 0t11 0t11 0t11 0" /></svg
+              ><span data-tr="13,4 m yelkenli" data-es="Velero de 13,4 m">44 ft sloop</span>
+            </p>
+            <h2 id="ship-title" data-tr="Nella’da." data-es="A bordo de Nella.">Aboard Nella.</h2>
+          </div>
+          <div class="inventory">
+            <p
+              class="body"
+              data-tr="Kaptanın yanında dümene geçin ya da gölgede bir mindere yerleşin. Havuzlukta altı kişilik oturma alanı bulunur. Alt güvertede bir soyunma alanı ve küçük bir banyo var."
+              data-es="Toma el timón junto al capitán o acomódate a la sombra. En la bañera hay sitio para seis. Bajo cubierta hay un vestidor y un pequeño baño."
+            >
+              Take the wheel alongside the skipper or pull up a cushion in the shade. The cockpit seats six.
+              Below deck there’s a changing space and a small washroom.
+            </p>
+            <details>
+              <summary>
+                <span data-tr="Neler dahil?" data-es="¿Qué incluye?">What’s included?</span
+                ><svg aria-hidden="true" focusable="false" width="21" height="21"><use href="#plus" /></svg>
+              </summary>
+              <p
+                data-tr="Her turda tekne, kaptan, yakıt, içme suyu, havlu ve can yelekleri dahildir. Kendi yemeğinizi getirebilir ya da grup için piknik seçebilirsiniz."
+                data-es="Los tres paseos incluyen velero, capitán, combustible, agua, toallas y chalecos salvavidas. Puedes traer comida o añadir un pícnic para el grupo."
+              >
+                All three sails include the boat, a skipper, fuel, drinking water, towels and life jackets.
+                You can bring a lunch or add a picnic for your group.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span data-tr="Yanıma ne almalıyım?" data-es="¿Qué debo llevar?">What should I bring?</span
+                ><svg aria-hidden="true" focusable="false" width="21" height="21"><use href="#plus" /></svg>
+              </summary>
+              <p
+                data-tr="Güneş kremi, bağcıklı bir şapka ve dönüş yoluna ince bir üst alın. Uzun turlar için mayonuzu da getirin."
+                data-es="Trae protector solar, un sombrero con cinta y una prenda ligera para la vuelta. Para los paseos largos lleva también traje de baño."
+              >
+                Pack sunscreen, a hat with a strap and a light layer for the ride back. Bring swimwear for
+                the longer sails.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section id="plan" class="section" aria-labelledby="plan-title">
+        <header data-reveal>
+          <p class="label">
+            <svg aria-hidden="true" width="46" height="20" viewBox="0 0 46 20">
+              <path d="M1 6q5 4 11 0t11 0t11 0t11 0M1 14q5 4 11 0t11 0t11 0t11 0" /></svg
+            ><span data-tr="Tur önizlemesi" data-es="Simula tu paseo">Charter preview</span>
+          </p>
+          <h2 id="plan-title" data-tr="Denizde bir gün." data-es="Tu día en el mar.">
+            Your day on the water.
+          </h2>
+        </header>
+        <div class="itinerary">
+          <form method="dialog" id="arrange">
+            <label class="wide"
+              ><span data-tr="Rota" data-es="Ruta">Sail</span
+              ><select id="route">
+                <option value="skyline" data-tr="Akşamüstü Miami" data-es="Miami al atardecer">
+                  Miami at dusk
+                </option>
+                <option value="cape" data-tr="Cape Florida" data-es="Cape Florida">Cape Florida</option>
+                <option value="stilts" data-tr="Stiltsville" data-es="Stiltsville">Stiltsville</option>
+              </select></label
+            >
+            <label
+              ><span data-tr="Tarih" data-es="Fecha">Date</span
+              ><select id="day" required></select
+            ></label>
+            <label
+              ><span data-tr="Hareket" data-es="Salida">Departure</span> · Miami<select
+                id="hour"
+                required
+              ></select
+            ></label>
+            <p id="local" class="wide fine"></p>
+            <div class="group wide">
+              <label for="guests"
+                ><span data-tr="Kişi sayısı" data-es="Pasajeros">Guests</span
+                ><small
+                  ><span data-tr="En fazla 6 kişi" data-es="Hasta 6 personas">Up to 6 guests</span></small
+                ></label
+              >
+              <div class="stepper">
+                <button
+                  id="minus-guest"
+                  type="button"
+                  data-attr="aria-label"
+                  aria-label="Remove one guest"
+                  data-tr="Bir kişi azalt"
+                  data-es="Quitar un pasajero"
+                >
+                  <svg aria-hidden="true" focusable="false" width="21" height="21">
+                    <use href="#minus" />
+                  </svg>
+                </button>
+                <output id="guests">2</output>
+                <button
+                  id="plus-guest"
+                  type="button"
+                  data-attr="aria-label"
+                  aria-label="Add one guest"
+                  data-tr="Bir kişi ekle"
+                  data-es="Añadir un pasajero"
+                >
+                  <svg aria-hidden="true" focusable="false" width="21" height="21">
+                    <use href="#plus" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <label class="picnic wide">
+              <input type="checkbox" id="basket" />
+              <span
+                ><span data-tr="Piknik ekle" data-es="Añadir un pícnic">Add a picnic</span>
+                <small
+                  ><span
+                    data-tr="Taze meyve, sandviç ve limonata"
+                    data-es="Fruta fresca, sándwiches y limonada"
+                    >Fresh fruit, sandwiches and lemonade</span
+                  ></small
+                ></span
+              >
+              <span class="rate"
+                ><span data-tr="Kişi başı $32" data-es="$32 por persona">$32 each</span></span
+              >
+            </label>
+            <p class="wide" role="alert" id="warning"></p>
+            <button class="action wide" type="submit">
+              <span data-tr="Planınızı inceleyin" data-es="Revisar el plan">Review your day</span
+              ><svg aria-hidden="true" focusable="false" width="24" height="19"><use href="#arrow" /></svg>
+            </button>
+          </form>
+          <div class="receipt">
+            <div class="receipt-top">
+              <div class="seal" aria-hidden="true">
+                <svg width="46" height="46" viewBox="0 0 80 80" aria-hidden="true">
+                  <g stroke="#103745" stroke-width="3">
+                    <path d="M16 69V9M19 11C33 1 48 28 72 17L21 50V11Z" fill="#ac452d" stroke="none" />
+                    <path d="M18 55H67M28 66H57" />
+                  </g></svg
+                >Nella
+              </div>
+              <p class="label"><span data-tr="Örnek plan" data-es="Plan de ejemplo">Sample plan</span></p>
+            </div>
+            <div id="receipt-info" aria-live="polite" aria-atomic="true">
+              <h3 id="dest" tabindex="-1"></h3>
+              <p id="on"></p>
+              <p id="range"></p>
+              <dl>
+                <div>
+                  <dt id="boat"></dt>
+                  <dd id="rate"></dd>
+                </div>
+                <div>
+                  <dt id="added"></dt>
+                  <dd id="extra"></dd>
+                </div>
+                <div class="total">
+                  <dt><span data-tr="Tahmini tutar" data-es="Estimación">Estimate</span> · USD</dt>
+                  <dd id="total"></dd>
+                </div>
+              </dl>
+            </div>
+            <p
+              class="fine"
+              data-tr="Nella kurgusal bir tur hizmetidir. Bu önizlemede rezervasyon yapılmaz, ödeme alınmaz ve kişisel veri gönderilmez."
+              data-es="Nella es un servicio ficticio. Esta vista previa no hace reservas, no acepta pagos ni envía datos personales."
+            >
+              Nella is a fictional charter. This preview makes no booking, takes no payment and sends no
+              personal data.
+            </p>
+            <div class="follow" hidden>
+              <button id="revise" class="under">
+                <span data-tr="Planı düzenle" data-es="Editar plan">Edit plan</span>
+              </button>
+              <button id="print" class="action">
+                <span data-tr="Planı yazdır" data-es="Imprimir plan">Print plan</span
+                ><svg aria-hidden="true" focusable="false" width="20" height="20">
+                  <use href="#printer" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="mark" href="#home" aria-label="Nella"
+        ><svg width="46" height="46" viewBox="0 0 80 80" aria-hidden="true">
+          <g stroke="#103745" stroke-width="3">
+            <path d="M16 69V9M19 11C33 1 48 28 72 17L21 50V11Z" fill="#ac452d" stroke="none" />
+            <path d="M18 55H67M28 66H57" />
+          </g></svg
+        >Nella</a
+      >
+      <p>
+        <span data-tr="Kurgusal yelken turu tasarımı" data-es="Una experiencia de navegación ficticia de"
+          >A fictional sailing experience by</span
+        >
+        <a class="under" href="/projects/#selected">DesignByAta</a>
+      </p>
+      <a href="#home" class="under"
+        ><span data-tr="Başa dön" data-es="Volver arriba">Back to top</span
+        ><svg aria-hidden="true" focusable="false" width="24" height="19"><use href="#arrow" /></svg
+      ></a>
+    </footer>
+  </body>
+</html>

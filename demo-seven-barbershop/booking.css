@@ -444,3 +444,51 @@
     grid-column: 2;
   }
 }
+
+.ap-duration {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--ap-muted);
+}
+@media (max-width: 520px) {
+  .dock .book-primary {
+    flex: 1.45;
+    padding-inline: 7px;
+  }
+  .dock .book-call {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 360px) {
+  .mast .brand-sub {
+    font-size: 0.45rem;
+    letter-spacing: 0.1em;
+  }
+  .mast .brand {
+    gap: 0;
+  }
+  .dock .book-primary {
+    gap: 0.45rem;
+  }
+}
+@media (min-width: 901px) and (max-width: 1020px) {
+  .mast-inner {
+    gap: 0.6rem;
+  }
+  .navlinks {
+    gap: 0.72rem;
+  }
+}
+@media (max-height: 420px) {
+  #appointment {
+    height: calc(100dvh - 0.5rem);
+  }
+  #appointment .ap-head,
+  #appointment .ap-footer {
+    padding-block: 0.4rem;
+  }
+  .ap-head h2 {
+    font-size: 1.6rem;
+  }
+}

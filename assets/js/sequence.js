@@ -143,7 +143,10 @@
         if (!img.naturalWidth) return;
         const phase = major ? 0.31 : g.phase;
         const sweep = decorative(frame, "daylight");
-        layer(g, sweep, 9 + ((i * 3) % 5), move(62, -3, 0.018, amount ? 0.079 : 0.029), phase);
+        // Translate by the original distance after cropping the transparent edges.
+        const dx = major ? 62 * (1.4 / 0.97) : 62;
+        const dy = major ? -3 * (1.4 / 1.06) : -3;
+        layer(g, sweep, 9 + ((i * 3) % 5), move(dx, dy, 0.018, amount ? 0.079 : 0.029), phase);
         if (amount) {
           let world;
           if (major) world = hero.querySelector(".camera");
@@ -200,13 +203,15 @@
           }
           if (key) {
             const far = decorative(plane, "horizon");
+            const skyWidth = !major ? 1 : key === "shore" ? 0.78 : 0.56;
+            const shift = (-sign * depth * 100) / skyWidth;
             far.style.backgroundImage = 'url("' + img.currentSrc + '")';
             layer(
               g,
               far,
               22,
               (v) => ({
-                transform: "translate3d(" + -sign * depth * 100 * v + "%,0,0) scale(" + (1 + depth * v) + ")",
+                transform: "translate3d(" + shift * v + "%,0,0) scale(" + (1 + depth * v) + ")",
               }),
               phase,
             );
@@ -237,7 +242,16 @@
           }
         }
         if (major) {
-          hero.closest(".hero").classList.add("ready");
+          // Start the camera right away. Load one texture for the three water
+          // layers after the lead photo and fade it in once it can be drawn.
+          const surface = new Image();
+          surface.onload = surface.onerror = () => {
+            if (surface.naturalWidth)
+              hero.style.setProperty("--water-texture", 'url("' + surface.src + '")');
+            hero.closest(".hero").classList.add("ready");
+          };
+          surface.fetchPriority = "low";
+          surface.src = "/assets/media/swell.webp";
           const find = (sel) => hero.querySelector(sel);
           const loop = (sel, s, p) => layer(g, find(sel), s, p, phase);
           loop(".sky-a", 17, move(22, 3, 0.23, 0.68));

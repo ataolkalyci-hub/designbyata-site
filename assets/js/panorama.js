@@ -158,7 +158,10 @@
   function replay() {
     finish();
     if (still || !door.naturalWidth) return;
-    look.animate([{ opacity: 0.18 }, { opacity: 1 }], { duration: 900, easing: "cubic-bezier(.22,1,.36,1)" });
+    look.animate([{ opacity: 0.18 }, { opacity: 1 }], {
+      duration: 900,
+      easing: "cubic-bezier(.22,1,.36,1)",
+    });
     flight = 0;
     steered = false;
     drift();
@@ -201,7 +204,11 @@
   );
   // Decode both layers before showing the opening. The centre photograph
   // remains usable if scripting or the entrance image is unavailable.
-  Promise.allSettled([photo.decode(), door.decode()]).then(() => {
+  async function loadScene() {
+    // A hidden, lazy <img> can wait indefinitely for a layout box. Fetch its source
+    // explicitly as the room approaches, then reveal controls after both decodes.
+    photo.loading = door.loading = "eager";
+    await Promise.allSettled([photo.decode(), door.decode()]);
     if (!photo.naturalWidth) {
       photo.src = photo.dataset.fallback || "/assets/media/room-1920.webp";
       track.style.cssText = "inset:0;width:100%;height:100%;transform:none;aspect-ratio:auto";
@@ -209,6 +216,8 @@
     }
     const copy = photo.cloneNode();
     copy.alt = "";
+    copy.setAttribute("aria-hidden", "true");
+    for (const key of ["alt", "tr", "es"]) delete copy.dataset[key];
     copy.loading = "eager";
     track.append(copy);
     look.tabIndex = 0;
@@ -221,5 +230,28 @@
     if (door.naturalWidth && !still) move(0);
     else finish();
     observer.observe(suite);
-  });
+  }
+  const nearby = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      nearby.disconnect();
+      loadScene();
+    },
+    { rootMargin: "1200px 0px" },
+  );
+  // Do not race the opening photograph for bandwidth. Follow an immediate
+  // scroll or an anchor link straight to the room without waiting.
+  const lead = document.querySelector(".hero .base img");
+  function prepare() {
+    lead?.removeEventListener("load", prepare);
+    lead?.removeEventListener("error", prepare);
+    window.removeEventListener("scroll", prepare);
+    nearby.observe(suite);
+  }
+  if (!lead || lead.complete || location.hash || scrollY) prepare();
+  else {
+    lead.addEventListener("load", prepare);
+    lead.addEventListener("error", prepare);
+    window.addEventListener("scroll", prepare, { passive: true });
+  }
 })();

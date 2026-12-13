@@ -8,6 +8,7 @@
       name="description"
       content="Cuts, fades, and hot towel shaves in Little Havana. Meet the barbers and try the appointment book."
     />
+    <meta name="robots" content="noindex" />
     <title>Fade & Co. | Little Havana Barbershop</title>
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Fade & Co. | Little Havana Barbershop · DesignByAta demo" />
@@ -21,6 +22,7 @@
     <link rel="icon" href="mark.svg" />
     <link rel="preload" href="fonts/barlowcondensed-600.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
+    <script defer src="/assets/js/booking.js"></script>
     <script defer src="script.js"></script>
     <script defer src="/assets/js/demos.js"></script>
   </head>
@@ -104,7 +106,7 @@
               <p>A scissor or clipper cut, tailored to your texture.</p>
               <small>45 min</small>
             </div>
-            <strong>$45</strong>
+            <a class="service-choice" href="#booking"><strong>$45</strong><span aria-hidden="true">↗</span></a>
           </article>
           <article>
             <div>
@@ -112,7 +114,7 @@
               <p>A close, graduated fade with a hand-finished top.</p>
               <small>50 min</small>
             </div>
-            <strong>$55</strong>
+            <a class="service-choice" href="#booking"><strong>$55</strong><span aria-hidden="true">↗</span></a>
           </article>
           <article>
             <div>
@@ -120,7 +122,7 @@
               <p>Warm lather, a straight razor, and a cool towel finish.</p>
               <small>30 min</small>
             </div>
-            <strong>$35</strong>
+            <a class="service-choice" href="#booking"><strong>$35</strong><span aria-hidden="true">↗</span></a>
           </article>
           <article>
             <div>
@@ -128,7 +130,7 @@
               <p>A full haircut with beard shaping and a cheek line cleanup.</p>
               <small>75 min</small>
             </div>
-            <strong>$75</strong>
+            <a class="service-choice" href="#booking"><strong>$75</strong><span aria-hidden="true">↗</span></a>
           </article>
         </div>
       </section>
@@ -140,8 +142,7 @@
               <h2>Behind the chair.</h2>
             </div>
             <p>
-              Two sets of hands, two specialties.<br />Choose your barber when
-              you book.
+              Two sets of hands, two specialties.<br />Select a barber to preview a time.
             </p>
           </div>
           <div class="portraits">
@@ -156,7 +157,7 @@
               />
               <div>
                 <p class="label">Scissor cuts & classic shaves</p>
-                <h3>Mateo Reyes</h3>
+                <h3><a class="person-choice" href="#booking">Mateo Reyes <span aria-hidden="true">↗</span></a></h3>
                 <p>
                   Mateo favors a softer outline that grows in cleanly. Ask him
                   for a side part you can style without a blow-dryer.
@@ -174,7 +175,7 @@
               />
               <div>
                 <p class="label">Skin fades & textured crops</p>
-                <h3>Jules Carter</h3>
+                <h3><a class="person-choice" href="#booking">Jules Carter <span aria-hidden="true">↗</span></a></h3>
                 <p>
                   Jules works with the grain of your hair, blending tight sides
                   into a top that keeps its natural shape.
@@ -250,7 +251,7 @@
             </p>
           </div>
           <div class="booking-card">
-            <form
+            <form method="dialog"
               aria-label="Appointment preview"
               id="demo-form"
               data-kind="barber"
@@ -269,7 +270,7 @@
                     <option>Mateo Reyes</option>
                     <option>Jules Carter</option>
                   </select></label
-                ><label>Date<input id="date" type="date" required /></label
+                ><label>Date<input id="date" type="date" aria-describedby="availability" required /></label
                 ><label
                   ><span>Time (Miami)</span><select required id="time">
                     <option value="">Choose a date first</option>
@@ -277,6 +278,7 @@
                 >
               </div>
               <p class="availability" id="availability" aria-live="polite"></p>
+              <button type="button" id="next-date" class="text-action" hidden>Find the next open day</button>
               <button type="submit" class="btn" disabled>
                 Preview appointment <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-right"></use></svg>
               </button>
@@ -352,7 +354,7 @@
         <span id="position" aria-live="polite"></span
         ><button type="button" data-close>Close <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-close"></use></svg></button>
       </div>
-      <img id="full-photo" alt="" />
+      <img id="full-photo" draggable="false" alt="" />
       <div class="viewer-tools">
         <button type="button" id="prev"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-left"></use></svg> Previous</button
         ><button type="button" id="next">Next <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-right"></use></svg></button>

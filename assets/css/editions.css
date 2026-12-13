@@ -1,0 +1,223 @@
+@font-face {
+  font-family: Inter;
+  src: url("../fonts/regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("../fonts/medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+:root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --edge: clamp(22px, 5.55vw, 144px);
+  scroll-behavior: smooth;
+  scroll-padding-top: 16px;
+}
+*,
+:before,
+:after {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+blockquote,
+figure,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 400;
+  text-wrap: balance;
+}
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  border-radius: 0;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+button {
+  background: none;
+  padding: 0;
+  border: 0;
+  line-height: inherit;
+}
+button:disabled {
+  cursor: default;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a,
+button,
+summary,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+img,
+svg {
+  display: block;
+}
+img {
+  width: 100%;
+  height: auto;
+}
+svg {
+  flex: none;
+}
+svg:not([fill]) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: rgb(10 9 8/0.68);
+}
+.offscreen,
+.bypass:not(:focus) {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.bypass:focus {
+  position: fixed;
+  left: 14px;
+  top: 14px;
+  z-index: 100;
+  background: #fff;
+  color: #111;
+  padding: 1em;
+  font:
+    16px Inter,
+    Arial,
+    sans-serif;
+}
+.langs {
+  display: inline-flex;
+  align-items: center;
+  margin-inline: -8px;
+}
+.langs button {
+  min-width: 48px;
+  min-height: 48px;
+  position: relative;
+  font-size: 12px;
+  letter-spacing: 0.09em;
+}
+.langs button:after,
+.under:after {
+  content: "";
+  position: absolute;
+  bottom: 9px;
+  left: calc(50% - 0.78em);
+  width: 1.56em;
+  height: 1px;
+  transform: scaleX(0);
+  background: currentColor;
+  transition: transform 0.35s var(--ease);
+  transform-origin: left;
+}
+.langs button[aria-pressed="true"]:after,
+.langs button:focus-visible:after,
+.under:focus-visible:after {
+  transform: scaleX(1);
+}
+.under {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  position: relative;
+  gap: 0.8em;
+}
+.under:after {
+  width: 100%;
+  left: 0;
+  bottom: 0.45em;
+}
+@media (hover: hover) {
+  .under:hover:after,
+  .langs button:hover:after {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .float-photo {
+    animation: drift var(--duration, 16s) ease-in-out var(--delay, -5s) infinite alternate;
+    animation-play-state: paused;
+    transform-origin: var(--origin, 50% 50%);
+  }
+  @keyframes drift {
+    from {
+      transform: translate3d(0, 0, 0) scale(1.002);
+    }
+    to {
+      transform: translate3d(var(--dx, 0.8%), -0.6%, 0) scale(1.048);
+    }
+  }
+  html:not(.inactive):not(:has(dialog[open])) [data-live].active .float-photo {
+    animation-play-state: running;
+  }
+}
+html.inactive *,
+html.inactive *:after,
+html.inactive *:before {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Tab must place the new control on screen in the same frame as focus. */
+:root:has(:focus-visible) {
+  scroll-behavior: auto;
+}

@@ -2,7 +2,6 @@
   const find = (selector) => document.querySelector(selector);
   const all = (selector) => [...document.querySelectorAll(selector)];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const ease = "cubic-bezier(.22,1,.36,1)";
   const menu = find("#menu"),
     nav = find("#navigation");
   const url = new URL(location.href);
@@ -28,11 +27,11 @@
       "Caliza Gallery Miami — " + local("The Shape of Heat by ", "La forma del calor de ") + "Lucía Serrat";
     translations.forEach((update) => update());
     all("[data-language]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.language === lang));
-    find(".guide").href = "caliza-" + lang + ".pdf";
     const expand = find(".expand");
     expand.dataset.open = local("Full screen", "Pantalla completa");
     expand.dataset.close = local("Close", "Cerrar");
     expand.setAttribute("aria-label", expand.dataset.open);
+    find(".guide").setAttribute("href", "caliza-" + lang + ".pdf");
   }
   language(url.searchParams.get("lang") === "es");
   all("[data-language]").forEach(
@@ -134,39 +133,13 @@
       ],
     },
   ];
-  const catalogue = find("#catalogue"),
-    surface = find(".surface");
   const plates = all(".work .art");
-  let current, art, scale, x, y, width, height, drag;
-  function draw() {
-    const bound = (value, length, available) => {
-      const limit = Math.max(0, (scale * length - available) / 2);
-      return Math.max(-limit, Math.min(limit, value));
-    };
-    x = bound(x, width, surface.clientWidth);
-    y = bound(y, height, surface.clientHeight);
-    art.style.transform = "translate(" + x + "px," + y + "px) scale(" + scale + ")";
-  }
-  function zoom(value, centerX = 0, centerY = 0) {
-    const next = Math.max(1, Math.min(3, value));
-    x = centerX + ((x - centerX) * next) / scale;
-    y = centerY + ((y - centerY) * next) / scale;
-    scale = next;
-    surface.classList.toggle("zoomed", scale > 1);
-    find("#fit").textContent = Math.round(scale * 100) + "%";
-    find("#less").disabled = scale === 1;
-    find("#more").disabled = scale === 3;
-    draw();
-  }
-  function sizeArt() {
-    if (!catalogue.open) return;
-    const ratio = works[current].ratio;
-    width = Math.min(surface.clientWidth * 0.92, surface.clientHeight * 0.88 * ratio);
-    height = width / ratio;
-    art.style.width = width + "px";
-    draw();
-  }
-  new ResizeObserver(sizeArt).observe(surface);
+  let current;
+  const showArt = window.artworkViewer(
+    find("#catalogue"),
+    (delta) => inspect(current + delta),
+    () => local("Reset zoom", "Restablecer zoom"),
+  );
   function inspect(index) {
     current = (index + works.length) % works.length;
     const work = works[current];
@@ -175,74 +148,13 @@
     find("#medium").textContent = local(...work.medium);
     find("#size").textContent = work.size;
     find("#description").textContent = local(...work.description);
-    art = plates[current].cloneNode(true);
+    const art = plates[current].cloneNode(true);
     // Fetch the original only on inspection. The contact sheet uses smaller images.
     art.firstElementChild.removeAttribute("srcset");
     art.firstElementChild.loading = "eager";
-    surface.replaceChildren(art);
-    x = y = 0;
-    scale = 1;
-    drag = null;
-    if (!catalogue.open) catalogue.showModal();
-    catalogue.scrollTop = 0;
-    sizeArt();
-    zoom(1);
-    if (!reduced.matches) art.animate({ opacity: [0.25, 1] }, { duration: 400, easing: ease });
+    showArt(art, work.ratio);
   }
   all("[data-work]").forEach((button) => (button.onclick = () => inspect(Number(button.dataset.work))));
-  find(".previous").onclick = () => inspect(current - 1);
-  find(".next").onclick = () => inspect(current + 1);
-  find("#more").onclick = () => zoom(scale + 0.5);
-  find("#less").onclick = () => zoom(scale - 0.5);
-  find("#fit").onclick = () => zoom(1);
-  catalogue.onkeydown = (e) => {
-    const dx = { ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0;
-    const dy = { ArrowUp: -1, ArrowDown: 1 }[e.key] || 0;
-    if (e.key === "+" || e.key === "=") zoom(scale + 0.5);
-    else if (e.key === "-") zoom(scale - 0.5);
-    else if (e.key === "0") zoom(1);
-    else if (scale > 1 && (dx || dy)) {
-      x -= dx * 64;
-      y -= dy * 64;
-      draw();
-    } else if (dx) inspect(current + dx);
-    else return;
-    e.preventDefault();
-  };
-  surface.onpointerdown = (e) => {
-    if (!e.isPrimary || e.button !== 0) return;
-    surface.setPointerCapture(e.pointerId);
-    drag = { id: e.pointerId, left: e.clientX, top: e.clientY, x, y };
-  };
-  surface.onpointermove = (e) => {
-    if (drag?.id !== e.pointerId) return;
-    const dx = e.clientX - drag.left,
-      dy = e.clientY - drag.top;
-    if (Math.hypot(dx, dy) > 5) drag.moved = true;
-    if (scale === 1 || !drag.moved) return;
-    surface.classList.add("panning");
-    x = drag.x + dx;
-    y = drag.y + dy;
-    draw();
-  };
-  surface.onpointerup = (e) => {
-    if (drag?.id !== e.pointerId) return;
-    const dx = e.clientX - drag.left;
-    if (!drag.moved) {
-      const rect = surface.getBoundingClientRect();
-      zoom(
-        scale === 1 ? 2 : 1,
-        e.clientX - rect.left - rect.width / 2,
-        e.clientY - rect.top - rect.height / 2,
-      );
-    } else if (scale === 1 && Math.abs(dx) > Math.max(55, Math.abs(e.clientY - drag.top))) {
-      inspect(current + Math.sign(-dx));
-    }
-  };
-  surface.onlostpointercapture = () => {
-    drag = null;
-    surface.classList.remove("panning");
-  };
 
   // Resolve the artwork against either copy of the wrapping panorama, even mid-turn.
   const look = find(".look"),
@@ -297,9 +209,35 @@
     itinerary.hidden = true;
     day.focus();
   }
-  find("#plan").onclick = () => {
-    const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/New_York" }).format(new Date());
-    const dates = [];
+  const galleryClock = new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    hourCycle: "h23",
+    timeZone: "America/New_York",
+  });
+  const clock = () => {
+    const p = Object.fromEntries(galleryClock.formatToParts().map((part) => [part.type, part.value]));
+    return { date: p.year + "-" + p.month + "-" + p.day, hour: Number(p.hour) };
+  };
+  const note = find("#planner-note");
+  // The exhibition is finite. Once closed, label the planner as an archive.
+  let archived = false;
+  function populateHours() {
+    const time = clock();
+    const hours = [];
+    for (let h = 11; h <= 17; h++) {
+      if (!archived && day.value === time.date && h <= time.hour) continue;
+      const label = (h > 12 ? h - 12 : h) + (h >= 12 ? " pm" : " am");
+      hours.push(new Option(local(label, h + ":00"), String(h)));
+    }
+    hour.replaceChildren(...hours);
+  }
+  day.addEventListener("change", populateHours);
+  function populateCalendar() {
+    const time = clock(),
+      dates = [];
     const label = new Intl.DateTimeFormat(local("en-US", "es-US"), {
       weekday: "short",
       month: "short",
@@ -313,27 +251,45 @@
       if (date.getUTCDay() < 2 || ["2026-12-25", "2027-01-01"].includes(iso)) continue;
       dates.push(new Option(label.format(date), iso));
     }
-    const remaining = dates.filter((option) => option.value > today);
-    day.replaceChildren(...(remaining.length ? remaining : dates));
-    hour.replaceChildren(
-      ...Array.from(
-        { length: 7 },
-        (_, i) =>
-          new Option(local(["11 am", "12 pm", "1 pm", "2 pm", "3 pm", "4 pm", "5 pm"][i], 11 + i + ":00")),
-      ),
-    );
+    const remaining = dates.filter((o) => o.value > time.date || (o.value === time.date && time.hour < 17));
+    archived = !remaining.length;
+    note.textContent = archived
+      ? local(
+          "This exhibition has closed. The original dates are shown for reference.",
+          "Esta exposición ha terminado. Las fechas originales se muestran como referencia.",
+        )
+      : "";
+    day.replaceChildren(...(archived ? dates : remaining));
+    populateHours();
+  }
+  find("#plan").onclick = () => {
+    populateCalendar();
     planner.showModal();
     editVisit();
   };
   form.onsubmit = (event) => {
     event.preventDefault();
+    const time = clock();
+    if (
+      !archived &&
+      (day.value < time.date || (time.date === day.value && Number(hour.value) <= time.hour))
+    ) {
+      populateCalendar();
+      if (!archived)
+        note.textContent = local(
+          "That time has passed. Choose a new time.",
+          "Esa hora ya pasó. Elige una nueva hora.",
+        );
+      day.focus();
+      return;
+    }
     form.hidden = true;
     itinerary.hidden = false;
     const n = Number(find("#people").value);
     find("#itinerary [role]").textContent =
       day.selectedOptions[0].text +
       " · " +
-      hour.value +
+      hour.selectedOptions[0].text +
       "\n" +
       n +
       local(n === 1 ? " guest" : " guests", n === 1 ? " visitante" : " visitantes") +

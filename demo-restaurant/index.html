@@ -8,6 +8,7 @@
       name="description"
       content="Wood-fired Mediterranean cooking, seasonal plates, and dinner reservations in Coconut Grove, Miami."
     />
+    <meta name="robots" content="noindex" />
     <title>Olive & Ember | Mediterranean Dinner in Coconut Grove</title>
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Olive & Ember | Mediterranean Dinner in Coconut Grove · DesignByAta demo" />
@@ -21,6 +22,7 @@
     <link rel="icon" href="mark.svg" />
     <link rel="preload" href="fonts/instrumentserif-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
+    <script defer src="/assets/js/booking.js"></script>
     <script defer src="script.js"></script>
     <script defer src="/assets/js/demos.js"></script>
   </head>
@@ -89,7 +91,7 @@
           <p class="label">From the kitchen</p>
           <h2>The dinner <em>menu.</em></h2>
           <p>
-            Served Tuesday through Sunday from 5 pm.<br />Prices in US dollars.
+            Dinner from 5 pm, Tuesday to Sunday.<br />Select dishes to plan a meal in US dollars.
           </p>
         </div>
         <div class="menu-grid">
@@ -158,6 +160,11 @@
               <strong>$13</strong>
             </div>
           </section>
+        </div>
+        <div id="meal" hidden>
+          <div><p class="label">Your selection</p><p id="meal-total" role="status"></p></div>
+          <button type="button" id="reset-meal" class="text-action">Clear selection</button>
+          <a class="btn" href="#booking">Choose a table</a>
         </div>
       </section>
       <section class="story" id="story">
@@ -261,12 +268,11 @@
             <p class="label">Reservations</p>
             <h2>Save <em>a seat.</em></h2>
             <p class="intro">
-              Set a table for one to six. For a larger dinner, call us and we’ll
-              talk through the seating.
+              Choose a table for one to six. Dinner lasts 90 minutes. Your menu selections will appear in the preview.
             </p>
           </div>
           <div class="booking-card">
-            <form
+            <form method="dialog"
               aria-label="Reservation preview"
               id="demo-form"
               data-kind="dinner"
@@ -281,14 +287,16 @@
                     <option>5 guests</option>
                     <option>6 guests</option>
                   </select></label
-                ><label>Date<input id="date" type="date" required /></label
+                ><label>Date<input id="date" type="date" aria-describedby="availability" required /></label
                 ><label
                   ><span>Time (Miami)</span><select required id="time">
                     <option value="">Choose a date first</option>
                   </select></label
                 >
               </div>
+              <p id="dinner-note" hidden></p>
               <p class="availability" id="availability" aria-live="polite"></p>
+              <button type="button" id="next-date" class="text-action" hidden>Find the next open day</button>
               <button type="submit" class="btn" disabled>
                 Preview reservation <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-right"></use></svg>
               </button>
@@ -365,7 +373,7 @@
         <span id="position" aria-live="polite"></span
         ><button type="button" data-close>Close <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-close"></use></svg></button>
       </div>
-      <img id="full-photo" alt="" />
+      <img id="full-photo" draggable="false" alt="" />
       <div class="viewer-tools">
         <button type="button" id="prev"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-left"></use></svg> Previous</button
         ><button type="button" id="next">Next <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-right"></use></svg></button>

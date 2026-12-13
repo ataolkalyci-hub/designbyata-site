@@ -16,13 +16,20 @@ paths = dict(
 )
 domain = "https://designbyata.com"
 title = "Aston Martin Residences Miami"
+# Name, route, collection, available languages, small image and width, large image and dimensions.
 demo = {
-    "caliza": ("Caliza Gallery", "gallery", 920),
-    "aurelo": ("Aurelo Motors", "dealership", 720),
-    "seven": ("Seven Barbershop", "seven-barbershop", 480),
-    "fade": ("Fade & Co.", "barbershop", 736),
-    "olive": ("Olive & Ember", "restaurant", 736),
+    "nacar": ("Nácar", "residences", "property", ("en", "tr", "es"), "bay-760", 760, "bay-1672", 1672, 941),
+    "icarus": ("Icarus laughed as he fell", "icarus", "art", ("en", "tr"), "fall-900", 900, "fall-1672", 1672, 941),
+    "odysseus": ("Odysseus", "odysseus", "art", ("en", "tr"), "penelope-804", 804, "penelope-1536", 1536, 1024),
+    "nella": ("Nella", "sailing", "leisure", ("en", "tr", "es"), "deck-860", 860, "deck-1672", 1672, 941),
+    "miralba": ("Miralba", "atelier", "retail", ("en", "tr", "es"), "cover-760", 760, "cover-1672", 1672, 941),
+    "caliza": ("Caliza Gallery", "gallery", "art", ("en", "es"), "opening-920", 920, "opening", 1672, 941),
+    "aurelo": ("Aurelo Motors", "dealership", "retail", ("en",), "roma-bay-760", 760, "roma-bay", 1774, 887),
+    "olive": ("Olive & Ember", "restaurant", "leisure", ("en",), "hero-small", 736, "hero", 1440, 960),
+    "fade": ("Fade & Co.", "barbershop", "grooming", ("en",), "hero-small", 736, "hero", 1440, 960),
+    "seven": ("Seven Barbershop", "seven-barbershop", "grooming", ("es","en"), "sillon-480", 480, "sillon-1600", 1600, 959),
 }
+categories = ("all", "property", "art", "leisure", "retail", "grooming")
 
 
 def url(page, loc):
@@ -96,15 +103,15 @@ def langlist():
 
 
 def header():
-    return f"""<header><div class="rail head">{brand()}
-    <nav>{nav(["projects","services","about"])}</nav>
+    return f"""<header><a class="skip" href="#main">{c['skip']}</a><div class="rail head">{brand()}
+    <nav aria-label="{c['mainNav']}">{nav(["projects","services","about"])}</nav>
     <div class="tools">
-      <details class="picker"><summary aria-label="{c['language']} · {languages[lang]}">
+      <details class="picker"><summary aria-label="{lang.upper()} · {c['language']} · {languages[lang]}">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>{lang.upper()}</summary>
       {langlist()}</details>
 {'      '+action('enquiry') if page!='enquiry' else ''}
       <details class="menu"><summary aria-label="{c['menu']}"><span></span></summary>
-      <div class="panel"><nav>{nav(["home","projects","services","about","enquiry"])}</nav>{langlist()}</div></details>
+      <div class="panel"><nav aria-label="{c['menu']}">{nav(["home","projects","services","about","enquiry"])}</nav>{langlist()}</div></details>
     </div></div></header>"""
 
 
@@ -115,8 +122,8 @@ def contact():
 
 def footer():
     return f"""<footer><div class="rail">
-    <div class="bottom">{brand()}{contact()}<nav>{nav(["projects","services","about","enquiry"])}</nav></div>
-    <div class="legal"><small>© 2026 DesignByAta</small><small>Miami, FL</small></div>
+    <div class="bottom">{brand()}{contact()}<nav aria-label="{c['footerNav']}">{nav(["projects","services","about","enquiry"])}</nav></div>
+    <div class="legal"><small>© <span data-year>2026</span> DesignByAta</small><small>Miami, FL</small></div>
     </div></footer>"""
 
 
@@ -140,22 +147,18 @@ def cinema(flag=False):
 
 
 def card(k):
-    name, slug, low = demo[k]
-    small, large, width, height = {
-        "caliza": ("opening-920", "opening", 1672, 941),
-        "aurelo": ("story-2-720", "story-2-1920", 1920, 1200),
-        "olive": ("hero-small", "hero", 1440, 960),
-        "fade": ("hero-small", "hero", 1440, 960),
-        "seven": ("sillon-480", "sillon-1600", 1600, 959),
-    }[k]
+    name, slug, category, locales, small, low, large, width, height = demo[k]
+    if k == "icarus" and lang == "tr":
+        name = "İkarus düşerken güldü"
     base = f"/demo-{slug}/images/"
-    sizes = "100vw" if k == "caliza" else "(max-width:760px) 100vw, 44vw"
-    landing = "?lang=es" if k == "caliza" and lang == "es" else ""
-    return f"""<a class="card" href="/demo-{slug}/{landing}">
+    selected = lang if lang in locales else "en"
+    landing = f"?lang={selected}" if selected != "en" or k == "seven" else ""
+    available = " · ".join(loc.upper() for loc in locales)
+    return f"""<a class="card" data-category="{category}" href="/demo-{slug}/{landing}">
     <span data-drift="0.04" class="frame {k}"><img width="{width}" height="{height}" alt="{escape(c[k+'Alt'])}"
     src="{base}{large}.webp" srcset="{base}{small}.webp {low}w, {base}{large}.webp {width}w"
-    sizes="{sizes}" loading="lazy"></span>
-    <span class="tag">{c['demo']}</span>
+    sizes="(max-width:760px) 100vw, (max-aspect-ratio:4/5) and (max-width:1050px) 100vw, 44vw" loading="lazy"></span>
+    <span class="tag">{c['demo']}<span class="available">{available}</span></span>
     <h3>{escape(name)}</h3><p>{c[k]}</p></a>"""
 
 
@@ -190,11 +193,16 @@ def feature():
 
 
 def websites(all_projects=False):
-    works = ['caliza','aurelo','olive','fade','seven'] if all_projects else ['aurelo','olive']
-    more = "" if all_projects else f'<a class="textlink" href="{link("projects")}#selected">{c["projects"]}</a>'
+    works = list(demo) if all_projects else ["nacar", "icarus", "odysseus", "nella", "miralba", "caliza"]
+    more = f'<a class="textlink" href="{link("projects")}#selected">{c["browse"]}</a>'
+    filters = ""
+    if all_projects:
+        more = '<span class="tag" role="status" id="found" aria-atomic="true"></span>'
+        options = "".join(f'<button type="button" data-filter="{key}" aria-pressed="false">{c[key]}</button>' for key in categories)
+        filters = f'<div class="filters" hidden role="group" aria-label="{c["portfolio"]}">{options}</div>'
     return f"""<section class="chapter" id="selected"><div class="rail">
     <div class="row"><h2>{c["selected"]}</h2>{more}</div>
-    {collection(works)}</div></section>"""
+    {filters}{collection(works)}</div></section>"""
 
 
 def home():
@@ -203,7 +211,8 @@ def home():
 
 def projects():
     return f"""<section class="archive" id="start"><div class="rail">
-    <div class="row"><h1>{c["projects"]}</h1><p>{c["workIntro"]}</p></div>
+    <div class="row"><h1>{c["projects"]}</h1><div class="scope"><p>{c["workIntro"]}</p>
+    <a href="#selected" class="textlink">{c["browse"]}</a></div></div>
     </div></section>""" + feature() + websites(True) + invitation()
 
 
@@ -214,9 +223,9 @@ def walkthrough():
     <span id="tower" aria-hidden="true"></span>
     <div class="suite">
     <div class="look" role="group" aria-label="{c['directions']}">
-      <div class="surround"><img src="/assets/media/salon.webp" width="2172" height="724" loading="lazy" alt="{c['room']}"></div>
+      <div class="surround"><img src="/assets/media/salon.webp" width="2172" height="724" loading="lazy" fetchpriority="low" alt="{c['room']}"></div>
       <i class="room-light" aria-hidden="true"></i>
-      <img class="portal" src="/assets/media/entry.webp" width="1672" height="941" fetchpriority="low" alt="" hidden>
+      <img class="portal" loading="lazy" src="/assets/media/entry.webp" width="1672" height="941" fetchpriority="low" alt="" hidden>
     </div>
     <div class="room-label tag">360° <i></i> {c["illustration"]}</div>
     <button class="expand" aria-label="{c['expand']}" data-open="{c['expand']}" data-close="{c['close']}" hidden>
@@ -302,11 +311,11 @@ def enquiry():
             options = "".join(f'<option data-kind="{k}">{c[k]}</option>' for k in values)
             elem = f"<select {attrs}>{options}</select>"
         elif kind == "textarea":
-            elem = f'<textarea rows="3" {attrs}></textarea>'
+            elem = f'<textarea rows="3" maxlength="4000" {attrs}></textarea>'
         elif kind == "checkbox":
             elem = f'<input {attrs} type="checkbox">'
         else:
-            elem = f'<input {attrs} autocomplete="{field}" type="{kind}">'
+            elem = f'<input {attrs} autocomplete="{field}" type="{kind}" maxlength="{254 if field=="email" else 40 if field=="tel" else 100}">'
         label = f'<span>{c[key]}{" *" if req else ""}</span>'
         fields += f'<div class="field {"full" if i>=4 else ""}"><label for="{field}">{elem+label if i==6 else label+elem}</label><small id="err{i}"></small></div>'
     attrs = " ".join(
@@ -321,7 +330,7 @@ def enquiry():
     <input type="hidden" name="project" value="">
     {fields}<small class="full">{c['privacy']}</small>
     <div class="send full"><button type="submit" class="btn">{c['info']}</button></div></form>
-    <p role="status"></p></div></div></section>"""
+    <p role="status" tabindex="-1" aria-atomic="true"></p></div></div></section>"""
 
 
 def document(missing=False):
@@ -364,10 +373,13 @@ def document(missing=False):
         },
     }
     social = domain + "/assets/media/" + ("sail-2116.webp" if page == "flag" else "shore-2116.webp")
-    meta += f"""<meta name="description" content="{description}"><meta property="og:type" content="website">
+    meta += f"""<meta name="description" content="{escape(description)}"><meta property="og:type" content="website">
     <meta property="og:url" content="{canonical}"><meta property="og:title" content="{name}">
-    <meta property="og:description" content="{description}"><meta property="og:image" content="{social}">
+    <meta property="og:description" content="{escape(description)}"><meta property="og:image" content="{social}"><meta property="og:image:alt" content="{escape(c['sail' if page == 'flag' else 'shore'])}">
+    <meta property="og:site_name" content="DesignByAta">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{escape(name)}"><meta name="twitter:description" content="{escape(description)}">
+    <meta name="twitter:image" content="{social}">
     <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>"""
     if missing:
         meta = '<meta name="robots" content="noindex">'
@@ -397,7 +409,7 @@ def document(missing=False):
 <script defer src="/assets/js/sequence.js"></script>
 {'<script defer src="/assets/js/panorama.js"></script>' if page in ("home","flag") and not missing else ''}
 </head>
-<body><div class="reading" aria-hidden="true"></div>{header()}<main>{content}</main>{footer()}</body>
+<body><div class="reading" aria-hidden="true"></div>{header()}<main id="main">{content}</main>{footer()}</body>
 </html>
 """
 
