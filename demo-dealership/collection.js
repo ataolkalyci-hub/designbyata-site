@@ -102,7 +102,7 @@
     displayRoom(car.name, trigger);
     modalCar = car;
     content.innerHTML =
-      '<div class="room-grid"><div class="room-gallery"><img class="room-main" width="1200" height="800" sizes="(max-width:800px) 100vw, 62vw"><div class="thumbs"></div></div><div class="room-ledger"><h3>Vehicle record</h3><dl class="room-spec"></dl><h3>Acquisition price</h3><div class="room-prices"></div><button class="btn outline room-enquire">Enquire about this car</button></div><section class="finance"><h3>Payment estimate</h3><div class="finance-fields"><label>Down payment <output id="deposit"></output><input aria-label="Down payment percentage" id="down" type="range" min="10" max="50" value="20"></label><label>Term <select id="term"><option value="36">36 months</option><option value="48">48 months</option><option value="60" selected>60 months</option><option value="72">72 months</option></select></label></div><p class="estimate"><output id="monthly"></output> / month</p><p>Fixed 6.9% APR. Estimate only — final terms in writing.</p></section></div>';
+      '<div class="room-grid"><div class="room-gallery"><img class="room-main" width="1200" height="800" sizes="(max-width:800px) 100vw, 62vw"><div class="thumbs"></div></div><div class="room-ledger"><h3>Vehicle record</h3><dl class="room-spec"></dl><h3>Acquisition price</h3><div class="room-prices"></div><button class="btn outline room-enquire">Preview a viewing</button></div><section class="finance"><h3>Payment estimate</h3><div class="finance-fields"><label>Down payment <output id="deposit"></output><input aria-label="Down payment percentage" id="down" type="range" min="10" max="50" value="20"></label><label>Term <select id="term"><option value="36">36 months</option><option value="48">48 months</option><option value="60" selected>60 months</option><option value="72">72 months</option></select></label></div><p class="estimate"><output id="monthly"></output> / month</p><p>Fixed 6.9% APR. Estimate only — final terms in writing.</p></section></div>';
     find(".room-gallery").style.setProperty("--vehicle-aspect", car.aspect);
     for (let n = 0; n < 3; n++) {
       const b = document.createElement("button");
@@ -147,7 +147,7 @@
       room.close();
       link.click();
       requestAnimationFrame(() =>
-        find("#enquiry [name=Name]").focus({ preventScroll: true }),
+        find("#enquiry [name=Date]").focus({ preventScroll: true }),
       );
     };
   }

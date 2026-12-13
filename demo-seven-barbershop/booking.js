@@ -15,16 +15,14 @@
         "Elige tu servicio",
         "¿Con quién te atiendes?",
         "Fecha y hora",
-        "Tus datos",
         "Revisa tu reserva",
       ],
-      step: "Paso",
+      step: "Demo · Paso",
       of: "de",
       back: "Atrás",
       next: "Continuar",
       close: "Cerrar",
-      confirm: "Confirmar reserva",
-      sending: "Enviando…",
+      confirm: "Ver ejemplo",
       menu: "Tipo de servicio",
       promo: "Promoción",
       prices:
@@ -34,48 +32,34 @@
         "El salón te asignará a alguien del equipo que atienda este servicio.",
       date: "Fecha",
       time: "Hora",
-      zone: "Hora local de Miami. El salón confirmará la disponibilidad.",
+      zone: "Horarios de ejemplo en hora local de Miami.",
       today: "Hoy",
       empty: "Ya no quedan horarios para hoy. Elige otro día.",
-      name: "Nombre",
-      phone: "Teléfono",
-      note: "Nota (opcional)",
-      details: "El salón usará tu teléfono para confirmar la cita contigo.",
       service: "Servicio",
       staff: "Profesional",
       price: "Precio",
       check:
-        "Comprueba los detalles. Al enviar la solicitud, el salón deberá confirmar tu cita.",
+        "Esta demostración no envía datos ni reserva una cita.",
       pickService: "Elige un servicio para continuar.",
       pickTime: "Elige una hora para continuar.",
       expired: "Ese horario ya pasó. Elige una nueva fecha u hora.",
-      badName: "Escribe tu nombre.",
-      badPhone: "Escribe un teléfono válido con código de área.",
-      fail: "No pudimos confirmar el envío. Tus datos siguen aquí. Puedes volver a intentarlo o llamar al salón.",
-      inactive:
-        "El correo de reservas está pendiente de activación. Conservamos tus datos aquí. Llama al salón para reservar.",
-      call: "Llamar al salón",
-      sent: "Solicitud enviada",
-      sentNote:
-        "Recibimos tu solicitud. Espera la confirmación del salón antes de dar la cita por reservada.",
-      ref: "Referencia",
-      receipt: "Tu solicitud",
+      sent: "Ejemplo de cita",
+      sentNote: "No se ha reservado ninguna cita. Para pedir una, llama al salón.",
+      receipt: "Demo",
     },
     en: {
       titles: [
         "Choose a service",
         "Choose a professional",
         "Date and time",
-        "Your details",
         "Review your booking",
       ],
-      step: "Step",
+      step: "Demo · Step",
       of: "of",
       back: "Back",
       next: "Continue",
       close: "Close",
-      confirm: "Confirm booking",
-      sending: "Sending…",
+      confirm: "Preview booking",
       menu: "Service category",
       promo: "Special",
       prices:
@@ -84,33 +68,20 @@
       match: "The shop will match you with a specialist for this service.",
       date: "Date",
       time: "Time",
-      zone: "All times are local to Miami. The shop will confirm availability.",
+      zone: "Sample times, shown in Miami local time.",
       today: "Today",
       empty: "There are no more times today. Choose another day.",
-      name: "Name",
-      phone: "Phone number",
-      note: "Note (optional)",
-      details:
-        "The shop will use your phone number to confirm your appointment.",
       service: "Service",
       staff: "Professional",
       price: "Price",
       check:
-        "Check your details. After you send the request, the shop will need to confirm your appointment.",
+        "This is a preview only. Nothing will be sent to the shop.",
       pickService: "Choose a service to continue.",
       pickTime: "Choose a time to continue.",
       expired: "That time has passed. Choose a new date or time.",
-      badName: "Enter your name.",
-      badPhone: "Enter a valid phone number with an area code.",
-      fail: "We couldn’t confirm your request was sent. Your details are still here. Try again or call the shop.",
-      inactive:
-        "Online requests are awaiting email activation. Your details are still here. Call the shop to book.",
-      call: "Call the shop",
-      sent: "Request sent",
-      sentNote:
-        "Your request has been received. Please wait for the shop to confirm your appointment.",
-      ref: "Reference",
-      receipt: "Your request",
+      sent: "Sample booking",
+      sentNote: "No appointment was made. Call the shop for a real booking.",
+      receipt: "Demo",
     },
   };
   const lang = () =>
@@ -130,14 +101,9 @@
     staff: "",
     date: "",
     time: null,
-    name: "",
-    phone: "",
-    note: "",
-    reference: "",
   });
   let draft = fresh(),
     step = 0,
-    busy = false,
     sent = false,
     trigger;
   const service = () => menu.find((item) => item.key === draft.service);
@@ -348,29 +314,6 @@
         draft.date === clock.key && slot <= clock.minutes,
       );
   }
-  function details() {
-    hint(t().details);
-    for (const key of ["name", "phone", "note"]) {
-      const label = el("label", t()[key], "ap-field");
-      const input = el(key === "note" ? "textarea" : "input");
-      input.id = "ap-" + key;
-      input.name = key;
-      input.value = draft[key];
-      input.maxLength = key === "note" ? 800 : key === "phone" ? 32 : 100;
-      if (key !== "note") {
-        input.required = true;
-        input.autocomplete = key === "name" ? "name" : "tel";
-        input.type = key === "phone" ? "tel" : "text";
-      }
-      input.oninput = () => {
-        draft[key] = input.value;
-        input.removeAttribute("aria-invalid");
-        error.replaceChildren();
-      };
-      label.append(input);
-      panel.append(label);
-    }
-  }
   function summary() {
     hint(sent ? t().sentNote : t().check);
     const receipt = el("dl", undefined, "ap-receipt");
@@ -380,12 +323,7 @@
       [t().date, dateText(draft.date)],
       [t().time, clockText(draft.time) + " · Miami"],
       [t().price, price() + (service().promo ? " · " + t().promo : "")],
-      [t().name, draft.name],
-      [t().phone, draft.phone],
     ];
-    if (draft.note.trim())
-      rows.push([t().note.replace(/\s*\(.*/, ""), draft.note]);
-    if (sent) rows.unshift([t().ref, draft.reference]);
     rows.forEach(([key, value]) => {
       const row = el("div");
       row.append(el("dt", key), el("dd", value));
@@ -397,16 +335,16 @@
     title.textContent = sent ? t().sent : t().titles[step];
     dialog.querySelector("#ap-step").textContent = sent
       ? t().receipt
-      : t().step + " " + (step + 1) + " " + t().of + " 5";
+      : t().step + " " + (step + 1) + " " + t().of + " 4";
     dialog
       .querySelectorAll(".ap-progress i")
       .forEach((bar, i) => bar.classList.toggle("filled", i <= step));
     panel.replaceChildren();
     error.replaceChildren();
-    [pickService, professionals, dateTime, details, summary][step]();
+    [pickService, professionals, dateTime, summary][step]();
     back.hidden = !step || sent;
     back.textContent = t().back;
-    next.textContent = sent ? t().close : step === 4 ? t().confirm : t().next;
+    next.textContent = sent ? t().close : step === 3 ? t().confirm : t().next;
     if (focus) {
       body.scrollTop = 0;
       title.focus({ preventScroll: true });
@@ -417,7 +355,7 @@
           { opacity: 0.45, transform: "translateY(4px)" },
           { opacity: 1, transform: "translateY(0)" },
         ],
-        { duration: 145, easing: "ease-out" },
+        { duration: 350, easing: "cubic-bezier(.22,1,.36,1)" },
       );
   }
   function warn(message, input) {
@@ -429,93 +367,7 @@
     }
     error.scrollIntoView({ block: "nearest" });
   }
-  function setBusy(value) {
-    busy = value;
-    back.disabled = value;
-    next.disabled = value;
-    close.disabled = value;
-    panel.setAttribute("aria-busy", String(value));
-    next.textContent = value ? t().sending : t().confirm;
-  }
-  function reference() {
-    return (
-      "SV-" +
-      Array.from(crypto.getRandomValues(new Uint8Array(5)), (n) =>
-        n.toString(16).padStart(2, "0"),
-      )
-        .join("")
-        .toUpperCase()
-    );
-  }
-  async function submit() {
-    if (!validTime()) {
-      step = 2;
-      draft.time = null;
-      render();
-      warn(t().expired);
-      return;
-    }
-    if (!draft.reference) draft.reference = reference();
-    const date = draft.date,
-      time = clockText(draft.time, "es"),
-      label = SEVEN_COPY.es[draft.service];
-    const payload = {
-      _subject:
-        "Nueva reserva — Seven Barbershop: " + label + " " + date + " " + time,
-      _template: "table",
-      Referencia: draft.reference,
-      Servicio: label,
-      Profesional: draft.staff || "Sin preferencia",
-      Fecha: date,
-      "Hora (Miami)": time,
-      Precio: price() + (service().promo ? " (promoción)" : ""),
-      Nombre: draft.name.trim(),
-      Teléfono: draft.phone.trim(),
-      Nota: draft.note.trim(),
-      Idioma: lang(),
-    };
-    setBusy(true);
-    error.replaceChildren();
-    const controller = new AbortController(),
-      timeout = setTimeout(() => controller.abort(), 18000);
-    try {
-      const res = await fetch(
-        "https://formsubmit.co/ajax/hello@designbyata.com",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify(payload),
-          signal: controller.signal,
-        },
-      );
-      const data = await res.json(),
-        message = [data?.message, data?.error].join(" ");
-      if (/activat|confirm your email|verify your email/i.test(message))
-        throw new Error("inactive");
-      if (
-        !res.ok ||
-        data?.error ||
-        !(data?.success === true || data?.success === "true")
-      )
-        throw new Error("failed");
-      sent = true;
-    } catch (err) {
-      error.textContent = err.message === "inactive" ? t().inactive : t().fail;
-      const call = el("a", t().call, "ap-error-call");
-      call.href = "tel:+13052238478";
-      error.append(call);
-      error.scrollIntoView({ block: "nearest" });
-    } finally {
-      clearTimeout(timeout);
-      setBusy(false);
-      if (sent) render();
-    }
-  }
   next.onclick = () => {
-    if (busy) return;
     if (sent) {
       dialog.close();
       return;
@@ -532,37 +384,27 @@
       return;
     }
     if (step === 3) {
-      if (!draft.name.trim()) {
-        warn(t().badName, panel.querySelector("#ap-name"));
+      if (!validTime()) {
+        step = 2;
+        draft.time = null;
+        render();
+        warn(t().expired);
         return;
       }
-      const digits = draft.phone.replace(/\D/g, "");
-      if (
-        !/^[+\d().\s-]+$/.test(draft.phone) ||
-        digits.length < 10 ||
-        digits.length > 15
-      ) {
-        warn(t().badPhone, panel.querySelector("#ap-phone"));
-        return;
-      }
-    }
-    if (step === 4) {
-      submit();
+      sent = true;
+      render();
       return;
     }
     step++;
     render();
   };
   back.onclick = () => {
-    if (!busy && step > 0) {
+    if (step > 0) {
       step--;
       render();
     }
   };
   close.onclick = () => dialog.close();
-  dialog.oncancel = (e) => {
-    if (busy) e.preventDefault();
-  };
   dialog.onclose = () => {
     if (sent) {
       draft = fresh();

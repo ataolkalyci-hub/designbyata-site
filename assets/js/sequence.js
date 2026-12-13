@@ -4,26 +4,12 @@
   let noMotion = reduced.matches;
   const desktop = matchMedia("(hover:hover) and (pointer:fine)");
   const ease = "cubic-bezier(.22,1,.36,1)";
-  // Invert the time component of cubic-bezier(.22,1,.36,1).
-  function curve(t) {
-    if (t <= 0 || t >= 1) return Math.max(0, Math.min(t, 1));
-    let a = 0,
-      b = 1,
-      x;
-    for (let i = 0; i < 14; i++) {
-      x = (a + b) / 2;
-      if (3 * x * (1 - x) * (0.22 * (1 - x) + 0.36 * x) + x * x * x < t) a = x;
-      else b = x;
-    }
-    return 1 - (1 - x) ** 3;
-  }
-
-  window.studioMotion = Object.freeze({ ease: curve });
   const sine =
     "linear(" +
     Array.from({ length: 49 }, (_, i) => ((1 - Math.cos((Math.PI * i) / 48)) / 2).toFixed(6)).join(",") +
     ")";
   const wave = CSS.supports("animation-timing-function", sine) ? sine : ease;
+  window.studioMotion = Object.freeze({ reduced, wave });
   const groups = new Map();
   const disabled = () => document.hidden || noMotion;
   const canRun = (g) => !disabled() && !g.outside;
@@ -98,7 +84,6 @@
     bay: [0.69, 1, 0, 1, 0.88],
     terrace: [0.61, 1, 0, 0.54, 0.58],
     pool: [0.604, 1, 0.37, 1, 0.86],
-    balcony: [0.56, 0.73, 0.1, 0.56, 0.3],
   };
   function water(g, el, key, major) {
     const [top, bottom, left, right, sun] = surfaces[key];
@@ -172,7 +157,7 @@
               const aspect = img.naturalWidth / img.naturalHeight;
               const width = Math.max(w, h * aspect),
                 height = width / aspect;
-              const ox = key === "sail" ? (frame.matches(".still") ? 0.72 : 0.74) : 0.5;
+              const ox = key === "sail" ? 0.74 : 0.5;
               Object.assign(world.style, {
                 width: width + "px",
                 height: height + "px",
@@ -249,15 +234,6 @@
               };
             }
             if (!major) layer(g, decorative(plane, "cloud-drift"), 13, move(19, 0, 0.07, 0.38));
-          } else {
-            // Website captures stay crisp. Their desk shadow recedes behind the sheet.
-            layer(
-              g,
-              decorative(frame, "paper-depth"),
-              22,
-              move(-depth * 100, depth * 100, 0.28, 0.65),
-              phase,
-            );
           }
         }
         if (major) {
@@ -291,7 +267,7 @@
     });
   }
   document.querySelectorAll("[data-drift]").forEach(picture);
-  for (const node of document.querySelectorAll("main section:not(.hero):not(#tower),footer")) {
+  for (const node of document.querySelectorAll("main section:not(.hero):not(#walkthrough),footer")) {
     const g = group(node, () => {
       layer(g, decorative(node, "sunlight"), 13, move(7, 0, 0.05, 0.5));
     });
@@ -524,7 +500,7 @@
     });
   }
   const targets =
-    "main h1,main h2,main h3,.kicker,.card .tag,main p:not([role]):not(.unsupported):not(#factCard p),.frame,.band,.photo,.facts dl,.formbox,footer .bottom,footer .legal";
+    "main h1,main h2,main h3,.kicker,.card .tag,main p:not([role]),.frame,.band,.photo,.facts dl,.formbox,footer .bottom,footer .legal";
   const entries = new IntersectionObserver(
     (batch) => {
       const ready = batch.filter((e) => e.intersectionRatio >= 0.18);

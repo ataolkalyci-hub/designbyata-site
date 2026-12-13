@@ -406,11 +406,10 @@
   showInventory();
   const form = document.querySelector("#enquiry"),
     select = form.elements.Car,
-    status = form.querySelector(".form-status"),
-    send = form.querySelector("button");
-  let sending = false;
+    status = form.querySelector(".form-status");
+  form.querySelector("button").disabled = false;
   function resetMessage() {
-    if (!sending) status.textContent = "";
+    status.textContent = "";
   }
   document.querySelectorAll("[data-car]").forEach((link) => {
     link.addEventListener("click", (e) => {
@@ -437,90 +436,13 @@
     e.target.setCustomValidity?.("");
     resetMessage();
   });
-  form.addEventListener("submit", async (e) => {
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
-    if (sending) return;
     setDateMin();
-    const phone = form.elements.Phone,
-      name = form.elements.Name,
-      digits = phone.value.replace(/\D/g, "");
-    name.setCustomValidity(name.value.trim() ? "" : "Enter your name.");
-    phone.setCustomValidity(
-      /^[+\d\s().-]+$/.test(phone.value) &&
-        digits.length >= 7 &&
-        digits.length <= 15
-        ? ""
-        : "Enter a phone number with your area or country code.",
-    );
-    if (!form.reportValidity() || form.elements._honey.value) return;
-    const payload = Object.fromEntries(new FormData(form));
-    payload._subject = "New enquiry — Aurelo Motors: " + payload.Car;
-    sending = true;
-    send.disabled = true;
-    form.setAttribute("aria-busy", "true");
-    status.textContent = "Sending your enquiry…";
-    const controller = new AbortController(),
-      timeout = setTimeout(() => controller.abort(), 18000);
-    try {
-      const res = await fetch(
-        "https://formsubmit.co/ajax/hello@designbyata.com",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify(payload),
-          signal: controller.signal,
-        },
-      );
-      const result = await res.json();
-      if (
-        /activat|verify your email|confirm your email/i.test(
-          [result?.message, result?.error].join(" "),
-        )
-      )
-        throw new Error("activation");
-      if (
-        !res.ok ||
-        result?.error ||
-        !(result?.success === true || result?.success === "true")
-      )
-        throw new Error("unconfirmed");
-      status.textContent =
-        "Enquiry received for the " +
-        payload.Car +
-        ". We’ll contact you to confirm your viewing.";
-      form.reset();
-      if (!calm())
-        status.animate(
-          [
-            { opacity: 0, transform: "translateY(6px)" },
-            { opacity: 1, transform: "none" },
-          ],
-          { duration: 240, easing: ease },
-        );
-    } catch (err) {
-      status.textContent =
-        err.message === "activation"
-          ? "Online enquiries are awaiting email activation. Your details are still here. "
-          : "We couldn’t confirm delivery. Your details are still here if you’d like to try again. ";
-      const email = document.createElement("a");
-      const body = ["Car", "Date", "Name", "Phone", "Email", "Message"]
-        .map((key) => key + ": " + payload[key])
-        .join("\n");
-      email.href =
-        "mailto:hello@designbyata.com?subject=" +
-        encodeURIComponent(payload._subject) +
-        "&body=" +
-        encodeURIComponent(body);
-      email.textContent = "Send this enquiry by email.";
-      status.append(email);
-    } finally {
-      clearTimeout(timeout);
-      sending = false;
-      send.disabled = false;
-      form.removeAttribute("aria-busy");
-    }
+    if (!form.reportValidity()) return;
+    const day = new Date(form.elements.Date.value + "T12:00:00").toLocaleDateString("en-US", {
+      weekday: "long", month: "long", day: "numeric"
+    });
+    status.textContent = select.value + " · " + day + ". Demo only. No booking was made or data sent.";
   });
 })();

@@ -2939,14 +2939,13 @@ html.room-open body {
   height: 100%;
 }
 .hero.film-track {
-  height: var(--film-track-h, 600svh);
+  height: var(--stage-h);
   min-height: 0;
   overflow: visible;
   border: 0;
 }
 .film-track .film-shell {
-  position: sticky;
-  top: var(--mast-h);
+  position: relative;
   height: var(--stage-h);
 }
 .film-track .story .hero-photo {
@@ -3026,7 +3025,6 @@ html.room-open body {
 .hero {
   --film-port: 100dvh;
   --stage-h: calc(var(--film-port) - var(--mast-h, 81px));
-  --film-track-h: calc(6 * var(--film-port));
 }
 @media (max-width: 650px) {
   .hero {
@@ -3102,11 +3100,6 @@ footer .wordmark span {
 .hero .deck {
   max-width: 40ch;
   margin: 20px 0 0;
-}
-.film-track:not(.film-ready) .story-text,
-.film-track:not(.film-ready) .marque-signatures,
-.film-track:not(.film-ready) .film-address {
-  opacity: 0 !important;
 }
 .film-track .story.exposed .hero-photo {
   will-change: transform, opacity;

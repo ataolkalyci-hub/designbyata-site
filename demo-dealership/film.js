@@ -1,5 +1,4 @@
-// Both playback modes paint the same six decoded exposures. Only the source of
-// the playhead changes: elapsed time at rest, native scroll distance in motion.
+// A single-screen sequence. The next section stays one scroll away.
 (() => {
   const hero = document.querySelector(".hero"),
     shell = hero.querySelector(".film-shell");
@@ -15,28 +14,16 @@
     phone = matchMedia("(max-width:650px)");
   const count = stories.length,
     hold = 0.72,
-    dwell = 6000,
-    idleDelay = 3000;
+    dwell = 8500;
   const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
-  const root = () =>
-    phone.matches ? document.body : document.scrollingElement;
   let playhead = 0,
     lastPaint = -1,
     active = -1,
     visible = true,
     ready = false,
-    pin;
-  let origin = 0,
-    travel = 1,
-    previousScroll = 0,
-    anchorScroll = 0,
-    anchorPhase = 0;
-  let target = 0,
-    mode = "idle",
-    lastInput = 0,
+    autoplay,
     lastTime = 0,
     frame = 0,
-    wake = 0,
     firstVisible = true,
     videoRunning = false;
 
@@ -116,7 +103,7 @@
     }
   }
   const canRun = () =>
-    ready && pin && visible && !document.hidden && !room.open;
+    ready && autoplay && visible && !document.hidden && !room.open;
   const automatic = () =>
     canRun() && !document.body.classList.contains("paused");
   function syncVideo() {
@@ -140,102 +127,27 @@
     }
     const dt = lastTime ? Math.max(0, now - lastTime) : 0;
     lastTime = now;
-    if (mode === "scrub") {
-      if (now - lastInput >= 100 || Math.abs(target - playhead) < 0.0001)
-        playhead = target;
-      else
-        playhead =
-          target -
-          clamp(target - playhead, -0.06, 0.06) *
-            Math.exp(-Math.max(8, dt) / 15);
-      paint(playhead);
-      if (playhead !== target) schedule();
-    } else if (automatic()) {
-      playhead = (playhead + dt / dwell) % count;
+    if (automatic()) {
+      playhead = (playhead + Math.min(80,dt) / dwell) % count;
       paint(playhead);
       schedule();
     }
   }
-  function resume() {
-    clearTimeout(wake);
-    wake = 0;
-    // Keep the final private-viewing frame attached to the next section during unpin.
-    if (!pin || previousScroll >= 1 || !canRun()) return;
-    mode = "idle";
-    lastTime = 0;
-    schedule();
-  }
-  function fraction() {
-    return clamp((root().scrollTop - origin) / travel);
-  }
-  function onScroll() {
-    if (!pin) return;
-    const raw = fraction();
-    if (Math.abs(raw - previousScroll) < 0.000001) return;
-    if (mode !== "scrub") {
-      // Anchor at the *displayed* frame, even if the visitor has watched two idle loops.
-      anchorScroll = previousScroll;
-      anchorPhase = playhead;
-      mode = "scrub";
-    }
-    previousScroll = raw;
-    lastInput = performance.now();
-    const last = count - 1 + hold;
-    if (raw >= anchorScroll) {
-      target =
-        anchorPhase +
-        ((last - anchorPhase) * (raw - anchorScroll)) /
-          Math.max(0.000001, 1 - anchorScroll);
-    } else target = (anchorPhase * raw) / Math.max(0.000001, anchorScroll);
-    clearTimeout(wake);
-    if (raw < 1) wake = setTimeout(resume, idleDelay);
-    lastTime = 0;
-    schedule();
-  }
   function resetClock() {
     lastTime = 0;
     syncVideo();
-    if (canRun()) {
-      if (
-        mode === "scrub" &&
-        previousScroll < 1 &&
-        performance.now() - lastInput >= idleDelay
-      )
-        resume();
-      else schedule();
-    } else {
+    if (automatic()) schedule();
+    else {
       cancelAnimationFrame(frame);
       frame = 0;
     }
   }
   function layout() {
-    const scroller = root(),
-      old = hero.getBoundingClientRect(),
-      was = pin;
-    pin = !reduced.matches;
+    autoplay = !reduced.matches;
     hero.style.setProperty("--mast-h", mast.offsetHeight + "px");
-    hero.classList.toggle("film-track", pin);
-    hero.classList.toggle("film-carousel", !pin);
-    origin =
-      hero.getBoundingClientRect().top + scroller.scrollTop - mast.offsetHeight;
-    travel = Math.max(1, hero.offsetHeight - shell.offsetHeight);
-    if (was !== undefined && pin !== was) {
-      const y =
-        old.bottom <= mast.offsetHeight
-          ? scroller.scrollTop +
-            hero.getBoundingClientRect().bottom -
-            old.bottom
-          : origin +
-            (pin ? (Math.max(0, active) * travel) / (count - 1 + hold) : 0);
-      scroller.scrollTo({ top: y, behavior: "instant" });
-    }
-    if (was !== pin) {
-      previousScroll = fraction();
-      anchorScroll = previousScroll;
-      anchorPhase = playhead;
-    }
-    if (!pin) {
-      clearTimeout(wake);
+    hero.classList.toggle("film-track", autoplay);
+    hero.classList.toggle("film-carousel", !autoplay);
+    if (!autoplay) {
       stage.tabIndex = 0;
       stage.scrollTo({
         left: Math.max(0, active) * stage.clientWidth,
@@ -257,18 +169,14 @@
     } else {
       stage.removeAttribute("tabindex");
       stage.scrollLeft = 0;
-      if (was === undefined || was === false)
-        playhead = previousScroll * (count - 1 + hold);
-      if (was !== pin) target = playhead;
       paint(playhead);
-      onScroll();
     }
     resetClock();
   }
   stage.addEventListener(
     "scroll",
     () => {
-      if (pin) return;
+      if (autoplay) return;
       select(
         clamp(Math.round(stage.scrollLeft / stage.clientWidth), 0, count - 1),
       );
@@ -277,7 +185,7 @@
     { passive: true },
   );
   stage.addEventListener("keydown", (e) => {
-    if (pin || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key))
+    if (autoplay || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key))
       return;
     e.preventDefault();
     const i =
@@ -288,18 +196,6 @@
           : clamp(active + (e.key === "ArrowRight" ? 1 : -1), 0, count - 1);
     stage.scrollTo({ left: i * stage.clientWidth, behavior: "instant" });
   });
-  document.addEventListener(
-    "scroll",
-    (e) => {
-      if (
-        e.target === document ||
-        e.target === document.body ||
-        e.target === document.documentElement
-      )
-        onScroll();
-    },
-    { capture: true, passive: true },
-  );
   new ResizeObserver(layout).observe(mast);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
@@ -307,24 +203,11 @@
     resetClock();
   }).observe(shell);
   function prepareVideo() {
-    if (reduced.matches || video.hasAttribute("src")) return Promise.resolve();
+    if (reduced.matches || video.hasAttribute("src")) return;
     video.preload = "auto";
     video.src = matchMedia("(max-width:800px)").matches
       ? "images/collection-film-mobile.mp4"
       : video.dataset.src;
-    return new Promise((resolve) => {
-      const done = () => {
-        video.removeEventListener("loadeddata", done);
-        video.removeEventListener("error", done);
-        clearTimeout(timeout);
-        resolve();
-      };
-      // Some mobile data-saving policies suppress loadeddata. Its decoded still is the fallback.
-      const timeout = setTimeout(done, 2800);
-      video.addEventListener("loadeddata", done);
-      video.addEventListener("error", done);
-      if (video.readyState >= 2) done();
-    });
   }
   reduced.addEventListener("change", () => {
     prepareVideo();
@@ -337,13 +220,8 @@
   );
   video.addEventListener("loadeddata", syncVideo);
   layout();
-  const images = [...hero.querySelectorAll("img")];
-  Promise.allSettled([
-    ...images.map((img) => img.decode()),
-    prepareVideo(),
-  ]).then(() => {
-    ready = true;
-    hero.classList.add("film-ready");
-    resetClock();
-  });
+  // Show text and the primary exposure immediately, including on slow networks.
+  ready = true;
+  resetClock();
+  prepareVideo();
 })();

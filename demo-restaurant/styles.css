@@ -660,7 +660,7 @@ footer p a { display: inline-flex; min-height: 44px; align-items: center; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html:not(.motion-ready) { scroll-behavior: smooth; }
-  .section-arrival { animation: section-arrival 190ms cubic-bezier(.2,.75,.2,1); }
+  .section-arrival { animation: section-arrival 950ms cubic-bezier(.22,1,.36,1); }
   @keyframes section-arrival { from { opacity: .88; transform: translateY(7px); } to { opacity: 1; transform: none; } }
 }
 .viewer-tools button,.map-action { display: inline-flex; align-items: center; gap: 8px; }
@@ -668,3 +668,16 @@ footer p a { display: inline-flex; min-height: 44px; align-items: center; }
 
 .studio-credit-signature { gap: 10px; }
 .studio-credit-signature .studio-mark { display: block; flex: none; height: auto; color: #103d3d; }
+
+.hero-image { border-radius:42% 42% 0 0 / 28% 28% 0 0; }
+.hero-image img {border-radius:0;display:block}
+
+.hero-image {overflow:hidden}
+@media (prefers-reduced-motion:no-preference) {
+  .hero-image img {animation: daylight 21s ease-in-out infinite alternate;animation-play-state:paused}
+  .hero-image.in-view img {animation-play-state:running}
+  @keyframes daylight {
+    from {transform:scale(1.008)}
+    to {transform:translateX(1.1%) scale(1.045)}
+  }
+}
