@@ -36,10 +36,28 @@ Little River, Miami’de geçen sergi, galeri, sanatçı ve eserler kurgusaldır
 
 Galeri başlıklarında [Baskervville](https://github.com/anrt-type/ANRT-Baskervville), metinlerde Inter kullanıldı. Lisanslar `fonts/OFL.txt` ve `assets/fonts/inter-OFL.txt` dosyalarında.
 
-## Icarus, Odysseus, Nácar, Miralba ve Nella
+## Nácar, Miralba ve Nella
 
-Bu beş çalışma için görseller OpenAI ImageGen ile üretildi. WebP boyutları her projenin kendi `images/` klasöründedir. Hikâyelerdeki Türkçe ve İngilizce metinler, kitapçıklar ve isteğe bağlı sesler bu sunum için hazırlandı. Sesler sentezlendi. Mitolojik öyküler serbest yorumdur.
+Bu üç çalışma için görseller OpenAI ImageGen ile üretildi. WebP boyutları her projenin kendi `images/` klasöründedir.
 
 Nácar'daki yapının görüntüleri, 360° salonu, birim numaraları, üç şematik SVG kat planı ve fiyatlar kurguya aittir. Aston Martin Residences sunumundan ayrıdır. Miralba'daki iki metal ve üç taş altı ayrı görselle temsil edilir. Tasarım kartını tarayıcı oluşturur. Nella'nın üç rotası için çizilen SVG harita şematiktir. Gün batımı hesabı yaklaşık yerel saati verir. Planlar ve harita inşaat veya seyir amacıyla kullanılamaz.
 
 Yazı karakterleri yerel dosyalardan yüklenir. Inter, Cormorant Garamond ve EB Garamond lisansları `assets/fonts/` klasöründeki OFL metinlerindedir. Yeni otomobil görseli `demo-dealership/images/roma-bay-*.webp` de üretilmiş bir temsildir.
+
+## Yeni 360° görünümler
+
+`assets/rooms/` klasörü 12 yeni panorama ve 14 küçük önizleme içerir. İki mevcut salon kendi klasörlerinde kalır. Yeni sahnelerin görsel parçaları bu çalışma için OpenAI ImageGen ile üretildi. Kenarlar yatay çevrime göre birleştirildi ve WebP olarak kodlandı.
+
+| Dosya ön eki | Sahneler |
+| --- | --- |
+| `tower-` | Sanat galerisi, sinema, spa ve 55. kattaki havuzun bağımsız yorumları. |
+| `nacar-` | Yatak odası, banyo, teras ve kıyı bahçesi. |
+| `nella-` | Dümen, pruva, salon ve kamara. |
+
+İletişim sayfasındaki `studio/elevation.svg` çizimi Lucas Markes'in [Hairline](hairline-license.txt) kütüphanesinden uyarlandı. Olive & Ember için `demo-restaurant/branch.svg` dosyasındaki gölge elle kodlandı. Seven’ın açılışında ve Aurelo’nun araç seçkisinde ilgili demoların kendi görselleri kullanıldı. Araç görsellerinin kaynakları [Aurelo fotoğraf sayfasında](../demo-dealership/photography.html) bulunur.
+
+## Hareketli görseller
+
+- Miralba için `sun-ruby.webp` ve `tide-diamond.webp`, bu projedeki altın yakut ve platin pırlanta yüzüklerinin görselleri temel alınarak OpenAI ImageGen ile üretildi. Açılışta gösterilen taşlar sırasıyla zümrüt, yakut ve pırlantadır. Tasarım formu kendi ürün görsellerini kullanır.
+- Aurelo açılışındaki ışıklar, Roma’nın yatay ve dikey görüntülerinde ayrı ayrı konumlandırıldı. Önceki far ve tekerlek klipleri çıkarıldı. Köprüdeki ışıkların su yansıması, fotoğrafın alt bölümünden hesaplanır.
+- Deniz ve havuz sahnelerindeki hareket, görüntünün suyla sınırlı bölgesindeki piksellerin yer değiştirmesiyle oluşur. `assets/js/surface.js` hesabı tarayıcıda yapar. Nella’daki köpük, Miralba’daki toz, Olive & Ember’daki buhar ve Fade & Co.’nun aynasında görünen vantilatör kodla oluşturuldu.

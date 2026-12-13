@@ -16,13 +16,51 @@
     if (work && /^(property|art|leisure|retail|grooming)$/.test(work)) dest.searchParams.set("work", work);
     link.href = dest.href;
   }
-  const photo = document.querySelector(".shop-view, .hero-image, .hero > .hero-photo");
-  if (!photo || !window.IntersectionObserver) return;
-  let visible = false;
-  const sync = () => photo.classList.toggle("in-view", visible && !document.hidden);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+  // A single visibility clock for the neighbourhood shops. Studio and other demos have their own scenes.
+  const studies = document.querySelectorAll("[data-study]");
+  if (!studies.length || !window.IntersectionObserver) return;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const visible = new Set();
+  // Alternate photographs only load on first sight, and never in reduced motion.
+  const prints = document.querySelector("#other-prints");
+  function sync() {
+    const allowed = !document.hidden && !reduced.matches && !document.querySelector("dialog[open]");
+    if (prints?.isConnected && allowed && visible.has(prints.parentElement)) {
+      const mount = prints.content.cloneNode(true);
+      for (const image of mount.querySelectorAll("img")) {
+        const ready = () => image.parentElement?.classList.toggle("ready", !!image.naturalWidth);
+        image.addEventListener("load", ready);
+        image.addEventListener("error", ready);
+        ready();
+      }
+      prints.replaceWith(mount);
+    }
+    for (const study of studies) {
+      study.classList.toggle("in-view", allowed && visible.has(study));
+    }
+  }
+  const observer = new IntersectionObserver((changes) => {
+    for (const entry of changes) {
+      if (entry.intersectionRatio > 0) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
     sync();
-  }).observe(photo);
+  }, {threshold: .001});
+  for (const study of studies) observer.observe(study);
+  const dialogs = new MutationObserver(sync);
+  for (const dialog of document.querySelectorAll("dialog")) {
+    dialogs.observe(dialog, { attributes: true, attributeFilter: ["open"] });
+  }
   document.addEventListener("visibilitychange", sync);
+  window.addEventListener("pageshow", sync);
+  reduced.addEventListener("change", sync);
+
+  const arrival = new IntersectionObserver((changes) => {
+    for (const {target, isIntersecting} of changes) {
+      if (!isIntersecting) continue;
+      arrival.unobserve(target);
+      if (!reduced.matches) target.classList.add("section-arrival");
+    }
+  }, {threshold: .18});
+  for (const title of document.querySelectorAll("main h1, main section h2")) arrival.observe(title);
 })();

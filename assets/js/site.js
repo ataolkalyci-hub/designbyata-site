@@ -45,13 +45,25 @@
   if (filters) {
     const cards = [...document.querySelectorAll(".card[data-category]")];
     const options = [...filters.querySelectorAll("[data-filter]")];
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    const arrivals = new Map();
     function choose(button, remember = true) {
+      if (button.getAttribute("aria-pressed") === "true") return;
       const key = button.dataset.filter;
+      for (const entrance of arrivals.values()) entrance.cancel();
+      arrivals.clear();
       for (const option of options) option.setAttribute("aria-pressed", option === button);
       let visible = 0;
       for (const card of cards) {
         card.hidden = key !== "all" && key !== card.dataset.category;
-        if (!card.hidden) visible++;
+        if (card.hidden) continue;
+        if (remember && !still.matches && !card.querySelector(".frame.waiting")) {
+          arrivals.set(card, card.animate(
+            [{ opacity: 0.25, translate: "0 12px" }, { opacity: 1, translate: "0 0" }],
+            { duration: 950, delay: Math.min(visible, 3) * 60, fill: "backwards", easing: "cubic-bezier(.22,1,.36,1)" },
+          ));
+        }
+        visible++;
       }
       document.querySelector("#found").textContent = visible + " / " + cards.length;
       if (!remember) return;

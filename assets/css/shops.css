@@ -1,0 +1,161 @@
+/* One photograph stays opaque. A second print or a pool of daylight can pass over it. */
+[data-study] {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  --pace: 17s;
+  --phase: -5s;
+  --anchor: 30% 55%;
+}
+.print { display: block; min-width: 0; }
+[data-study] img { display: block; }
+[data-study] .enlarge { z-index: 1; }
+[data-study="seven"] picture {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+[data-study="seven"] picture:not(.ready) { visibility: hidden; }
+[data-study="seven"] picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+}
+[data-study="seven"] picture:last-child img { object-position: 52% 57%; }
+[data-study="barber"] { --anchor: 50% 30%; --pace: 19s; }
+article:nth-child(2) [data-study="barber"] { --phase: -28s; }
+[data-study="grove"] { --anchor: 53% 70%; --pace: 16s; }
+[data-study="table"] { --anchor: 30% 63%; --phase: -21s; }
+[data-study="window"] { --anchor: 78% 51%; --phase: -22s; --pace: 18s; }
+[data-study="seven"] { --anchor: 58% 35%; --pace: 13s; }
+[data-study="shears"], [data-study="olive"], [data-study="cut"], [data-study="hair"] {
+  --phase: -24s;
+  --anchor: 72% 40%;
+  --pace: 18s;
+}
+[data-study="pistachio"], [data-study="nail"] { --phase: -9s; --pace: 20s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-study].in-view { --run: running; }
+  [data-study] img {
+    transform-origin: var(--anchor);
+    animation: approach var(--pace) ease-in-out var(--phase) infinite alternate var(--run, paused);
+  }
+  @keyframes approach {
+    from { transform: scale(1.002); }
+    to { transform: scale(1.048); }
+  }
+  /* Fade, chair and manicure are the salon's own prints. Hold each for ~12 s. */
+  [data-study="seven"] picture {
+    animation: proof 39s cubic-bezier(.22,1,.36,1) infinite var(--run, paused);
+  }
+  [data-study="seven"] picture:last-child { animation-delay: 13s; }
+  [data-study="seven"] picture:first-of-type img { --phase: -20s; }
+  [data-study="seven"] picture:last-child img { --phase: -7s; }
+  @keyframes proof {
+    0%, 30% { opacity: 0; }
+    33.33%, 63.33% { opacity: 1; }
+    66.66%, 100% { opacity: 0; }
+  }
+  /* Let the last print cover the previous one completely before it recedes. */
+  [data-study="seven"] picture:first-of-type { animation-name: proof-first; }
+  @keyframes proof-first {
+    0%, 30% { opacity: 0; }
+    33.33%, 66.66% { opacity: 1; }
+    70%, 100% { opacity: 0; }
+  }
+  [data-study="grove"]::before, [data-study="table"]::before {
+    content: "";
+    position: absolute;
+    inset: -9% -12% 36% -12%;
+    background: url("/demo-restaurant/branch.svg") 30% 5% / cover no-repeat;
+    transform-origin: 5% 10%;
+    animation: branches 7.1s ease-in-out -4s infinite alternate var(--run, paused);
+    pointer-events: none;
+    z-index: 1;
+  }
+  [data-study="table"]::before {
+    inset: -2% 15% 5% -16%;
+    animation-delay: -9s;
+    animation-duration: 8.7s;
+  }
+  @keyframes branches {
+    from { opacity: .07; transform: translate(-2%, 1%) rotate(-.75deg); }
+    to { opacity: .16; transform: translate(3%, -1%) rotate(.9deg); }
+  }
+  [data-study="grove"]::after,
+  [data-study="table"]::after,
+  [data-study="oven"]::after,
+  [data-study="shears"]::after,
+  [data-study="window"]::after,
+  [data-study="sign"]::after {
+    content: "";
+    position: absolute;
+    inset: -5% -12%;
+    pointer-events: none;
+    background: radial-gradient(ellipse 32% 60% at 38% 34%, #ffe7ac, transparent);
+    animation: shifting 11.6s ease-in-out -7.6s infinite alternate var(--run, paused);
+  }
+  [data-study="oven"]::after {
+    background: radial-gradient(ellipse 28% 29% at 80% 31%, #ffac42, transparent);
+    animation: firelight 6.4s ease-in-out -2s infinite alternate var(--run, paused);
+    transform-origin: 80% 30%;
+  }
+  @keyframes firelight {
+    0%, 75% { opacity: .06; transform: scale(.91); }
+    25%, 100% { opacity: .20; transform: scale(1.04); }
+    50% { opacity: .09; transform: scale(.97); }
+  }
+  [data-study="window"]::after,
+  [data-study="sign"]::after {
+    background: linear-gradient(118deg, transparent 18%, #fff0c5 27% 40%, transparent 41% 42%,
+      #ffedbc 43% 56%, transparent 57% 58%, #ffecbd 59%, transparent 69%);
+    mask-image: linear-gradient(25deg, black 12%, #0005 60%, transparent 78%);
+    animation-delay: -14.5s;
+    animation-duration: 9.5s;
+  }
+  [data-study="sign"]::after { mask-image: linear-gradient(transparent 43%, black 77%); }
+  [data-study="shears"]::after {
+    background: linear-gradient(107deg, transparent 40%, #fffcd6 46%, transparent 54%);
+    mask-image: radial-gradient(ellipse at 50% 68%, black, transparent 46%);
+    animation-duration: 7.8s;
+  }
+  @keyframes shifting {
+    from { opacity: .025; transform: translateX(-9%); }
+    to { opacity: .095; transform: translateX(9%); }
+  }
+  .section-arrival { animation: local-arrival 1.05s cubic-bezier(.22,1,.36,1); }
+  @keyframes local-arrival {
+    from { opacity: .54; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .btn, .enlarge, .languages button {
+    transition: background-color 350ms cubic-bezier(.22,1,.36,1), color 350ms cubic-bezier(.22,1,.36,1);
+  }
+  .dish button span, .service-choice .icon, .person-choice .icon, .photo .enlarge .icon,
+  .btn .icon, .btn .ic {
+    transition: transform 350ms cubic-bezier(.22,1,.36,1), background-color 350ms cubic-bezier(.22,1,.36,1);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .mast nav a:not(.btn,.studio-credit,.iconlink), .line-link, .foot-links a { position: relative; }
+  .mast nav a:not(.btn,.studio-credit,.iconlink)::after, .line-link::after, .foot-links a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 calc(50% - 1em);
+    height: 1px;
+    background: currentColor;
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  .mast nav a:not(.btn,.studio-credit,.iconlink):hover::after, .line-link:hover::after, .foot-links a:hover::after { transform: scaleX(1); }
+  .navrow .btn:hover, .actions .btn:hover, #meal .btn:hover { background-color: var(--hover); }
+  @media (prefers-reduced-motion: no-preference) {
+    .mast nav a::after, .line-link::after, .foot-links a::after { transition: transform 350ms cubic-bezier(.22,1,.36,1); }
+    .service-choice:hover .icon, .person-choice:hover .icon, .photo:hover .enlarge .icon { transform: translate(2px,-2px); }
+    .btn:hover .icon, .btn:hover .ic { transform: translateX(3px); }
+  }
+}
+.reviews blockquote, .follow-grid .intro { text-wrap: pretty; }

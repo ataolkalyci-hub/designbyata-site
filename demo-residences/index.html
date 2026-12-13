@@ -45,10 +45,13 @@
     />
     <link rel="stylesheet" href="../assets/css/editions.css" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="../assets/css/places.css" />
     <script defer src="../assets/js/demos.js"></script>
     <script defer src="../assets/js/editions.js"></script>
     <script defer src="../assets/js/visits.js"></script>
+    <script defer src="../assets/js/surface.js"></script>
     <script defer src="../assets/js/tide.js"></script>
+    <script defer src="../assets/js/places.js"></script>
     <script defer src="../assets/js/panorama.js"></script>
     <script defer src="residences.js"></script>
   </head>
@@ -180,7 +183,7 @@
     <main id="main">
       <section id="home" class="hero" aria-labelledby="title" data-live>
         <div class="hero-layer">
-          <div class="coast float-photo">
+          <div class="coast float-photo" data-surface="shore">
             <picture>
               <source
                 media="(max-aspect-ratio:9/10)"
@@ -248,7 +251,7 @@
         <div class="chooser">
           <div class="building">
             <div
-              class="facade"
+              class="facade" data-live data-surface="garden"
               role="group"
               data-attr="aria-label"
               aria-label="Select a residence on the building"
@@ -268,6 +271,7 @@
                 data-tr="Havuzun üstünde Nácar’ın dört konut katı."
                 data-es="Los cuatro pisos residenciales de Nácar sobre la piscina."
               />
+              <canvas data-water width="680" height="40" aria-hidden="true"></canvas>
               <div class="floor ph" style="--line: 20.6%">
                 <button data-home="PH"><span>PH</span></button>
               </div>
@@ -350,7 +354,7 @@
           offered for sale.
         </p>
       </section>
-      <section id="walkthrough" tabindex="-1" aria-labelledby="room-title">
+      <section id="walkthrough" data-tour="nacar" tabindex="-1" aria-labelledby="room-title">
         <div class="suite">
           <div
             class="look"
@@ -420,7 +424,7 @@
             </p>
             <div>
               <button data-angle="0.145" data-tr="Kütüphane" data-es="Biblioteca">Library</button
-              ><button data-angle="0.49" data-tr="Salon" data-es="Sala">Lounge</button
+              ><button data-angle="0.49" data-tr="Körfez" data-es="Bahía">Bay</button
               ><button data-angle="0.84" data-tr="Mutfak" data-es="Cocina">Kitchen</button>
             </div>
           </div>
@@ -446,8 +450,7 @@
             />
           </div>
           <div id="image-terrace" class="moment" data-live hidden>
-            <img
-              class="float-photo"
+            <span class="float-photo sea-detail" data-surface="terrace"><img
               width="1122"
               height="1402"
               loading="lazy"
@@ -458,11 +461,10 @@
               alt="The shaded penthouse terrace looking out over the palms."
               data-tr="Palmiyelerin üstünde gölgelikli çatı katı terası."
               data-es="Terraza cubierta del ático con vistas sobre las palmeras."
-            />
+            /></span>
           </div>
           <div id="image-deck" class="moment" data-live hidden>
-            <img
-              class="float-photo"
+            <span class="float-photo sea-detail" data-surface="deck"><img
               width="1536"
               height="1024"
               loading="lazy"
@@ -473,7 +475,7 @@
               alt="Lights reflected in the waterfront pool at dusk."
               data-tr="Akşam ışıklarının körfez kıyısındaki havuza yansıması."
               data-es="Luces reflejadas en la piscina al atardecer."
-            />
+            /></span>
           </div>
         </div>
         <div class="daily">
@@ -484,13 +486,22 @@
             </h2>
           </div>
           <div
-            class="times"
+            class="times" data-live
             role="group"
             data-attr="aria-label"
             aria-label="Change time of day"
             data-tr="Günün saatini değiştir"
             data-es="Cambiar la hora del día"
           >
+            <svg viewBox="0 0 420 76" class="solar" aria-hidden="true" focusable="false" fill="none" stroke="currentColor">
+              <path d="M27 73 A341.67 341.67 0 0 1 393 73" opacity=".38"/>
+              <path d="M70 51v5m140-36v6m140 25v5"/>
+              <g class="sun-hand">
+                <circle cx="210" cy="20" fill="var(--paper)" stroke="none" r="20"/>
+                <circle cx="210" cy="20" r="8" />
+                <path class="corona" d="M210 3v5m0 24v5m-17-17h5m24 0h5m-29-12 3.5 3.5m17 17L222 32m-24 0 3.5-3.5m17-17L222 8"/>
+              </g>
+            </svg>
             <button data-moment="0" aria-pressed="true" data-tr="Sabah" data-es="Mañana">Morning</button
             ><button data-moment="1" aria-pressed="false" data-tr="Öğleden sonra" data-es="Tarde">
               Afternoon</button
@@ -528,7 +539,7 @@
           </div>
         </div>
       </section>
-      <section id="visit" class="visit wrap" tabindex="-1" aria-labelledby="visit-title">
+      <section id="visit" class="visit wrap" data-live tabindex="-1" aria-labelledby="visit-title">
         <div class="invitation" data-reveal>
           <p class="label" data-tr="Ziyaret demosu" data-es="Simulador de visita">Viewing demo</p>
           <h2 id="visit-title" data-tr="Özel ziyaret." data-es="Una visita privada.">A private visit.</h2>

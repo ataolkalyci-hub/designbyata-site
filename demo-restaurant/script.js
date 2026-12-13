@@ -12,6 +12,10 @@
     button.append(document.createElement("span"));
     button.firstChild.textContent = "+";
     row.append(button);
+    // The whole row accepts a tap, while dish descriptions can still be selected.
+    row.addEventListener("click", (event) => {
+      if (!button.contains(event.target) && !window.getSelection()?.toString()) button.click();
+    });
     button.onclick = () => {
       choose(button, button.getAttribute("aria-pressed") !== "true");
       render();

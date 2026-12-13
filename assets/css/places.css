@@ -1,0 +1,587 @@
+/* A small contact sheet under each room, with one persistent place to return to. */
+[data-tour] {
+  --paper-on-photo: #fffef9;
+  --shade: #0d0a07;
+  --brass: #e5c184;
+  --seam: #fff8;
+  --tint: #ffe8ba;
+  --air: #ffffff;
+  --film: #cbd7df;
+  --rule: var(--brass);
+  --fade: cubic-bezier(.22,1,.36,1);
+  --sine: cubic-bezier(.37,0,.63,1);
+  --nominal: var(--display,var(--serif));
+  --place-edge: clamp(24px,4vw,88px);
+  --place-base: clamp(24px,3vw,56px);
+  --place-top: clamp(16px,3vw,52px);
+  --cell: clamp(84px,7.6vw,156px);
+  --space: clamp(12px,1.2vw,24px);
+  --veil: linear-gradient(180deg,#0b0807c0,#0b08079c min(10%,72px),transparent max(26%,106px),transparent 62%,#0d0a07bf 88%,#0d0a07de);
+}
+[data-tour=nacar] {
+  --rule: var(--ink);
+  --place-edge: var(--edge);
+  --place-base: clamp(40px,4vw,80px);
+  --space: clamp(16px,1.6vw,32px);
+  --veil: linear-gradient(180deg,#100b05c0,#100b059c min(10%,72px),transparent max(28%,106px),transparent 60%,#0e0905b5);
+}
+[data-tour=nella] {
+  --rule: #ffbc8f;
+  --place-edge: var(--edge);
+  --cell: clamp(104px,9vw,192px);
+  --veil: linear-gradient(180deg,#062227ce,#062227a6 min(12%,84px),transparent max(28%,106px),transparent 60%,#082a2eaf 80%,var(--ink));
+}
+[data-tour] .suite {
+  color:var(--paper-on-photo);
+  overflow:clip;
+  overflow-anchor:none;
+}
+[data-tour] .suite .look { overflow:clip }
+[data-tour] .suite :focus-visible { outline-color:var(--paper-on-photo); outline-offset:3px }
+[data-tour] dialog[open] .suite:has(.zoom-place[aria-pressed=true]) .look { touch-action:pinch-zoom }
+[data-tour] .suite .look:focus-visible { outline-offset:-4px }
+[data-tour] .look:after { background:var(--veil) }
+[data-tour] .surround {
+  height:max(110%,53cqw);
+  pointer-events:none;
+}
+[data-tour] .surround img {
+  width:100%;
+  height:100%;
+  max-width:none;
+  object-fit:fill;
+  flex:none;
+}
+[data-tour] .surround.offshore { height:max(104%,42cqw) }
+[data-tour] .suite .pan-tools {
+  position:absolute;
+  display:flex;
+  align-items:center;
+  top:var(--place-top);
+  right:calc(var(--place-edge) - 12px);
+  gap:4px;
+  margin:0;
+}
+[data-tour] .suite .pan-tools button,
+[data-tour] .view-turn button {
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:48px;
+  height:48px;
+  margin:0;
+  inset:auto;
+  pointer-events:auto;
+}
+[data-tour] .zoom-place[aria-pressed=true] path:last-child { display:none }
+[data-tour] .pan-tools button::after,
+[data-tour] .view-turn button::after {
+  content:"";
+  position:absolute;
+  inset:auto 12px 4px;
+  height:1px;
+  background:var(--paper-on-photo);
+  transform-origin:left;
+  transform:scaleX(0);
+  transition:transform .35s var(--fade);
+}
+[data-tour] .pan-tools button[aria-pressed=true]::after { transform:scaleX(1) }
+[data-tour] .suite .room-label,
+[data-tour] .suite #room-title,
+.bearing {
+  position:absolute;
+  display:flex;
+  align-items:center;
+  top:var(--place-top);
+  left:var(--place-edge);
+  min-height:48px;
+  pointer-events:none;
+}
+[data-tour] .suite #room-title { gap:16px; font-size:clamp(32px,3.9vw,84px) }
+[data-tour] .room-label { letter-spacing:.16em }
+[data-tour] .room-label i { background:var(--rule) }
+[data-tour] .suite .room-guide {
+  display:grid;
+  position:absolute;
+  justify-items:start;
+  justify-content:start;
+  grid-template-columns:auto;
+  left:var(--place-edge);
+  right:auto;
+  width:auto;
+  translate:none;
+  bottom:var(--place-base);
+  text-align:left;
+  gap:4px;
+  pointer-events:none;
+}
+[data-tour] .suite .room-guide .drag,
+[data-tour] .suite .room-guide .drag-hint {
+  color:var(--paper-on-photo);
+  position:static;
+  font-size:14px;
+  line-height:1.5;
+  display:flex;
+  letter-spacing:0;
+}
+[data-tour] .room-guide > :is(div, .view-turn) {
+  grid-area:2/1;
+  min-height:48px;
+}
+[data-tour] .suite .room-guide > div {
+  display:flex;
+  align-items:center;
+  gap:clamp(16px,2vw,44px);
+  margin:0;
+}
+[data-tour] .room-guide button {
+  min-height:48px;
+  min-width:48px;
+  position:relative;
+  text-align:center;
+  pointer-events:auto;
+}
+[data-tour] .room-guide button[data-angle] { line-height:1.2 }
+.view-turn {
+  display:flex;
+  align-items:center;
+  gap:4px;
+  margin-left:-12px;
+}
+.current-place {
+  font:300 clamp(26px,2.1vw,44px)/1.08 var(--nominal);
+  min-width:0;
+  overflow-wrap:break-word;
+  text-align:center;
+}
+.place-strip {
+  position:absolute;
+  bottom:var(--place-base);
+  right:var(--place-edge);
+}
+.place-strip-list {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,var(--cell)));
+  align-items:stretch;
+  gap:var(--space);
+}
+.place-strip-list .destination {
+  min-width:48px;
+  display:grid;
+  grid-template-rows:auto 1fr;
+  align-content:start;
+  justify-items:stretch;
+  align-items:start;
+  gap:10px;
+  position:relative;
+  padding-bottom:10px;
+  font-size:clamp(14px,1vw,18px);
+  line-height:1.25;
+  outline-offset:4px;
+  text-align:left;
+}
+.place-strip-list .destination .vignette {
+  display:block;
+  aspect-ratio:2.02;
+  width:100%;
+  overflow:hidden;
+  background:var(--shade);
+}
+.place-strip-list .destination .vignette.no-preview { background:transparent; border:1px solid currentColor }
+.place-strip-list .destination .vignette img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.82;
+  transition:transform .6s var(--fade),opacity .4s var(--fade);
+}
+.place-strip-list .destination[aria-pressed=true] img { opacity:1 }
+.place-strip-list .destination::after,.place-strip-list .destination::before {
+  content:"";
+  display:block;
+  position:absolute;
+  inset:auto 0 0;
+  height:1px;
+  transform-origin:left;
+  background:currentColor;
+  opacity:.36;
+}
+.place-strip-list .destination::after {
+  background:var(--rule);
+  transform:scaleX(0);
+  opacity:1;
+  transition:transform .36s var(--fade);
+}
+.place-strip-list .destination[aria-pressed=true]::after { transform:scaleX(1) }
+.place-strip-list .destination[aria-pressed=true] .place-caption { font-weight:500 }
+.place-message {
+  position:absolute;
+  right:0;
+  bottom:calc(100% + 12px);
+  width:max-content;
+  max-width:100%;
+  color:var(--paper-on-photo);
+  background:var(--shade);
+  font-size:14px;
+}
+.place-message:not(:empty) { padding:8px 12px }
+@media (hover:hover) and (pointer:fine) {
+  .place-strip-list .destination:hover .vignette img { opacity:1;transform:scale(1.04) }
+  .place-strip-list .destination[aria-pressed=false]:hover::after { transform:scaleX(.45) }
+  [data-tour] .pan-tools button:hover::after,
+  [data-tour] .view-turn button:hover::after { transform:scaleX(1) }
+}
+/* Nácar. Linen samples, with a view towards the garden. */
+[data-tour=nacar] .place-strip {
+  background:var(--paper);
+  color:var(--ink);
+  padding:16px 20px;
+  bottom:calc(var(--place-base) - 16px);
+}
+[data-tour=nacar] .destination { text-align:center }
+[data-tour=nacar] .destination:focus-visible { outline-color:var(--ink) }
+[data-tour=nacar] .destination .vignette { aspect-ratio:1.65 }
+[data-tour=nacar] .destination::before { opacity:.16 }
+/* Nella. Only the marker moves on the little deck plan. */
+[data-tour=nella] .suite {
+  position:relative;
+  isolation:isolate;
+  user-select:none;
+  -webkit-user-select:none;
+  height:clamp(460px,92svh,72vw);
+  background:var(--ink);
+}
+[data-tour=nella] .look,
+[data-tour=nella] .look::after {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+}
+[data-tour=nella] .look {
+  container-type:size;
+  touch-action:pan-y pinch-zoom;
+  cursor:grab;
+}
+[data-tour=nella] .look:active { cursor:grabbing }
+[data-tour=nella] .look::after { content:""; pointer-events:none }
+[data-tour=nella] .surround {
+  position:absolute;
+  left:50%;
+  top:50%;
+  display:flex;
+  aspect-ratio:3;
+  transform:translate(-50%,-50%);
+}
+[data-tour=nella] .surround:has(img[src*="nella-helm"]) { aspect-ratio:3672/724 }
+[data-tour=nella] .room-light {
+  position:absolute;
+  inset:0 -30%;
+  background:linear-gradient(105deg,transparent 30%,#fff6e713 47%,transparent 60%);
+  pointer-events:none;
+}
+[data-tour=nella] .full {
+  width:100%;
+  height:100dvh;
+  max-width:none;
+  max-height:none;
+  margin:0;
+}
+[data-tour=nella] .full .suite { height:100% }
+[data-tour=nella] .suite .expand path + path,
+[data-tour=nella] .full .expand path:first-child { display:none }
+[data-tour=nella] .full .suite .expand path + path { display:block }
+[data-tour=nella] .place-strip-list { grid-template-columns:repeat(4,minmax(0,var(--cell))) }
+[data-tour=nella] .destination { font:400 clamp(22px,1.7vw,34px)/1 var(--serif) }
+[data-tour=nella] .room-guide button[aria-pressed=true]::after {
+  content:"";
+  position:absolute;
+  inset:auto 0 4px;
+  height:1px;
+  background:var(--rule);
+}
+.bearing { color:white; font-size:18px;gap:16px; text-shadow:0 1px 2px #072029 }
+.on-deck { fill:var(--rule);stroke:var(--shade);transform:translateX(21px);transition:transform .6s var(--fade) }
+[data-scene=bow] .on-deck { transform:translateX(100px) }
+[data-scene=saloon] .on-deck { transform:translateX(54px) }
+[data-scene=cabin] .on-deck { transform:translateX(82px) }
+
+@media (max-width:1060px) {
+  [data-tour] {
+    --place-base:max(20px,env(safe-area-inset-bottom));
+    --place-top:max(16px,env(safe-area-inset-top));
+    --cell:clamp(64px,14vw,116px);
+    --space:12px;
+    --nav-height:clamp(32px,7vw,58px);
+    --veil:linear-gradient(180deg,#100d08b3,transparent 22%,transparent 53%,#0b0807ad 76%,#0d0a07e3);
+  }
+  [data-tour] .place-strip {
+    left:var(--place-edge);right:var(--place-edge);
+    display:flex;
+    justify-content:center;
+  }
+  [data-tour] .place-strip-list { width:100%;justify-content:center }
+  [data-tour] .destination .vignette { aspect-ratio:auto; height:var(--nav-height) }
+  [data-tour] .destination { text-align:center }
+  [data-tour] .suite .room-guide {
+    justify-content:center;
+    justify-items:center;
+    bottom:calc(var(--place-base) + var(--nav-height) + 52px);
+    right:var(--place-edge);
+    text-align:center;
+    gap:0;
+  }
+  [data-tour] .suite .room-guide .drag,[data-tour] .suite .room-guide .drag-hint { font-size:12px }
+  [data-tour] .room-guide > :is(div, .view-turn) {
+  grid-area:2/1;
+  min-height:48px;
+}
+[data-tour] .suite .room-guide > div { gap:clamp(12px,5vw,36px) }
+  .view-turn { margin:0 }
+  [data-tour=nacar] .place-strip {
+    left:50%;
+    translate:-50% 0;
+    width:min(100%,692px);
+    bottom:0;
+    padding:16px var(--place-edge) var(--place-base);
+  }
+  [data-tour=nacar] .destination .vignette { aspect-ratio:auto }
+  [data-tour=nacar] .suite .room-guide { bottom:calc(var(--place-base) + var(--nav-height) + 68px) }
+  [data-tour=nella] { --cell:clamp(72px,18vw,148px) }
+  [data-tour=nella] .suite { height:max(480px,88svh) }
+  .place-message { bottom:100%; z-index:1 }
+}
+@media (max-width:660px) {
+  [data-tour] {
+    --place-edge:clamp(14px,4vw,24px);
+    --space:8px;
+    --place-top:max(8px,env(safe-area-inset-top));
+    --nav-height:clamp(38px,11vw,60px);
+  }
+  [data-tour] .place-strip-list { grid-template-columns:repeat(5,minmax(0,1fr)) }
+  [data-tour=nella] .place-strip-list { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  [data-tour] .place-strip-list .destination {
+    font-size:clamp(11px,3.25vw,15px);
+    gap:8px;
+    line-height:16px;
+    overflow-wrap:anywhere;
+    padding-bottom:8px;
+  }
+  [data-tour=nella] .place-strip-list .destination { font-size:clamp(16px,4.6vw,22px) }
+  [data-tour] .suite .pan-tools { gap:0 }
+  [data-tour] .suite .room-label { font-size:11px; gap:8px;letter-spacing:.08em }
+  [data-tour] .suite .room-label i { width:16px }
+  [data-tour] .suite #room-title { font-size:clamp(24px,6.7vw,38px); gap:8px }
+  [data-tour] .current-place { font-size:clamp(24px,6vw,36px) }
+  [data-tour=nacar] .suite .room-guide { bottom:calc(var(--place-base) + var(--nav-height) + 56px) }
+  [data-tour] .suite .room-guide { font-size:14px }
+  [data-tour=nella] .bearing { font-size:15px;gap:12px }
+}
+@media (max-width:390px) {
+  [data-tour=tower] .suite .room-label { max-width:calc(100% - 176px); letter-spacing:.06em; line-height:1.45 }
+  [data-tour=tower] .suite .room-label i { width:12px;flex:none }
+  [data-tour] .suite .pan-tools {right:4px}
+}
+@media (max-width:345px) {
+  [data-tour=tower] .suite .room-label i { display:none }
+}
+@media (max-height:540px) {
+  [data-tour] {
+    --place-base:max(10px,env(safe-area-inset-bottom));
+    --place-top:max(4px,env(safe-area-inset-top));
+    --nav-height:34px;
+    --cell:70px;
+    --space:8px;
+  }
+  [data-tour] .room-guide .drag,[data-tour] .room-guide .drag-hint { visibility:hidden; height:0 }
+  [data-tour] .suite #room-title { font-size:26px }
+  [data-tour] .place-strip-list .destination { font:400 12px/16px Inter,Arial,sans-serif;gap:4px;padding-bottom:4px }
+  [data-tour=nacar] .place-strip { padding-block:8px }
+  [data-tour=nella] .suite { height:max(280px,100svh - 16px) }
+  [data-tour] .suite .room-guide,
+  [data-tour=nacar] .suite .room-guide { bottom:calc(var(--place-base) + 60px) }
+  [data-tour=nacar] .suite .room-guide { bottom:calc(var(--place-base) + 64px) }
+}
+@media (min-width:761px) and (max-height:540px) {
+  [data-tour] .suite .room-guide { right:auto;bottom:var(--place-base);justify-items:start }
+  [data-tour] .place-strip { width:auto;left:auto;right:var(--place-edge);translate:none;bottom:var(--place-base) }
+  [data-tour=nacar] .place-strip { padding:8px 12px }
+  [data-tour] .room-guide button[data-angle] {font-size:16px}
+  [data-tour] .view-turn { margin-left:-12px }
+  [data-tour] .current-place {font-size:22px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .entered .place-strip,.entered .room-guide { animation:place-arrival 1050ms var(--fade) both }
+  .place-strip-list .destination.travelling::after { animation:place-wait 1.8s var(--sine) alternate infinite }
+}
+@media (prefers-reduced-motion:reduce){
+  [data-tour] .again,[data-tour] .room-light { display:none!important }
+  [data-tour] * { transition:none!important }
+}
+@keyframes place-arrival { from { opacity:0;transform:translateY(12px) } }
+@keyframes place-wait { from { transform:scaleX(.15) } to { transform:scaleX(.8) } }
+@media print { [data-tour] .place-strip, [data-tour] .pan-tools { display:none } }
+
+/* Optical details follow the panorama. Coordinates refer to the plate,
+   not to the screen, and the illumination never moves the architecture. */
+@media (prefers-reduced-motion:no-preference) {
+  [data-tour=nella] .suite .look {
+    inset:-8px;
+    outline-offset:-12px;
+    animation:keel 7.85s var(--sine) infinite alternate paused;
+  }
+  [data-tour=nella] .suite.awake .look { animation-play-state:running; }
+  [data-tour=nella] :is([data-photo=cabin],[data-photo=saloon]) .local-light::after {
+    inset:4% 25% 37% 26%;
+    background:radial-gradient(ellipse closest-side at 8% 46%,var(--air),transparent),
+      radial-gradient(ellipse closest-side at 92% 41%,var(--air),transparent);
+    --reflected:lustre;
+    --tempo:6.3s;
+  }
+  .local-light {
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+  }
+  .local-light:last-child { left:100%; right:-100% }
+  .local-light::before,.local-light::after {
+    position:absolute;
+    content:"";
+    opacity:0;
+    animation:var(--reflected,none) var(--tempo,10s) var(--sine) alternate infinite paused;
+  }
+  .awake .local-light::before,.awake .local-light::after { animation-play-state:running }
+  [data-photo=lounge] .local-light::before,
+  [data-photo=gallery] .local-light::before,
+  [data-photo=bedroom] .local-light::before,
+  [data-photo=saloon] .local-light::before,
+  [data-photo=cabin] .local-light::before {
+    inset:20% 23% 6% 34%;
+    background:radial-gradient(ellipse closest-side,var(--tint),transparent);
+    --reflected:lustre;
+    --tempo:9.2s;
+  }
+  [data-photo=gallery] .local-light::before {
+    inset:22% 40% 30% 38%;
+    background:linear-gradient(115deg, transparent 34%,var(--tint) 48%,transparent 54%);
+    mask-image:radial-gradient(ellipse closest-side,black,transparent);
+    --tempo:6s;
+  }
+  [data-photo=bedroom] .local-light::before { inset:42% 39% -4% 20% }
+  [data-photo=saloon] .local-light::before,[data-photo=cabin] .local-light::before { inset:28% 27% 0 25% }
+  [data-photo=cinema] .local-light::before {
+    inset:24% 34% 44% 34%;
+    background:radial-gradient(ellipse closest-side,var(--film),transparent);
+    --reflected:projection;
+    --tempo:7.4s;
+  }
+  [data-photo=cinema] .local-light::after {
+    inset:57% 22% 4%;
+    background:radial-gradient(ellipse closest-side,var(--film),transparent);
+    --reflected:projection;
+    --tempo:9.75s;
+    animation-delay:-2.4s;
+  }
+  [data-photo=spa] .local-light::before {
+    inset:12% 28% 28% 46%;
+    background:radial-gradient(ellipse closest-side at 46% 58%,var(--air),transparent),
+               radial-gradient(ellipse closest-side at 28% 83%,var(--air),transparent);
+    --reflected:vapour;
+    --tempo:8.7s;
+  }
+  [data-photo=spa] .local-light::after,
+  [data-photo=pool] .local-light::after,
+  [data-photo=helm] .local-light::before,[data-photo=helm] .local-light::after,
+  [data-photo=bow] .local-light::before,[data-photo=bow] .local-light::after {
+    background:url(../media/swell.webp) center/cover;
+    mask-image:radial-gradient(ellipse closest-side,black 5%,transparent);
+    inset:59% 24% 15% 26%;
+    --reflected:wavelets;
+    --tempo:6.65s;
+  }
+  [data-photo=pool] .local-light::after { inset:62% 17% 0 12% }
+  [data-photo=pool] .local-light::before {
+    inset:23% 50% 43% 10%;
+    background:radial-gradient(ellipse closest-side,var(--tint),transparent);
+    --reflected:lustre;
+    --tempo:15.75s;
+  }
+  [data-photo=helm] .local-light::before {inset:42% 61% 22% 16%}
+  [data-photo=helm] .local-light::after {inset:42% 12% 27% 62%;--tempo:7.6s}
+  [data-photo=bow] .local-light::before {inset:43% 53% 15% 12%}
+  [data-photo=bow] .local-light::after {inset:42% 20% 18% 51%;--tempo:8s}
+  [data-photo=garden] .local-light::before,
+  [data-photo=bath] .local-light::before,
+  [data-photo=loggia] .local-light::before {
+    inset:23% 8% 0 12%;
+    background:repeating-linear-gradient(114deg, transparent 0 3%, var(--shade) 3.7% 4.5%,transparent 5.2% 7.2%);
+    mask-image:radial-gradient(ellipse closest-side at 47% 73%,black,transparent);
+    --reflected:shade;
+    --tempo:14s;
+  }
+  [data-photo=garden] .local-light::before {
+    inset:0 22% 0 3%;
+    background:radial-gradient(ellipse closest-side at 44% 30%,var(--shade),transparent),
+      radial-gradient(ellipse closest-side at 28% 58%,var(--shade),transparent),
+      radial-gradient(ellipse closest-side at 70% 78%,var(--shade),transparent);
+    mask-image:none;
+    --tempo:7.74s;
+  }
+}
+/* Preserve high frequency detail in the water under close magnification. */
+[data-tour] .local-light .waterline {opacity:.58}
+[data-tour=nella] .local-light .waterline {opacity:.46}
+[data-tour] .local-light canvas:not(.waterline) {
+  position:absolute;
+  inset:44.75% auto auto 44.38%;
+  width:10.02%;
+  height:24.59%;
+}
+@media (prefers-reduced-motion:reduce) {
+  .local-light canvas { display:none }
+}
+@keyframes keel {
+  from { transform:translateY(-1px) rotate(-.14deg) }
+  to { transform:translateY(1px) rotate(.14deg) }
+}
+@keyframes lustre {
+  from { opacity:.022;transform:translateX(-8%) }
+  to { opacity:.105;transform:translateX(8%) }
+}
+@keyframes vapour {
+  from { opacity:.026;transform:translate(-5%,7%) }
+  to { opacity:.12;transform:translate(3%,-4%) }
+}
+@keyframes projection {
+  from { opacity:.01;transform:translateX(-4%) }
+  to { opacity:.1;transform:translateX(4%) }
+}
+@keyframes shade {
+  from { opacity:.014;transform:translateX(-1%) }
+  to { opacity:.088;transform:translateX(1.35%) }
+}
+@keyframes wavelets {
+  from { opacity:.018;transform:translate(-1%,1%) scale(1) }
+  to { opacity:.15;transform:translate(1.2%,-1.4%) scale(1.04) }
+}
+/* At 40% of the doorway's travel its aperture just touches the viewport.
+   The room has to clear both edges at that instant, including rounded pixels. */
+[data-tour=tower] .surround[data-photo=lounge] { height:max(114%,53cqw) }
+
+.suite .retry-panorama {
+  position:absolute;
+  z-index:3;
+  bottom:10%;
+  left:50%;
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:90%;
+  min-height:48px;
+  padding:12px 20px;
+  color:white;
+  background:#14110fee;
+  border:1px solid currentColor;
+  font:400 14px/1.4 Inter,sans-serif;
+  cursor:pointer;
+}
+.suite .retry-panorama:disabled {cursor:wait}
+.suite .retry-panorama:focus-visible {outline:2px solid white;outline-offset:4px}

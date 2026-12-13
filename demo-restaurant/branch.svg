@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 360">
+  <defs>
+    <filter id="penumbra" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <g id="sprig" fill="#261b0d">
+      <path d="M0 0Q80 7 140 39" fill="none" stroke="#231906" stroke-width="3"/>
+      <path d="M21 4Q49 6 66-21 38-23 21 4M54 13Q58 44 112 62 98 26 54 13M91 22Q119 19 154-6 115-13 91 22M126 32Q134 57 192 73 180 46 126 32M134 36Q164 50 209 27 174 11 134 36M27 5Q13 36 56 75 58 35 27 5"/>
+    </g>
+    <g id="bough">
+      <path d="M-20-20Q153 70 319 56" fill="none" stroke="#1c1709" stroke-width="6"/>
+      <use xlink:href="#sprig" transform="translate(65 14) rotate(39) scale(1.18)"/>
+      <use xlink:href="#sprig" transform="translate(178 44) rotate(27) scale(.83)"/>
+      <use xlink:href="#sprig" transform="translate(246 53) rotate(-35) scale(.72)"/>
+      <use xlink:href="#sprig" transform="translate(296 54) rotate(12)"/>
+    </g>
+  </defs>
+  <g filter="url(#penumbra)">
+    <use xlink:href="#bough" transform="translate(-22 3) rotate(-4)"/>
+    <use xlink:href="#sprig" transform="translate(0 57) rotate(48) scale(1.2)"/>
+    <use xlink:href="#bough" transform="translate(655 -22) scale(-.85 .85) rotate(18)"/>
+  </g>
+</svg>

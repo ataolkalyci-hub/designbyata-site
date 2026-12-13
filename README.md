@@ -1,6 +1,6 @@
 # DesignByAta · designbyata.com
 
-The studio site ships as static HTML at the domain root. Use `python3 -m http.server 3000` from this directory and visit http://localhost:3000/. Use an HTTP server with byte-range support when testing seeking in the showroom film. No dependencies are required for the site build. The home page and the Miami project share a photographic panorama at `#walkthrough`. Both work without WebGL.
+The studio site ships as static HTML at the domain root. Use `python3 -m http.server 3000` from this directory and visit http://localhost:3000/. No dependencies are required for the site build. The home page and the Miami project share a photographic panorama at `#walkthrough`. Both work without WebGL.
 
 ## Editing
 
@@ -8,13 +8,24 @@ The studio site ships as static HTML at the domain root. Use `python3 -m http.se
 - The panorama and artwork are independent interpretations. Keep the developer disclaimer, the presentation package enquiry and its independent status together. See [research](docs/sources.md) and [asset credits](docs/assets.md).
 - Only studio contact forms submit to FormSubmit. All demo forms run locally. Intercept the endpoint in tests. A package request starts at `/enquiry/?package` or its language equivalent. Email activation and inbox delivery are separate from browser validation.
 - Shared layout is in `assets/css/system.css`. Navigation and form logic are in `assets/js/site.js`. The scene in `assets/js/sequence.js` uses the native 2116 × 743 composition and CSS alignment in the shared stylesheet. Changing these images requires registering the waterline and façade masks again. The older numbered frames and MP4s are retained for reference.
-- The ten demo directories are independently editable. The newer sites share a few scripts, styles and fonts under `assets/`. Their paths, CNAME and DNS configuration must be preserved. GitHub Pages publishes the root of main. Review new versions on a separate branch before publishing.
+- The eight demo directories are independently editable. The newer sites share a few scripts, styles and fonts under `assets/`. Their paths, CNAME and DNS configuration must be preserved. GitHub Pages publishes the root of main. Review new versions on a separate branch before publishing.
 
-## Interior panorama
+## Scene motion
 
-- The 2172 × 724 salon is one wraparound image. A second copy of the decoded image keeps horizontal movement continuous. The portal in `assets/media/entry.webp` uses a matching cutout in `assets/css/system.css`. Re-register that polygon if you change the doorway.
-- `assets/js/panorama.js` runs a 3.9 second approach when 44% of the scene comes into view. Scrolling remains native. The three viewing angles are fractions of one turn in `studio/build.py`. Check dragging across the join, vertical touch scrolling, the arrow keys, Home, expanded view and Escape. Reduced motion skips the approach and uses immediate changes of view.
-- Read the project notice before sharing this independent study. The panorama is an artistic interpretation of a space, not a survey of any particular unit.
+- `assets/js/surface.js` maps a cropped photograph to the original scene. Both the water planes and the Roma headlamps use this mapping. Keep the overlay inside the same moving frame as its source. The studio and the two coastal demos use `assets/js/sequence.js` and `assets/js/tide.js` respectively to pause the effect when it leaves the viewport.
+- `demo-dealership/film.js` advances six exposures on a shared clock. The light on the first car belongs to the original photograph. The page makes no video request. Test the full cycle, including a late-loading second photograph, the mobile navigation, a background tab, and reduced motion.
+- `demo-atelier/limestone.js` runs a three-stone editorial sequence. Its colour and position data are local to each photograph. Changing the featured view must leave the visitor’s design and engraving untouched.
+- Test with and without reduced motion, including a change of preference while a scene is playing. Use a local HTTP origin for image sampling and keep the image files on that origin.
+
+## Panorama tours
+
+The studio home and Aston pages open on the original salon. Its four extra rooms are the gallery, cinema, spa and pool. Nácar opens on its own salon with a bedroom, bath, terrace and garden. Nella starts at the helm and also offers the bow, saloon and cabin.
+
+- Keep the first view in the page HTML. In the studio, edit it in `studio/build.py`. The approach in `assets/js/panorama.js` lasts 3.9 seconds once 44% of the scene is visible. Scrolling stays native. Reduced motion skips the entrance and dissolves.
+- `assets/js/places.js` defines the labels, accessible descriptions, starting angles and file names. The small previews in `assets/rooms/` use the suffix `-sm.webp`. Select a destination to load the full image. The current view stays in place until the replacement decodes. Each scene wraps horizontally with two copies of one photograph.
+- Place the left and right edges of each panorama on the same sightline. Register reflections in `assets/css/places.css` and the spa water in `panorama.js` against the full image, before cropping. The doorway in `assets/media/entry.webp` has a matching polygon in `assets/css/system.css`.
+- Check the seam, touch scrolling, expanded view and Escape. On the destination strip, arrows, Home and End move focus. Enter or Space opens a scene. On the photograph, arrows turn the view and Home returns to the first room. Keep the independent concept label visible, including in expanded view.
+- To test interrupted connections, block the first panorama request. The cover should retain its proportions and show a localized reload button. Restore the connection and retry. If a later destination fails, the last working view should remain interactive.
 
 ## Caliza Gallery
 
@@ -29,10 +40,13 @@ The Projects page supports `?work=property`, `art`, `leisure`, `retail` and `gro
 
 | Demo | Languages | Checks when editing |
 | --- | --- | --- |
-| `/demo-icarus/` | EN, TR | Open each painting, try the optional score, read both booklets and follow the link to Odysseus. |
-| `/demo-odysseus/` | EN, TR | Check the letters, image details, sound, localized PDF and link back to Icarus. |
-| `/demo-residences/` | EN, TR, ES | Match seven homes to the façade, plans, areas, comparison and print view. Check the salon panorama and Miami visit times. |
+| `/demo-residences/` | EN, TR, ES | Match seven homes to the façade, plans, areas, comparison and print view. Check the five panoramas and Miami visit times. |
 | `/demo-atelier/` | EN, TR, ES | Try both metals and all three stones. Check ring size, engraving and the downloaded design card. Keep engraving out of the URL. |
-| `/demo-sailing/` | EN, TR, ES | Match all three itineraries to the map, party size, picnic, estimate and printout. Test Miami sunset dates near both daylight saving changes. |
+| `/demo-sailing/` | EN, TR, ES | Match all three itineraries to the map, party size, picnic, estimate and printout. Test all four views and Miami sunsets near both daylight saving changes. |
+| `/demo-gallery/` | EN, ES | Enter the room, inspect the artworks and return to the same place. |
+| `/demo-dealership/` | EN | Match the six featured cars to their records. Test saving, sharing, local visits and the nine-car inventory. |
+| `/demo-restaurant/` | EN | Check dish selection, totals, closed days and the table preview. |
+| `/demo-barbershop/` | EN | Choose a service, a barber and the last available start time. |
+| `/demo-seven-barbershop/` | ES, EN | Switch service groups and language. Check the salon photographs and local appointment preview. |
 
-Add `?lang=tr` or `?lang=es` where supported. Shared language and animation handling is in `assets/js/editions.js`. The two reading editions use `assets/js/myths.js`. For all of them test keyboard use, reduced motion and a return to the originating Projects list. No unit, route, price, artwork or booking in these examples constitutes a live commercial offer.
+Add `?lang=tr` or `?lang=es` where supported. The three trilingual demos share `assets/js/editions.js`. The restaurant and both barbershops share photo motion in `assets/css/shops.css` and `assets/js/demos.js`. For all of them test keyboard use, reduced motion and a return to the originating Projects list. No unit, route, price, artwork or booking in these examples constitutes a live commercial offer.

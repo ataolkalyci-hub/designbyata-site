@@ -48,9 +48,9 @@ window.edition = (() => {
   if ("IntersectionObserver" in window) {
     const motions = new IntersectionObserver((entries) => {
       for (const item of entries) {
-        item.target.classList.toggle("active", item.isIntersecting);
+        item.target.classList.toggle("active", item.intersectionRatio >= 0.001);
       }
-    });
+    }, {threshold: 0.001});
     for (const el of all("[data-live]")) motions.observe(el);
     const reveal = new IntersectionObserver(
       (entries) => {

@@ -91,6 +91,7 @@
     <main>
       <section id="exhibition" class="hero" tabindex="-1">
         <div class="opening">
+          <div class="lens">
           <img
             src="images/opening.webp"
             srcset="images/opening-800.webp 800w, images/opening-920.webp 920w, images/opening.webp 1672w"
@@ -101,6 +102,8 @@
             height="941"
             fetchpriority="high"
           />
+            <i class="skylight" aria-hidden="true"></i>
+          </div>
         </div>
         <div class="wrap intro">
           <div class="exhibition-copy">
@@ -372,6 +375,12 @@
             data-label="Usa más o menos para ampliar y las flechas para desplazarte"
           ></div>
           <div class="zoom">
+            <button id="brush" type="button">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/>
+              </svg>
+              <span></span>
+            </button>
             <button aria-label="Zoom out" data-label="Reducir" id="less">
               <svg viewBox="0 0 24 24"><path d="M3 12h18" /></svg>
             </button>

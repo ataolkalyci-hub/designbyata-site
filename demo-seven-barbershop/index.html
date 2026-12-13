@@ -44,6 +44,7 @@
       type="image/webp"
     />
     <link href="styles.css?v=seven-preview" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/css/shops.css" />
     <script blocking="render" defer="" src="content.js?v=seven-preview"></script>
     <script blocking="render" defer="" src="script.js?v=seven-preview"></script>
     <link href="booking.css?v=2" rel="stylesheet" />
@@ -233,7 +234,7 @@
               >
             </div>
             <figure class="hero-photo">
-              <div class="shop-view"><img
+              <div class="shop-view" data-study="seven"><img
                 alt="El barbero perfila el corte de un cliente en Seven."
                 data-copy-alt="chairAlt"
                 decoding="async"
@@ -247,7 +248,18 @@
                   images/sillon-1600.webp 1600w
                 "
                 width="1600"
-              /></div>
+              />
+                <template id="other-prints">
+                  <picture aria-hidden="true">
+                    <img src="images/degradado-480.webp" srcset="images/degradado-480.webp 480w, images/degradado-1280.webp 1280w"
+                      sizes="(max-width: 740px) 90vw, 45vw" alt="" width="1280" height="1914" decoding="async" fetchpriority="low" />
+                  </picture>
+                  <picture aria-hidden="true">
+                    <img src="images/manicura-480.webp" srcset="images/manicura-480.webp 480w, images/manicura-1600.webp 1600w"
+                      sizes="(max-width: 740px) 90vw, 45vw" alt="" width="1600" height="2000" decoding="async" fetchpriority="low" />
+                  </picture>
+                </template>
+              </div>
               <figcaption>
                 <span>11361 W Flagler St</span><em>Miami, Florida</em>
               </figcaption>
@@ -391,7 +403,7 @@
               <figure>
                 <a
                   aria-label="Ampliar: Degradado al ras"
-                  class="photo"
+                  class="photo" data-study="part"
                   data-copy-aria-label="skinFadeZoom"
                   data-copy-data-title="skinFade"
                   data-title="Degradado al ras"
@@ -417,7 +429,7 @@
               <figure>
                 <a
                   aria-label="Ampliar: Corte en el sillón"
-                  class="photo"
+                  class="photo" data-study="cut"
                   data-copy-aria-label="inChairZoom"
                   data-copy-data-title="inChair"
                   data-title="Corte en el sillón"
@@ -443,7 +455,7 @@
               <figure>
                 <a
                   aria-label="Ampliar: Manicura con diseño"
-                  class="photo"
+                  class="photo" data-study="nail"
                   data-copy-aria-label="nailArtZoom"
                   data-copy-data-title="nailArt"
                   data-title="Manicura con diseño"
@@ -469,7 +481,7 @@
               <figure>
                 <a
                   aria-label="Ampliar: Keratina, antes y después"
-                  class="photo"
+                  class="photo" data-study="hair"
                   data-copy-aria-label="beforeAfterZoom"
                   data-copy-data-title="beforeAfter"
                   data-title="Keratina, antes y después"
@@ -527,7 +539,7 @@
               </dl>
             </div>
             <figure>
-              <img
+              <span class="print" data-study="inside"><img
                 alt="Interior de Seven con los barberos trabajando en sus estaciones."
                 data-copy-alt="shopAlt"
                 decoding="async"
@@ -540,7 +552,7 @@
                   images/salon-1360.webp 1360w
                 "
                 width="1360"
-              />
+              /></span>
               <figcaption data-copy="inside">
                 En la barbería de West Flagler.
               </figcaption>
@@ -730,7 +742,7 @@
                 </div>
               </dl>
             </div>
-            <img
+            <span class="print" data-study="sign"><img
               alt="Fachada de Seven Barbershop en el 11361 de West Flagler Street."
               data-copy-alt="visitAlt"
               decoding="async"
@@ -743,7 +755,7 @@
                 images/fachada-1680.webp 1680w
               "
               width="1680"
-            />
+            /></span>
           </div>
         </section>
         <section class="booking dark section" id="reserva">

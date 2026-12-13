@@ -1,0 +1,126 @@
+// Work in the coordinate system of the original exposure. Never apply a
+// displacement to the whole photograph or sample layout in the render loop.
+(() => {
+  function register(photo, onFit) {
+    let width, height;
+    const read = () => {
+      if (!width || !height || !photo.naturalWidth) return;
+      const ratio = photo.naturalWidth / photo.naturalHeight;
+      const portrait = ratio < 1;
+      const style = getComputedStyle(photo);
+      const cover = style.objectFit === "cover";
+      const w = cover ? Math.max(width, height * ratio) : width;
+      const h = cover ? w / ratio : height;
+      const [x, y] = style.objectPosition.split(" ").map(parseFloat);
+      const fit = (layer, left = 0, top = 0, right = 1, bottom = 1) => {
+        Object.assign(layer.style, {
+          position: "absolute", inset: "auto", pointerEvents: "none",
+          left: (width - w) * x / 100 + w * left + "px",
+          top: (height - h) * y / 100 + h * top + "px",
+          width: (right - left) * w + "px", height: (bottom - top) * h + "px",
+        });
+      };
+      onFit(fit, portrait, w, h);
+    };
+    new ResizeObserver(([box]) => {
+      width = box.contentRect.width;
+      height = box.contentRect.height;
+      read();
+    }).observe(photo);
+    photo.addEventListener("load", read);
+  }
+
+  // A single readback on load. A long swell and two crossing sets of
+  // capillary waves refract the actual buildings, clouds and highlights.
+  // Interpolate packed red/blue and green separately, without frame allocations.
+  function mix(a, b, f) {
+    const rb = 0xff00ff, g = 0xff00;
+    return (((a & rb) * (256 - f) + (b & rb) * f) >>> 8 & rb)
+      | (((a & g) * (256 - f) + (b & g) * f) >>> 8 & g) | 0xff000000;
+  }
+  function refract(photo, frame, region, mirror) {
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return () => {};
+    canvas.setAttribute("aria-hidden","true");
+    canvas.className = "waterline";
+    canvas.style.maskImage = "linear-gradient(transparent, #000 11%)";
+    canvas.style.objectFit = "fill";
+    frame.append(canvas);
+    // A cylindrical panorama has a second, identical exposure after the
+    // wrap. Both receive the very same pixels from one wave calculation.
+    const replica = mirror && canvas.cloneNode();
+    if (replica) mirror.append(replica);
+    const twin = replica?.getContext("2d");
+    let setup, source, buffer, pixels, previous = -1, w, h;
+    register(photo, (fit, portrait, width, height) => {
+      const { bounds, clip = "none", amount = 1 } = region(portrait);
+      const [l,t,r,b] = bounds;
+      fit(canvas, l, t, r, b);
+      canvas.style.clipPath = clip;
+      const scale = Math.min(1, 1120 / (width * (r-l)), Math.sqrt((mirror ? 99000 : 152000) / (width * height * (r-l) * (b-t))));
+      w = Math.max(12, Math.round(width * (r-l) * scale));
+      h = Math.max(10, Math.round(height * (b-t) * scale));
+      setup = { l,t,r,b,amount };
+      source = null;
+      canvas.style.visibility = "hidden";
+      if (replica) replica.style.cssText = canvas.style.cssText;
+    });
+    function sample() {
+      const { l,t,r,b } = setup;
+      // With srcset, naturalWidth is density corrected. Let the browser
+      // scale the whole decoded image into this clipped destination so
+      // source rectangles never mix CSS pixels with intrinsic pixels.
+      canvas.width = w;
+      canvas.height = h;
+      ctx.drawImage(photo, -l*w/(r-l), -t*h/(b-t), w/(r-l), h/(b-t));
+      source = new Uint32Array(ctx.getImageData(0,0,w,h).data.buffer);
+      buffer = ctx.createImageData(w,h);
+      pixels = new Uint32Array(buffer.data.buffer);
+      canvas.style.visibility = "";
+      if (twin) {
+        replica.width = w;
+        replica.height = h;
+        replica.style.visibility = "";
+      }
+    }
+    return (time, strength = 1) => {
+      if (!setup || time - previous < .032 || !photo.naturalWidth) return;
+      previous = time;
+      if (!source) sample();
+      const { sin, cos } = Math;
+      const size = strength * setup.amount * Math.min(1.2, w / 690 + .24);
+      const pitch = Math.min(.087, 35 / w);
+      const row = Math.min(.59, 42 / h);
+      for (let y = 0; y < h; y++) {
+        const depth = y / h;
+        const phase = row * y * (1.65 - depth * .62);
+        const amp = size * (.22 + depth * .94);
+        const roll = sin(phase - time * 1.85) + .5 * cos(phase * 2.25 + time * 2.5);
+        let dx = 0, dy = 0;
+        // Evaluate the wave field at every eighth column. Bilinear sampling
+        // between crests avoids both stepping and horizontal scan lines.
+        for (let x = 0; x < w; x += 8) {
+          const p = pitch * (x + 8);
+          const a = sin(p + phase * .86 - time * 2.2);
+          const b = cos(p * .48 - phase * 1.73 - time * 1.58);
+          const c = sin(p * .31 + phase * 2.87 + time * 3.1 + .8 * b);
+          const stepX = (amp * (a * 1.54 + b + c * .64) - dx) / 8;
+          const stepY = (amp * (roll + .7 * a - b * .62 + c * .41) - dy) / 8;
+          const end = Math.min(x + 8, w);
+          for (let j = x; j < end; j++, dx += stepX, dy += stepY) {
+            const sx = Math.max(0, Math.min(j + dx, w - 1.001));
+            const sy = Math.max(0, Math.min(y + dy, h - 1.001));
+            const i = (sy | 0) * w + (sx | 0);
+            const f = (sx * 256) & 255;
+            pixels[y * w + j] = mix(mix(source[i], source[i+1], f),
+              mix(source[i+w], source[i+w+1], f), (sy * 256) & 255);
+          }
+        }
+      }
+      ctx.putImageData(buffer,0,0);
+      twin?.putImageData(buffer,0,0);
+    };
+  }
+  window.photoSurface = Object.freeze({ register, refract });
+})();

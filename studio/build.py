@@ -19,8 +19,6 @@ title = "Aston Martin Residences Miami"
 # Name, route, collection, available languages, small image and width, large image and dimensions.
 demo = {
     "nacar": ("Nácar", "residences", "property", ("en", "tr", "es"), "bay-760", 760, "bay-1672", 1672, 941),
-    "icarus": ("Icarus laughed as he fell", "icarus", "art", ("en", "tr"), "fall-900", 900, "fall-1672", 1672, 941),
-    "odysseus": ("Odysseus", "odysseus", "art", ("en", "tr"), "penelope-804", 804, "penelope-1536", 1536, 1024),
     "nella": ("Nella", "sailing", "leisure", ("en", "tr", "es"), "deck-860", 860, "deck-1672", 1672, 941),
     "miralba": ("Miralba", "atelier", "retail", ("en", "tr", "es"), "cover-760", 760, "cover-1672", 1672, 941),
     "caliza": ("Caliza Gallery", "gallery", "art", ("en", "es"), "opening-920", 920, "opening", 1672, 941),
@@ -29,6 +27,18 @@ demo = {
     "fade": ("Fade & Co.", "barbershop", "grooming", ("en",), "hero-small", 736, "hero", 1440, 960),
     "seven": ("Seven Barbershop", "seven-barbershop", "grooming", ("es","en"), "sillon-480", 480, "sillon-1600", 1600, 959),
 }
+# The second exposure in each study is fetched only once the cover is on screen.
+studies = {
+    "nacar": ("suite-760", 760, 507, "suite-1536", 1536),
+    "nella": ("wind-650", 650, 812, "wind-830", 830),
+    "miralba": ("bench-790", 790, 527, "bench-1536", 1536),
+    "caliza": ("studio-920", 920, 613, "studio", 1536),
+    "aurelo": ("roma-detail-720", 720, 589, "roma-detail-1200", 1200),
+    "olive": ("oven", 621, 621, "", 0),
+    "fade": ("tools", 621, 621, "", 0),
+    "seven": ("salon-480", 480, 231, "salon-1360", 1360),
+}
+elevation = (root / "studio/elevation.svg").read_text()
 categories = ("all", "property", "art", "leisure", "retail", "grooming")
 
 
@@ -53,6 +63,9 @@ def photo(name, alt=None, kind="photo", size="50vw", early=False):
     widths = [1280, 1920, 2116] if hero else [768, 1280, 1920]
     w, h = (2116, 743) if hero else (1280, 853 if name == "detail" else (640 if name == "bay" else 720))
     sizes = "(max-width:760px) 100vw, " + size if kind != "base" else "max(100vw, 260svh)"
+    if hero and kind != "base":
+        # A wide panorama fills a nearly square opening. Account for the image outside its crop.
+        sizes = "(max-width: 760px) 228vw, (max-aspect-ratio: 4/5) and (max-width: 1050px) 228vw, 117vw"
     srcset = ", ".join(f"/assets/media/{name}-{i}.webp {i}w" for i in widths)
     load = (
         'fetchpriority="high"' if kind == "base" else ("" if early else 'loading="lazy" fetchpriority="low"')
@@ -131,7 +144,7 @@ def cinema(flag=False):
     label = "Downtown Miami" if flag else c["tag"]
     content = f"<h1><span>Aston Martin</span> <em>Residences Miami</em></h1>" if flag else heading("headline")
     elements = '<i class="veil"></i><i class="sky-a"></i><i class="sky-b"></i><i class="glass"></i>'
-    elements += '<i class="tide"></i><i class="wake"></i><i class="glints"></i>'
+    elements += '<i class="tide"></i>'
     marine = '<i class="yacht"></i><canvas class="flock" width="480" height="180"></canvas>'
     cta = action("package", True) if flag else f'<a class="btn ghost" href="#walkthrough">{c["explore"]}</a>'
     return f"""<section class="hero {'flag' if flag else 'home'}" id="start">
@@ -148,18 +161,24 @@ def cinema(flag=False):
 
 def card(k):
     name, slug, category, locales, small, low, large, width, height = demo[k]
-    if k == "icarus" and lang == "tr":
-        name = "İkarus düşerken güldü"
     base = f"/demo-{slug}/images/"
     selected = lang if lang in locales else "en"
     landing = f"?lang={selected}" if selected != "en" or k == "seven" else ""
     available = " · ".join(loc.upper() for loc in locales)
+    detail, dw, dh, full, fw = studies[k]
+    choice = f' srcset="{base}{detail}.webp {dw}w, {base}{full}.webp {fw}w"' if full else ""
+    sizes = "(max-width:760px) 100vw, (max-aspect-ratio:4/5) and (max-width:1050px) 100vw, 50vw"
+    # The 2:1 showroom photograph extends past both sides of the visible frame.
+    cover_sizes = "(max-width:760px) 115vw, (max-aspect-ratio:4/5) and (max-width:1050px) 115vw, 62vw" if width == height * 2 else sizes
     return f"""<a class="card" data-category="{category}" href="/demo-{slug}/{landing}">
     <span data-drift="0.04" class="frame {k}"><img width="{width}" height="{height}" alt="{escape(c[k+'Alt'])}"
     src="{base}{large}.webp" srcset="{base}{small}.webp {low}w, {base}{large}.webp {width}w"
-    sizes="(max-width:760px) 100vw, (max-aspect-ratio:4/5) and (max-width:1050px) 100vw, 44vw" loading="lazy"></span>
+    sizes="{cover_sizes}" loading="lazy">
+    <template><img class="detail" alt="" width="{dw}" height="{dh}" src="{base}{detail}.webp"{choice} sizes="{sizes}" decoding="async" fetchpriority="low"></template></span>
     <span class="tag">{c['demo']}<span class="available">{available}</span></span>
-    <h3>{escape(name)}</h3><p>{c[k]}</p></a>"""
+    <h3>{escape(name)}</h3><svg aria-hidden="true" class="visit" width="26" height="26" viewBox="0 0 26 26" fill="none">
+    <path d="M3 23 23 3m-16 0h16v16" stroke="currentColor" stroke-width="1.25"/></svg>
+    <p>{c[k]}</p></a>"""
 
 
 def collection(keys):
@@ -185,7 +204,7 @@ def intro(label, h, body):
 
 def feature():
     return f"""<section class="chapter split feature" id="residences"><div class="rail grid">
-    <a class="feature-photo" href="{link('flag')}" aria-label="{title}">{photo('sail',size='58vw',early=page=='projects')}</a>
+    <a class="feature-photo" href="{link('flag')}" aria-label="{title}">{photo('sail',early=page=='projects')}</a>
     <div class="copy"><p class="kicker">{c['concept']}</p>
     <h2>Aston Martin <em>Residences Miami</em></h2>
     <p>{c['am']}</p><a class="textlink" href="{link('flag')}">{c['viewProject']}</a></div>
@@ -193,7 +212,7 @@ def feature():
 
 
 def websites(all_projects=False):
-    works = list(demo) if all_projects else ["nacar", "icarus", "odysseus", "nella", "miralba", "caliza"]
+    works = list(demo) if all_projects else ["nacar", "nella", "miralba", "caliza"]
     more = f'<a class="textlink" href="{link("projects")}#selected">{c["browse"]}</a>'
     filters = ""
     if all_projects:
@@ -219,7 +238,7 @@ def projects():
 def walkthrough():
     buttons = "".join(f'<button data-angle="{angle}" aria-pressed="{str(key=="living").lower()}">{c[key]}</button>'
                       for key, angle in [("entrance", .19), ("living", .48), ("dining", .775)])
-    return f"""<section id="walkthrough" aria-label="{c['walk']}">
+    return f"""<section id="walkthrough" data-tour="tower" aria-label="{c['walk']}">
     <span id="tower" aria-hidden="true"></span>
     <div class="suite">
     <div class="look" role="group" aria-label="{c['directions']}">
@@ -278,7 +297,7 @@ def services():
     return intro("services", "serviceTitle", "serviceLead") + f"""<section class="wide" id="model">
     <div class="rail">{photo("hero",kind="band",size="100vw",early=True)}</div></section>
     <section class="chapter"><div class="rail grid specs">
-    <div><h2>{c['model']}</h2><p>{c['modelText']}</p></div><div>{rows}</div></div></section>""" + invitation()
+    <div><h2>{c['model']}</h2><p>{c['modelText']}</p>{photo("detail",size="42vw")}</div><div>{rows}</div></div></section>""" + invitation()
 
 
 def about():
@@ -323,7 +342,8 @@ def enquiry():
         for k in ["required", "invalid", "sent", "sending", "failed", "package", "notice"]
     )
     return f"""<section class="chapter enquiry"><div class="rail grid"><div class="message">
-    <h1>{c['enquiry']}</h1><p class="guidance">{c['contactText']}</p>{contact()}</div>
+    <h1>{c['enquiry']}</h1><p class="guidance">{c['contactText']}</p>
+    <div class="study-desk">{contact()}{elevation}</div></div>
     <div class="formbox"><form action="https://formsubmit.co/ajax/hello@designbyata.com" method="post" {attrs}>
     <input type="hidden" name="_template" value="table"><input hidden name="_honey" tabindex="-1" autocomplete="off">
     <input type="hidden" name="locale" value="{lang}"><input type="hidden" name="source" value="{link(page)}">
@@ -403,11 +423,12 @@ def document(missing=False):
 {preload}
 <link rel="preload" href="/assets/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/system.css">
+<link rel="stylesheet" href="/assets/css/system.css">{'<link rel="stylesheet" href="/assets/css/places.css">' if page in ("home","flag") and not missing else ''}
 {meta}
 <script defer src="/assets/js/site.js"></script>
+{'<script defer src="/assets/js/surface.js"></script>' if page in ("home","flag","projects","about","services") and not missing else ''}
 <script defer src="/assets/js/sequence.js"></script>
-{'<script defer src="/assets/js/panorama.js"></script>' if page in ("home","flag") and not missing else ''}
+{'<script defer src="/assets/js/places.js"></script><script defer src="/assets/js/panorama.js"></script>' if page in ("home","flag") and not missing else ''}
 </head>
 <body><div class="reading" aria-hidden="true"></div>{header()}<main id="main">{content}</main>{footer()}</body>
 </html>

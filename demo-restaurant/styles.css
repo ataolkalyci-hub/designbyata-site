@@ -108,8 +108,6 @@ nav a,
   font-weight: 600;
   font-size: 14px;
 }
-nav a:hover,
-.line-link:hover,
 footer p a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -131,25 +129,13 @@ footer p a:hover {
   font-size: 14px;
   font-weight: 650;
   line-height: 1.25;
-  transition:
-    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    background-color 140ms ease;
 }
 .btn:focus-visible {
   outline-color: var(--focus, var(--ink));
 }
-.btn:active {
-  transform: scale(0.98);
-}
 .btn:disabled {
   cursor: default;
   opacity: 0.7;
-}
-@media (hover: hover) {
-  .btn:not(:disabled):hover {
-    transform: translateY(-1px);
-    background: var(--hover);
-  }
 }
 .line-link {
   gap: 7px;
@@ -206,12 +192,6 @@ h3 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-@media (hover: hover) {
-  .photo:hover img {
-    transform: scale(1.025);
-  }
 }
 .enlarge {
   position: absolute;
@@ -597,7 +577,6 @@ footer p a { display: inline-flex; min-height: 48px; align-items: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { transition: none !important; animation: none !important; }
-  .btn:active,.photo:hover img,.btn:not(:disabled):hover { transform: none; }
 }
 .garden-hero {
   width: min(var(--measure),calc(100% - 2 * var(--gutter))); margin-inline: auto; padding-block: clamp(44px,5vw,80px) var(--section);
@@ -660,8 +639,6 @@ footer p a { display: inline-flex; min-height: 48px; align-items: center; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html:not(:has(:focus-visible)) { scroll-behavior: smooth; }
-  .section-arrival { animation: section-arrival 950ms cubic-bezier(.22,1,.36,1); }
-  @keyframes section-arrival { from { opacity: .88; transform: translateY(7px); } to { opacity: 1; transform: none; } }
 }
 .viewer-tools button,.map-action { display: inline-flex; align-items: center; gap: 8px; }
 .enlarge .icon { width: 18px; height: 18px; }
@@ -673,14 +650,7 @@ footer p a { display: inline-flex; min-height: 48px; align-items: center; }
 .hero-image img {border-radius:0;display:block}
 
 .hero-image {overflow:hidden}
-@media (prefers-reduced-motion:no-preference) {
-  .hero-image img {animation: daylight 21s ease-in-out infinite alternate;animation-play-state:paused}
-  .hero-image.in-view img {animation-play-state:running}
-  @keyframes daylight {
-    from {transform:scale(1.008)}
-    to {transform:translateX(1.1%) scale(1.045)}
-  }
-}
+
 
 .brand { flex: none; }
 .text-action {
@@ -707,14 +677,14 @@ html:has(#lightbox[open]) { overflow: hidden; }
   #lightbox { padding: 12px; }
 }
 
-.dish { position: relative; padding-right: 48px; }
+.dish:has(button) { position: relative; padding-right: 52px; cursor: pointer; }
 .dish button {
   border: 0; background: none; color:var(--ink); font-size:23px;
-  position:absolute; inset:0; width:100%; display:flex; justify-content:flex-end; align-items:flex-start;
+  position:absolute; inset:0 0 0 auto; width:48px; min-height:48px; display:flex; justify-content:flex-end; align-items:flex-start;
   padding: var(--space-3) 0 0;
 }
-.dish button span { display:grid; place-items:center; width:30px; height:30px; line-height:1; border-radius:50%; border:1px solid var(--rule); }
-.dish button:hover span { border-color:currentColor; }
+.dish button span { display:grid; place-items:center; width:30px; height:30px; line-height:1; border-radius:50%; border:1px solid #887d6a; }
+.dish:hover button span { border-color:currentColor; }
 .dish button[aria-pressed=true] span { background:var(--action);color:white; }
 #meal:not([hidden]) {display:flex; gap:24px; align-items:center; flex-wrap:wrap; border-top:1px solid var(--ink); margin-top:40px; padding-top:24px;}
 #meal >div { flex:1;min-width:min(100%,300px) }
@@ -730,3 +700,18 @@ html:has(#lightbox[open]) { overflow: hidden; }
  #meal .btn {padding-inline:14px}
  .dish h4 {font-size:24px;}
 }
+
+.heat {
+  position:absolute;
+  pointer-events:none;
+  mix-blend-mode:screen;
+}
+[data-study="grove"] .heat {
+  bottom:32%;left:21%;width:56%;height:49%;
+  opacity:.82;
+}
+[data-study="oven"] .heat {
+  left:71%;top:11%;width:29%;height:34%;
+  mask-image:radial-gradient(ellipse closest-side at 67% 56%, black 20%,transparent 100%);
+}
+@media (prefers-reduced-motion:reduce) { .heat { display:none } }
