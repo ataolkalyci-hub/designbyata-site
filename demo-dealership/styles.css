@@ -958,11 +958,12 @@ h3 {
   letter-spacing: 0.12em;
   margin: 8px 0 16px;
 }
-.reviews-track blockquote {
+.reviews-track p {
+  margin-block: 16px 0;
   font-size: 15px;
   line-height: 1.55;
 }
-.reviews-track .google {
+.reviews-track .model {
   margin-top: auto;
   padding-top: 16px;
   font-weight: 700;
@@ -1070,31 +1071,6 @@ footer {
   align-items: center;
   min-height: 44px;
 }
-.socials {
-  display: flex;
-  gap: 4px;
-  flex-wrap: wrap;
-  margin-top: 16px;
-}
-.socials a {
-  display: grid;
-  place-items: center;
-  position: relative;
-  width: 44px;
-  height: 44px;
-  isolation: isolate;
-}
-.socials a::before {
-  content: "";
-  position: absolute;
-  inset: 2px;
-  border: 1px solid rgb(245 243 239/0.3);
-  border-radius: 50%;
-  z-index: -1;
-}
-.socials .icon {
-  width: 16px;
-}
 .foot-col {
   display: flex;
   flex-direction: column;
@@ -1200,12 +1176,6 @@ footer {
   }
   .brand-row a:hover {
     background: var(--light);
-  }
-  .socials a:hover {
-    color: var(--ink);
-  }
-  .socials a:hover::before {
-    background: var(--ivory);
   }
 }
 @media (hover: none) {
@@ -1491,8 +1461,16 @@ footer {
     padding-bottom: calc(52px + env(safe-area-inset-bottom));
   }
   #to-top {
-    bottom: calc(64px + env(safe-area-inset-bottom));
-    right: 12px;
+    bottom: env(safe-area-inset-bottom);
+    right: 0;
+    height: 51px;
+    width: 52px;
+    z-index: 11;
+    border-radius: 0;
+    border-left: 1px solid var(--hair-dark);
+  }
+  body:has(#to-top:not([hidden])):not(.film-onstage) .call-dock {
+    right:52px;
   }
   .notice {
     bottom: 70px;
@@ -1566,24 +1544,10 @@ footer {
   max-width: 65ch;
 }
 @media (max-width: 650px) {
-  html {
-    height: 100%;
-    overflow: hidden;
-  }
-  body {
-    height: calc(100dvh - 52px - env(safe-area-inset-bottom));
-    overflow: auto;
-    padding-bottom: 0;
-    scroll-behavior: smooth;
-    scroll-padding-top: 80px;
-  }
+  html {scroll-padding-bottom:calc(64px + env(safe-area-inset-bottom));}
+  html:has(.has-compare) {scroll-padding-bottom:calc(116px + env(safe-area-inset-bottom));}
+  body:has(.credits) {padding-bottom:0;}
 }
-@media (max-width: 650px) and (prefers-reduced-motion: reduce) {
-  body {
-    scroll-behavior: auto;
-  }
-}
-
 .team-note {
   max-width: 42ch;
   color: var(--muted);
@@ -2074,7 +2038,7 @@ html.room-open body {
 }
 @media (max-width: 650px) {
   body.has-compare {
-    height: calc(100dvh - 104px - env(safe-area-inset-bottom));
+    padding-bottom: calc(104px + env(safe-area-inset-bottom));
   }
   .compare-bar {
     bottom: calc(52px + env(safe-area-inset-bottom));
@@ -2083,9 +2047,7 @@ html.room-open body {
     justify-content: center;
     min-height: 52px;
   }
-  .has-compare #to-top {
-    bottom: calc(116px + env(safe-area-inset-bottom));
-  }
+
   .finance-fields {
     grid-template-columns: 1fr;
     gap: 12px;
@@ -2661,9 +2623,10 @@ html.room-open body {
     aspect-ratio: 3/2;
     height: auto;
   }
-  .car .gallery-caption {
-    bottom: 48px;
+  .car .gallery-caption, .car .gallery-line {
+    bottom: 59px;
   }
+  .car .gallery-caption {max-width:calc(100% - 96px)}
 }
 @media (max-width: 800px) {
   .hero {
@@ -3707,3 +3670,36 @@ footer .wordmark span {
     will-change: auto;
   }
 }
+
+/* Keep the full car in view on portrait displays. */
+.hero .story:first-child .hero-photo img.cover-car {
+  object-position: 71% 50%;
+  object-fit: cover;
+}
+@media (max-aspect-ratio: 5/4) {
+  .hero .story:first-child .hero-photo img.cover-car { object-position: 50% 18%; }
+}
+@media (min-aspect-ratio: 3/4) and (max-aspect-ratio: 5/4) {
+  .hero .story:first-child .story-text { bottom: 19% }
+  .hero .story:first-child .story-text h2 {font-size:clamp(45px,6.3vw,83px)}
+}
+.car .stock-tools button,.car .fee-switch,.card-actions > *,
+.review-dots button,.filters button { min-height:48px; }
+.review-dots button { min-width:48px; }
+.fields label, .enquiry-form input, .enquiry-form select {min-width:0;max-width:100%}
+.credits li {overflow-wrap:anywhere}
+.credits li a {display:inline-flex;align-items:center;min-height:48px;padding-right:.4em}
+.credits p {margin-block:1em;font-size:1.04rem;line-height:1.62}
+.credits .text-link {min-height:48px}
+.credits ul {margin-top:3rem}
+
+@media(max-height:640px) and (orientation:portrait){
+  .hero .story-text h2, .hero .story:first-child .story-text h2 {
+    font-size:clamp(30px, 5.5svh,36px);
+  }
+  .hero .story-text .deck { margin-top:8px;font-size:14px;line-height:1.34; }
+  .hero .story-text .label { margin-bottom:5px; }
+  .hero .story:first-child .hero-photo img.cover-car {object-position:50% 34%;}
+}
+#room { overscroll-behavior:contain; }
+#room::backdrop { touch-action:none; }

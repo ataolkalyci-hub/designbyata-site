@@ -1,7 +1,7 @@
 // Seven Barbershop interface, metadata, and accessible labels.
 const SEVEN_COPY = {
   es: {
-    book: "Ver demo",
+    book: "Probar reserva",
     bookClose: "Cerrar reserva",
     bookIntro:
       "Prueba la reserva de muestra. Para solicitar una cita real, llama al salón.",

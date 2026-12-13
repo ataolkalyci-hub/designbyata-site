@@ -33,7 +33,8 @@
     <link rel="stylesheet" href="gallery.css" />
     <script defer src="../assets/js/demos.js"></script>
     <script defer src="../assets/js/panorama.js"></script>
-    <script defer src="gallery.js"></script>
+    <script defer src="../assets/js/inspection.js"></script>
+    <script defer src="gallery.js?v=pinch"></script>
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -67,9 +68,9 @@
         </nav>
         <div class="tools">
           <div class="locales" role="group" aria-label="Language" data-label="Idioma">
-            <button data-language="en" aria-pressed="true" aria-label="English" lang="en">EN</button>
+            <button data-language="en" aria-pressed="true" aria-label="EN · English" lang="en">EN</button>
             <span aria-hidden="true">/</span>
-            <button data-language="es" aria-pressed="false" aria-label="Español" lang="es">ES</button>
+            <button data-language="es" aria-pressed="false" aria-label="ES · Español" lang="es">ES</button>
           </div>
           <a class="visit-link" href="#visit"
             ><span data-es="Planea tu visita">Plan a visit</span><svg><use href="#ne" /></svg
@@ -397,6 +398,7 @@
         >
           Preview a 45-minute visit in Miami local time. This demo sends no data and makes no reservation.
         </p>
+        <p id="planner-note" role="status"></p>
         <form method="dialog">
           <label
             ><span data-es="Fecha">Date</span

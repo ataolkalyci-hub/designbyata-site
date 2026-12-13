@@ -8,14 +8,15 @@
       name="viewport"
     />
     <meta content="#101010" name="theme-color" />
-    <title>Aurelo Motors — Miami Beach Inventory &amp; Private Viewings</title>
+    <title>Aurelo Motors · Miami Beach Showroom Demo</title>
     <meta
-      content="Nine luxury and exotic motorcars at 2100 Collins Avenue, Miami Beach. Compare specifications, review pricing and arrange a private viewing."
+      content="A fictional Miami Beach showroom. Compare nine cars, calculate a sample payment and preview a private viewing."
       name="description"
     />
-    <meta content="Aurelo Motors · Miami Beach" property="og:title" />
+    <meta name="robots" content="noindex,follow" />
+    <meta content="Aurelo Motors · Showroom Demo" property="og:title" />
     <meta
-      content="https://designbyata.com/demo-dealership/images/collection-poster-1920.webp"
+      content="https://designbyata.com/demo-dealership/images/roma-bay.webp"
       property="og:image"
     />
     <link href="mark.svg" rel="icon" />
@@ -29,26 +30,17 @@
     <link
       as="image"
       fetchpriority="high"
-      href="images/collection-poster-720.webp"
-      media="(max-width: 650px)"
+      href="images/roma-bay-portrait.webp"
+      media="(max-aspect-ratio: 5/4)"
       rel="preload"
     />
-    <link
-      as="image"
-      fetchpriority="high"
-      imagesizes="100vw"
-      imagesrcset="
-                  images/collection-poster-720.webp   720w,
-                  images/collection-poster-1920.webp 1920w
-                "
-      media="(min-width: 651px)"
-      rel="preload"
-    />
-    <link href="styles.css?v=studio-preview" rel="stylesheet" />
-    <script defer="" src="showroom.js?v=studio-preview"></script>
-    <script defer="" src="collection.js?v=studio-preview"></script>
-    <script defer="" src="film.js?v=studio-preview"></script>
-    <script defer="" src="motion.js?v=studio-preview"></script>
+    <link as="image" fetchpriority="high" href="images/roma-bay.webp"
+      media="(min-aspect-ratio: 5/4)" rel="preload" />
+    <link href="styles.css?v=roma" rel="stylesheet" />
+    <script defer="" src="showroom.js?v=roma"></script>
+    <script defer="" src="collection.js?v=roma"></script>
+    <script defer="" src="film.js?v=roma"></script>
+    <script defer="" src="motion.js?v=roma"></script>
     <noscript
       ><style>
         .hero.film-track {
@@ -137,32 +129,13 @@
               <div class="hero-photo">
                 <picture
                   ><source
-                    media="(max-width: 650px)"
-                    srcset="images/collection-poster-720.webp" />
+                    media="(max-aspect-ratio: 5/4)"
+                    srcset="images/roma-bay-portrait.webp" />
                   <img
-                    alt="A sculpted headlamp below the edge of a dark metallic hood."
-                    class="scene"
-                    decoding="async"
-                    fetchpriority="high"
-                    height="1080"
-                    loading="eager"
-                    sizes="100vw"
-                    src="images/collection-poster-1920.webp"
-                    srcset="
-                      images/collection-poster-720.webp   720w,
-                      images/collection-poster-1920.webp 1920w
-                    "
-                    width="1920"
+                    alt="A burgundy Ferrari Roma in the last light over the Atlantic. Concept image."
+                    class="scene cover-car" fetchpriority="high" width="1774" height="887"
+                    src="images/roma-bay.webp"
                 /></picture>
-                <video
-                  aria-hidden="true"
-                  data-src="images/collection-film.mp4"
-                  id="collection-film"
-                  loop=""
-                  muted=""
-                  playsinline=""
-                  preload="none"
-                ></video>
               </div>
               <div class="story-text">
                 <p class="label">The Collection</p>
@@ -197,6 +170,15 @@
                     "
                     width="1920"
                 /></picture>
+                <video
+                  aria-hidden="true" hidden poster="images/collection-poster-720.webp"
+                  data-src="images/collection-film.mp4"
+                  id="collection-film"
+                  loop=""
+                  muted=""
+                  playsinline=""
+                  preload="none"
+                ></video>
               </div>
               <div class="story-text">
                 <p class="label">Sell Your Vehicle</p>
@@ -205,8 +187,8 @@
                   <span class="line-mask tone"><span>move.</span></span>
                 </h2>
                 <p class="deck">
-                  Send the VIN and mileage to our Miami Beach desk. We’ll return
-                  a written valuation within one business day.
+                  Explore a trade-in with a sample model, year and mileage.
+                  Leave out any personal details.
                 </p>
               </div>
             </article>
@@ -507,7 +489,7 @@
                 <button aria-pressed="false" data-save="cull" type="button">
                   Save</button
                 ><button data-share="cull" type="button">Share</button
-                ><a data-car="Rolls-Royce Cullinan" href="#viewing">View demo</a>
+                ><a data-car="Rolls-Royce Cullinan" href="#viewing">Plan visit</a>
               </div>
             </div>
             <div class="car-body">
@@ -562,7 +544,7 @@
                   Save</button
                 ><button data-share="tec" type="button">Share</button
                 ><a data-car="Lamborghini Huracán Tecnica" href="#viewing"
-                  >View demo</a
+                  >Plan visit</a
                 >
               </div>
             </div>
@@ -619,7 +601,7 @@
                 <button aria-pressed="false" data-save="roma" type="button">
                   Save</button
                 ><button data-share="roma" type="button">Share</button
-                ><a data-car="Ferrari Roma" href="#viewing">View demo</a>
+                ><a data-car="Ferrari Roma" href="#viewing">Plan visit</a>
               </div>
             </div>
             <div class="car-body">
@@ -676,7 +658,7 @@
                   Save</button
                 ><button data-share="gt" type="button">Share</button
                 ><a data-car="Bentley Continental GT Speed" href="#viewing"
-                  >View demo</a
+                  >Plan visit</a
                 >
               </div>
             </div>
@@ -733,7 +715,7 @@
                 <button aria-pressed="false" data-save="720" type="button">
                   Save</button
                 ><button data-share="720" type="button">Share</button
-                ><a data-car="McLaren 720S" href="#viewing">View demo</a>
+                ><a data-car="McLaren 720S" href="#viewing">Plan visit</a>
               </div>
             </div>
             <div class="car-body">
@@ -792,7 +774,7 @@
                   Save</button
                 ><button data-share="may" type="button">Share</button
                 ><a data-car="Mercedes-Maybach S 680" href="#viewing"
-                  >View demo</a
+                  >Plan visit</a
                 >
               </div>
             </div>
@@ -922,7 +904,7 @@
       <section class="section wrap" id="collection">
         <div class="section-heading">
           <div>
-            <p class="label">Miami Beach inventory</p>
+            <p class="label">Sample inventory · Miami Beach</p>
             <h2>The collection.<span class="tone">Nine motorcars.</span></h2>
           </div>
         </div>
@@ -976,7 +958,7 @@
                 <button aria-pressed="false" data-save="cull" type="button">
                   Save</button
                 ><button data-share="cull" type="button">Share</button
-                ><a data-car="Rolls-Royce Cullinan" href="#viewing">View demo</a>
+                ><a data-car="Rolls-Royce Cullinan" href="#viewing">Plan visit</a>
               </div>
             </div>
             <div class="car-body">
@@ -1101,7 +1083,7 @@
                   Save</button
                 ><button data-share="tec" type="button">Share</button
                 ><a data-car="Lamborghini Huracán Tecnica" href="#viewing"
-                  >View demo</a
+                  >Plan visit</a
                 >
               </div>
             </div>
@@ -1228,7 +1210,7 @@
                 <button aria-pressed="false" data-save="roma" type="button">
                   Save</button
                 ><button data-share="roma" type="button">Share</button
-                ><a data-car="Ferrari Roma" href="#viewing">View demo</a>
+                ><a data-car="Ferrari Roma" href="#viewing">Plan visit</a>
               </div>
             </div>
             <div class="car-body">
@@ -1355,7 +1337,7 @@
                   Save</button
                 ><button data-share="gt" type="button">Share</button
                 ><a data-car="Bentley Continental GT Speed" href="#viewing"
-                  >View demo</a
+                  >Plan visit</a
                 >
               </div>
             </div>
@@ -1480,7 +1462,7 @@
                 <button aria-pressed="false" data-save="720" type="button">
                   Save</button
                 ><button data-share="720" type="button">Share</button
-                ><a data-car="McLaren 720S" href="#viewing">View demo</a>
+                ><a data-car="McLaren 720S" href="#viewing">Plan visit</a>
               </div>
             </div>
             <div class="car-body">
@@ -1614,7 +1596,7 @@
                   Save</button
                 ><button data-share="may" type="button">Share</button
                 ><a data-car="Mercedes-Maybach S 680" href="#viewing"
-                  >View demo</a
+                  >Plan visit</a
                 >
               </div>
             </div>
@@ -1739,7 +1721,7 @@
                 <button aria-pressed="false" data-save="911" type="button">
                   Save</button
                 ><button data-share="911" type="button">Share</button
-                ><a data-car="Porsche 911 Turbo S" href="#viewing">View demo</a>
+                ><a data-car="Porsche 911 Turbo S" href="#viewing">Plan visit</a>
               </div>
             </div>
             <div class="car-body">
@@ -1864,7 +1846,7 @@
                   Save</button
                 ><button data-share="rover" type="button">Share</button
                 ><a data-car="Range Rover Autobiography" href="#viewing"
-                  >View demo</a
+                  >Plan visit</a
                 >
               </div>
             </div>
@@ -1990,7 +1972,7 @@
                   Save</button
                 ><button data-share="evo" type="button">Share</button
                 ><a data-car="Lamborghini Huracán EVO Spyder" href="#viewing"
-                  >View demo</a
+                  >Plan visit</a
                 >
               </div>
             </div>
@@ -2108,11 +2090,10 @@
             >
           </h2>
           <p>
-            Receive a written valuation within one business day. Enclosed pickup
-            is available anywhere in South Florida.
+            Preview a valuation request with an example year, mileage and service record. Use sample details only.
           </p>
           <a class="text-link" data-request="valuation" href="#viewing"
-            >Request a private valuation<span
+            >Preview a valuation<span
               aria-hidden="true"
               class="cta-arrow"
               >→</span
@@ -2269,7 +2250,7 @@
           </div>
           <div class="btns">
             <a class="btn outline" data-request="service" href="#viewing"
-              >Book appointment</a
+              >Preview appointment</a
             ><a class="text-link" data-request="contact" href="#viewing"
               >Contact our team<span aria-hidden="true" class="cta-arrow"
                 >→</span
@@ -2304,16 +2285,16 @@
           </div>
           <dl>
             <div>
-              <dt>Cars delivered</dt>
-              <dd data-stat="240+">240+</dd>
+              <dt>Motorcars</dt>
+              <dd data-stat="9">9</dd>
             </div>
             <div>
               <dt>Established</dt>
               <dd data-stat="2008">2008</dd>
             </div>
             <div>
-              <dt>Client rating</dt>
-              <dd data-stat="4.9">4.9</dd>
+              <dt>Marques</dt>
+              <dd data-stat="7">7</dd>
             </div>
           </dl>
         </div>
@@ -2343,7 +2324,7 @@
             <li>
               <b>2026</b>
               <p>
-                The 240th car leaves the floor, a Continental GT Speed bound for
+                A Continental GT Speed leaves the floor bound for
                 Brickell. A second key and the owner’s handbook travel with the
                 Bentley.
               </p>
@@ -2442,127 +2423,85 @@
         <div class="wrap">
           <div class="review-head">
             <div>
-              <p class="label">What people say</p>
+              <p class="label">Viewing guide</p>
               <h2>
-                <span class="line-mask"><span>Notes from</span></span>
-                <span class="line-mask"><span>delivery.</span></span>
+                <span class="line-mask"><span>On the</span></span>
+                <span class="line-mask"><span>showroom floor.</span></span>
               </h2>
-              <p class="rating">
-                4.9 <span aria-label="5 stars">★★★★★</span> | Google reviews
-              </p>
             </div>
           </div>
-          <p class="reservation-note">
-            Most recently reserved: Continental GT Speed — Brickell.
-          </p>
           <div class="review-frame">
             <div
-              aria-label="Client reviews, swipe or use arrow keys"
+              aria-label="Viewing notes, swipe or use arrow keys"
               class="reviews-track"
               role="region"
               tabindex="0"
             >
               <figure>
-                <figcaption>
-                  <b>Elena M.</b><small>2 weeks ago</small>
-                </figcaption>
-                <span aria-label="5 stars" class="stars">★★★★★</span>
-                <blockquote>
-                  “I came from Coral Gables to try the Cullinan’s back seat. I
-                  drove it home myself.”
-                </blockquote>
-                <small class="google">Google</small>
+                <figcaption><b>The driving position</b><small>01</small></figcaption>
+                <p>Set the steering wheel before adjusting the seat. With your shoulders against the backrest, check your sightline over the bonnet.</p>
+                <small class="model">Ferrari Roma</small>
               </figure>
               <figure>
-                <figcaption>
-                  <b>Daniel R.</b><small>3 weeks ago</small>
-                </figcaption>
-                <span aria-label="5 stars" class="stars">★★★★★</span>
-                <blockquote>
-                  “The trade allowance on my Continental GT Speed matched the
-                  written appraisal I received in Brickell, down to the dollar.”
-                </blockquote>
-                <small class="google">Google</small>
+                <figcaption><b>Through the doors</b><small>02</small></figcaption>
+                <p>Try the rear coach doors from the back seat. Think about the space they need beside the next car in your garage.</p>
+                <small class="model">Rolls-Royce Cullinan</small>
               </figure>
               <figure>
-                <figcaption>
-                  <b>Sofia B.</b><small>1 month ago</small>
-                </figcaption>
-                <span aria-label="5 stars" class="stars">★★★★★</span>
-                <blockquote>
-                  “The driver called before lowering my 911 Turbo S onto our
-                  street in Coconut Grove. I was there for the handover.”
-                </blockquote>
-                <small class="google">Google</small>
+                <figcaption><b>A weekend away</b><small>03</small></figcaption>
+                <p>Bring the bag you travel with most. The boot opening matters just as much as the space behind it.</p>
+                <small class="model">Continental GT Speed</small>
               </figure>
               <figure>
-                <figcaption>
-                  <b>Mateo A.</b><small>1 month ago</small>
-                </figcaption>
-                <span aria-label="5 stars" class="stars">★★★★★</span>
-                <blockquote>
-                  “I measured the Roma’s trunk on Collins Avenue before taking
-                  it back to Key Biscayne with both of our weekend bags.”
-                </blockquote>
-                <small class="google">Google</small>
+                <figcaption><b>Road height</b><small>04</small></figcaption>
+                <p>Look at the front apron from the side. Compare its clearance with the angle of your driveway and ask for a demonstration of the lift system.</p>
+                <small class="model">Huracán Tecnica</small>
               </figure>
               <figure>
-                <figcaption>
-                  <b>Ana P.</b><small>2 months ago</small>
-                </figcaption>
-                <span aria-label="5 stars" class="stars">★★★★★</span>
-                <blockquote>
-                  “In South Beach I have a steep garage ramp. We tested the
-                  front lift on the Tecnica before I signed.”
-                </blockquote>
-                <small class="google">Google</small>
+                <figcaption><b>From the rear seat</b><small>05</small></figcaption>
+                <p>Spend a minute behind the driver. Adjust the seat and check how much room remains up front with the rear backrest reclined.</p>
+                <small class="model">Mercedes-Maybach S 680</small>
               </figure>
               <figure>
-                <figcaption>
-                  <b>Julian C.</b><small>2 months ago</small>
-                </figcaption>
-                <span aria-label="5 stars" class="stars">★★★★★</span>
-                <blockquote>
-                  “The S 680 arrived in Pinecrest at the agreed time. The second
-                  key and rear-seat tablet were waiting in the console.”
-                </blockquote>
-                <small class="google">Google</small>
+                <figcaption><b>The paper trail</b><small>06</small></figcaption>
+                <p>Compare the mileage on the service invoices with the odometer. Ask for both keys, the handbook and a record of recent tyre changes.</p>
+                <small class="model">Every motorcar</small>
               </figure>
             </div>
           </div>
-          <div aria-label="Choose a review" class="review-dots" role="group">
+          <div aria-label="Choose a viewing note" class="review-dots" role="group">
             <button
-              aria-label="Show review 1: Elena M."
+              aria-label="Read note 1, The driving position"
               aria-pressed="true"
               data-review="0"
             >
               <i></i></button
             ><button
-              aria-label="Show review 2: Daniel R."
+              aria-label="Read note 2, Through the doors"
               aria-pressed="false"
               data-review="1"
             >
               <i></i></button
             ><button
-              aria-label="Show review 3: Sofia B."
+              aria-label="Read note 3, A weekend away"
               aria-pressed="false"
               data-review="2"
             >
               <i></i></button
             ><button
-              aria-label="Show review 4: Mateo A."
+              aria-label="Read note 4, Road height"
               aria-pressed="false"
               data-review="3"
             >
               <i></i></button
             ><button
-              aria-label="Show review 5: Ana P."
+              aria-label="Read note 5, From the rear seat"
               aria-pressed="false"
               data-review="4"
             >
               <i></i></button
             ><button
-              aria-label="Show review 6: Julian C."
+              aria-label="Read note 6, The paper trail"
               aria-pressed="false"
               data-review="5"
             >
@@ -2583,8 +2522,8 @@
         <form class="enquiry-form" id="enquiry" method="dialog" autocomplete="off">
           <div class="fields">
 <label
-              >Car of interest<select name="Car" required="">
-                <option value="">Select a vehicle</option>
+              >Vehicle or service<select name="Car" required="">
+                <option value="">Choose an option</option>
                 <option>Rolls-Royce Cullinan</option>
                 <option>Lamborghini Huracán Tecnica</option>
                 <option>Ferrari Roma</option>
@@ -2601,8 +2540,8 @@
             ><label
               >Preferred date<input
                 name="Date"
-                required=""
-                type="date" /></label
+                required="" aria-describedby="date-hint"
+                type="date" /><small id="date-hint"></small></label
             ><label class="wide"
               >Visit notes <small>(optional, use sample details)</small
               ><textarea maxlength="3000" name="Message" rows="3"></textarea>
@@ -2620,84 +2559,22 @@
             ><span>AURELO<small>EST. 2008</small></span></a
           >
           <p>
-            A second-generation, family-owned dealership for luxury, exotic, and
-            collector automobiles. Miami Beach, since 2008.
+            A fictional family showroom in Miami Beach. All prices, vehicles and dates are examples for this demonstration.
           </p>
           <address>2100 Collins Ave<br />Miami Beach, FL</address>
           <a href="#viewing">Viewing demo</a>
-          <div class="socials">
-            <a
-              aria-label="Miami car culture on Facebook"
-              href="https://www.facebook.com/hashtag/miamicars"
-              ><svg
-                aria-hidden="true"
-                class="icon"
-                focusable="false"
-                viewbox="0 0 24 24"
-              >
-                <path
-                  d="M14 21v-8h3l.5-3H14V8c0-1.4.6-2 2-2h2V3h-3c-3 0-4.5 1.8-4.5 5v2H8v3h2.5v8"
-                ></path></svg></a
-            ><a
-              aria-label="Miami car culture on YouTube"
-              href="https://www.youtube.com/results?search_query=miami+car+culture"
-              ><svg
-                aria-hidden="true"
-                class="icon"
-                focusable="false"
-                viewbox="0 0 24 24"
-              >
-                <path
-                  d="M3 6q9-2 18 0v12q-9 2-18 0Zm7 3 5 3-5 3z"
-                ></path></svg></a
-            ><a
-              aria-label="Miami car culture on X"
-              href="https://x.com/hashtag/MiamiCars"
-              ><svg
-                aria-hidden="true"
-                class="icon"
-                focusable="false"
-                viewbox="0 0 24 24"
-              >
-                <path d="M4 3h4l12 18h-4zM20 3 4 21"></path></svg></a
-            ><a
-              aria-label="Miami car culture on Instagram"
-              href="https://www.instagram.com/explore/tags/miamicars/"
-              ><svg
-                aria-hidden="true"
-                class="icon"
-                focusable="false"
-                viewbox="0 0 24 24"
-              >
-                <path
-                  d="M7 3h10q4 0 4 4v10q0 4-4 4H7q-4 0-4-4V7q0-4 4-4ZM16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm1-5h.1"
-                ></path></svg></a
-            ><a
-              aria-label="Miami car culture on Pinterest"
-              href="https://www.pinterest.com/search/pins/?q=Miami%20cars"
-              ><svg
-                aria-hidden="true"
-                class="icon"
-                focusable="false"
-                viewbox="0 0 24 24"
-              >
-                <path
-                  d="M8 21l3-13m-.5 7c5.5 5 11-5 5.5-9C10 1 2 8 6.5 14"
-                ></path></svg
-            ></a>
-          </div>
         </div>
         <div class="foot-col">
           <h3>Inventory</h3>
-          <a data-stock="All" href="#collection">All inventory</a
-          ><a data-stock="New" href="#collection">New</a
-          ><a data-stock="Pre-owned" href="#collection">Pre-owned</a
-          ><a data-stock="Sold" href="#collection">Sold</a>
+          <a href="#collection">All inventory</a>
+          <a href="#collection" data-saved>Saved vehicles</a>
+          <a href="#reviews">Viewing guide</a>
+          <a href="photography.html">Photography</a>
         </div>
         <div class="foot-col">
           <h3>Service</h3>
           <a href="#services">About service</a
-          ><a data-request="service" href="#viewing">Schedule appointment</a
+          ><a data-request="service" href="#viewing">Preview appointment</a
           ><a
             data-request="service"
             data-topic="Enclosed transport"
@@ -2739,20 +2616,7 @@
           </div>
           <div class="btns">
             <a class="btn primary" href="#viewing">Preview a visit</a
-            ><a
-              class="btn outline"
-              href="https://www.google.com/maps/search/?api=1&amp;query=2100+Collins+Ave+Miami+Beach+FL"
-              ><svg
-                aria-hidden="true"
-                class="icon"
-                focusable="false"
-                viewbox="0 0 24 24"
-              >
-                <path
-                  d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0ZM14 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"
-                ></path></svg
-              >Get directions</a
-            >
+            ><a class="btn outline" href="#collection">Compare cars</a>
           </div>
         </div>
         <div class="legal">

@@ -94,7 +94,7 @@ nav,
 .brand {
   width: fit-content;
   gap: 10px;
-  min-height: 44px;
+  min-height: 48px;
   white-space: nowrap;
 }
 nav {
@@ -102,7 +102,7 @@ nav {
 }
 nav a,
 .line-link {
-  min-height: 44px;
+  min-height: 48px;
   display: inline-flex;
   align-items: center;
   font-weight: 600;
@@ -357,7 +357,7 @@ dialog button {
   color: var(--ink);
   border: 1px solid var(--field-edge);
   padding: 9px 14px;
-  min-height: 44px;
+  min-height: 48px;
 }
 .viewer-tools {
   justify-content: space-between;
@@ -541,7 +541,7 @@ footer {
 [hidden] { display: none !important; }
 .menu-toggle {
   align-items: center; justify-content: center; gap: .55rem;
-  min-width: 44px; min-height: 48px; border: 0; background: transparent;
+  min-width: 48px; min-height: 48px; border: 0; background: transparent;
   font: 600 .9375rem/1.2 Arial,sans-serif; color: inherit; padding: .5rem 0 .5rem .5rem; cursor: pointer;
 }
 ::selection { background: #c9decf; color: #113a35; }
@@ -550,7 +550,7 @@ footer {
 /* The header, reading measure and touch targets follow the same scale as the studio. */
 .navrow { min-height: 84px; }
 nav { gap: clamp(16px,2vw,32px); }
-nav a,.line-link { min-width: 44px; font-size: 1rem; }
+nav a,.line-link { min-width: 48px; font-size: 1rem; }
 nav .studio-credit { font-size: .875rem; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
 .btn { min-height: 48px; font-size: 1rem; }
 .section-head { margin-bottom: var(--space-6); }
@@ -564,7 +564,7 @@ figcaption { font-size: 1rem; font-weight: 500; }
 select,input { min-height: 52px; }
 .form-note,.availability:not(:empty),footer p { font-size: 1rem; }
 .footer-inner { padding-block: var(--space-6) 88px; }
-footer p a { display: inline-flex; min-height: 44px; align-items: center; }
+footer p a { display: inline-flex; min-height: 48px; align-items: center; }
 .booking-card { padding: clamp(24px,3.8vw,56px); }
 .booking .split { align-items: start; }
 @media (max-width: 960px) {
@@ -659,7 +659,7 @@ footer p a { display: inline-flex; min-height: 44px; align-items: center; }
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html:not(.motion-ready) { scroll-behavior: smooth; }
+  html:not(:has(:focus-visible)) { scroll-behavior: smooth; }
   .section-arrival { animation: section-arrival 950ms cubic-bezier(.22,1,.36,1); }
   @keyframes section-arrival { from { opacity: .88; transform: translateY(7px); } to { opacity: 1; transform: none; } }
 }
@@ -680,4 +680,53 @@ footer p a { display: inline-flex; min-height: 44px; align-items: center; }
     from {transform:scale(1.008)}
     to {transform:translateX(1.1%) scale(1.045)}
   }
+}
+
+.brand { flex: none; }
+.text-action {
+  min-height: 48px;
+  color: inherit;
+  background: none;
+  padding: 0;
+  border: 0;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#full-photo { touch-action: pan-y pinch-zoom; user-select: none; }
+html:has(#lightbox[open]) { overflow: hidden; }
+#success:focus-visible { outline-offset: 8px; }
+@media (max-width: 1050px) {
+  .navrow { column-gap: 12px; }
+  .navrow nav { gap: 12px; }
+  .navrow .head-cta { padding-inline: 14px; }
+  .footer-inner { flex-wrap: wrap; }
+}
+@media (max-height: 490px) {
+  #full-photo { height: max(110px, 100dvh - 196px); }
+  #lightbox { padding: 12px; }
+}
+
+.dish { position: relative; padding-right: 48px; }
+.dish button {
+  border: 0; background: none; color:var(--ink); font-size:23px;
+  position:absolute; inset:0; width:100%; display:flex; justify-content:flex-end; align-items:flex-start;
+  padding: var(--space-3) 0 0;
+}
+.dish button span { display:grid; place-items:center; width:30px; height:30px; line-height:1; border-radius:50%; border:1px solid var(--rule); }
+.dish button:hover span { border-color:currentColor; }
+.dish button[aria-pressed=true] span { background:var(--action);color:white; }
+#meal:not([hidden]) {display:flex; gap:24px; align-items:center; flex-wrap:wrap; border-top:1px solid var(--ink); margin-top:40px; padding-top:24px;}
+#meal >div { flex:1;min-width:min(100%,300px) }
+#meal .label {margin-bottom:6px;color:var(--action);}
+#dinner-note:not([hidden]) {margin-block:14px;font-size:15px}
+@media(min-width:741px) and (max-width:980px) {
+  .menu-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .menu-group:last-child {grid-column:1/-1}
+}
+@media(max-width:540px){
+ #meal:not([hidden]){gap:10px 20px}
+ #meal > div {flex-basis:100%}
+ #meal .btn {padding-inline:14px}
+ .dish h4 {font-size:24px;}
 }

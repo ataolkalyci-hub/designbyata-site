@@ -33,8 +33,9 @@
     values.set(key, next);
     el.style.setProperty(key, String(next));
   }
-  const quiet = () => reduced.matches;
-  const top = () => (mobile.matches ? document.body.scrollTop : window.scrollY);
+  const quiet = () =>
+    reduced.matches || document.body.classList.contains("paused");
+  const top = () => window.scrollY;
   let active = false;
   let position = 0,
     target = position,
@@ -45,7 +46,7 @@
   function measure() {
     measureFrame = 0;
     const y = top();
-    height = mobile.matches ? document.body.clientHeight : window.innerHeight;
+    height = window.innerHeight;
     for (const el of [
       feature,
       house,
@@ -261,7 +262,7 @@
     (b) => (b.onclick = () => slide(index() + Number(b.dataset.showcase))),
   );
   rail.addEventListener("scroll", update, { passive: true });
-  new ResizeObserver(update).observe(rail);
+  new ResizeObserver(() => requestAnimationFrame(update)).observe(rail);
   rail.onkeydown = (e) => {
     if (e.target !== rail) return;
     if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) {
