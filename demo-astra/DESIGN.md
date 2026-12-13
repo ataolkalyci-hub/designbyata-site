@@ -6,7 +6,7 @@ Villa Astra, Miami’de Biscayne Körfezi kıyısı için hazırlanan kurgusal b
 
 | Adres | İçerik |
 | --- | --- |
-| `/demo-astra/` | Proje, otomatik inşaat, mimari ve iç mekânlara giriş |
+| `/demo-astra/` | Proje, otomatik inşaat, mimari, iç mekânlar ve 3D inceleme |
 | `/demo-astra/architecture/` | Havuz, cephe ve beş yapım aşaması |
 | `/demo-astra/interiors/` | Salon, yatak odası ve özel teras |
 | `/demo-astra/location/` | Çatı terası ve dört duraklı Biscayne Körfezi gezisi |
@@ -19,6 +19,12 @@ Her adres doğrudan bir HTML belgesi sunar. Varsayılan dil Türkçedir. `?lang=
 Her belgede diğer dört sayfanın içeriği etkisiz HTML şablonları olarak bulunur. Bağlantılar doğrudan açılabilir. Normal gezinmede görüntü çözüldükten sonra önceki sahne yenisinin üzerinde saydamlaşır. Görüntü yüklenemezse mevcut sayfa ekranda kalır. Geçmiş kaydında seçili durak, yapı aşaması ve kaydırma konumu tutulur. Dil değişimi açık bölümü korur.
 
 Konum sayfasındaki `#story` bölümünde dört durak düğmeyle, yatay kaydırmayla veya klavyeyle seçilebilir. Harita bağlantıları halka açık yerlere gider. Kurgusal konutun konumu işaretlenmez. `elements.js` içindeki kıyı çizgileri, iskele ve tekneleri su hareketinin dışında tutar.
+
+## 3D inceleme
+
+Ana sayfanın sonundaki `/demo-astra/#tour` bölümü dış cephe, havuz, salon ve çatı terasını dört sabit bakış noktasından gösterir. `tour.js` küresel panoramaları WebGL ile yansıtır. WebGL yoksa Canvas 2D devreye girer. Bu temsili turda görüş yönü ve yakınlık değişir. Ölçülü bir CAD modeli veya serbest yürüyüş yoktur.
+
+Mekân adı ya da görüntü içindeki ok ile konum değiştirilebilir. Kamera sürüklemeyi, iki parmakla yakınlaştırmayı, çift dokunmayı ve yön tuşlarını destekler. Artı ve eksi yakınlığı değiştirir, sıfır ilk kadrajı geri getirir. Panoramalar bölüme yaklaşıldığında ve yeni bir mekân seçildiğinde yüklenir. Görüş yönü tarayıcı geçmişinde saklanır.
 
 ## Bakım
 
@@ -34,6 +40,7 @@ WebP görüntüleri bu çalışma için yapay zekâ ile üretildi. Gerçek bir a
 | --- | --- |
 | land, frame, coast | Kıyı parseli, betonarme taşıyıcılar ve bitmiş villa |
 | pool, room, roof | Havuz, şömineli salon ve çatı terası |
+| tour-coast, tour-pool, tour-room, tour-roof | 1774 × 887 piksel, dört küresel panorama |
 | pier, cape, grove | South Pointe, Cape Florida ve Coconut Grove |
 | bay, loggia, suite | Miami kıyısı, sedir güneş kırıcılar ve yatak odası |
 
