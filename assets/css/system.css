@@ -355,14 +355,22 @@ nav a,
   justify-content: flex-end;
 }
 .menu summary span {
-  height: 9px;
+  position: relative;
   width: 26px;
-  border-block: 1px solid;
-}
-.menu[open] summary span {
   height: 1px;
-  border-bottom: 0;
 }
+.menu summary span::before,
+.menu summary span::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:currentColor;
+  transition:transform .35s var(--ease);
+}
+.menu summary span::before { transform:translateY(-4px) }
+.menu summary span::after { transform:translateY(4px) }
+.menu[open] summary span::before { transform:rotate(45deg) }
+.menu[open] summary span::after { transform:rotate(-45deg) }
 .menu .panel nav {
   align-items: stretch;
   flex-direction: column;
@@ -437,9 +445,7 @@ footer {
 .scene:after,
 .veil,
 .glass,
-.tide,
-.wake,
-.glints {
+.tide {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -513,22 +519,9 @@ footer {
   inset: 0;
   background: linear-gradient(98deg, transparent 28%, #ffdc9966 46%, #ffefa994 48%, transparent 63%);
 }
-.tide,
-.wake,
-.glints {
+.tide {
   inset: 78.8% -2% -3%;
   background: var(--water-texture, none) center/100% 100%;
-  opacity: 0.7;
-}
-.wake {
-  transform-origin: center;
-  opacity: 0.46;
-}
-.glints {
-  inset: 78.8% 32% -3% 56%;
-  background-size: 860% 100%;
-  background-position: 64% center;
-  mask-image: linear-gradient(90deg, transparent, #111 50%, transparent);
   opacity: 0.7;
 }
 .yacht {
@@ -578,7 +571,12 @@ footer {
   inset: -24px -48px;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(116deg, transparent 24%, #9d84671a 49%, transparent 73%);
+  background: radial-gradient(ellipse closest-side at 53% 49%, #ad8f6b1a, transparent);
+}
+#selected .sunlight {
+  /* Avoid compositing a texture the height of the entire portfolio. */
+  inset: 0 4% auto;
+  height:min(84svh, 860px);
 }
 .collection {
   display: grid;
@@ -604,11 +602,8 @@ footer {
 .frame.caliza img, .frame.aurelo img {
   object-position: 86% center;
 }
-.frame.icarus img, .frame.miralba img {
+.frame.miralba img {
   object-position: 73% 42%;
-}
-.frame.odysseus img {
-  object-position: center 38%;
 }
 .card .tag {
   display: block;
@@ -749,7 +744,7 @@ footer nav {
   padding-top: 24px;
 }
 .legal small {
-  font-size: 10px;
+  font-size: 11px;
 }
 footer .sunlight {
   background: linear-gradient(114deg, transparent 52%, #ffefdb16 68%, transparent 86%);
@@ -865,7 +860,7 @@ small {
   }
   header nav {
     gap: 24px;
-    font-size: 10px;
+    font-size: 11px;
   }
   .head .btn {
     padding: 0 18px;
@@ -926,7 +921,7 @@ small {
   }
   .hero .kicker {
     letter-spacing: 0.23em;
-    font-size: 10px;
+    font-size: 11px;
   }
   .caption {
     width: 66%;
@@ -944,7 +939,7 @@ small {
     column-gap: 20px;
   }
   .card .tag {
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.19em;
   }
   .hero .plate {
@@ -1027,8 +1022,8 @@ small {
     right: -16px;
   }
   .head > nav {
-    font-size: 10px;
-    letter-spacing: 0.13em;
+    font-size: 11px;
+    letter-spacing: 0.1em;
   }
   .picker summary {
     font-size: 11px;
@@ -1069,7 +1064,7 @@ small {
   .textlink,
   .card .tag,
   dt {
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.25em;
   }
   .kicker,
@@ -1106,7 +1101,12 @@ small {
   .scene:after {
     inset: 0;
     width: auto;
-    background: linear-gradient(0deg, #101010 0%, rgba(16, 16, 16, 0.62) 20%, transparent 46%);
+    background: linear-gradient(0deg, #101010 0%, #100f0d9c 9%, #100e0b55 21%, transparent 41%);
+  }
+  /* Expose a strip of the actual reflections above the dark text area. */
+  .flag .scene {height:64%}
+  .flag .scene:after {
+    background:linear-gradient(0deg,#101010,rgba(16,16,16,.48) 6.2%,rgba(16,16,16,.35) 13%,transparent 34%);
   }
   .hero .plate {
     left: 82%;
@@ -1137,9 +1137,6 @@ small {
   }
   .hero .rail {
     min-width: 0;
-  }
-  .hero .kicker {
-    font-size: 10px;
   }
   .yacht {
     width: clamp(130px, 34vw, 176px);
@@ -1409,13 +1406,12 @@ small {
 }
 .specular {
   contain: strict;
-  will-change: transform;
-  mask-image: linear-gradient(transparent, black 12%, black 98%, transparent);
+  pointer-events: none;
 }
 .pool .specular {
   clip-path: polygon(0 0, 100% 54%, 100% 100%, 0 100%);
 }
-.flag :is(.tide, .wake, .glints) {
+.flag .tide {
   top: 91.5%;
 }
 .flag .yacht {
@@ -1499,17 +1495,17 @@ main :is(h1, h2, h3) {
   bottom: -6px;
 }
 @media (hover: hover) and (pointer: fine) {
-  .card {
+  .card .frame {
     transition: transform 0.35s var(--ease);
   }
-  .card:hover {
+  .card:hover .frame {
     transform: translateY(-4px);
   }
   .card:before {
     content: "";
     position: absolute;
     inset: 0 0 auto;
-    aspect-ratio: 16/10;
+    aspect-ratio: var(--crop);
     box-shadow: 0 15px 30px #30211021;
     opacity: 0;
     transition: opacity 0.35s var(--ease);
@@ -1544,10 +1540,10 @@ main :is(h1, h2, h3) {
   .waiting {
     opacity: 1;
   }
-  :is(.horizon, .specular, .canopy, .daylight, .cloud-drift) {
+  :is(.horizon, .specular, .waterline, .canopy, .daylight, .cloud-drift) {
     display: none;
   }
-  .card:hover {
+  .card:hover .frame {
     transform: none;
   }
   ::view-transition-new(root) {
@@ -1630,16 +1626,70 @@ main :is(h1, h2, h3) {
   border-top: 1px solid #17130f40;
   padding-top: clamp(52px, 6vw, 128px);
 }
-.card h3 {
-  font-size: clamp(34px, 3vw, 58px);
+/* Pair a full view with a narrower study. Filtering returns to equal frames. */
+.card {
+  --crop: 16/10;
+  align-self: start;
 }
-.card h3:after {
-  content: "↗";
-  font:
-    300 0.63em/1 Georgia,
-    serif;
-  float: right;
-  padding-top: 0.35em;
+.card .frame {
+  aspect-ratio: var(--crop);
+}
+.card-coast {position:absolute; inset:0; display:block}
+.frame .detail {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.frame.nella .detail { object-position: 50% 52%; }
+.frame.caliza .detail { object-position: 35% 46%; }
+.frame.aurelo .detail { object-position: 73% 40%; }
+.frame.seven .detail { object-position: 65% center; }
+.card .tag {
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+}
+.card .visit {
+  position: absolute;
+  top: auto;
+  right: 0;
+  margin-top: -0.48em;
+  width: clamp(18px, 1.5vw, 34px);
+  height: auto;
+  transform: translate(-4px, -100%);
+  transition: transform .35s var(--ease);
+}
+.card:is(:hover,:focus-visible) .visit {
+  transform: translate(0, calc(-100% - 4px));
+}
+.card h3 {
+  padding-right: 40px;
+  font-size: clamp(34px, 3.2vw, 60px);
+}
+.card p { max-width: 53ch; }
+@media (min-width: 1060px) {
+  .collection:not(:has(.card[hidden])) {
+    grid-template-columns: repeat(12, minmax(0,1fr));
+    gap: clamp(70px,6.6vw,136px) var(--gap);
+  }
+  .collection:not(:has(.card[hidden])) .card {
+    grid-column: span 7;
+    --crop: 1.65;
+  }
+  .collection:not(:has(.card[hidden])) .card:is(:nth-child(4n+2),:nth-child(4n+3)) {
+    grid-column: span 5;
+    --crop: 1.16;
+  }
+  .collection:not(:has(.card[hidden])) .card:nth-child(4n+2) {
+    margin-top: clamp(50px,5vw,100px);
+  }
+  .collection:not(:has(.card[hidden])) .card:nth-child(4n) {
+    margin-top: clamp(34px,3.5vw,64px);
+  }
+}
+@media (max-width: 760px) {
+  .card h3 { font-size: clamp(30px,8.6vw,44px); }
+  .card .visit { margin-top: -.34em; }
 }
 @media (max-width: 760px), (max-aspect-ratio: 4/5) and (max-width: 1050px) {
   .feature .photo {
@@ -1872,8 +1922,8 @@ html:has(#walkthrough dialog[open]) {
   }
   .hero .lead { margin: 14px 0 24px; line-height: 1.46; }
   .hero .kicker { margin-bottom: 14px; }
-  .scene:after {
-    background: linear-gradient(0deg, #101010, #100e0bba 30%, transparent 60%);
+  .scene:after,.flag .scene:after {
+    background:linear-gradient(0deg,#101010,#100e0b9e 10%,#100e0bac 25%,transparent 60%);
   }
 }
 @media (max-height: 580px) and (min-width: 481px) {
@@ -1881,7 +1931,7 @@ html:has(#walkthrough dialog[open]) {
   .hero { display: grid; grid-template-rows: auto; align-items: center; }
   .hero .rail { grid-row: 1; margin-top: 0; padding-block: 16px; display: block; }
   .hero .caption { width: 61%; }
-  .hero .kicker { font-size: 10px; margin-bottom: 12px; }
+  .hero .kicker { font-size: 11px; margin-bottom: 12px; }
   .hero h1, .flag h1 { font-size: clamp(35px, min(6.7vw,12.8svh),80px); }
   .hero .lead { font-size: clamp(14px, 1.75vw, 17px); margin: 13px 0 20px; line-height: 1.4; max-width: 28em; }
   .hero .btn { width: auto; padding-inline: 18px; }
@@ -1900,7 +1950,7 @@ html:has(#walkthrough dialog[open]) {
 }
 @media (max-width: 600px) and (max-height: 475px) {
   .hero .caption { width: 68%; }
-  .hero .btn { font-size: 10px; letter-spacing: .14em; height: 48px; }
+  .hero .btn { font-size: 11px; letter-spacing: .14em; height: 48px; }
   .hero h1, .flag h1 { font-size: 6.4vw; }
   .hero .lead { margin: 10px 0 13px; }
   .hero .kicker { margin-bottom: 9px; }
@@ -1913,6 +1963,86 @@ html:has(#walkthrough dialog[open]) {
   * { print-color-adjust: exact; }
 }
 
+
+/* Natural light inside the warm interiors stays registered to the opening. */
+.specs .detail {
+  position:relative;
+  display:block;
+  overflow:hidden;
+  aspect-ratio:1.85;
+  margin-top:clamp(28px,3.4vw,72px);
+}
+.specs .detail img { object-position:50% 57%; }
+:is(.entry,.detail) .window-light {
+  position:absolute;
+  inset:31% 0 0 0;
+  pointer-events:none;
+  background:linear-gradient(116deg,transparent 16%,#ffe8be 24%,#ffe6b5 38%,transparent 47% 50%,#ffebc4 56%,transparent 63%);
+  mask-image:radial-gradient(ellipse closest-side at 51% 78%, black 3%,transparent);
+}
+.specs .detail .window-light { inset:-16% 0 0; }
+.field label:not([for=consent]) { position:relative; }
+.field label:not([for=consent])::after {
+  position:absolute;
+  content:"";
+  inset:auto 0 0;
+  height:1px;
+  pointer-events:none;
+  background:#99763c;
+  transform-origin:left;
+  transform:scaleX(0);
+  transition:transform .35s var(--ease);
+}
+.field label:focus-within:not([for=consent]):not(:has([aria-invalid=true]))::after {
+  transform:scaleX(1);
+}
+@media(max-width:760px) {
+  .specs .detail { aspect-ratio:1.52; }
+}
+
+/* One quiet section drawing on the enquiry page. */
+.elevation {
+  display:block;
+  width: clamp(110px,10vw,168px);
+  margin-top: clamp(24px,3vw,52px);
+  color:#39342e;
+  fill:var(--linen);
+  stroke:#746e64;
+  stroke-width:1;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  opacity:.86;
+}
+.elevation .sil { stroke:currentColor; }
+.elevation .nf { fill:none; }
+.elevation .lo { stroke:#b1a392; }
+.elevation .dot { stroke:none; fill:currentColor; }
+.elevation .cable-cabin,
+.elevation .cable-weight {
+  transform-box:fill-box;
+  transform-origin:top;
+}
+.formbox select {
+  appearance:none;
+  padding-right:32px;
+  cursor:pointer;
+  background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 14 10'%3E%3Cpath d='m1 2 6 6 6-6' stroke='%230c0c0c' fill='none'/%3E%3C/svg%3E") right 8px center no-repeat;
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) and (max-width: 1050px) {
+  .study-desk {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .message .contact { margin-top: 0; }
+  .elevation { width: clamp(56px,17vw,74px); margin:0; }
+}
+@media (forced-colors: active) {
+  .formbox select { appearance:auto; }
+}
 
 /* Portfolio index. The full list remains available without JavaScript. */
 .archive .scope {

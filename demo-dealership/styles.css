@@ -12,7 +12,7 @@
   --white: #fff;
   --line: #e7e5e0;
   --text: #141414;
-  --muted: #6e6a63;
+  --muted: #575249;
   --bone: #f5f3ef;
   --dim: #9c978e;
   --ivory: #edeae3;
@@ -25,7 +25,7 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --exit: cubic-bezier(0.65, 0, 0.35, 1);
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+  scroll-padding-top: 88px;
   color-scheme: light;
 }
 * {
@@ -170,12 +170,18 @@ h3 {
   letter-spacing: 0.12em;
 }
 .label {
-  display: table;
-  background: var(--ink);
-  color: var(--white);
-  padding: 5px 12px;
-  border-radius: 30px;
-  margin-bottom: 24px;
+  display:flex;
+  align-items:center;
+  color:var(--text);
+  margin-bottom:22px;
+}
+.section .label::before {
+  content:"";
+  display:inline-block;
+  width:30px;
+  height:1px;
+  margin-right:12px;
+  background:currentColor;
 }
 .dark .label {
   background: none;
@@ -283,8 +289,7 @@ h3 {
   border-bottom: 1px solid var(--hair-dark);
 }
 .mast.compact {
-  background: rgb(16 16 16/0.97);
-  backdrop-filter: blur(8px);
+  background: var(--ink);
 }
 .mast-inner {
   display: flex;
@@ -312,7 +317,7 @@ h3 {
 }
 .wordmark small {
   display: block;
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.4;
   font-weight: 600;
   letter-spacing: 0.27em;
@@ -345,7 +350,7 @@ h3 {
   padding-left: 16px;
   white-space: nowrap;
   color: var(--dim);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
@@ -489,12 +494,6 @@ h3 {
 .brand-row a:nth-child(4) b {
   letter-spacing: 0.17em;
 }
-.brand-row small {
-  font-size: 9px;
-  letter-spacing: 0.27em;
-  text-transform: uppercase;
-  color: var(--dim);
-}
 .section-heading,
 .review-head {
   display: flex;
@@ -576,7 +575,7 @@ h3 {
   background: var(--ink);
   color: var(--bone);
   transform: translateY(101%);
-  transition: transform 0.22s var(--ease);
+  transition: transform 0.35s var(--ease);
 }
 .card-actions > * {
   flex: 1;
@@ -629,15 +628,12 @@ h3 {
 .brand-row a + a {
   border-color: var(--line);
 }
-.brand-row small {
-  color: var(--muted);
-}
 .explore {
   position: absolute;
   bottom: 6px;
   left: 0;
   right: 0;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   opacity: 0;
@@ -709,7 +705,7 @@ h3 {
   font-variant-numeric: tabular-nums;
 }
 .prices dt {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -934,7 +930,7 @@ h3 {
   user-select: none;
 }
 .reviews-track figure {
-  flex: 0 0 min(340px, 87%);
+  flex: 0 0 calc((100% - 32px) / 3);
   scroll-snap-align: start;
   background: var(--white);
   color: var(--text);
@@ -942,6 +938,15 @@ h3 {
   display: flex;
   flex-direction: column;
   min-height: 226px;
+}
+@media(min-width:1550px) {
+  .reviews-track figure {flex-basis: calc((100% - 48px) / 4)}
+}
+@media(max-width:1080px) {
+  .reviews-track figure {flex-basis: calc((100% - 16px) / 2)}
+}
+@media(max-width:730px) {
+  .reviews-track figure {flex-basis:100%}
 }
 .reviews-track figcaption {
   display: flex;
@@ -1032,7 +1037,7 @@ h3 {
   padding: 8px 12px;
   font-size: 16px;
   font-weight: 400;
-  border: 1px solid #9c978e;
+  border: 1px solid #827d75;
   border-radius: 0;
   background: var(--white);
 }
@@ -1333,10 +1338,10 @@ footer {
     padding-block: 4px;
   }
 }
+@media (max-width: 800px) {
+  :root { scroll-padding-top: 72px; }
+}
 @media (max-width: 650px) {
-  :root {
-    scroll-padding-top: 72px;
-  }
   .mast-inner {
     gap: 8px;
   }
@@ -1346,13 +1351,11 @@ footer {
   }
   .clock {
     padding-left: 8px;
-    font-size: 9px;
+    font-size: 11px;
+    letter-spacing: .025em;
   }
   .wordmark {
     gap: 6px;
-  }
-  .mast .wordmark small {
-    font-size: 8px;
   }
   .cards {
     grid-template-columns: 1fr;
@@ -1587,22 +1590,7 @@ footer {
   min-width: 48px;
 }
 
-/* Collection film and scroll-bound opening sequence */
-.hero {
-  view-timeline-name: --hero-exit;
-  view-timeline-axis: block;
-  --scroll: 0;
-}
-.hero-photo video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.story.current:has(video) .hero-photo::before {
-  background: linear-gradient(90deg, var(--ink), transparent 26%);
-}
+/* Collection stories */
 .story h1,
 .story h2 {
   font-size: clamp(54px, 6.9vw, 136px);
@@ -1649,7 +1637,7 @@ body:has(.saved-link span:empty) .saved-link {
   border-left: 1px solid var(--line);
   padding-left: 8px;
   color: var(--text);
-  font-size: 10px;
+  font-size: 11px;
 }
 .old-price {
   margin-left: auto;
@@ -2077,7 +2065,7 @@ html.room-open body {
   background: var(--ink);
   color: var(--bone);
   padding: 4px 8px;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   pointer-events: none;
@@ -2168,8 +2156,7 @@ html.room-open body {
 .hero .current .hero-photo {
   z-index: 1;
 }
-.hero-photo img,
-.hero-photo video {
+.hero-photo img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -2179,7 +2166,6 @@ html.room-open body {
   transform-origin: 50% 50%;
 }
 .hero .hero-photo::before,
-.story.current:has(video) .hero-photo::before,
 .film-track .story-stage::before {
   display: block;
   z-index: 2;
@@ -2240,8 +2226,8 @@ html.room-open body {
 .line-mask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.09em;
-  margin-bottom: -0.09em;
+  padding-block: 0.12em 0.09em;
+  margin-block: -0.12em -0.09em;
   line-height: 1.03;
 }
 .line-mask > span {
@@ -2316,8 +2302,6 @@ html.room-open body {
   scroll-snap-align: start;
   scroll-snap-stop: always;
   align-self: stretch;
-  transform: translateY(calc(var(--arc-y, 0) * 1px))
-    rotate(calc(var(--arc-r, 0) * 1deg));
   transform-origin: 50% 90%;
 }
 #showcase.browsing:not(.dragging) {
@@ -2344,7 +2328,6 @@ html.room-open body {
   grid-column: 1/-1;
 }
 .brand-row {
-  transform: translateX(calc(var(--rail-x, 0) * 1px));
   gap: 0;
 }
 .brand-row a {
@@ -2384,10 +2367,6 @@ html.room-open body {
 .car-image .scene {
   padding: 0;
 }
-.car-image img.scene,
-.service-thumb img {
-  scale: var(--develop, 1);
-}
 .photo-open {
   background: var(--light);
 }
@@ -2404,14 +2383,7 @@ html.room-open body {
 .sell .scene {
   height: 115%;
   top: -7.5%;
-  transform: translateY(calc(var(--parallax, 0) * 1px));
   object-position: center;
-}
-.sell .line-mask:first-child {
-  clip-path: inset(0 calc(var(--wipe-a, 0) * 1%) 0 0);
-}
-.sell .line-mask:nth-child(2) {
-  clip-path: inset(0 calc(var(--wipe-b, 0) * 1%) 0 0);
 }
 .services {
   align-items: start;
@@ -2421,9 +2393,7 @@ html.room-open body {
   display: block;
 }
 .service {
-  position: sticky;
-  top: calc(92px + var(--index) * 10px);
-  z-index: var(--index);
+  position: relative;
   min-height: 170px;
   padding: 24px;
   display: grid;
@@ -2431,36 +2401,12 @@ html.room-open body {
   grid-template-rows: auto 1fr auto;
   gap: 8px 20px;
   background: var(--white);
-  transform: scale(var(--stack-scale, 1));
   transform-origin: center top;
   border: 1px solid var(--line);
   isolation: isolate;
 }
-.service:nth-child(1) {
-  --index: 0;
-}
-.service:nth-child(2) {
-  --index: 1;
-}
-.service:nth-child(3) {
-  --index: 2;
-}
-.service:nth-child(4) {
-  --index: 3;
-}
 .service + .service {
   margin-top: 8px;
-}
-.service:nth-child(even) {
-  transform: scale(var(--stack-scale, 1));
-}
-.service::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--ink);
-  opacity: calc(1 - var(--stack-alpha, 1));
-  pointer-events: none;
 }
 .service .service-thumb {
   grid-area: 1/1/4/2;
@@ -2490,14 +2436,12 @@ html.room-open body {
   margin: 0;
 }
 .service-pic {
-  position: sticky;
-  top: 100px;
+  position: relative;
+  overflow:hidden;
   min-height: 0;
   height: clamp(420px, 68vh, 810px);
-  clip-path: inset(calc(var(--aperture, 0) * 1%));
 }
 .service-pic img {
-  scale: var(--develop, 1);
   object-position: center;
 }
 .stats {
@@ -2507,13 +2451,10 @@ html.room-open body {
   padding-block: 0;
 }
 .heritage ol:before {
-  transform: scaleX(var(--line, 1));
   transition: none;
 }
 .heritage li b {
   display: inline-block;
-  transform: translateY(calc(var(--year-y, 0) * 1px));
-  opacity: var(--year-alpha, 1);
 }
 .news-frame {
   overflow: hidden;
@@ -2523,10 +2464,6 @@ html.room-open body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(var(--news-scale, 1));
-}
-.news .event {
-  transform: translateX(calc(var(--news-x, 0) * 1px));
 }
 .news {
   overflow: clip;
@@ -2534,22 +2471,12 @@ html.room-open body {
 .review-frame {
   overflow: clip;
 }
-.review-head .line-mask:first-child > span {
-  transform: translateY(calc(var(--review-rise, 0) * 1%));
-}
-.review-head .line-mask:nth-child(2) > span {
-  transform: translateY(calc(var(--review-second, 0) * 1%));
-}
-.reviews-track {
-  transform: translateX(calc(var(--track-x, 0) * 1px));
-}
 .viewing {
   padding-bottom: clamp(32px, 4vw, 64px);
 }
 .enquiry-form {
   position: relative;
   isolation: isolate;
-  transform: translateY(calc(var(--form-y, 0) * 1px));
 }
 .enquiry-form::before {
   content: "";
@@ -2558,7 +2485,7 @@ html.room-open body {
   z-index: -1;
   pointer-events: none;
   box-shadow: 0 1px 2px rgb(0 0 0/0.05);
-  opacity: var(--shadow, 0);
+  opacity:.55;
 }
 .compare-scroll th img {
   aspect-ratio: 3/2;
@@ -2652,7 +2579,7 @@ html.room-open body {
     line-height: 1.4;
   }
   .hero .label {
-    font-size: 10px;
+    font-size: 11px;
     margin: 0 0 10px;
   }
   .hero .btn {
@@ -2665,7 +2592,6 @@ html.room-open body {
   }
 
   .hero .hero-photo::before,
-  .story.current:has(video) .hero-photo::before,
   .film-track .story-stage::before {
     background:
       linear-gradient(
@@ -2682,18 +2608,11 @@ html.room-open body {
         rgba(16, 16, 16, 0.22)
       );
   }
-  .hero .hero-photo:has(img):not(:has(video)) img {
+  .hero .hero-photo img {
     object-fit: fill;
-  }
-  .hero .hero-photo video,
-  .hero .hero-photo:has(video) img {
-    object-position: 58% 35%;
   }
   .brand-frame {
     margin-top: 20px;
-  }
-  #showcase .car {
-    flex-basis: 67%;
   }
   .service-pic {
     position: relative;
@@ -2704,8 +2623,10 @@ html.room-open body {
   .services .service {
     position: relative;
     top: auto;
-    transform: translateY(calc(var(--mobile-in, 0) * 1px));
   }
+}
+@media (min-width: 651px) and (max-width: 1000px) {
+  #showcase .car { flex-basis: calc((100% - var(--gap)) / 2); }
 }
 @media (max-width: 650px) {
   :root {
@@ -2721,12 +2642,8 @@ html.room-open body {
   .hero .story:first-child .story-text {
     bottom: 188px;
   }
-  #showcase {
-    margin-right: calc(0px - var(--edge));
-    padding-right: var(--edge);
-  }
   #showcase .car {
-    flex-basis: 86%;
+    flex-basis: 100%;
   }
   #showcase .car-body,
   .car-body {
@@ -2794,7 +2711,6 @@ html.room-open body {
     animation: none;
   }
   .hero-photo img,
-  .hero-photo video,
   .car-image img,
   .service-thumb img,
   .service-pic img {
@@ -2806,7 +2722,7 @@ html.room-open body {
   display: contents;
 }
 @media (max-width: 800px) and (orientation: landscape) {
-  .hero .hero-photo:has(img):not(:has(video)) img {
+  .hero .hero-photo img {
     object-fit: cover;
   }
 }
@@ -2838,8 +2754,7 @@ html.room-open body {
     padding-inline: 0;
   }
 }
-/* The animated still already interpolates to the scroll-dependent zoom.
-   Applying the film scale twice would crop the car at the end of a shot. */
+/* Each exposure moves in a single coordinate system. */
 .hero-photo picture img {
   scale: 1;
 }
@@ -2914,28 +2829,20 @@ html.room-open body {
   height: var(--stage-h);
 }
 .film-track .story .hero-photo {
-  visibility: visible;
+  visibility: hidden;
   opacity: 0;
-  will-change: transform, opacity;
 }
 .film-track .story.exposed .hero-photo {
+  visibility:visible;
   opacity: 1;
 }
-.film-track .hero-photo img,
-.film-track .hero-photo video {
+.film-track .hero-photo img {
   scale: 1;
   transform: none;
 }
 .film-track .story-text {
   translate: none;
 }
-.film-track .story-text .line-mask > span {
-  transform: translateY(var(--line-one, 0));
-}
-.film-track .story-text .line-mask:nth-child(2) > span {
-  transform: translateY(var(--line-two, 0));
-}
-
 .film-onstage #to-top {
   visibility: hidden;
 }
@@ -3027,7 +2934,7 @@ html.room-open body {
   display: block;
   margin-top: 7px;
   font-family: inherit;
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1;
   letter-spacing: 0.2em;
   color: var(--dim);
@@ -3075,9 +2982,7 @@ footer .wordmark span {
 .film-track .story.exposed .hero-photo {
   will-change: transform, opacity;
 }
-.film-track .story-text .line-mask > span {
-  will-change: transform;
-}
+
 .film-address {
   position: absolute;
   bottom: clamp(25px, 5svh, 56px);
@@ -3131,19 +3036,6 @@ footer .wordmark span {
   filter: brightness(0) invert(0.94);
 }
 
-.marque-signatures small,
-.brand-row small {
-  font:
-    650 9px/1.15 Manrope,
-    Arial,
-    sans-serif;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-.marque-signatures small {
-  margin-top: 9px;
-  color: var(--bone);
-}
 .brand-frame {
   overflow: hidden;
   padding-block: 6px;
@@ -3184,10 +3076,7 @@ footer .wordmark span {
 .brand-row img.marque-porsche {
   width: 95%;
 }
-.label {
-  border-radius: 30px;
-  font-size: 11px;
-}
+.label { font-size:11px; }
 .dark .label {
   border-radius: 0;
   background: none;
@@ -3350,15 +3239,13 @@ footer .wordmark span {
 }
 .service,
 .service:nth-child(even) {
-  position: sticky;
-  top: calc(76px + var(--index) * 8px);
+  position:relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 1fr;
   grid-template-rows: auto auto 1fr;
   gap: 12px;
   padding: 20px;
   min-height: 218px;
-  transform: scale(var(--stack-scale, 1));
   align-self: start;
 }
 .service:nth-child(even) {
@@ -3430,11 +3317,6 @@ footer .wordmark span {
   .marque-signatures img {
     height: 27px;
   }
-  .marque-signatures small {
-    font-size: 7px;
-    letter-spacing: 0.08em;
-    margin-top: 5px;
-  }
   .film-address {
     bottom: 16px;
     right: var(--edge);
@@ -3498,9 +3380,6 @@ footer .wordmark span {
     height: 30px;
     width: 78%;
   }
-  .brand-row small {
-    font-size: 8px;
-  }
   .service-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -3515,7 +3394,6 @@ footer .wordmark span {
     min-height: 124px;
     margin: 0;
     padding: 14px;
-    transform: translateY(calc(var(--mobile-in, 0) * 1px));
   }
   .service .service-thumb {
     grid-area: 1/1/4/2;
@@ -3558,10 +3436,6 @@ footer .wordmark span {
   }
   .marque-signatures img {
     height: 21px;
-  }
-  .marque-signatures small {
-    font-size: 7px;
-    margin-top: 3px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3661,10 +3535,6 @@ footer .wordmark span {
   display: none;
 }
 
-/* Keep the bumpers in the tightest native photograph inside the frame. */
-.car-image img.scene {
-  scale: calc(1 + (var(--develop, 1) - 1) * 0.12);
-}
 .film-track .story-stage::before,
 .film-track .story-stage::after {
   transform: translateZ(0);
@@ -3717,3 +3587,188 @@ footer .wordmark span {
   min-height: 48px;
   min-width: 48px;
 }
+
+/* Optical motion stays local to the photographs. At the showroom rail's
+   widest angle all bumpers must stay inside the native frame. */
+#showcase-count {font-variant-numeric:tabular-nums; white-space:nowrap}
+.service-thumb,.news-frame,.brand-frame { position:relative; }
+.room-plate { position:relative; overflow:hidden; }
+.room-plate .leaving {position:absolute; inset:0; pointer-events:none; width:100%; height:100%; object-fit:cover}
+@media (prefers-reduced-motion:no-preference) {
+  .car-image .scene, .service-thumb img, .news-frame img, .sell .scene, .service-pic img {
+    animation:approach var(--period,17s) cubic-bezier(.37,0,.63,1) var(--phase,-4s) infinite alternate paused;
+    transform-origin:52% 48%;
+    --enlarge:1.036;
+  }
+  .car-image .scene { --enlarge:1.012; }
+  .car:nth-child(even) .scene {transform-origin:43% 51%}
+  .service-thumb img {--enlarge:1.048;}
+  .car-image::after, .service-pic::after, .brand-frame::after, .news-frame::after {
+    content:"";
+    position:absolute;
+    pointer-events:none;
+    inset:2% -23% 5%;
+    background:linear-gradient(100deg,transparent 34%,#fff6db 52%,transparent 61%);
+    mask-image:radial-gradient(ellipse closest-side at 50% 46%,black 26%,transparent);
+    animation:reflection 11.6s cubic-bezier(.37,0,.63,1) var(--phase,-4s) infinite alternate paused;
+  }
+  .brand-frame::after { background:linear-gradient(113deg,transparent 36%,#64523988,transparent 61%); }
+  .service-pic::after {inset:17% -12% 3%}
+  html:not(.dimmed) body:not(.paused) .lit:is(.car-image,.sell,.service-thumb,.service-pic,.news-frame) :is(img,.scene),
+  html:not(.dimmed) body:not(.paused) .lit:is(.car-image,.service-pic,.brand-frame,.news-frame)::after {
+    animation-play-state:running;
+  }
+  /* Low side light grazing the bonnet. */
+  .film-track .story:first-child .hero-photo::after {
+    content:"";
+    display:block;
+    position:absolute;
+    inset:28% -2% 31% 30%;
+    background:linear-gradient(114deg,transparent 28%, #ffdeb1 48%,transparent 65%);
+    mask-image:radial-gradient(ellipse closest-side, black, transparent);
+    mix-blend-mode:normal;
+    animation:reflection 9s cubic-bezier(.37,0,.63,1) -2.8s alternate infinite paused;
+  }
+  html:not(.dimmed) body.film-onstage:not(.paused) .film-track .story.exposed .hero-photo::after {animation-play-state:running}
+  @media (max-aspect-ratio:5/4) {
+    .film-track .story:first-child .hero-photo::after {inset:14% 0 55% 3%}
+  }
+  html.dimmed .lit *, html.dimmed .lit::after, body.paused .lit *, body.paused .lit::after {
+    animation-play-state:paused;
+  }
+}
+@keyframes reflection {from {transform:translateX(-26%);opacity:.015} to {transform:translateX(19%);opacity:.14}}
+@keyframes approach {from {scale:1} to {scale:var(--enlarge)}}
+
+#showcase .car {display:flex; flex-direction:column; border:0; box-shadow:none; background:none}
+#showcase .car-body {padding:18px 0 16px}
+#showcase .card-actions {
+  position:static;
+  transform:none;
+  margin-top:auto;
+  color:var(--ink);
+  background:none;
+  border-block:1px solid var(--line);
+  font-size:11px;
+  letter-spacing:.08em;
+}
+#showcase .card-actions > * {
+  border-left:0;
+  min-height:48px;
+  padding-inline:2px;
+  text-underline-offset:4px;
+}
+#showcase .card-actions > :first-child {justify-items:start}
+#showcase .card-actions > :last-child {justify-items:end}
+#showcase .card-actions :focus-visible {outline-color:var(--ink)}
+#showcase .card-actions > :hover {text-decoration:underline}
+
+#showcase .car-image {aspect-ratio:1.5; background:#dbd9d6}
+#showcase .car-image > img.scene {width:100%;height:100%;object-fit:cover;--enlarge:1.041}
+#showcase .vehicle-record {
+  font:inherit;
+  line-height:1.14;
+  letter-spacing:inherit;
+  color:inherit;
+  background:transparent;
+  width:100%;
+  text-align:left;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  min-height:48px;
+  padding:0;
+  border:0;
+}
+.vehicle-record svg {
+  width:19px;
+  height:19px;
+  flex:none;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.3;
+  margin-right:5px;
+  transition:transform .35s var(--ease);
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .vehicle-record:hover svg {transform:translate(3px,-3px)}
+}
+#showcase .car h3 {margin-block:1px 8px}
+#showcase .car-year {font-variant-numeric:tabular-nums}
+#showcase .car-meta {border-top:1px solid var(--line);padding-top:14px}
+
+.service h3, .car h3, #team h2, #services h2 {text-wrap:balance}
+.service p, .identity p, .heritage p, .reviews p, .viewing p, .news p {text-wrap:pretty}
+#date-hint, #enquiry label > small {font-size:12px;line-height:1.55}
+
+/* Grazing reflections travel along the headlamp glass, the door crease
+   and polished stone. Neither the crop nor the lighting has a media handoff. */
+.optics, .hero-photo .waterline { display:none }
+@media (prefers-reduced-motion:no-preference) {
+  .film-track .optics,.film-track .hero-photo .waterline { display:block }
+  .optics { position:absolute; pointer-events:none; overflow:hidden; }
+  .optics i {
+    position:absolute;
+    background:radial-gradient(ellipse closest-side, #fff5d9 2%, #ffbd6266 37%, transparent);
+    animation: running-light 10.4s cubic-bezier(.37,0,.63,1) infinite paused;
+  }
+  .optics .lamp {
+    left:59.1%; top:49.3%; width:10%; height:8%; rotate:-8deg;
+    background:radial-gradient(ellipse closest-side, #fffff8 1%, #fff6d7bb 10%, #ffcb7844 52%, transparent);
+  }
+  .lamp::before, .lamp::after {
+    content:""; inset:48% 9% 47%; position:absolute; background:#fffcec;
+    border-radius:100%; box-shadow:0 0 5px 1px #fff5d5, 0 0 14px 3px #ffcd8c77;
+  }
+  .lamp::after {
+    inset:38% 27% 36%; background:radial-gradient(ellipse closest-side, white, transparent);
+    box-shadow:none;
+    animation:lens 10.4s cubic-bezier(.37,0,.63,1) infinite paused;
+  }
+  .optics .far {left:36.78%;top:50.7%;width:1.4%;height:5%; rotate:33deg}
+  .optics .marble {left:54%;top:78%;width:16%;height:29%;opacity:.45;animation-delay:-.8s;}
+  .optics .shoulder {
+    left:76%;top:45.2%;width:15%;height:3%;rotate:-2deg;
+    animation:polish 6.3s cubic-bezier(.37,0,.63,1) infinite alternate -1.2s paused;
+  }
+  .vertical .lamp {left:38.4%;top:27.45%;width:12%;height:3.52%;rotate:-7deg}
+  .vertical .far {left:9.78%;top:27.75%;width:1.88%;height:2.76%;rotate:34deg}
+  .vertical .marble {left:33%;top:38.1%;width:16%;height:14%}
+  .vertical .shoulder {left:62%;top:26.2%;width:18%;height:1.3%}
+  .film-track .story:is(:nth-child(2),:nth-child(4),:nth-child(5),:nth-child(6)) .hero-photo::after {
+    content:""; display:block; position:absolute; inset:-12%;
+    background:linear-gradient(108deg,transparent 33%,#fff4ce 43%,transparent 50%);
+    animation:reflection 10s cubic-bezier(.37,0,.63,1) infinite alternate -3s paused;
+  }
+  .film-track .story:nth-child(2) .hero-photo::after {
+    background:radial-gradient(ellipse 34% 40% at 53% 13%,#fff4ca,transparent),
+      repeating-linear-gradient(110deg,transparent 2%,#111709 9%, transparent 17%);
+  }
+  .film-track .story:nth-child(5) .hero-photo::after {
+    background:url("../assets/media/cirrus.webp") center top/cover no-repeat;
+    mask-image:linear-gradient(black 33%,transparent 58%);
+  }
+  html:not(.dimmed) body.film-onstage:not(.paused):not(:has(#room[open],#mobile-nav:not([hidden])))
+    .film-track .exposed .optics i { animation-play-state:running }
+  html:not(.dimmed) body.film-onstage:not(.paused):not(:has(#room[open],#mobile-nav:not([hidden])))
+    .film-track .exposed .lamp::after { animation-play-state:running }
+}
+@keyframes running-light {
+  0%,100% {opacity:.03}
+  19%,51% {opacity:.87}
+  82% {opacity:.1}
+}
+@keyframes lens {
+  0%,100% {transform:translateX(-64%);opacity:0}
+  21% {opacity:.96}
+  51%,86% {transform:translateX(60%);opacity:0}
+}
+@keyframes polish {
+  from {transform:translateX(-28%);opacity:.06}
+  to {transform:translateX(19%);opacity:.52}
+}
+
+/* Tab should reveal the focused action immediately, including behind the mast. */
+:root:has(:focus-visible) {scroll-behavior:auto}
+#showcase .card-actions :focus-visible {outline-offset:-2px}

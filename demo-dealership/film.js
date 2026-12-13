@@ -8,25 +8,47 @@
   const stories = [...stage.querySelectorAll(".story")];
   const photos = stories.map((s) => s.querySelector(".hero-photo"));
   const captions = stories.map((s) => s.querySelector(".story-text"));
-  const marks = hero.querySelector(".marque-signatures"),
-    video = hero.querySelector("video");
-  const videoIndex = stories.indexOf(video.closest(".story"));
+  const marks = hero.querySelector(".marque-signatures");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)"),
     phone = matchMedia("(max-width:650px)");
-  const count = stories.length,
-    hold = 0.72,
-    dwell = 8500;
+  const count = stories.length;
   const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
-  let playhead = 0,
-    lastPaint = -1,
-    active = -1,
-    visible = true,
-    ready = false,
-    autoplay,
-    lastTime = 0,
-    frame = 0,
-    clipVisible = false,
-    videoRunning = false;
+  const menu = document.getElementById("mobile-nav");
+  const cue = "cubic-bezier(.22,1,.36,1)";
+  const sine = "cubic-bezier(.37,0,.63,1)";
+  const hold = 10400, cross = 2150;
+  const tracks = new Set();
+  let active = -1, visible = false, autoplay;
+
+  // The two Roma photographs have different focal lengths and framing.
+  // Key the lamp and the light on the marble to the original glass, not the viewport.
+  const roma = photos[0];
+  const optics = document.createElement("div");
+  optics.className = "optics";
+  optics.setAttribute("aria-hidden", "true");
+  optics.innerHTML = '<i class="lamp"></i><i class="lamp far"></i><i class="marble"></i><i class="shoulder"></i>';
+  roma.append(optics);
+  window.photoSurface?.register(roma.querySelector("img"), (fit, portrait) => {
+    fit(optics);
+    optics.classList.toggle("vertical", portrait);
+  });
+  // Reflections only. The causeway and the bridge piers stay rigid.
+  const bay = window.photoSurface?.refract(photos[2].querySelector("img"), photos[2], portrait =>
+    portrait ? {bounds: [0,.485,1,1], clip:"polygon(0 0,100% 18%,100% 100%,0 100%)"}
+      : {bounds: [0,.46,1,1], clip:"polygon(0 0,31% 0,100% 40%,100% 100%,0 100%)",amount:1.4});
+  let frame, before = 0, time = 0;
+  function ripple(now) {
+    if (before) time += Math.min(.1, (now-before)/1000);
+    before = now;
+    bay(time);
+    frame = requestAnimationFrame(ripple);
+  }
+  function syncBay() {
+    cancelAnimationFrame(frame);
+    before = 0;
+    if (bay && automatic() && stories[2].classList.contains("exposed"))
+      frame = requestAnimationFrame(ripple);
+  }
 
   function select(index) {
     if (active === index) return;
@@ -37,149 +59,117 @@
       if (s.inert !== (i !== index)) s.inert = i !== index;
     });
   }
-  function paint(x) {
-    if (x === lastPaint) return;
-    lastPaint = x;
-    const index = Math.floor(x) % count,
-      local = x % 1,
-      next = (index + 1) % count;
-    const t = clamp((local - hold) / (1 - hold)),
-      blend = t * t * (3 - 2 * t);
-    const speaking = t < 0.5 ? index : next;
-    select(speaking);
-    const amplitude = phone.matches ? 0.56 : 1,
-      breath = Math.sin(Math.PI * clamp(local / hold));
-    stories.forEach((s, i) => {
-      const arriving = i === next && t > 0;
-      const exposed = i === index || arriving;
-      if (s.classList.contains("exposed") !== exposed)
-        s.classList.toggle("exposed", exposed);
-      if (!exposed) {
-        if (photos[i].style.opacity) photos[i].style.removeProperty("opacity");
-        return;
-      }
-      const media = photos[i],
-        zoom = arriving
-          ? (1 - blend) * 0.043
-          : t > 0
-            ? blend * 0.028
-            : breath * 0.016;
-      media.style.zIndex = arriving ? "1" : "0";
-      // Source-over compositing automatically attenuates the outgoing exposure.
-      media.style.opacity = arriving ? blend.toFixed(5) : "1";
-      const pan =
-        (i % 2 ? -1 : 1) *
-        (arriving ? 1 - blend : t > 0 ? blend : breath) *
-        0.39 *
-        amplitude;
-      media.style.transform =
-        "translate3d(" +
-        pan.toFixed(4) +
-        "%,0,0) scale(" +
-        (1 + zoom * amplitude).toFixed(5) +
-        ")";
-      if (i === speaking) {
-        const c = captions[i],
-          enter = arriving ? clamp((t - 0.49) / 0.44) : 1;
-        c.style.opacity = (
-          arriving ? clamp(enter * 2.5) : 1 - clamp((t - 0.2) / 0.3)
-        ).toFixed(4);
-        c.style.setProperty(
-          "--line-one",
-          ((1 - enter) ** 2 * 103).toFixed(3) + "%",
-        );
-        c.style.setProperty(
-          "--line-two",
-          ((1 - clamp((enter - 0.1) / 0.9)) ** 2 * 103).toFixed(3) + "%",
-        );
-      }
+  const automatic = () => autoplay && visible && !document.hidden && !room.open &&
+    menu.hidden && !document.body.classList.contains("paused");
+
+  // Only two photographic exposures are ever live. The caption also serves
+  // as the clock, so hiding the tab pauses a dissolve at the same frame.
+  function animate(node, frames, timing, finish) {
+    const animation = node.animate(frames, timing);
+    tracks.add(animation);
+    if (!automatic()) animation.pause();
+    animation.onfinish = () => {
+      tracks.delete(animation);
+      finish?.();
+    };
+    return animation;
+  }
+  const cameras = new Map();
+  function clear() {
+    for (const animation of tracks) {
+      animation.onfinish = null;
+      animation.cancel();
+    }
+    tracks.clear();
+    cameras.clear();
+  }
+  // A late image never interrupts the current camera. Check again on
+  // the same pause-aware clock if only the opening car has decoded.
+  function advance() {
+    for (let n = 1; n < count; n++) {
+      const i = (active+n) % count;
+      const img = photos[i].querySelector("img");
+      if (img.complete && img.naturalWidth) return expose(i);
+    }
+    animate(captions[active], [{opacity:1},{opacity:1}], {duration:hold}, advance);
+  }
+  function expose(index, opening = false) {
+    const last = opening ? -1 : active;
+    select(index);
+    stories.forEach((story, n) => story.classList.toggle("exposed", n === index || n === last));
+    const subject = photos[index];
+    subject.style.zIndex = "1";
+    if (last >= 0) photos[last].style.zIndex = "0";
+    syncBay();
+    const direction = index % 2 ? -1 : 1;
+    const offset = direction * (phone.matches ? .45 : .96);
+    const close = "translate3d(" + offset + "%,0,0) scale(" + (phone.matches ? 1.03 : 1.044) + ")";
+    const path = [{transform:"none"}, {transform:close}];
+    cameras.set(index, animate(subject, direction > 0 ? path : path.reverse(), {
+      duration: hold + cross + 3000, delay: -2700, easing: sine,
+      iterations: Infinity, direction:"alternate",
+    }));
+    if (!opening) {
+      animate(subject, [{opacity:0},{opacity:1}], {duration:cross, easing:sine}, () => {
+        stories[last].classList.remove("exposed");
+        const retiring = cameras.get(last);
+        retiring.cancel();
+        tracks.delete(retiring);
+        cameras.delete(last);
+        syncBay();
+      });
+    }
+
+    if (!opening) {
+      animate(captions[last], [{opacity:1,visibility:"visible"},{opacity:0,visibility:"visible"}], {duration:720, easing:sine});
+    }
+    const text = captions[index];
+    const delay = opening ? 0 : 740;
+    text.querySelectorAll(".line-mask > span").forEach((line, n) => {
+      animate(line, [{transform:"translateY(14px)", opacity:0}, {transform:"none", opacity:1}],
+        {duration:1080, delay:delay + 90*n, fill:"backwards", easing:cue});
     });
-    marks.style.opacity = (
-      index === 0 ? 1 - blend : next === 0 ? blend : 0
-    ).toFixed(4);
-    const clipExposed = index === videoIndex || (next === videoIndex && t > 0);
-    if (clipExposed !== clipVisible) {
-      clipVisible = clipExposed;
-      syncVideo();
-    }
-  }
-  const canRun = () =>
-    ready && autoplay && visible && !document.hidden && !room.open;
-  const automatic = () =>
-    canRun() && !document.body.classList.contains("paused");
-  function syncVideo() {
-    const wants = automatic() && clipVisible;
-    if (wants && !video.hasAttribute("src")) {
-      prepareVideo();
-      return;
-    }
-    if (wants !== videoRunning) {
-      videoRunning = wants;
-      if (wants)
-        video.play().catch(() => {
-          videoRunning = false;
-          video.style.opacity = "0";
-        });
-      else video.pause();
-    }
-    const needsPoster =
-      reduced.matches || video.readyState < 2 || !!video.error;
-    video.style.opacity = needsPoster ? "0" : "1";
-  }
-  function schedule() {
-    if (!frame && canRun()) frame = requestAnimationFrame(tick);
-  }
-  function tick(now) {
-    frame = 0;
-    if (!canRun()) {
-      lastTime = 0;
-      return;
-    }
-    const dt = lastTime ? Math.max(0, now - lastTime) : 0;
-    lastTime = now;
-    if (automatic()) {
-      playhead = (playhead + Math.min(80, dt) / dwell) % count;
-      paint(playhead);
-      schedule();
+    animate(text, [
+      {opacity:0,offset:0,easing:cue},
+      {opacity:1,offset:0.11},
+      {opacity:1}
+    ], {duration:hold-delay, delay, fill:"backwards"}, advance);
+
+    marks.style.opacity = index === 0 ? "1" : "0";
+    if (last === 0 || index === 0) {
+      animate(marks, index === 0 ? [{opacity:0},{opacity:1}] : [{opacity:1},{opacity:0}],
+        {duration:opening ? 920 : cross, easing:sine});
     }
   }
   function resetClock() {
-    lastTime = 0;
-    syncVideo();
-    if (automatic()) schedule();
-    else {
-      cancelAnimationFrame(frame);
-      frame = 0;
+    syncBay();
+    const play = automatic();
+    for (const animation of tracks) {
+      if (animation.playState === "finished") continue;
+      if (play) animation.play();
+      else animation.pause();
     }
   }
   function layout() {
-    autoplay = !reduced.matches;
     hero.style.setProperty("--mast-h", mast.offsetHeight + "px");
+    const previous = autoplay;
+    autoplay = !reduced.matches;
+    if (previous === autoplay) return;
+    clear();
+    const first = Math.max(0,active);
     hero.classList.toggle("film-track", autoplay);
     hero.classList.toggle("film-carousel", !autoplay);
     if (!autoplay) {
       stage.tabIndex = 0;
-      stage.scrollTo({
-        left: Math.max(0, active) * stage.clientWidth,
-        behavior: "instant",
-      });
-      photos.forEach((p) => {
-        p.style.transform = "";
-        p.style.opacity = "";
-        p.style.zIndex = "";
-      });
-      captions.forEach((c) => {
-        c.style.opacity = "";
-        c.style.removeProperty("--line-one");
-        c.style.removeProperty("--line-two");
-      });
-      marks.style.opacity = active <= 0 ? "1" : "0";
-      select(Math.max(0, active));
-      lastPaint = -1;
+      stage.scrollTo({left: first * stage.clientWidth, behavior: "instant"});
+      photos.forEach((p) => p.style.zIndex = "");
+      stories.forEach((story, i) => story.classList.toggle("exposed", i === first));
+      marks.style.opacity = first === 0 ? "1" : "0";
+      select(first);
     } else {
       stage.removeAttribute("tabindex");
       stage.scrollLeft = 0;
-      paint(playhead);
+      expose(first,true);
     }
     resetClock();
   }
@@ -204,53 +194,27 @@
         : e.key === "End"
           ? count - 1
           : clamp(active + (e.key === "ArrowRight" ? 1 : -1), 0, count - 1);
+    // WebKit can deliver two keystrokes before the first scroll event.
+    select(i);
+    marks.style.opacity = i === 0 ? "1" : "0";
     stage.scrollTo({ left: i * stage.clientWidth, behavior: "instant" });
   });
   new ResizeObserver(() => requestAnimationFrame(layout)).observe(mast);
   new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+    visible = entry.intersectionRatio >= 0.001;
     document.body.classList.toggle("film-onstage", visible);
     resetClock();
-  }).observe(shell);
-  let loadingFilm = false;
-  async function prepareVideo() {
-    if (loadingFilm || navigator.connection?.saveData) return;
-    loadingFilm = true;
-    const src = matchMedia("(max-width:800px)").matches
-      ? "images/collection-film-mobile.mp4"
-      : video.dataset.src;
-    video.style.opacity = "0";
-    video.hidden = false;
-    video.preload = "auto";
-    // Keep this short clip local. WebKit can stall on a second HTTP range seek.
-    try {
-      const response = await fetch(src);
-      if (!response.ok) throw new Error("Film unavailable");
-      const clip = await response.blob();
-      video.src = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(clip);
-      });
-    } catch {
-      video.src = src;
-    }
-    loadingFilm = false;
-    syncVideo();
-  }
+  // Discount the opaque navigation covering the last strip of the film.
+  },{rootMargin:"-65px 0px 0px",threshold:.001}).observe(shell);
+  new MutationObserver(resetClock).observe(menu,{attributes:true, attributeFilter:["hidden"]});
   reduced.addEventListener("change", () => {
     layout();
   });
   window.addEventListener("resize", layout);
-  window.addEventListener("pageshow", layout);
+  window.addEventListener("pageshow", resetClock);
   ["visibilitychange", "roomchange", "motionpreference"].forEach((e) =>
     document.addEventListener(e, resetClock),
   );
-  video.addEventListener("loadeddata", syncVideo);
-  video.addEventListener("error", syncVideo);
   layout();
-  // Show text and the primary exposure immediately, including on slow networks.
-  ready = true;
-  resetClock();
+
 })();

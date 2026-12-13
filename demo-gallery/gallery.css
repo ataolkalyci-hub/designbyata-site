@@ -29,6 +29,7 @@
   --head: clamp(76px, 6.2vw, 100px);
   --edge: clamp(36px, 5vw, 116px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sine:cubic-bezier(.37,0,.63,1);
   --serif: Baskervville, Georgia, serif;
   color: var(--ink);
   background: var(--paper);
@@ -293,10 +294,18 @@ nav a[aria-current]:after {
   z-index: -1;
   overflow: hidden;
 }
-.opening img {
-  object-position: 41% 56%;
+.opening .lens {
+  --x:41%; --y:56%;
+  position:absolute;
+  min-width:100%;
+  min-height:100%;
+  aspect-ratio:1672/941;
+  left:var(--x);
+  top:var(--y);
+  translate:calc(0% - var(--x)) calc(0% - var(--y));
+  transform-origin:68% 44%;
 }
-.opening:after,
+.opening img {position:absolute; inset:0}
 .room-light {
   content: "";
   position: absolute;
@@ -373,9 +382,7 @@ h1 em {
   .enter {
     margin-top: 1.85vw;
   }
-  .opening img {
-    object-position: 42% 61%;
-  }
+  .opening .lens {--x:42%;--y:61%}
 }
 
 /* The second room lines up with the opening in the reception photograph. */
@@ -452,7 +459,7 @@ h1 em {
   left: 99.1%;
   top: 39%;
   z-index: 1;
-  color: #31251cd6;
+  color: #291d15;
   font: 400 max(5.2cqh, 2.43cqw)/1.02 var(--serif);
   letter-spacing: -0.052em;
   pointer-events: none;
@@ -462,7 +469,7 @@ h1 em {
   display: block;
 }
 .wall small {
-  font: 400 0.37em Inter;
+  font: 400 max(12px, 0.37em) Inter;
   letter-spacing: -0.02em;
   margin-top: 1em;
 }
@@ -471,6 +478,7 @@ h1 em {
 }
 .portal {
   position: absolute;
+  will-change:transform;
   left: 50%;
   top: 50%;
   width: max(100%, min(181cqh, 155cqw));
@@ -847,6 +855,39 @@ footer a:focus-visible {
   justify-content: center;
   padding: 6px 0 18px;
 }
+#brush {
+  gap:8px;
+  position:relative;
+  width:auto;
+  padding-inline:4px 24px;
+  font-size:13px;
+}
+#brush::after {
+  content:"";
+  position:absolute;
+  right:0;
+  background:var(--line);
+  height:20px;
+  width:1px;
+}
+#brush svg {width:18px; height:18px}
+#brush span {position:relative}
+#brush span::after {
+  content:"";
+  position:absolute;
+  height:1px;
+  inset:auto 0 -3px;
+  background:var(--red);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .35s var(--ease);
+}
+#brush:is(:hover,:focus-visible) span::after {transform:none}
+@media(max-width:390px), (max-height:540px) and (max-width:640px) {
+  .zoom {gap:3px}
+  #brush {padding-right:11px;gap:4px;font-size:12px}
+  #brush svg {width:16px}
+}
 #fit {
   font-size: 13px;
   min-width: 60px;
@@ -925,9 +966,7 @@ form .solid {
   .exhibition-copy {
     width: 44%;
   }
-  .opening img {
-    object-position: 46% 54%;
-  }
+  .opening .lens {--x:46%;--y:54%}
   .dates {
     font-size: 13px;
   }
@@ -1035,16 +1074,13 @@ form .solid {
     position: relative;
     z-index: auto;
   }
-  .opening img {
-    position: absolute;
-    object-position: 94% 49%;
-  }
+  .opening .lens {--x:94%;--y:49%}
   .exhibition-copy {
     width: 100%;
     margin: 0;
   }
   .eyebrow {
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.15em;
   }
   h1 {
@@ -1166,9 +1202,7 @@ form .solid {
   h1 em {
     display: inline;
   }
-  .opening img {
-    object-position: 100% center;
-  }
+  .opening .lens {--x:100%;--y:50%}
   .intro {
     padding-block: 40px;
   }
@@ -1335,9 +1369,7 @@ form .solid {
     position: absolute;
     z-index: -1;
   }
-  .opening img {
-    object-position: 46% 57%;
-  }
+  .opening .lens {--x:46%;--y:57%}
   .intro {
     padding-block: 18px;
   }
@@ -1447,27 +1479,67 @@ form .solid {
     scroll-behavior: smooth;
   }
   .photograph img {
-    animation: lightbox 18s ease-in-out alternate infinite;
-    animation-play-state: paused;
+    animation: lightbox 18s var(--sine) -4.7s alternate infinite paused;
   }
-  .photograph.active img {
-    animation-play-state: running;
+  .photograph::after, .work .art::after, .skylight, .lens::after {
+    content:"";
+    position:absolute;
+    pointer-events:none;
   }
+  .opening .lens {
+    animation: float 17.6s var(--sine) -6.1s infinite alternate paused;
+  }
+  /* The western window and its reflection travel on different planes. */
+  .skylight {
+    inset:3% 53% 33% -3%;
+    background:linear-gradient(34deg, transparent 33%,#fffbdb 43% 49%,transparent 50% 52%,#fff8df 54% 63%,transparent 68%);
+    mask-image:linear-gradient(to right, black 24%,transparent 90%);
+    animation: light 12s var(--sine) -3s alternate infinite paused;
+  }
+  .lens::after {
+    inset:76% 0 -6% 35%;
+    background:radial-gradient(closest-side at 49% 30%, #fc62240f 10%,#ffae5955 51%, transparent);
+    animation: floor-light 10.2s var(--sine) -8.8s alternate infinite paused;
+  }
+  .photograph::after {
+    inset:0 -6%;
+    background:linear-gradient(130deg, transparent 28%,#fff9de 49%,transparent 50% 53%,#fff8e1 54% 61%, transparent 69%);
+    animation: light 14s var(--sine) -7s alternate infinite paused;
+  }
+  .facade::after {
+    background:repeating-linear-gradient(119deg, transparent 18% 22%, #29140573 25%, transparent 31% 34%);
+    transform-origin:82% 0;
+    animation: palm-shade 8s var(--sine) -2.2s alternate infinite paused;
+    mask-image:linear-gradient(black 38%,transparent);
+  }
+  .work .art::after {
+    inset:-1% -18%;
+    background:linear-gradient(115deg,transparent 27%,#fff2ce 48%, transparent 65%);
+    animation: linen 12s var(--sine) -4s alternate infinite paused;
+  }
+  .work .mediodia::after {animation-duration:11s;animation-delay:-1s}
+  .work .marea::after {animation-duration:14s;animation-delay:-10s}
+  html:not(.away):not(:has(dialog[open])) .active :is(.lens,img,.skylight),
+  html:not(.away):not(:has(dialog[open])) .active :is(.art,.lens)::after,
+  html:not(.away):not(:has(dialog[open])) .photograph.active::after {
+    animation-play-state:running;
+  }
+  html.away *,html.away *::after {animation-play-state:paused!important}
   @keyframes lightbox {
-    to {
-      scale: 1.028;
-    }
+    from {scale:1.001}
+    to {scale:1.037}
   }
-  .opening img {
-    animation: float 22s ease-in-out -5s infinite alternate;
-    transform-origin: 63% 50%;
+  @keyframes linen {
+    from {opacity:.008;transform:translateX(-16%)}
+    to {opacity:.075;transform:translateX(17%)}
   }
-  .opening:after {
-    animation: light 18s ease-in-out -7s alternate infinite;
+  @keyframes palm-shade {
+    from {opacity:.12;transform:skewX(-.3deg) translateX(-2%)}
+    to {opacity:.27;transform:skewX(.29deg) translateX(2%)}
   }
-  .hero.away .opening img,
-  .hero.away .opening:after {
-    animation-play-state: paused;
+  @keyframes floor-light {
+    from {opacity:.05;transform:translateX(-4%)}
+    to {opacity:.37;transform:translateX(7%)}
   }
   .intro .on-view,
   .intro h1 span,
@@ -1498,6 +1570,7 @@ form .solid {
   .intro .enter {
     animation-delay: 0.38s;
   }
+  nav.open a {animation-duration:.54s}
   dialog[open]:not(.full) {
     animation-duration: 0.45s;
   }
@@ -1510,9 +1583,8 @@ form .solid {
     }
   }
   @keyframes light {
-    to {
-      transform: translateX(34%);
-    }
+    from { opacity:.028; transform: translate(-7%,-3%) }
+    to { opacity:.132; transform: translate(8%,3%) }
   }
   @keyframes arrive {
     from {
@@ -1526,7 +1598,7 @@ form .solid {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,*::after,*::before {
     transition: none !important;
   }
   .again,
@@ -1534,3 +1606,23 @@ form .solid {
     display: none;
   }
 }
+.essay p { text-wrap: pretty; }
+
+.suite .retry-panorama {
+  position:absolute;
+  z-index:3;
+  bottom:10%;
+  left:50%;
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:90%;
+  min-height:48px;
+  padding:12px 20px;
+  color:white;
+  background:#14110fee;
+  border:1px solid currentColor;
+  font:400 14px/1.4 Inter,sans-serif;
+  cursor:pointer;
+}
+.suite .retry-panorama:disabled {cursor:wait}
+.suite .retry-panorama:focus-visible {outline:2px solid white;outline-offset:4px}

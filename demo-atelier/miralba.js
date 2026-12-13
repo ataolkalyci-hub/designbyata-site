@@ -41,7 +41,7 @@
       "No fue posible cargar la imagen completa. Revisa la conexión y vuelve a intentarlo.",
     );
   }
-  let visible;
+  let visible, blend;
   async function display() {
     const next = current();
     $("#sum").textContent = money();
@@ -57,12 +57,26 @@
       }
       if (next !== current()) return;
     }
+    blend?.cancel();
     for (const img of pieces) {
+      // Keep a single, fully opaque plate beneath the incoming cut.
+      // Its colour must never leak through the light box as grey.
+      img.classList.toggle("underlay", img === visible && !reduced.matches);
       img.classList.toggle("chosen", img === next);
       img.setAttribute("aria-hidden", String(img !== next));
     }
+    if (visible && !reduced.matches) {
+      const previous = visible;
+      blend = next.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: 740, easing: "cubic-bezier(.22,1,.36,1)"
+      });
+      blend.onfinish = () => previous.classList.remove("underlay");
+    }
     visible = next;
   }
+  reduced.addEventListener("change", () => {
+    if (reduced.matches && blend?.playState === "running") blend.finish();
+  });
   edition.prepare($(".display"), () => {
     for (const img of pieces) img.loading = "eager";
   });

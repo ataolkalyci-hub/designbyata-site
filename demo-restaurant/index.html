@@ -22,9 +22,11 @@
     <link rel="icon" href="mark.svg" />
     <link rel="preload" href="fonts/instrumentserif-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="/assets/css/shops.css" />
     <script defer src="/assets/js/booking.js"></script>
     <script defer src="script.js"></script>
     <script defer src="/assets/js/demos.js"></script>
+    <script defer src="heat.js"></script>
   </head>
   <body id="top">
     <svg class="icon-library" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -58,7 +60,7 @@
     </header>
     <main id="main" tabindex="-1">
       <section class="garden-hero">
-        <div class="hero-image">
+        <div class="hero-image" data-study="grove">
           <img
             src="images/hero.webp"
             alt="Whole grilled branzino, lemon, and bread on a sunlit dinner table"
@@ -168,7 +170,7 @@
         </div>
       </section>
       <section class="story" id="story">
-        <div class="story-image">
+        <div class="story-image" data-study="table">
           <img
             src="images/room.webp"
             alt="Arched doorway and wooden chairs in the terracotta dining room"
@@ -203,7 +205,7 @@
         <div class="food-gallery">
           <button
             type="button"
-            class="photo"
+            class="photo" data-study="oven"
             data-photo
             aria-label="Enlarge photo: Flatbread being prepared beside the wood oven"
           >
@@ -217,7 +219,7 @@
             /><span class="enlarge" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></span></button
           ><button
             type="button"
-            class="photo"
+            class="photo" data-study="olive"
             data-photo
             aria-label="Enlarge photo: Whipped feta with olive oil and grilled flatbread"
           >
@@ -231,7 +233,7 @@
             /><span class="enlarge" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></span></button
           ><button
             type="button"
-            class="photo"
+            class="photo" data-study="pistachio"
             data-photo
             aria-label="Enlarge photo: Pistachio olive oil cake with citrus and yogurt cream"
           >

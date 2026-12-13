@@ -35,10 +35,14 @@
     />
     <link rel="stylesheet" href="../assets/css/editions.css" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="../assets/css/places.css" />
     <script defer src="../assets/js/demos.js"></script>
     <script defer src="../assets/js/editions.js"></script>
     <script defer src="../assets/js/visits.js"></script>
+    <script defer src="../assets/js/surface.js"></script>
     <script defer src="../assets/js/tide.js"></script>
+    <script defer src="../assets/js/places.js"></script>
+    <script defer src="../assets/js/panorama.js"></script>
     <script defer src="nella.js"></script>
   </head>
   <body>
@@ -70,7 +74,7 @@
       >
       <nav data-attr="aria-label" aria-label="Main" data-tr="Ana menü" data-es="Principal">
         <a href="#sails" class="under"><span data-tr="Rotalar" data-es="Rutas">Itineraries</span></a
-        ><a href="#aboard" class="under"><span data-tr="Teknede" data-es="A bordo">On board</span></a
+        ><a href="#aboard" class="under"><span data-tr="Teknede 360°" data-es="A bordo 360°">On board 360°</span></a
         ><a href="#plan" class="under"><span data-tr="Tur planla" data-es="Planifica">Plan a sail</span></a>
       </nav>
       <div class="tools">
@@ -126,14 +130,14 @@
       </header>
       <nav>
         <a href="#sails" class="under"><span data-tr="Rotalar" data-es="Rutas">Itineraries</span></a
-        ><a href="#aboard" class="under"><span data-tr="Teknede" data-es="A bordo">On board</span></a
+        ><a href="#aboard" class="under"><span data-tr="Teknede 360°" data-es="A bordo 360°">On board 360°</span></a
         ><a href="#plan" class="under"><span data-tr="Tur planla" data-es="Planifica">Plan a sail</span></a>
       </nav>
     </dialog>
     <main id="main">
       <section id="home" class="hero" aria-labelledby="hero-title">
         <div class="canvas" data-live>
-          <div class="aerial float-photo">
+          <div class="aerial float-photo" data-surface="wind">
             <img
               src="images/wind-1122.webp"
               srcset="images/wind-650.webp 650w, images/wind-830.webp 830w, images/wind-1122.webp 1122w"
@@ -145,14 +149,16 @@
               data-tr="Lacivert gövdeli yelkenli turkuaz suyu yararak ilerliyor."
               data-es="Un velero azul marino surca las aguas turquesas con las velas blancas desplegadas."
             />
-            <canvas data-water width="610" height="720" aria-hidden="true"></canvas>
+            <i class="froth" aria-hidden="true"></i>
+            <canvas data-water width="410" height="460" aria-hidden="true"></canvas>
+            <canvas class="breakers" data-water="wake" width="366" height="410" aria-hidden="true"></canvas>
           </div>
         </div>
         <div class="foreword">
           <div class="intro">
-            <p class="label">
+            <p class="label" data-live>
               <svg aria-hidden="true" width="46" height="20" viewBox="0 0 46 20">
-                <path d="M1 6q5 4 11 0t11 0t11 0t11 0M1 14q5 4 11 0t11 0t11 0t11 0" /></svg
+                <path d="M-23 6q5 4 11 0t11 0t11 0t11 0t11 0t11 0t11 0M-23 14q5 4 11 0t11 0t11 0t11 0t11 0t11 0t11 0" /></svg
               ><span data-tr="Miami, Florida" data-es="Miami, Florida">Miami, Florida</span>
             </p>
             <h1 id="hero-title">
@@ -179,9 +185,9 @@
       </section>
       <section id="sails" class="section" aria-labelledby="sails-title">
         <header data-reveal>
-          <p class="label">
+          <p class="label" data-live>
             <svg aria-hidden="true" width="46" height="20" viewBox="0 0 46 20">
-              <path d="M1 6q5 4 11 0t11 0t11 0t11 0M1 14q5 4 11 0t11 0t11 0t11 0" /></svg
+              <path d="M-23 6q5 4 11 0t11 0t11 0t11 0t11 0t11 0t11 0M-23 14q5 4 11 0t11 0t11 0t11 0t11 0t11 0t11 0" /></svg
             ><span data-tr="Coconut Grove çıkışlı" data-es="Desde Coconut Grove">From Coconut Grove</span>
           </p>
           <h2 id="sails-title" data-tr="Körfezde üç rota." data-es="Tres rutas por la bahía.">
@@ -231,7 +237,7 @@
         </div>
         <div class="split">
           <div class="mapping">
-            <div class="plot" data-active="cape">
+            <div class="plot" data-live data-active="cape">
               <svg
                 class="chart"
                 viewBox="0 0 700 608"
@@ -368,9 +374,11 @@
                   />
                 </g>
                 <circle cx="184" cy="204" fill="#124044" stroke="#fffdf9" stroke-width="4" r="11" />
-                <g class="vessel" fill="#fffdf4" stroke="#143c42" stroke-width="2">
+                <g class="vessel">
+                  <g class="sails" fill="#fffdf4" stroke="#143c42" stroke-width="2">
                   <path d="M0 -25L19 7H-2V-25ZM-7-14L-19 7H-7Z" />
                   <path d="M-20 12H20L14 19H-14Z" fill="#163841" />
+                  </g>
                 </g>
                 <path d="M0 0H700V12H0ZM0 596H700V608H0Z" fill="url(#tics)" stroke="none" />
               </svg>
@@ -408,7 +416,7 @@
             </div>
             <div class="annotation">
               <svg aria-hidden="true" width="46" height="20" viewBox="0 0 46 20">
-                <path d="M1 6q5 4 11 0t11 0t11 0t11 0M1 14q5 4 11 0t11 0t11 0t11 0" />
+                <path d="M-23 6q5 4 11 0t11 0t11 0t11 0t11 0t11 0t11 0M-23 14q5 4 11 0t11 0t11 0t11 0t11 0t11 0t11 0" />
               </svg>
               <p
                 data-tr="Rotalar bu demo için çizilmiştir. Seyir amacıyla kullanmayın."
@@ -422,8 +430,7 @@
             <div id="current" aria-live="polite">
               <article data-live id="skyline" data-hours="2" data-cost="640" hidden>
                 <figure>
-                  <img
-                    class="float-photo"
+                  <span class="float-photo sea-detail" data-surface="skyline"><img
                     width="960"
                     height="640"
                     loading="lazy"
@@ -434,7 +441,7 @@
                     alt="The Brickell skyline lights up beyond the causeway."
                     data-tr="Köprünün ötesinde Brickell’in ışıkları yanıyor."
                     data-es="Se encienden las luces de Brickell al otro lado del puente."
-                  />
+                  /></span>
                 </figure>
                 <h3><span data-tr="Akşamüstü Miami" data-es="Miami al atardecer">Miami at dusk</span></h3>
                 <p class="body">
@@ -448,8 +455,7 @@
               </article>
               <article data-live id="cape" data-hours="4" data-cost="1080">
                 <figure>
-                  <img
-                    class="float-photo"
+                  <span class="float-photo sea-detail" data-surface="cape"><img
                     width="960"
                     height="640"
                     loading="lazy"
@@ -460,7 +466,7 @@
                     alt="The white lighthouse rises above the palms."
                     data-tr="Beyaz deniz feneri palmiyelerin üzerinde yükseliyor."
                     data-es="El faro blanco se alza sobre las palmeras."
-                  />
+                  /></span>
                 </figure>
                 <h3><span data-tr="Cape Florida" data-es="Cape Florida">Cape Florida</span></h3>
                 <p class="body">
@@ -474,8 +480,7 @@
               </article>
               <article data-live id="stilts" data-hours="6" data-cost="1480" hidden>
                 <figure>
-                  <img
-                    class="float-photo"
+                  <span class="float-photo sea-detail" data-surface="stilts"><img
                     width="960"
                     height="640"
                     loading="lazy"
@@ -486,7 +491,7 @@
                     alt="A yellow wooden house stands on pilings above the water."
                     data-tr="Ahşap ayaklar üzerinde sarı bir ev."
                     data-es="Una casa amarilla sobre pilotes en medio del agua."
-                  />
+                  /></span>
                 </figure>
                 <h3><span data-tr="Stiltsville" data-es="Stiltsville">Stiltsville</span></h3>
                 <p class="body">
@@ -507,26 +512,43 @@
         </div>
       </section>
       <section id="aboard" aria-labelledby="ship-title">
-        <figure data-live>
-          <img
-            class="float-photo"
-            width="1672"
-            height="941"
-            loading="lazy"
-            decoding="async"
-            src="images/deck-1672.webp"
-            srcset="images/deck-860.webp 860w, images/deck-1672.webp 1672w"
-            sizes="100vw"
-            alt="A teak deck and a neatly wound line look out over the bow."
-            data-tr="Tik güverteden pruvaya doğru körfez manzarası."
-            data-es="La cubierta de teca y una cuerda enrollada frente a la bahía."
-          />
-        </figure>
+        <div id="walkthrough" data-tour="nella">
+          <div class="suite">
+            <div class="look" role="group" aria-label="Nella 360°">
+              <div class="surround">
+                <img width="3672" height="724" loading="lazy" decoding="async"
+                  src="../assets/rooms/nella-helm.webp" data-fallback="images/deck-1672.webp"
+                  alt="The teak cockpit, wheel and open sea at the helm of Nella."
+                  data-tr="Nella’nın tik havuzluğu, dümeni ve açık deniz."
+                  data-es="La bañera de teca, el timón y el mar abierto desde Nella." />
+              </div>
+              <i class="room-light" aria-hidden="true"></i>
+            </div>
+            <div class="pan-tools">
+              <button class="expand" aria-label="Full screen" data-open="Full screen" data-close="Close" hidden>
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
+                  <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/>
+                  <path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/>
+                </svg>
+              </button>
+            </div>
+            <div class="room-guide" hidden>
+              <p class="drag"><span data-tr="Gezmek için sürükleyin" data-es="Arrastra para girar">Drag to look around</span></p>
+              <div>
+                <button data-angle="0.25" data-tr="İskele" data-es="Babor">Port</button>
+                <button data-angle="0.5" data-tr="İleri" data-es="Avante">Ahead</button>
+                <button data-angle="0.75" data-tr="Sancak" data-es="Estribor">Starboard</button>
+                <button data-angle="0.0" data-tr="Kıç" data-es="Popa">Aft</button>
+              </div>
+            </div>
+          </div>
+          <dialog class="full" aria-label="Nella 360°"></dialog>
+        </div>
         <div class="ship">
           <div data-reveal>
-            <p class="label">
+            <p class="label" data-live>
               <svg aria-hidden="true" width="46" height="20" viewBox="0 0 46 20">
-                <path d="M1 6q5 4 11 0t11 0t11 0t11 0M1 14q5 4 11 0t11 0t11 0t11 0" /></svg
+                <path d="M-23 6q5 4 11 0t11 0t11 0t11 0t11 0t11 0t11 0M-23 14q5 4 11 0t11 0t11 0t11 0t11 0t11 0t11 0" /></svg
               ><span data-tr="13,4 m yelkenli" data-es="Velero de 13,4 m">44 ft sloop</span>
             </p>
             <h2 id="ship-title" data-tr="Nella’da." data-es="A bordo de Nella.">Aboard Nella.</h2>
@@ -571,9 +593,9 @@
       </section>
       <section id="plan" class="section" aria-labelledby="plan-title">
         <header data-reveal>
-          <p class="label">
+          <p class="label" data-live>
             <svg aria-hidden="true" width="46" height="20" viewBox="0 0 46 20">
-              <path d="M1 6q5 4 11 0t11 0t11 0t11 0M1 14q5 4 11 0t11 0t11 0t11 0" /></svg
+              <path d="M-23 6q5 4 11 0t11 0t11 0t11 0t11 0t11 0t11 0M-23 14q5 4 11 0t11 0t11 0t11 0t11 0t11 0t11 0" /></svg
             ><span data-tr="Tur önizlemesi" data-es="Simula tu paseo">Charter preview</span>
           </p>
           <h2 id="plan-title" data-tr="Denizde bir gün." data-es="Tu día en el mar.">
@@ -660,7 +682,7 @@
               ><svg aria-hidden="true" focusable="false" width="24" height="19"><use href="#arrow" /></svg>
             </button>
           </form>
-          <div class="receipt">
+          <div class="receipt" data-live>
             <div class="receipt-top">
               <div class="seal" aria-hidden="true">
                 <svg width="46" height="46" viewBox="0 0 80 80" aria-hidden="true">

@@ -123,7 +123,7 @@ window.artworkViewer = function (dialog, changeWork, resetLabel) {
     points.clear();
     surface.classList.remove("panning");
   });
-  return function show(element, aspect) {
+  function show(element, aspect) {
     art = element;
     ratio = aspect;
     points.clear();
@@ -137,5 +137,14 @@ window.artworkViewer = function (dialog, changeWork, resetLabel) {
     zoom(1);
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
       art.animate({ opacity: [0.3, 1] }, { duration: 400, easing: "cubic-bezier(.22,1,.36,1)" });
+  }
+  // Curatorial coordinates are relative to the artwork, independent of
+  // zoom, device resolution and the dimensions of the surrounding mat.
+  show.detail = (u, v, factor = 2.5) => {
+    if (!dialog.open || !art) return;
+    x = (0.5 - u) * width * scale;
+    y = (0.5 - v) * height * scale;
+    zoom(factor);
   };
+  return show;
 };

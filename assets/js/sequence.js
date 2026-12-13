@@ -2,6 +2,7 @@
 (() => {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let noMotion = reduced.matches;
+  const phone = matchMedia("(max-width:760px),(max-aspect-ratio:4/5) and (max-width:1050px)");
   const desktop = matchMedia("(hover:hover) and (pointer:fine)");
   const ease = "cubic-bezier(.22,1,.36,1)";
   const sine =
@@ -9,7 +10,31 @@
     Array.from({ length: 49 }, (_, i) => ((1 - Math.cos((Math.PI * i) / 48)) / 2).toFixed(6)).join(",") +
     ")";
   const wave = CSS.supports("animation-timing-function", sine) ? sine : ease;
-  window.studioMotion = Object.freeze({ reduced, wave });
+  // A strip behind the opaque masthead is inside the viewport but invisible.
+  // Exclude it from both the pictures and the tour, including at a deep link.
+  function watchVisible(onChange, threshold) {
+    const targets = new Set();
+    const header = document.querySelector("header");
+    let viewport, height;
+    function update() {
+      const next = header?.offsetHeight || 0;
+      if (height === next) return;
+      height = next;
+      viewport?.disconnect();
+      viewport = new IntersectionObserver(onChange, {
+        threshold,
+        rootMargin: "-" + height + "px 0px 0px",
+      });
+      for (const target of targets) viewport.observe(target);
+    }
+    update();
+    if (header) new ResizeObserver(update).observe(header);
+    return (target) => {
+      targets.add(target);
+      viewport.observe(target);
+    };
+  }
+  window.studioMotion = Object.freeze({ reduced, wave, watchVisible });
   const groups = new Map();
   const disabled = () => document.hidden || noMotion;
   const canRun = (g) => !disabled() && !g.outside;
@@ -35,7 +60,7 @@
   };
   function layer(g, el, seconds, pose, phase = g.phase) {
     if (!el) return;
-    const animation = el.animate([pose(0), pose(1)], {
+    const animation = el.animate([pose((1 - strength) / 2), pose((1 + strength) / 2)], {
       duration: seconds * 1000,
       direction: "alternate",
       iterations: Infinity,
@@ -53,10 +78,10 @@
       } else if (animation.playState === "running") animation.pause();
     }
   }
-  const observer = new IntersectionObserver((entries) => {
+  const watch = watchVisible((entries) => {
     for (const e of entries) {
       const g = groups.get(e.target);
-      g.outside = !e.isIntersecting;
+      g.outside = e.intersectionRatio < 0.001;
       if (!g.outside && !g.mounted) {
         g.mounted = true;
         g.mount(e.boundingClientRect);
@@ -64,11 +89,11 @@
       sync(g);
     }
     run();
-  });
+  }, 0.001);
   function group(node, mount) {
     const g = { node, layers: [], phase: 0.29 + ((groups.size * 0.31) % 1.4), time: 0, outside: true, mount };
     groups.set(node, g);
-    observer.observe(node);
+    watch(node);
     return g;
   }
   const move =
@@ -82,52 +107,123 @@
     shore: [0.779, 1, 0, 1, 0.625],
     sail: [0.911, 1, 0, 1, 0.67],
     bay: [0.69, 1, 0, 1, 0.88],
-    terrace: [0.61, 1, 0, 0.54, 0.58],
-    pool: [0.604, 1, 0.37, 1, 0.86],
+    terrace: [0.664, 1, 0, 0.594, 0.58],
+    pool: [0.56, 1, 0.35, 1, 0.86],
+  };
+  // Exclude the fixed boats, pool coping and bridge from the refracted band.
+  // These outlines are percentages of each local band, not of the viewport.
+  const limits = {
+    pool: "polygon(0 0,100% 43%,100% 100%,0 100%)",
+    bay: "polygon(0 0,60% 0,60% 31%,67% 31%,67% 21%,100% 0,100% 100%,0 100%)",
+    terrace: "polygon(0 0,31% 0,38% 39%,48% 39%,62% 9%,60% 0,100% 0,100% 100%,0 100%)",
   };
   function water(g, el, key, major) {
     const [top, bottom, left, right, sun] = surfaces[key];
-    const pane = decorative(el, "specular", "canvas");
-    pane.width = major ? 850 : 390;
-    pane.height = major ? 100 : 54;
-    Object.assign(pane.style, {
-      top: top * 100 + "%",
-      left: left * 100 + "%",
-      width: (right - left) * 100 + "%",
-      height: (bottom - top) * 100 + "%",
-    });
-    const paint = pane.getContext("2d", { alpha: true, willReadFrequently: true });
-    if (!paint) return;
-    const W = pane.width,
-      H = pane.height;
-    const crests = Array.from({ length: major ? 245 : 90 }, (_, i) => {
-      const x = (i % 2 ? Math.random() : (sun - left) / (right - left) + 0.17 * (Math.random() - 0.5)) * W;
-      return {
-        x,
-        y: Math.random() * H,
-        w: 1 + Math.random() * 5,
-        a: Math.random() * 6,
-        f: 1.4 + Math.random() * 2.9,
-      };
-    });
-    let stamp = -1;
-    g.glitter = (t) => {
-      if (t - stamp < 1 / 25) return;
-      stamp = t;
-      paint.clearRect(0, 0, W, H);
-      paint.fillStyle = key === "shore" ? "#ffe6ab" : "#fff7dc";
-      for (const { x, y, w, a, f } of crests) {
-        const glint = Math.max(0, Math.sin(f * t + a));
-        if (!glint) continue;
-        paint.globalAlpha = glint * glint * strength * (major ? 0.35 : 0.23);
-        paint.fillRect(
-          x + strength * 2.3 * Math.cos(t + a),
-          y + Math.sin(f * 0.55 * t + a),
-          w * glint,
-          0.67 + (y / H) * 0.66,
-        );
+    g.ripple = window.photoSurface?.refract(el.querySelector("img"), el, () => ({
+      bounds: [left,top,right,bottom], clip: limits[key], amount: key === "sail" ? .72 : 1.06,
+    }));
+    // Draw two sparse fields once. The shorter, brighter crests catch the sun
+    // first. Raking light passes over the longer crests a little later.
+    for (let pass = 0; pass < 2; pass++) {
+      const pane = decorative(el, "specular", "canvas");
+      const W = (pane.width = major ? 970 : 498);
+      const H = (pane.height = major && key === "shore" ? 134 : 70);
+      Object.assign(pane.style, {
+        clipPath: limits[key] || "none",
+        top: top * 100 + "%",
+        left: left * 100 + "%",
+        width: (right - left) * 100 + "%",
+        height: (bottom - top) * 100 + "%",
+      });
+      const paint = pane.getContext("2d");
+      if (!paint) return;
+      const axis = (sun - left) / (right - left);
+      for (let i = 0; i < (major ? 164 : 82); i++) {
+        const y = Math.random();
+        const focus = i % 3 && axis < 1;
+        const x = focus ? axis + (Math.random() - 0.5) * (0.07 + y * 0.18) : Math.random();
+        const width = (pass ? 3 : 1) + (2 + 4 * y) * Math.random();
+        paint.strokeStyle = key === "shore" ? "#ffe5ab" : "#fff7dc";
+        paint.globalAlpha = Math.min(1, y * 8, (1 - y) * 8) * (focus ? 0.73 : 0.48);
+        paint.lineWidth = (major ? 0.7 : 0.48) + y * 0.8;
+        paint.beginPath();
+        paint.moveTo(x * W, y * H);
+        paint.lineTo(x * W + 0.4 * width, y * H - 0.3);
+        paint.lineTo(x * W + width, y * H);
+        paint.stroke();
       }
-    };
+      layer(g, pane, pass ? 3.77 : 2.68, pass ? move(-0.72, 1.1, 0.32, 0.04) : move(0.62, -2, 0.04, 0.48), g.phase + pass * 0.42);
+    }
+  }
+  function sail(g, boat, key, shift) {
+    const heroBoat = boat === yacht;
+    const duration = heroBoat ? 84600 : 82000;
+    const start = heroBoat ? (phone.matches ? 27 : 62) / 132 : shift / 82;
+    const passage = heroBoat
+      ? ["calc(-12vw - 80%)", "calc(120vw - 80%)"]
+      : ["-112%", "1138%"];
+    const voyage = boat.animate({
+      transform: passage.map((x) => "translate3d(" + x + ",0,0)"),
+      // Disappear behind the balcony, exactly where the bay ends.
+      ...(key === "terrace" && { opacity: [0.58, 0.58, 0, 0], offset: [0, 0.51, 0.58, 1] }),
+    }, { duration, delay: -start * duration, iterations: Infinity });
+    g.layers.push({ animation: voyage });
+    layer(g, boat, 2.36, (v) => ({ translate: "0 " + (v * 1.52 - 0.76) + "px" }));
+  }
+  // A quiet second exposure. A failed or slow download leaves the cover intact.
+  // Pairs have different lengths and offset holds, so the two cuts never cue together.
+  function detail(g, frame, index) {
+    const tpl = frame.querySelector("template");
+    if (!tpl || navigator.connection?.saveData) return;
+    function prepare() {
+      if (noMotion) return;
+      reduced.removeEventListener("change", prepare);
+      const image = document.importNode(tpl.content.firstElementChild, true);
+      image.onload = async () => {
+        image.onload = null;
+        try {
+          await image.decode();
+        } catch {
+          return;
+        }
+        const beat = 22 + ((index * 3) % 7);
+        const start = index % 2 ? 5.6 : 9.4;
+        const dissolve = image.animate(
+          [
+            { offset: 0, opacity: 0 },
+            { offset: start / beat, opacity: 0, easing: wave },
+            { offset: (start + 1.65) / beat, opacity: 1 },
+            { offset: (start + 7.6) / beat, opacity: 1, easing: wave },
+            { offset: (start + 9.25) / beat, opacity: 0 },
+            { offset: 1, opacity: 0 },
+          ],
+          { duration: beat * 1000, iterations: Infinity },
+        );
+        g.layers.push({ animation: dissolve });
+        layer(g, image, 17.5, (v) => ({
+          transform: "translate3d(" + -1.12 * v + "%,0,0) scale(" + (1 + 0.038 * v) + ")",
+        }), 0.48);
+        sync(g);
+      };
+      frame.append(image);
+    }
+    if (noMotion) reduced.addEventListener("change", prepare);
+    else prepare();
+  }
+  // Hairline's lift at true floor spacing. Two counter-moving bodies and
+  // two top-anchored cables replace per-frame redrawing of the SVG paths.
+  const elevation = document.querySelector(".elevation");
+  if (elevation) {
+    const lift = group(elevation, () => {
+      const drive = (selector, pose) =>
+        layer(lift, elevation.querySelector(selector), 9.5, (v) => ({
+          transform: pose(15.76 - 40.53 * v),
+        }), 0.27);
+      drive(".sketch-cabin", (y) => "translateY(" + y + "px)");
+      drive(".sketch-weight", (y) => "translateY(" + -y + "px)");
+      drive(".cable-cabin", (y) => "scaleY(" + (1 + y / 70.47) + ")");
+      drive(".cable-weight", (y) => "scaleY(" + (1 - y / 66.43) + ")");
+    });
   }
   function picture(frame, i) {
     const img = frame.querySelector("img"),
@@ -147,7 +243,9 @@
         const dx = major ? 62 * (1.4 / 0.97) : 62;
         const dy = major ? -3 * (1.4 / 1.06) : -3;
         layer(g, sweep, 9 + ((i * 3) % 5), move(dx, dy, 0.018, amount ? 0.079 : 0.029), phase);
-        if (amount) {
+        if (!amount) {
+          layer(g, decorative(frame, "window-light"), 9.7, move(22, -3, 0.012, 0.068), 0.42);
+        } else {
           let world;
           if (major) world = hero.querySelector(".camera");
           else if (key) {
@@ -173,6 +271,13 @@
             align(bounds);
             const crop = new ResizeObserver(([entry]) => align(entry.contentRect));
             crop.observe(frame);
+          } else if (card && frame.matches(".nacar,.nella")) {
+            world = decorative(frame, "card-coast", "span");
+            world.removeAttribute("aria-hidden");
+            world.append(img);
+            g.ripple = window.photoSurface?.refract(img, world, () => frame.matches(".nacar")
+              ? {bounds:[0,.764,1,1]}
+              : {bounds:[.59,.435,1,1], clip:"polygon(0 0,100% 0,100% 41%,7% 17%)"});
           } else world = img;
           const plane = major ? frame : world;
           const sign = i % 2 ? -1 : 1;
@@ -194,6 +299,7 @@
           );
           if (card) {
             const layer = g.layers.at(-1);
+            detail(g, frame, i);
             const hover = (to) => {
               if (!desktop.matches || noMotion) return;
               g.hover = { to, from: g.boost || 1, since: performance.now(), layer };
@@ -229,21 +335,15 @@
               birdsTile.height = 180;
               const draw = birdsTile.getContext("2d");
               const boat = decorative(plane, "yacht distant");
-              g.detail = (t) => {
-                if (draw) birds(t + 7 + i * 3, birdsTile, draw, true);
-                const voyage = ((t + 29 + i * 6) % 82) / 82;
-                if (key === "terrace")
-                  boat.style.opacity = 0.58 * Math.min(1, Math.max(0, (0.58 - voyage) * 17));
-                boat.style.transform =
-                  "translate3d(" + (voyage * 1250 - 112) + "%," + Math.sin(t) * strength + "px,0)";
-              };
+              sail(g, boat, key, 29 + i * 6);
+              if (draw) g.detail = (t) => birds(t + 7 + i * 3, birdsTile, draw, true);
             }
             if (!major) layer(g, decorative(plane, "cloud-drift"), 13, move(19, 0, 0.07, 0.38));
           }
         }
         if (major) {
-          // Start the camera right away. Load one texture for the three water
-          // layers after the lead photo and fade it in once it can be drawn.
+          // Start the camera right away. Load the swell after the first
+          // paint and fade in on decode.
           const surface = new Image();
           surface.onload = surface.onerror = () => {
             if (surface.naturalWidth)
@@ -258,16 +358,11 @@
           loop(".sky-b", 19, move(25, -3, 0.52, 0.21));
           loop(".veil", 12, (v) => ({ opacity: 0.04 + 0.28 * v }));
           loop(".glass", 14, move(24, 0, 0.1, 0.75));
-          loop(".tide", 9, move(0.96, 3.2, 0.26, 0.86));
-          loop(".wake", 11, move(-1.4, 5.6, 0.71, 0.13));
-          loop(".glints", 8, move(0.76, -4.6, 0.22, 0.9));
+          loop(".tide", 8.6, move(1.4, 3.8, 0.09, 0.32));
           const tile = hero.querySelector(".flock"),
             draw = tile.getContext("2d", { willReadFrequently: true });
-          g.detail = (t) => {
-            if (draw) birds(t, tile, draw, false);
-            shipping(t);
-          };
-          shipping(0);
+          if (draw) g.detail = (t) => birds(t, tile, draw, false);
+          sail(g, yacht, key);
         }
         sync(g);
         run();
@@ -345,12 +440,6 @@
       ctx.restore();
     }
   }
-  const phone = matchMedia("(max-width:760px),(max-aspect-ratio:4/5) and (max-width:1050px)");
-  function shipping(t) {
-    const x = (((phone.matches ? 27 : 62) + t * 1.56) % 132) - 12;
-    yacht.style.transform =
-      "translate3d(calc(" + x + "vw - 80%)," + 0.75 * Math.sin(t * 1.45) * strength + "px,0)";
-  }
   function tune(now) {
     if (strength === target) return;
     const t = Math.min(1, (now - changed) / 1200);
@@ -359,7 +448,7 @@
     for (const g of groups.values()) {
       if (g.outside && t !== 1) continue;
       for (const { animation, pose } of g.layers)
-        animation.effect.setKeyframes([pose((1 - strength) / 2), pose((1 + strength) / 2)]);
+        if (pose) animation.effect.setKeyframes([pose((1 - strength) / 2), pose((1 + strength) / 2)]);
     }
   }
   function tick(now) {
@@ -380,7 +469,7 @@
         animation.effect.setKeyframes([pose((1 - strength) / 2), pose((1 + strength) / 2)]);
         if (t === 1) g.hover = null;
       }
-      g.glitter?.(g.time);
+      g.ripple?.(g.time, strength);
       g.detail?.(g.time);
     }
     if (dt > 0) {
@@ -514,7 +603,7 @@
     });
   }
   const targets =
-    "main h1,main h2,main h3,.kicker,.card .tag,main p:not([role]),.frame,.band,.photo,.facts dl,.formbox,footer .bottom,footer .legal";
+    "main h1,main h2,main h3,.kicker,.card .tag,.card .visit,main p:not([role]),.frame,.band,.photo,.facts dl>div,.formbox,footer .bottom,footer .legal";
   const entries = new IntersectionObserver(
     (batch) => {
       const ready = batch.filter((e) => e.intersectionRatio >= 0.18);
@@ -531,8 +620,14 @@
           return;
         }
         if (metrics[i]) headline(el, metrics[i]);
+        else if (el.matches(".visit"))
+          animate(el, { opacity: 0 }, { opacity: 1 }, 950);
         else if (el.matches(".kicker,.tag"))
           animate(el, { opacity: 0, transform: "translateX(-18px)" }, { opacity: 1, transform: "none" }, 950);
+        else if (el.matches(".facts dl>div")) {
+          const order = [...el.parentElement.children].indexOf(el);
+          animate(el, { opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }, 960, 68 * order);
+        }
         else if (el.matches(".frame,.band,.photo"))
           animate(
             el,
@@ -563,7 +658,10 @@
   });
   document.querySelectorAll("details").forEach((el) =>
     el.addEventListener("toggle", () => {
-      if (el.open)
+      if (el.open) {
+        const panel = el.querySelector(".panel, .locales");
+        if (panel && !noMotion)
+          animate(panel, { opacity: 0.4, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }, 350);
         el.querySelectorAll("a").forEach((a, i) =>
           animate(
             a,
@@ -573,6 +671,7 @@
             noMotion ? 0 : i * 60,
           ),
         );
+      }
     }),
   );
   const reading = document.querySelector(".reading");

@@ -46,6 +46,7 @@
     <script defer src="../assets/js/editions.js"></script>
     <script defer src="../assets/js/inspection.js"></script>
     <script defer src="miralba.js"></script>
+    <script defer src="limestone.js"></script>
   </head>
   <body>
     <svg aria-hidden="true" class="offscreen" width="0" height="0" focusable="false">
@@ -92,7 +93,9 @@
     </header>
     <main id="main">
       <section class="hero" id="home" data-live aria-labelledby="title">
-        <picture
+        <div class="exposure">
+        <div class="still float-photo">
+          <picture
           ><source
             media="(max-aspect-ratio:1/1)"
             srcset="images/cover-vertical-640.webp 640w, images/cover-vertical-941.webp 941w"
@@ -100,7 +103,6 @@
             width="941"
             height="1672" />
           <img
-            class="float-photo"
             width="1672"
             height="941"
             src="images/cover-1672.webp"
@@ -111,6 +113,9 @@
             data-tr="Güneşli kireç taşının üzerinde zümrütlü altın mühür yüzüğü."
             data-es="Una sortija de oro con esmeralda verde sobre caliza al sol."
         /></picture>
+          <i class="facet" aria-hidden="true"></i>
+        </div>
+        </div>
         <div class="invitation">
           <p class="eyebrow">
             <span data-tr="Mücevher atölyesi" data-es="Alta joyería">Fine jewelry</span> <i></i> Miami
@@ -137,8 +142,9 @@
         </p>
       </section>
       <section class="designer" id="design" aria-labelledby="design-title">
-        <div class="display">
+        <div class="display" data-live>
           <button type="button" aria-haspopup="dialog" id="explore">
+            <span class="still float-photo">
             <img
               id="gold-emerald"
               aria-hidden="true"
@@ -223,7 +229,10 @@
               alt="Platinum · Diamond"
               data-tr="Platin · Pırlanta"
               data-es="Platino · Diamante"
-            /><span class="inspect"
+            />
+              <i class="facet" aria-hidden="true"></i>
+            </span>
+            <span class="inspect"
               ><span data-tr="İncele" data-es="Ver detalle">See detail</span
               ><svg aria-hidden="true" focusable="false" width="19" height="19"><use href="#expand" /></svg
             ></span>
@@ -326,8 +335,8 @@
       </section>
       <section id="craft" data-live aria-labelledby="craft-title">
         <figure>
+          <span class="still float-photo">
           <img
-            class="float-photo"
             width="1536"
             height="1024"
             loading="lazy"
@@ -339,6 +348,8 @@
             data-tr="Kuyumcu zümrüdün çevresindeki altın kenarı düzeltiyor."
             data-es="La joyera ajusta el borde de oro alrededor de la esmeralda."
           />
+          <i class="facet" aria-hidden="true"></i>
+          </span>
         </figure>
         <div class="words" data-reveal>
           <p class="eyebrow" data-tr="Atölye" data-es="El taller">The atelier</p>

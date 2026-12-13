@@ -194,8 +194,8 @@
       return;
     }
     navigation.hidden = false;
-    const closed = { opacity: 0, transform: "translateY(-12px)", clipPath: "inset(0 0 22% 0)" };
-    const shown = { opacity: 1, transform: "translateY(0)", clipPath: "inset(0)" };
+    const closed = { opacity: 0, transform: "translateY(-12px)" };
+    const shown = { opacity: 1, transform: "translateY(0)" };
     menuAnimation = navigation.animate(open ? [closed, shown] : [shown, closed], {
       duration: open ? 360 : 300,
       easing: "cubic-bezier(.22,1,.36,1)",
@@ -244,19 +244,6 @@
   });
   window.addEventListener("pageshow", () => setMenu(false, false));
 
-  // Animate only newly encountered section headings. Content is visible without observers or JS.
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-        observer.unobserve(target);
-        if (!reduceMotion.matches) target.classList.add("section-arrival");
-      }
-    });
-    for (const heading of document.querySelectorAll("main section h2")) {
-      if (heading.getBoundingClientRect().top >= innerHeight) observer.observe(heading);
-    }
-  }
   reduceMotion.addEventListener("change", () => {
     if (reduceMotion.matches) {
       setMenu(navToggle.getAttribute("aria-expanded") === "true", false);

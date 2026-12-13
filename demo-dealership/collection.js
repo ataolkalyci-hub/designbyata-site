@@ -83,9 +83,34 @@
     )
       room.close();
   });
+  let imageTicket = 0;
   function setRoomPhoto(i) {
-    modalIndex = (i + 3) % 3;
-    setPhoto(find(".room-main"), modalCar, modalIndex);
+    const target = find(".room-main");
+    const plate = target.parentElement;
+    const next = (i + 3) % 3;
+    const ticket = ++imageTicket;
+    if (!quiet() && target.naturalWidth && next !== modalIndex) {
+      const last = target.cloneNode();
+      last.className = "leaving";
+      last.alt = "";
+      last.removeAttribute("srcset");
+      last.src = target.currentSrc;
+      plate.querySelector(".leaving")?.remove();
+      plate.append(last);
+    }
+    modalIndex = next;
+    setPhoto(target, modalCar, modalIndex);
+    const still = plate.querySelector(".leaving");
+    if (still) {
+      target.decode().then(() => {
+        if (ticket !== imageTicket || !still.isConnected) return;
+        if (quiet()) return still.remove();
+        const fade = still.animate([{opacity:1}, {opacity:0}], {
+          duration:760, easing:"cubic-bezier(.22,1,.36,1)"
+        });
+        fade.onfinish = fade.oncancel = () => still.remove();
+      }, () => { if (ticket === imageTicket) still.remove(); });
+    }
     list("[data-thumb]", room).forEach((b, n) =>
       b.setAttribute("aria-pressed", String(n === modalIndex)),
     );
@@ -117,7 +142,7 @@
     displayRoom(car.name, trigger);
     modalCar = car;
     content.innerHTML =
-      '<div class="room-grid"><div class="room-gallery"><img class="room-main" width="1200" height="800" sizes="(max-width:800px) 100vw, 62vw"><div class="thumbs"></div></div><div class="room-ledger"><h3>Vehicle record</h3><dl class="room-spec"></dl><h3>Acquisition price</h3><div class="room-prices"></div><button class="btn outline room-enquire">Preview a viewing</button></div><section class="finance"><h3>Payment estimate</h3><div class="finance-fields"><label>Down payment <output id="deposit"></output><input aria-label="Down payment percentage" id="down" type="range" min="10" max="50" value="20"></label><label>Term <select id="term"><option value="36">36 months</option><option value="48">48 months</option><option value="60" selected>60 months</option><option value="72">72 months</option></select></label></div><p class="estimate"><output id="monthly"></output> / month</p><p>Example at 6.9% APR including dealer and filing fees. Excludes taxes, title and registration. No financing offer.</p></section></div>';
+      '<div class="room-grid"><div class="room-gallery"><div class="room-plate"><img class="room-main" width="1200" height="800" sizes="(max-width:800px) 100vw, 62vw"></div><div class="thumbs"></div></div><div class="room-ledger"><h3>Vehicle record</h3><dl class="room-spec"></dl><h3>Acquisition price</h3><div class="room-prices"></div><button class="btn outline room-enquire">Preview a viewing</button></div><section class="finance"><h3>Payment estimate</h3><div class="finance-fields"><label>Down payment <output id="deposit"></output><input aria-label="Down payment percentage" id="down" type="range" min="10" max="50" value="20"></label><label>Term <select id="term"><option value="36">36 months</option><option value="48">48 months</option><option value="60" selected>60 months</option><option value="72">72 months</option></select></label></div><p class="estimate"><output id="monthly"></output> / month</p><p>Example at 6.9% APR including dealer and filing fees. Excludes taxes, title and registration. No financing offer.</p></section></div>';
     find(".room-gallery").style.setProperty("--vehicle-aspect", car.aspect);
     for (let n = 0; n < 3; n++) {
       const b = document.createElement("button");
@@ -353,7 +378,7 @@
         caption.hidden = index === 0;
         if (!quiet()) {
           const fade = previous.animate([{ opacity: 1 }, { opacity: 0 }], {
-            duration: 420,
+            duration: 780,
             easing: "cubic-bezier(.22,1,.36,1)",
             fill: "forwards",
           });
@@ -367,8 +392,8 @@
         if (e.pointerType === "mouse" && fine.matches && !quiet()) {
           clearInterval(timer);
           timer = setInterval(() => {
-            if (!document.hidden && !room.open && !quiet()) change(index + 1);
-          }, 2400);
+            if (!document.hidden && !room.open && !quiet() && photo.closest(".lit")) change(index + 1);
+          }, 4800);
         }
       };
       card.onpointerleave = () => {
@@ -391,16 +416,10 @@
   nearInventory.observe(inventory);
   for (const event of ["pointerover", "focusin", "click"])
     inventory.addEventListener(event, prepareInventory, true);
-  for (const b of list(".btn.outline")) {
-    b.addEventListener("pointermove", (e) => {
-      if (!fine.matches || quiet()) return;
-      const r = b.getBoundingClientRect();
-      b.style.translate =
-        4 * ((e.clientX - r.left) / r.width - 0.5) +
-        "px " +
-        4 * ((e.clientY - r.top) / r.height - 0.5) +
-        "px";
-    });
-    b.onpointerleave = () => b.style.removeProperty("translate");
+  for (const button of list("#showcase .vehicle-record")) {
+    button.onclick = () => {
+      prepareInventory();
+      openCar(vehicles.get(button.closest(".car").dataset.id), 0, button);
+    };
   }
 })();

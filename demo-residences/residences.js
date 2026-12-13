@@ -2,6 +2,15 @@
   const { pick, reduced } = edition;
   const $ = (s) => document.querySelector(s);
   const all = (s) => [...document.querySelectorAll(s)];
+  // The foreground palm uses the very same responsive crop as the coast.
+  const palms = $(".coast img");
+  function registerPalm() {
+    if (palms.naturalWidth)
+      $(".coast").style.setProperty("--palms", 'url("' + palms.currentSrc + '")');
+  }
+  palms.addEventListener("load", registerPalm);
+  registerPalm();
+
   const homes = {
     "2A": { level: 2, plan: "a", price: 2850000 },
     "2B": { level: 2, plan: "b", price: 3450000 },
@@ -267,20 +276,58 @@
   edition.prepare($(".places"), () => {
     for (const img of all(".moment img")) img.loading = "eager";
   });
+  let hourRequest = 0;
   for (const button of labels)
     button.onclick = () => {
       const idx = Number(button.dataset.moment);
       if (!moments[idx].hidden) return;
+      const before = moments.find(el => !el.hidden).querySelector("img");
+      const incoming = moments[idx].querySelector("img");
+      const request = ++hourRequest;
+      const previous = $(".previous-hour");
+      // An interrupted blend must never discard the last decoded photograph.
+      for (const blend of previous?.getAnimations() || []) {
+        blend.onfinish = null;
+        blend.cancel();
+      }
+      if (!previous && !reduced.matches && before.naturalWidth) {
+        const layer = new Image();
+        layer.src = before.currentSrc;
+        layer.alt = "";
+        layer.className = "previous-hour";
+        layer.style.transform = getComputedStyle(before.closest(".float-photo") || before).transform;
+        $(".places").append(layer);
+        layer.setAttribute("aria-hidden","true");
+      }
       labels.forEach((el, n) => {
         el.setAttribute("aria-pressed", String(idx === n));
         moments[n].hidden = stories[n].hidden = idx !== n;
       });
-      if (!reduced.matches)
-        for (const el of [moments[idx], stories[idx]])
-          el.animate([{ opacity: 0.25 }, { opacity: 1 }], {
-            duration: 500,
-            easing: "cubic-bezier(.22,1,.36,1)",
+      // Leave the current frame in place until the incoming hour decodes.
+      const still = $(".previous-hour");
+      if (still) {
+        const arrive = () => {
+          if (request !== hourRequest || !still.isConnected || moments[idx].hidden) return;
+          if (reduced.matches) return still.remove();
+          const fade = still.animate([{ opacity: 1 }, { opacity: 0 }], {
+            duration: 1050, easing: "cubic-bezier(.22,1,.36,1)",
           });
+          fade.onfinish = () => still.remove();
+        };
+        incoming.decode().catch(() => {
+          if (request !== hourRequest || incoming.naturalWidth || !incoming.srcset) return;
+          const backup = incoming.srcset.split(",").map(item => item.trim().split(" ")[0])
+            .find(src => !incoming.currentSrc.endsWith(src));
+          if (!backup) return;
+          incoming.removeAttribute("srcset");
+          incoming.src = backup;
+          return incoming.decode();
+        }).then(arrive, arrive);
+      }
+      if (!reduced.matches)
+        stories[idx].animate([{ opacity: 0.15, transform:"translateY(8px)" }, { opacity: 1, transform:"none" }], {
+          duration: 600, easing: "cubic-bezier(.22,1,.36,1)",
+        });
     };
   let preview;
   function showSummary() {

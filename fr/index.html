@@ -9,7 +9,7 @@
 <link rel="preload" as="image" imagesrcset="/assets/media/shore-1280.webp 1280w, /assets/media/shore-1920.webp 1920w, /assets/media/shore-2116.webp 2116w" imagesizes="max(100vw, 260svh)" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/system.css">
+<link rel="stylesheet" href="/assets/css/system.css"><link rel="stylesheet" href="/assets/css/places.css">
 <link rel="canonical" href="https://designbyata.com/fr/"><link rel="alternate" hreflang="en" href="https://designbyata.com/"><link rel="alternate" hreflang="tr" href="https://designbyata.com/tr/"><link rel="alternate" hreflang="de" href="https://designbyata.com/de/"><link rel="alternate" hreflang="es" href="https://designbyata.com/es/"><link rel="alternate" hreflang="fr" href="https://designbyata.com/fr/"><link rel="alternate" hreflang="pt" href="https://designbyata.com/pt/"><link rel="alternate" hreflang="x-default" href="https://designbyata.com/"><meta name="description" content="À partir des plans, nous créons des intérieurs panoramiques et des sites pour les promoteurs immobiliers."><meta property="og:type" content="website">
     <meta property="og:url" content="https://designbyata.com/fr/"><meta property="og:title" content="Présentations architecturales | DesignByAta">
     <meta property="og:description" content="À partir des plans, nous créons des intérieurs panoramiques et des sites pour les promoteurs immobiliers."><meta property="og:image" content="https://designbyata.com/assets/media/shore-2116.webp"><meta property="og:image:alt" content="Balcons vitrés incurvés et palmiers sur la baie au soleil couchant">
@@ -19,8 +19,9 @@
     <meta name="twitter:image" content="https://designbyata.com/assets/media/shore-2116.webp">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Présentations architecturales | DesignByAta", "inLanguage": "fr", "url": "https://designbyata.com/fr/", "description": "À partir des plans, nous créons des intérieurs panoramiques et des sites pour les promoteurs immobiliers.", "publisher": {"@type": "Organization", "name": "DesignByAta", "url": "https://designbyata.com/", "email": "hello@designbyata.com", "telephone": "+17863651539"}}</script>
 <script defer src="/assets/js/site.js"></script>
+<script defer src="/assets/js/surface.js"></script>
 <script defer src="/assets/js/sequence.js"></script>
-<script defer src="/assets/js/panorama.js"></script>
+<script defer src="/assets/js/places.js"></script><script defer src="/assets/js/panorama.js"></script>
 </head>
 <body><div class="reading" aria-hidden="true"></div><header><a class="skip" href="#main">Aller au contenu</a><div class="rail head"><a class="brand" href="/fr/" aria-label="DesignByAta · Accueil">
     <svg viewBox="0 0 60 48" width="52" height="42" fill="currentColor" aria-hidden="true">
@@ -38,13 +39,13 @@
     </div></div></header><main id="main"><section class="hero home" id="start">
     <div class="scene"><div class="camera"><div class="plate">
     <span data-drift="0.05" data-parallax="0.02" data-shimmer="shore" class="base shore"><img src="/assets/media/shore-2116.webp" width="2116" height="743" srcset="/assets/media/shore-1280.webp 1280w, /assets/media/shore-1920.webp 1920w, /assets/media/shore-2116.webp 2116w" sizes="max(100vw, 260svh)" alt="Balcons vitrés incurvés et palmiers sur la baie au soleil couchant" fetchpriority="high"></span>
-    <div class="effects" aria-hidden="true"><i class="veil"></i><i class="sky-a"></i><i class="sky-b"></i><i class="glass"></i><i class="tide"></i><i class="wake"></i><i class="glints"></i></div></div>
+    <div class="effects" aria-hidden="true"><i class="veil"></i><i class="sky-a"></i><i class="sky-b"></i><i class="glass"></i><i class="tide"></i></div></div>
     <div class="traffic" aria-hidden="true"><i class="yacht"></i><canvas class="flock" width="480" height="180"></canvas></div></div></div>
     <div class="rail"><div class="caption">
     <p class="kicker">Studio de design · Miami</p><h1><span>Du plan</span> <em>à la baie.</em></h1>
     <p class="lead">À partir des plans, nous créons des intérieurs panoramiques et des sites pour les promoteurs immobiliers.</p>
     <a class="btn ghost" href="#walkthrough">Entrer dans le salon · 360°</a>
-    </div></div></section><section id="walkthrough" aria-label="Intérieur à 360°">
+    </div></div></section><section id="walkthrough" data-tour="tower" aria-label="Intérieur à 360°">
     <span id="tower" aria-hidden="true"></span>
     <div class="suite">
     <div class="look" role="group" aria-label="Faites glisser ou utilisez les flèches gauche et droite. La touche Début ramène au salon.">
@@ -60,49 +61,51 @@
     <div class="room-guide" hidden>
       <span class="drag-hint"><svg width="36" height="22" viewBox="0 0 36 22" fill="none" stroke="currentColor" aria-hidden="true">
       <path d="M13 15C-6 14 -1 4 18 4S42 14 23 15m5-4-5 4 5 3"/></svg>Glissez pour tourner</span>
-      <div class="bar" role="group" aria-label="Intérieur à 360°"><button data-angle="0.19" aria-pressed="false">Entrée</button><button data-angle="0.48" aria-pressed="true">Salon</button><button data-angle="0.775" aria-pressed="false">Repas</button></div>
+      <div class="bar" role="group" aria-label="Intérieur à 360°"><button data-angle="0.19" aria-pressed="false">Entrée</button><button data-angle="0.48" aria-pressed="true">Baie</button><button data-angle="0.775" aria-pressed="false">Repas</button></div>
       <button class="again" aria-label="Revoir l’entrée" title="Revoir l’entrée">
        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
        <path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg></button>
     </div>
     </div><dialog aria-label="Intérieur à 360°"></dialog></section><section class="chapter split feature" id="residences"><div class="rail grid">
-    <a class="feature-photo" href="/fr/projects/aston-martin-residences/" aria-label="Aston Martin Residences Miami"><span data-drift="0.05" data-parallax="0.02" data-shimmer="sail" class="photo sail"><img src="/assets/media/sail-2116.webp" width="2116" height="743" srcset="/assets/media/sail-1280.webp 1280w, /assets/media/sail-1920.webp 1920w, /assets/media/sail-2116.webp 2116w" sizes="(max-width:760px) 100vw, 58vw" alt="Vue conceptuelle de la tour en forme de voile sur la Miami River" loading="lazy" fetchpriority="low"></span></a>
+    <a class="feature-photo" href="/fr/projects/aston-martin-residences/" aria-label="Aston Martin Residences Miami"><span data-drift="0.05" data-parallax="0.02" data-shimmer="sail" class="photo sail"><img src="/assets/media/sail-2116.webp" width="2116" height="743" srcset="/assets/media/sail-1280.webp 1280w, /assets/media/sail-1920.webp 1920w, /assets/media/sail-2116.webp 2116w" sizes="(max-width: 760px) 228vw, (max-aspect-ratio: 4/5) and (max-width: 1050px) 228vw, 117vw" alt="Vue conceptuelle de la tour en forme de voile sur la Miami River" loading="lazy" fetchpriority="low"></span></a>
     <div class="copy"><p class="kicker">Concept indépendant</p>
     <h2>Aston Martin <em>Residences Miami</em></h2>
     <p>La baie de Biscayne vue depuis la baie vitrée incurvée du séjour et la piscine du 55ᵉ étage.</p><a class="textlink" href="/fr/projects/aston-martin-residences/">Voir le projet</a></div>
     </div></section><section class="chapter" id="selected"><div class="rail">
-    <div class="row"><h2>Création web</h2><a class="textlink" href="/fr/projects/#selected">Voir les dix sites</a></div>
+    <div class="row"><h2>Création web</h2><a class="textlink" href="/fr/projects/#selected">Voir les huit sites</a></div>
     <div class="collection"><a class="card" data-category="property" href="/demo-residences/">
     <span data-drift="0.04" class="frame nacar"><img width="1672" height="941" alt="Terrasses en calcaire face à la baie de Biscayne au crépuscule"
     src="/demo-residences/images/bay-1672.webp" srcset="/demo-residences/images/bay-760.webp 760w, /demo-residences/images/bay-1672.webp 1672w"
-    sizes="(max-width:760px) 100vw, (max-aspect-ratio:4/5) and (max-width:1050px) 100vw, 44vw" loading="lazy"></span>
+    sizes="(max-width:760px) 100vw, (max-aspect-ratio:4/5) and (max-width:1050px) 100vw, 50vw" loading="lazy">
+    <template><img class="detail" alt="" width="760" height="507" src="/demo-residences/images/suite-760.webp" srcset="/demo-residences/images/suite-760.webp 760w, /demo-residences/images/suite-1536.webp 1536w" sizes="(max-width:760px) 100vw, (max-aspect-ratio:4/5) and (max-width:1050px) 100vw, 50vw" decoding="async" fetchpriority="low"></template></span>
     <span class="tag">Démo en ligne<span class="available">EN · TR · ES</span></span>
-    <h3>Nácar</h3><p>Choisissez un appartement en façade, comparez les plans et visitez les pièces.</p></a><a class="card" data-category="art" href="/demo-icarus/">
-    <span data-drift="0.04" class="frame icarus"><img width="1672" height="941" alt="Icare rit tandis que ses ailes se défont au-dessus de la mer"
-    src="/demo-icarus/images/fall-1672.webp" srcset="/demo-icarus/images/fall-900.webp 900w, /demo-icarus/images/fall-1672.webp 1672w"
-    sizes="(max-width:760px) 100vw, (max-aspect-ratio:4/5) and (max-width:1050px) 100vw, 44vw" loading="lazy"></span>
-    <span class="tag">Démo en ligne<span class="available">EN · TR</span></span>
-    <h3>Icarus laughed as he fell</h3><p>Le vol d’Icare en quatre tableaux sur une musique originale.</p></a><a class="card" data-category="art" href="/demo-odysseus/">
-    <span data-drift="0.04" class="frame odysseus"><img width="1536" height="1024" alt="Pénélope tient le visage d’Ulysse, front contre front"
-    src="/demo-odysseus/images/penelope-1536.webp" srcset="/demo-odysseus/images/penelope-804.webp 804w, /demo-odysseus/images/penelope-1536.webp 1536w"
-    sizes="(max-width:760px) 100vw, (max-aspect-ratio:4/5) and (max-width:1050px) 100vw, 44vw" loading="lazy"></span>
-    <span class="tag">Démo en ligne<span class="available">EN · TR</span></span>
-    <h3>Odysseus</h3><p>Quatre lettres illustrées sur le long retour à Ithaque.</p></a><a class="card" data-category="leisure" href="/demo-sailing/">
+    <h3>Nácar</h3><svg aria-hidden="true" class="visit" width="26" height="26" viewBox="0 0 26 26" fill="none">
+    <path d="M3 23 23 3m-16 0h16v16" stroke="currentColor" stroke-width="1.25"/></svg>
+    <p>Choisissez un appartement en façade, comparez les plans et visitez les pièces.</p></a><a class="card" data-category="leisure" href="/demo-sailing/">
     <span data-drift="0.04" class="frame nella"><img width="1672" height="941" alt="La baie vue du pont en teck de Nella"
     src="/demo-sailing/images/deck-1672.webp" srcset="/demo-sailing/images/deck-860.webp 860w, /demo-sailing/images/deck-1672.webp 1672w"
-    sizes="(max-width:760px) 100vw, (max-aspect-ratio:4/5) and (max-width:1050px) 100vw, 44vw" loading="lazy"></span>
+    sizes="(max-width:760px) 100vw, (max-aspect-ratio:4/5) and (max-width:1050px) 100vw, 50vw" loading="lazy">
+    <template><img class="detail" alt="" width="650" height="812" src="/demo-sailing/images/wind-650.webp" srcset="/demo-sailing/images/wind-650.webp 650w, /demo-sailing/images/wind-830.webp 830w" sizes="(max-width:760px) 100vw, (max-aspect-ratio:4/5) and (max-width:1050px) 100vw, 50vw" decoding="async" fetchpriority="low"></template></span>
     <span class="tag">Démo en ligne<span class="available">EN · TR · ES</span></span>
-    <h3>Nella</h3><p>Explorez trois itinéraires et préparez une sortie privée à la voile dans la baie de Biscayne.</p></a><a class="card" data-category="retail" href="/demo-atelier/">
+    <h3>Nella</h3><svg aria-hidden="true" class="visit" width="26" height="26" viewBox="0 0 26 26" fill="none">
+    <path d="M3 23 23 3m-16 0h16v16" stroke="currentColor" stroke-width="1.25"/></svg>
+    <p>Visitez le voilier à 360° et choisissez parmi trois itinéraires dans la baie de Biscayne.</p></a><a class="card" data-category="retail" href="/demo-atelier/">
     <span data-drift="0.04" class="frame miralba"><img width="1672" height="941" alt="Bague en or sertie d’une émeraude rectangulaire sur du calcaire"
     src="/demo-atelier/images/cover-1672.webp" srcset="/demo-atelier/images/cover-760.webp 760w, /demo-atelier/images/cover-1672.webp 1672w"
-    sizes="(max-width:760px) 100vw, (max-aspect-ratio:4/5) and (max-width:1050px) 100vw, 44vw" loading="lazy"></span>
+    sizes="(max-width:760px) 100vw, (max-aspect-ratio:4/5) and (max-width:1050px) 100vw, 50vw" loading="lazy">
+    <template><img class="detail" alt="" width="790" height="527" src="/demo-atelier/images/bench-790.webp" srcset="/demo-atelier/images/bench-790.webp 790w, /demo-atelier/images/bench-1536.webp 1536w" sizes="(max-width:760px) 100vw, (max-aspect-ratio:4/5) and (max-width:1050px) 100vw, 50vw" decoding="async" fetchpriority="low"></template></span>
     <span class="tag">Démo en ligne<span class="available">EN · TR · ES</span></span>
-    <h3>Miralba</h3><p>Composez une chevalière en or ou en platine et enregistrez votre création.</p></a><a class="card" data-category="art" href="/demo-gallery/">
+    <h3>Miralba</h3><svg aria-hidden="true" class="visit" width="26" height="26" viewBox="0 0 26 26" fill="none">
+    <path d="M3 23 23 3m-16 0h16v16" stroke="currentColor" stroke-width="1.25"/></svg>
+    <p>Composez une chevalière en or ou en platine et enregistrez votre création.</p></a><a class="card" data-category="art" href="/demo-gallery/">
     <span data-drift="0.04" class="frame caliza"><img width="1672" height="941" alt="Une visiteuse devant une grande toile rouge chez Caliza"
     src="/demo-gallery/images/opening.webp" srcset="/demo-gallery/images/opening-920.webp 920w, /demo-gallery/images/opening.webp 1672w"
-    sizes="(max-width:760px) 100vw, (max-aspect-ratio:4/5) and (max-width:1050px) 100vw, 44vw" loading="lazy"></span>
+    sizes="(max-width:760px) 100vw, (max-aspect-ratio:4/5) and (max-width:1050px) 100vw, 50vw" loading="lazy">
+    <template><img class="detail" alt="" width="920" height="613" src="/demo-gallery/images/studio-920.webp" srcset="/demo-gallery/images/studio-920.webp 920w, /demo-gallery/images/studio.webp 1536w" sizes="(max-width:760px) 100vw, (max-aspect-ratio:4/5) and (max-width:1050px) 100vw, 50vw" decoding="async" fetchpriority="low"></template></span>
     <span class="tag">Démo en ligne<span class="available">EN · ES</span></span>
-    <h3>Caliza Gallery</h3><p>Une exposition à 360° à Little River, Miami.</p></a></div></div></section><section class="chapter invitation" id="brief"><div class="rail">
+    <h3>Caliza Gallery</h3><svg aria-hidden="true" class="visit" width="26" height="26" viewBox="0 0 26 26" fill="none">
+    <path d="M3 23 23 3m-16 0h16v16" stroke="currentColor" stroke-width="1.25"/></svg>
+    <p>Une exposition à 360° à Little River, Miami.</p></a></div></div></section><section class="chapter invitation" id="brief"><div class="rail">
     <h2>Par quelle pièce commencer ?</h2><p>Indiquez le lieu du projet et la première pièce que vous souhaitez présenter.</p>
     <a class="btn" href="/fr/enquiry/">Demander des informations</a></div></section></main><footer><div class="rail">
     <div class="bottom"><a class="brand" href="/fr/" aria-label="DesignByAta · Accueil">

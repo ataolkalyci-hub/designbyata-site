@@ -6,6 +6,14 @@
     open = $(".open");
   const plot = $(".plot"),
     vessel = $(".vessel");
+  // Match the foam to whichever image the browser chose, even after rotation.
+  const air = $(".aerial img");
+  function register() {
+    air.parentElement.style.setProperty("--photo", 'url("' + air.currentSrc + '")');
+  }
+  if (air.naturalWidth) register();
+  air.addEventListener("load", register);
+
   const controls = all("[data-route]");
   const sails = all("#current article");
   const route = $("#route"),
@@ -95,17 +103,20 @@
     },
   });
 
-  // Sample each curve once on selection, then let the browser move a single small SVG symbol.
+  // The sail leans into the current. For a change of course, blend its
+  // position into the new chart instead of jumping across the water.
   let journey,
     onScreen = false;
   function sync() {
     if (!journey) return;
-    if (reduced.matches || !onScreen || document.hidden) journey.pause();
+    if (reduced.matches || !onScreen || document.hidden || menu.open) journey.pause();
     else journey.play();
     if (reduced.matches) journey.currentTime = 7200;
   }
   function drawRoute(id) {
     plot.dataset.active = id;
+    for (const a of vessel.getAnimations()) if (a.id === "alter-course") a.cancel();
+    const before = journey && !reduced.matches && onScreen && getComputedStyle(vessel).transform;
     if (journey) journey.cancel();
     const selected = document.querySelector('[data-course="' + id + '"]');
     const length = selected.getTotalLength();
@@ -116,13 +127,21 @@
     journey = vessel.animate(frames, { duration: 34000, iterations: Infinity });
     journey.currentTime = 6300;
     sync();
+    if (before) {
+      // No explicit endpoint; the underlying course keeps advancing.
+      const glide = vessel.animate([{ transform: before, offset: 0 }], {
+        duration: 970, easing: "cubic-bezier(.22,1,.36,1)"
+      });
+      glide.id = "alter-course";
+    }
   }
   if (window.IntersectionObserver) {
     new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting;
+      onScreen = entry.intersectionRatio >= 0.001;
       sync();
-    }).observe(plot);
+    }, { threshold: 0.001 }).observe(plot);
   } else onScreen = true;
+  new MutationObserver(sync).observe(menu, { attributes: true, attributeFilter: ["open"] });
   document.addEventListener("visibilitychange", sync);
   reduced.addEventListener("change", sync);
   edition.prepare($("#current"), () => {

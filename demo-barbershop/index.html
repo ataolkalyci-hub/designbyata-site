@@ -22,6 +22,7 @@
     <link rel="icon" href="mark.svg" />
     <link rel="preload" href="fonts/barlowcondensed-600.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="/assets/css/shops.css" />
     <script defer src="/assets/js/booking.js"></script>
     <script defer src="script.js"></script>
     <script defer src="/assets/js/demos.js"></script>
@@ -71,7 +72,7 @@
             ><a href="#services" class="line-link">See services</a>
           </div>
         </div>
-        <div class="hero-photo">
+        <div class="hero-photo" data-study="window">
           <img
             src="images/hero.webp"
             alt="Sunlight on a leather barber chair and green tile in the shop"
@@ -81,7 +82,37 @@
             srcset="images/hero-small.webp 736w, images/hero.webp 1440w"
             sizes="(max-width: 740px) 100vw, 54vw"
           />
-
+          <span class="reflection" aria-hidden="true">
+            <span class="mirror">
+              <svg viewBox="0 0 276 185">
+                <defs>
+                  <linearGradient id="ceiling" x1="0" y1="0" x2="0" y2="1">
+                    <stop stop-color="#89643d"/><stop offset="1" stop-color="#815b34"/>
+                  </linearGradient>
+                  <linearGradient id="wall">
+                    <stop stop-color="#674623"/><stop offset="1" stop-color="#7b5830"/>
+                  </linearGradient>
+                  <linearGradient id="timber" x2="0" y2="1">
+                    <stop stop-color="#261509"/><stop offset="1" stop-color="#49311d"/>
+                  </linearGradient>
+                  <clipPath id="mirror-edge"><path d="M38 62 245 49 247 151 38 157Z"/></clipPath>
+                  <path id="paddle" d="M10 -4H49L62 -15L144 -18Q155 0 144 18L62 15L49 4H10Z" fill="url(#timber)" stroke="#2b180b" stroke-width="2"/>
+                </defs>
+                <g clip-path="url(#mirror-edge)">
+                  <path fill="url(#ceiling)" d="M138 77Q176 54 213 93L210 103 187 103Z"/>
+                  <path fill="url(#wall)" d="M70 119 173 105 207 102 207 117 79 134 70 130Z"/>
+                  <g transform="translate(221 103) rotate(-4) scale(1 .193)">
+                    <g class="vanes">
+                      <use href="#paddle"/><use href="#paddle" transform="rotate(90)"/>
+                      <use href="#paddle" transform="rotate(180)"/><use href="#paddle" transform="rotate(270)"/>
+                    </g>
+                  </g>
+                  <ellipse cx="221" cy="105" rx="16" ry="5" fill="#2e1b08"/>
+                  <path d="M208 106Q220 110 234 106" stroke="#b38a4c" stroke-width="1.6" fill="none"/>
+                </g>
+              </svg>
+            </span>
+          </span>
         </div>
       </section>
       <div class="info-strip">
@@ -106,7 +137,7 @@
               <p>A scissor or clipper cut, tailored to your texture.</p>
               <small>45 min</small>
             </div>
-            <a class="service-choice" href="#booking"><strong>$45</strong><span aria-hidden="true">↗</span></a>
+            <a class="service-choice" href="#booking"><strong>$45</strong><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a>
           </article>
           <article>
             <div>
@@ -114,7 +145,7 @@
               <p>A close, graduated fade with a hand-finished top.</p>
               <small>50 min</small>
             </div>
-            <a class="service-choice" href="#booking"><strong>$55</strong><span aria-hidden="true">↗</span></a>
+            <a class="service-choice" href="#booking"><strong>$55</strong><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a>
           </article>
           <article>
             <div>
@@ -122,7 +153,7 @@
               <p>Warm lather, a straight razor, and a cool towel finish.</p>
               <small>30 min</small>
             </div>
-            <a class="service-choice" href="#booking"><strong>$35</strong><span aria-hidden="true">↗</span></a>
+            <a class="service-choice" href="#booking"><strong>$35</strong><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a>
           </article>
           <article>
             <div>
@@ -130,7 +161,7 @@
               <p>A full haircut with beard shaping and a cheek line cleanup.</p>
               <small>75 min</small>
             </div>
-            <a class="service-choice" href="#booking"><strong>$75</strong><span aria-hidden="true">↗</span></a>
+            <a class="service-choice" href="#booking"><strong>$75</strong><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a>
           </article>
         </div>
       </section>
@@ -147,17 +178,17 @@
           </div>
           <div class="portraits">
             <article>
-              <img
+              <span class="print" data-study="barber"><img
                     src="images/mateo.webp"
                 alt="Mateo Reyes in the barbershop"
                 width="640"
                 height="640"
                 loading="lazy"
                 decoding="async"
-              />
+              /></span>
               <div>
                 <p class="label">Scissor cuts & classic shaves</p>
-                <h3><a class="person-choice" href="#booking">Mateo Reyes <span aria-hidden="true">↗</span></a></h3>
+                <h3><a class="person-choice" href="#booking">Mateo Reyes <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a></h3>
                 <p>
                   Mateo favors a softer outline that grows in cleanly. Ask him
                   for a side part you can style without a blow-dryer.
@@ -165,17 +196,17 @@
               </div>
             </article>
             <article>
-              <img
+              <span class="print" data-study="barber"><img
                     src="images/jules.webp"
                 alt="Jules Carter in the barbershop"
                 width="640"
                 height="640"
                 loading="lazy"
                 decoding="async"
-              />
+              /></span>
               <div>
                 <p class="label">Skin fades & textured crops</p>
-                <h3><a class="person-choice" href="#booking">Jules Carter <span aria-hidden="true">↗</span></a></h3>
+                <h3><a class="person-choice" href="#booking">Jules Carter <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a></h3>
                 <p>
                   Jules works with the grain of your hair, blending tight sides
                   into a top that keeps its natural shape.
@@ -195,7 +226,7 @@
         <div class="bar-gallery">
           <button
             type="button"
-            class="photo"
+            class="photo" data-study="fade"
             data-photo
             aria-label="Enlarge photo: Side profile of a freshly blended skin fade"
           >
@@ -209,7 +240,7 @@
             /><span class="enlarge" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></span></button
           ><button
             type="button"
-            class="photo"
+            class="photo" data-study="shears"
             data-photo
             aria-label="Enlarge photo: Steel shears, a tortoiseshell comb, and a shaving brush"
           >

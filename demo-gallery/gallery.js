@@ -85,22 +85,34 @@
   );
   all("main section").forEach((section) => sections.observe(section));
 
-  const hero = find(".hero");
-  let inView = true;
-  const sync = () => hero.classList.toggle("away", !inView || document.hidden);
-  new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting;
-    sync();
-  }).observe(hero);
-  document.addEventListener("visibilitychange", sync);
-  const photographs = new IntersectionObserver((entries) => {
-    for (const entry of entries) entry.target.classList.toggle("active", entry.isIntersecting);
-  });
-  all(".photograph").forEach((el) => photographs.observe(el));
+  const watch = new IntersectionObserver((entries) => {
+    for (const entry of entries)
+      entry.target.classList.toggle("active", entry.intersectionRatio >= 0.001);
+  }, { threshold: 0.001 });
+  all(".opening,.photograph,.work").forEach((el) => watch.observe(el));
+  const present = () => document.documentElement.classList.toggle("away", document.hidden);
+  document.addEventListener("visibilitychange", present);
+  present();
+
+  const arrive = new IntersectionObserver((entries) => {
+    for (const item of entries) {
+      if (!item.isIntersecting) continue;
+      arrive.unobserve(item.target);
+      if (reduced.matches) continue;
+      const entry = item.target.animate([{opacity: .26, transform:"translateY(14px)"}, {opacity:1, transform:"none"}],
+        { duration: 1080, easing:"cubic-bezier(.22,1,.36,1)" });
+      const finish = () => entry.finish();
+      reduced.addEventListener("change",finish);
+      entry.onfinish = () => reduced.removeEventListener("change",finish);
+    }
+  }, {threshold:.12});
+  all("#works h2,.note,.essay").forEach(el=>arrive.observe(el));
 
   const works = [
     {
       title: "Umbral",
+      detail: [0.81, 0.29],
+      detailName: ["Dry brush", "Pincel seco"],
       size: "200 × 143 cm",
       ratio: 5 / 7,
       bounds: [0.177, 0.278, 0.269, 0.694],
@@ -112,6 +124,8 @@
     },
     {
       title: "Mediodía",
+      detail: [0.81, 0.79],
+      detailName: ["Raw linen", "Lino crudo"],
       size: "200 × 400 cm",
       ratio: 2,
       bounds: [0.358, 0.641, 0.263, 0.694],
@@ -123,6 +137,8 @@
     },
     {
       title: "Marea",
+      detail: [0.75, 0.29],
+      detailName: ["Indigo", "Índigo"],
       size: "200 × 143 cm",
       ratio: 5 / 7,
       bounds: [0.708, 0.807, 0.269, 0.694],
@@ -148,12 +164,16 @@
     find("#medium").textContent = local(...work.medium);
     find("#size").textContent = work.size;
     find("#description").textContent = local(...work.description);
+    const label = local(...work.detailName);
+    find("#brush span").textContent = label;
+    find("#brush").setAttribute("aria-label",local("Enlarge detail","Ampliar detalle") + " · " + label);
     const art = plates[current].cloneNode(true);
     // Fetch the original only on inspection. The contact sheet uses smaller images.
     art.firstElementChild.removeAttribute("srcset");
     art.firstElementChild.loading = "eager";
     showArt(art, work.ratio);
   }
+  find("#brush").onclick = () => showArt.detail(...works[current].detail);
   all("[data-work]").forEach((button) => (button.onclick = () => inspect(Number(button.dataset.work))));
 
   // Resolve the artwork against either copy of the wrapping panorama, even mid-turn.
