@@ -5,71 +5,46 @@
   const body = document.body,
     tr = document.documentElement.lang === "tr";
   const local = (en, tur) => (tr ? tur : en);
-  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-  const desktop = matchMedia("(min-width: 901px) and (pointer:fine)");
   const hero = $("section.hero, .film"),
     menu = $("#menu"),
     dialog = $("#enquiry");
-  let lenis, lastTarget, originalY;
+  let lastTarget, originalY;
   $("#year").textContent = new Date().getFullYear();
   function position() {
+    const pastHero = hero && hero.getBoundingClientRect().bottom <= 0;
     body.classList.toggle("scrolled", scrollY > 80);
-    body.classList.toggle("past", !!hero && hero.getBoundingClientRect().bottom <= 0);
-    body.classList.toggle("offscreen", document.hidden || body.classList.contains("past"));
+    body.classList.toggle("past", !!pastHero);
   }
-  position();
+  addEventListener("pageshow", (event) => {
+    if (event.persisted) position();
+  });
   addEventListener("scroll", position, { passive: true });
   addEventListener("resize", position);
-  document.addEventListener("visibilitychange", position);
-  function smooth() {
-    lenis?.destroy();
-    lenis = null;
-    if (!motion.matches || !desktop.matches || location.protocol === "file:") return;
-    if (window.Lenis) {
-      lenis = new Lenis({ lerp: 0.09, autoRaf: true, prevent: (el) => el.closest?.("dialog") });
-      if ($("dialog[open]")) lenis.stop();
-    } else if (!$("#lenis")) {
-      const s = document.createElement("script");
-      s.id = "lenis";
-      s.src = "https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js";
-      s.onload = smooth;
-      document.head.append(s);
-    }
-  }
   if (hero?.classList.contains("homeHero")) {
     const scenes = $(".scenes"),
-      pause = $(".pause"),
       slideBox = $("#slides");
     let index = 0;
     const slides = [scenes.firstElementChild, ...slideBox.content.querySelectorAll("img")];
-    const animate = () => {
-      scenes.classList.toggle("moving", motion.matches);
-      pause.setAttribute(
-        "aria-label",
-        body.classList.contains("paused")
-          ? local("Play motion", "Hareketi başlat")
-          : local("Pause motion", "Hareketi durdur"),
-      );
-    };
-    pause.onclick = () => {
-      body.classList.toggle("paused");
-      animate();
-    };
-    motion.addEventListener("change", animate);
-    animate();
-    function slide(delta) {
+    async function slide(delta) {
       index = (index + delta + slides.length) % slides.length;
       const img = slides[index];
       if (!img.isConnected) {
         img.loading = "eager";
         scenes.append(img);
       }
+      try {
+        await img.decode();
+      } catch {
+        if (!img.naturalWidth) return;
+      }
+      if (slides[index] !== img) return;
       slides.forEach((el, i) => {
         el.classList.toggle("active", i === index);
         el.setAttribute("aria-hidden", i !== index);
       });
+      scenes.dispatchEvent(new Event("scenechange"));
       $("#count").textContent = "0" + (index + 1);
-      $(".track").style.setProperty("--amount", ((index + 1) / 3) * 100 + "%");
+      $(".track").style.setProperty("--amount", String((index + 1) / slides.length));
     }
     $(".prev").onclick = () => slide(-1);
     $(".next").onclick = () => slide(1);
@@ -90,7 +65,6 @@
     if (modal === menu) trigger.setAttribute("aria-expanded", "true");
     lastTarget = trigger;
     originalY = scrollY;
-    lenis?.stop();
     modal.showModal();
     modal.scrollTop = 0;
   }
@@ -98,7 +72,6 @@
     modal.querySelector(".close").onclick = () => modal.close();
     modal.onclose = () => {
       if (modal === menu) lastTarget.setAttribute("aria-expanded", "false");
-      lenis?.start();
       window.scrollTo(0, originalY);
       lastTarget?.focus({ preventScroll: true });
     };
@@ -142,6 +115,14 @@
     );
     body.classList.add("ready");
   }
+  // Wrap only the label text. Keyboard focus and control positions never move.
+  all(".field label:not([for=consent])").forEach((label) => {
+    const text = label.firstChild;
+    if (text?.nodeType !== Node.TEXT_NODE) return;
+    const caption = document.createElement("span");
+    text.replaceWith(caption);
+    caption.append(text);
+  });
   const required = all("form [required]");
   function validate(el) {
     const empty = el.type === "checkbox" ? !el.checked : !el.value.trim();
@@ -207,26 +188,4 @@
       send.disabled = false;
     }
   };
-  if ("IntersectionObserver" in window && motion.matches) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries)
-          if (entry.isIntersecting) {
-            entry.target.classList.remove("waiting");
-            observer.unobserve(entry.target);
-          }
-      },
-      { threshold: 0.15, rootMargin: "0px 0px 100px" },
-    );
-    all(".chapter h2,.chapter .photo,.step,.row,.copy>p").forEach((el, i) => {
-      if (el.getBoundingClientRect().top < innerHeight || el.clientHeight > innerHeight * 3) return;
-      el.classList.add("reveal", "waiting");
-      el.style.setProperty("--delay", (i % 3) * 100 + "ms");
-      observer.observe(el);
-      el.closest("a,.row")?.addEventListener("focusin", () => el.classList.remove("waiting"));
-    });
-  }
-  smooth();
-  desktop.addEventListener("change", smooth);
-  motion.addEventListener("change", smooth);
 })();

@@ -224,20 +224,12 @@ nav [aria-current] {
   color: white;
   justify-content: center;
   text-align: center;
-  transition:
-    color 0.25s var(--ease),
-    background 0.25s var(--ease);
-}
-.btn:hover {
-  background: white;
-  color: black;
 }
 :is(.hero, .walk) .btn {
   background: white;
   color: black;
   border-color: white;
 }
-:is(.hero, .walk) .btn:hover,
 .gold {
   background: transparent;
   color: white;
@@ -268,9 +260,10 @@ nav a::after {
 .link::after,
 nav a::after {
   background: var(--gold);
+  box-shadow: 0 0 6px #d8b17b66;
   transform-origin: left;
   transform: scaleX(0);
-  transition: transform 0.25s var(--ease);
+  transition: transform 0.36s var(--ease);
 }
 .link:hover::after,
 nav a:hover::after {
@@ -295,9 +288,6 @@ header {
   z-index: 8;
   background: white;
   border-bottom: 1px solid var(--hairline-dark);
-  transition:
-    background 0.35s,
-    color 0.35s;
 }
 header .wrap,
 .footRow,
@@ -399,7 +389,8 @@ header .btn {
 .scenes,
 .scenes::after,
 .scenes img,
-.scenes canvas {
+.scenes .film-frame,
+.scenes video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -411,7 +402,7 @@ header .btn {
 }
 .scenes img {
   opacity: 0;
-  transition: opacity 0.9s var(--ease);
+  transition: opacity 0.56s var(--ease);
 }
 .scenes .active {
   opacity: 1;
@@ -446,10 +437,6 @@ header .btn {
 .controls :is(.prev, .next) {
   font: 28px/1 var(--font-display);
 }
-.controls button:hover,
-.bar button:hover {
-  border-bottom: 1px solid;
-}
 .pause::before {
   content: "";
   width: 10px;
@@ -472,21 +459,10 @@ header .btn {
   content: "";
   display: block;
   background: white;
-  width: var(--amount, 33.33%);
   height: 1px;
-  transition: width 0.6s;
-}
-@keyframes drift {
-  to {
-    transform: scale(1.08);
-  }
-}
-.moving img.active {
-  animation: drift 10s ease-in-out infinite alternate;
-}
-.paused .moving img.active,
-.offscreen .moving img.active {
-  animation-play-state: paused;
+  transform-origin: left;
+  transform: scaleX(var(--amount, 0.33333));
+  transition: transform 0.45s var(--ease);
 }
 :lang(tr) .lead h1 {
   max-width: 690px;
@@ -598,10 +574,7 @@ header .btn {
 .listing .photo {
   aspect-ratio: 16/9;
 }
-.listing:hover :is(h2, h3) {
-  text-decoration: underline var(--gold) 1px;
-  text-underline-offset: 6px;
-}
+
 .extras .row {
   grid-template-columns: 1fr 2fr auto;
   padding-block: 24px;
@@ -661,9 +634,7 @@ dl div {
 .direct > span {
   margin: 8px 0;
 }
-.direct a:hover {
-  text-decoration: underline;
-}
+
 footer,
 .walk,
 .film,
@@ -686,55 +657,30 @@ footer .brand {
   border: 0;
 }
 /* Film and interactive interior */
-.loader {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: black;
-  z-index: 11;
-  transition: opacity 0.6s;
-  pointer-events: none;
-}
-.loader path {
-  stroke-dasharray: 1;
-  animation: draw 0.9s;
-}
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-progress {
-  margin-top: 24px;
-  width: 128px;
-  height: 2px;
-  accent-color: white;
-}
-.scrub {
-  height: 350vh;
-}
-.scrub .hero {
-  position: sticky;
-  top: 0;
-}
 .film h1 {
   font-size: clamp(40px, 7vw, 90px);
   max-width: 13ch;
   text-wrap: balance;
 }
 .lines {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
   margin: 24px 0 40px;
 }
 .lines p {
-  grid-area: 1/1;
   margin: 0 !important;
 }
-.lines p + p {
-  opacity: 0;
+@media (min-width: 1100px) {
+  .lines p + p::before {
+    content: "·";
+    margin-right: 16px;
+  }
+}
+@media (max-width: 1099px) {
+  .lines {
+    flex-direction: column;
+  }
 }
 #tourStage {
   margin-top: 32px;
@@ -901,37 +847,6 @@ button:disabled {
 #menu .direct {
   margin-top: 40px;
   flex-direction: column;
-}
-.waiting {
-  opacity: 0;
-  transform: translateY(24px);
-}
-.reveal {
-  transition:
-    opacity 1s var(--ease),
-    transform 1s var(--ease);
-  transition-delay: var(--delay, 0ms);
-}
-.photo.reveal {
-  opacity: 1;
-  transform: none;
-}
-.photo.reveal img {
-  transition: clip-path 1.2s var(--ease);
-  clip-path: inset(0);
-}
-.photo.waiting img {
-  clip-path: inset(0 0 100%);
-}
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-stopped {
-  overflow: clip;
 }
 @media (max-width: 1150px) {
   :root {
@@ -1249,13 +1164,6 @@ html.lenis body {
     animation: none !important;
     transition: none !important;
   }
-  .waiting {
-    opacity: 1;
-    transform: none;
-  }
-  .photo.waiting img {
-    clip-path: none;
-  }
   .pause {
     display: none;
   }
@@ -1293,16 +1201,6 @@ body:not(.ready) :is(.openMenu, .headerAsk) {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .homeHero .lead {
-    animation: arrive 1s var(--ease);
-  }
-  @keyframes arrive {
-    from {
-      transform: translateY(24px);
-    }
-  }
-}
 @media (max-width: 900px) {
   body:not(.ready) .openMenu {
     display: flex;
@@ -1326,5 +1224,248 @@ body.ready .headerAsk {
   }
   header nav {
     font-size: 11px;
+  }
+}
+
+/* Optical layers. All animated surfaces are clipped by their own frames. */
+main :is(h1, h2, h3) {
+  position: relative;
+}
+.entering main :is(h1, h2, h3) {
+  opacity: 0;
+}
+.line-mask {
+  display: block;
+  position: absolute;
+  inset-inline: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.line-mask > span {
+  display: block;
+}
+.chapter,
+footer {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.gallery a {
+  overflow: hidden;
+}
+.scenes video {
+  object-fit: cover;
+  object-position: 78% center;
+  opacity: 0;
+  transition: opacity 0.55s var(--ease);
+}
+.scenes .shot-tower {
+  object-position: 78% center;
+}
+.scenes video.playing {
+  opacity: 1;
+}
+.daylight {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  inset: -8px -32px;
+  z-index: -1;
+}
+.glazing,
+.water {
+  z-index: auto;
+}
+.glazing {
+  background: linear-gradient(
+    113deg,
+    transparent 38%,
+    rgba(255, 224, 178, 0.18) 63%,
+    rgba(255, 235, 210, 0.045) 78%,
+    transparent 90%
+  );
+}
+.water {
+  background:
+    radial-gradient(ellipse 8% 45% at 60% 87%, rgba(255, 192, 115, 0.32), transparent),
+    radial-gradient(ellipse 20% 25% at 60% 37%, rgba(255, 199, 122, 0.27), transparent);
+}
+.scenes:not(.sunset) .water {
+  visibility: hidden;
+}
+.shade {
+  background: linear-gradient(
+    114deg,
+    transparent 46%,
+    rgba(71, 59, 46, 0.055) 66%,
+    rgba(71, 59, 46, 0.08) 73%,
+    transparent 94%
+  );
+}
+.chapter:nth-of-type(even) .shade {
+  background: linear-gradient(60deg, transparent 9%, rgba(80, 65, 51, 0.085) 23%, transparent 48%);
+}
+.reflection {
+  background: linear-gradient(120deg, transparent 28%, #fff1d81a 68%, transparent 88%);
+}
+.film .lower {
+  gap: 12px;
+}
+.film .lower > span {
+  margin-left: auto;
+}
+.film .pause {
+  flex: none;
+}
+.footRow:last-child .pause {
+  margin-left: auto;
+}
+@media (max-width: 700px) {
+  .film .lower {
+    gap: 4px;
+  }
+  .film .lower > span {
+    max-width: 42%;
+    text-align: right;
+  }
+  .footRow:last-child {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .footRow:last-child small + small {
+    grid-column: 1/-1;
+  }
+  .footRow:last-child .pause {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .scenes video {
+    object-position: 52% center;
+  }
+}
+.photo,
+.gallery a {
+  position: relative;
+}
+.photo::after,
+.gallery a::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 22%, rgba(255, 244, 222, 0.15) 60%, transparent);
+  opacity: 0;
+  transform: translateX(-18px);
+  transition:
+    transform 0.4s var(--ease),
+    opacity 0.4s var(--ease);
+}
+:is(.photo, .gallery a):hover::after,
+.listing:hover .photo::after,
+.listing:focus-visible .photo::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+/* Subtle light and a drawn hairline, without moving the control or its label. */
+:where(
+  .btn,
+  .brand,
+  .direct a,
+  .languages a,
+  .scroll,
+  .controls button,
+  .pause,
+  .bar button,
+  .close,
+  .openMenu
+) {
+  position: relative;
+}
+:is(
+  .btn,
+  .brand,
+  .direct a,
+  .languages a,
+  .scroll,
+  .controls button,
+  .pause,
+  .bar button,
+  .close,
+  .openMenu
+)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 4px;
+  height: 1px;
+  background: var(--gold);
+  box-shadow: 0 0 6px #d8b17b66;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.36s var(--ease);
+}
+.btn.btn::after {
+  bottom: 0;
+}
+:is(
+    .btn,
+    .brand,
+    .direct a,
+    .languages a,
+    .scroll,
+    .controls button,
+    .pause,
+    .bar button,
+    .close,
+    .openMenu
+  ):hover::after {
+  transform: scaleX(1);
+}
+.btn::before,
+nav a::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent, #ffe4ad30, transparent);
+  opacity: 0;
+  transition: opacity 0.36s var(--ease);
+}
+.btn:hover::before,
+nav a:hover::before {
+  opacity: 1;
+}
+.link:hover::before {
+  opacity: 0.7;
+}
+.link::before {
+  transition: opacity 0.36s var(--ease);
+}
+.field label > span {
+  display: block;
+  transition: transform 0.36s var(--ease);
+}
+.field label:focus-within > span {
+  transform: translateY(-4px);
+}
+.field [aria-invalid="true"] {
+  border-color: #972412;
+}
+.field [aria-invalid="true"]:focus-visible {
+  outline-color: #972412;
+}
+@media (prefers-reduced-motion: reduce) {
+  .daylight,
+  .line-mask,
+  .scenes video,
+  .photo::after,
+  .gallery a::after {
+    display: none;
+  }
+  .field label:focus-within > span {
+    transform: none;
   }
 }

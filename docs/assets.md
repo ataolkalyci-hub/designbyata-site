@@ -13,7 +13,8 @@ Tüm mimari görseller 12 Aralık 2026 tarihinde bu çalışma için üretildi. 
 | pool | Havuz ve kıyı yorumu. OpenAI ImageGen ile özgün üretim. |
 | bay | Körfez panoraması ve 3D sahnelerin çevre dokusu. OpenAI ImageGen ile özgün üretim. |
 | view0, view1, view2 | Giriş, salon ve teras. Sitedeki Three.js sahnesinden Chromium ile alınmış üç görüntü. |
-| rise/0.webp … rise/119.webp | Bu proje için parametrik kat döşemeleri, cam, korkuluklar ve bir taç modellenerek Three.js ile çevrimdışı oluşturulan 120 farklı kamera karesi. Her biri 1440 × 810. |
+| rise/0.webp … rise/119.webp | Bu proje için parametrik kat döşemeleri, cam, korkuluklar ve bir taç modellenerek Three.js ile çevrimdışı oluşturulan 120 farklı kamera karesi. Her biri 1440 × 810. Arşivde tutulur ve sayfada yüklenmez. |
+| sail.webp, sail-desktop.mp4, sail-mobile.mp4 | Aynı özgün kule modelinden yeniden oluşturulan 24 saniyelik sessiz kamera döngüsü ve ilk karesi. Masaüstü 1280 × 720, mobil 528 × 608, H.264 ve 30 kare/sn. |
 | share.jpg | Ana görselin sosyal medya için 1200 × 630 sürümü. |
 
 Her fotoğraf ve tur karesi için 768, 1280 ve 1920 piksel genişlikte WebP sunulur. Üretilen görsellerin bazılarının 1920 sürümü kaynak çözünürlüğünden büyütüldü. Yapay zekâ çıktıları ilgili OpenAI kullanım koşullarına tabidir. Bağımsız çalışma herhangi bir üçüncü tarafın onayını içermez. A harfi simgesi, dokunmatik ekran simgesi ve kule çizimi bu çalışma için çizildi.
@@ -22,6 +23,5 @@ Her fotoğraf ve tur karesi için 768, 1280 ve 1920 piksel genişlikte WebP sunu
 
 - [Cormorant Garamond](https://github.com/google/fonts/tree/main/ofl/cormorantgaramond) ve [Inter](https://github.com/google/fonts/tree/main/ofl/inter) Google Fonts üzerinden alındı. Latin ve Türkçe karakterleri içeren WOFF2 alt kümelerine dönüştürüldü. SIL Open Font License 1.1 metinleri assets/fonts dizinindedir.
 - [Three.js r170](https://github.com/mrdoob/three.js/blob/r170/LICENSE) MIT lisanslıdır. Tarayıcı modülü jsDelivr üzerinden 0.170.0 sürümüne sabitlenmiştir. Canlı tur başlatılınca istenir.
-- [Lenis](https://github.com/darkroomengineering/lenis) MIT lisanslıdır. jsDelivr üzerinden 1.3.11 sürümüne sabitlenmiştir. Uyumlu masaüstü cihazlarda kullanılır.
 - Geometri, yumuşak temas gölgeleri ve ahşap, kumaş, taş dokuları turda kodla oluşturulur. Fotoğraf galerisi WebGL gerektirmez.
 - [Taste Skill](https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0) 2.5.1 tasarım incelemesinde kullanıldı. Sitenin çalışması için gerekli değildir.

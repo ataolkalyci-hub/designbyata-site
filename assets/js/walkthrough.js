@@ -287,10 +287,13 @@
       disposed = false;
     function draw(now) {
       frame = 0;
-      if (!visible || disposed) return;
+      if (!visible || disposed || document.hidden) return;
       if (from) {
-        let t = Math.min(1, (now - begin) / 1150);
-        t = t * t * (3 - 2 * t);
+        let t =
+          motion.matches || document.body.classList.contains("paused")
+            ? 1
+            : Math.max(0, Math.min(1, (now - begin) / 600));
+        t = (1 - Math.cos(Math.PI * t)) / 2;
         point = from.map((v, i) => v + (views[index][i] - v) * t);
         if (t === 1) from = null;
         else queue();
@@ -305,7 +308,7 @@
     function move(i) {
       index = i;
       from = point.slice();
-      begin = performance.now() - (motion.matches ? 1200 : 0);
+      begin = performance.now();
       stops.forEach((el, j) => el.setAttribute("aria-pressed", i === j));
       queue();
     }
@@ -325,9 +328,21 @@
       camera.updateProjectionMatrix();
       queue();
     }
-    const onscreen = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      if (visible) queue();
+    let frozenAt = null;
+    function syncVisibility() {
+      if (document.hidden || !visible) {
+        frozenAt ??= performance.now();
+        cancelAnimationFrame(frame);
+        frame = 0;
+      } else if (frozenAt !== null) {
+        if (from) begin += performance.now() - frozenAt;
+        frozenAt = null;
+        queue();
+      }
+    }
+    const onscreen = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncVisibility();
     });
     const size = new ResizeObserver(resize);
     const events = new AbortController();
@@ -360,6 +375,7 @@
       destroy();
       start.focus({ preventScroll: true });
     }
+    on(document, "visibilitychange", syncVisibility);
     on(exit, "click", leave);
     on(canvas, "webglcontextlost", (e) => {
       e.preventDefault();
