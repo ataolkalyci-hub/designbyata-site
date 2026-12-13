@@ -73,7 +73,7 @@
       g.outside = !e.isIntersecting;
       if (!g.outside && !g.mounted) {
         g.mounted = true;
-        g.mount();
+        g.mount(e.boundingClientRect);
       }
       sync(g);
     }
@@ -111,7 +111,7 @@
       width: (right - left) * 100 + "%",
       height: (bottom - top) * 100 + "%",
     });
-    const paint = pane.getContext("2d", { alpha: true });
+    const paint = pane.getContext("2d", { alpha: true, willReadFrequently: true });
     if (!paint) return;
     const W = pane.width,
       H = pane.height;
@@ -153,7 +153,7 @@
       depth = +frame.dataset.parallax;
     const card = frame.closest(".card");
     const range = card ? Math.min(0.05 / 1.2, amount) : amount;
-    const g = group(node, () => {
+    const g = group(node, (bounds) => {
       const mount = () => {
         if (!img.naturalWidth) return;
         const phase = major ? 0.31 : g.phase;
@@ -167,8 +167,7 @@
             world = decorative(frame, "exposure", "span");
             world.removeAttribute("aria-hidden");
             world.append(img);
-            const crop = new ResizeObserver(([entry]) => {
-              const { width: w, height: h } = entry.contentRect;
+            const align = ({ width: w, height: h }) => {
               if (!w || !h) return;
               const aspect = img.naturalWidth / img.naturalHeight;
               const width = Math.max(w, h * aspect),
@@ -180,18 +179,13 @@
                 left: (w - width) * ox + "px",
                 top: (h - height) * (key === "terrace" ? 0.67 : 0.5) + "px",
               });
-            });
+            };
+            // Set the object-fit crop before the first mask paint, including on
+            // slow connections where the image loads well after intersection.
+            align(bounds);
+            const crop = new ResizeObserver(([entry]) => align(entry.contentRect));
             crop.observe(frame);
           } else world = img;
-          if (card) {
-            const layer = g.layers.at(-1);
-            const hover = (to) => {
-              if (!desktop.matches || noMotion) return;
-              g.hover = { to, from: g.boost || 1, since: performance.now(), layer };
-            };
-            card.addEventListener("pointerenter", () => hover(1.2));
-            card.addEventListener("pointerleave", () => hover(1));
-          }
           const plane = major ? frame : world;
           const sign = i % 2 ? -1 : 1;
           layer(
@@ -210,6 +204,15 @@
             }),
             phase,
           );
+          if (card) {
+            const layer = g.layers.at(-1);
+            const hover = (to) => {
+              if (!desktop.matches || noMotion) return;
+              g.hover = { to, from: g.boost || 1, since: performance.now(), layer };
+            };
+            card.addEventListener("pointerenter", () => hover(1.2));
+            card.addEventListener("pointerleave", () => hover(1));
+          }
           if (key) {
             const far = decorative(plane, "horizon");
             far.style.backgroundImage = 'url("' + img.currentSrc + '")';
@@ -269,7 +272,7 @@
           loop(".wake", 11, move(-1.4, 5.6, 0.71, 0.13));
           loop(".glints", 8, move(0.76, -4.6, 0.22, 0.9));
           const tile = hero.querySelector(".flock"),
-            draw = tile.getContext("2d");
+            draw = tile.getContext("2d", { willReadFrequently: true });
           g.detail = (t) => {
             if (draw) birds(t, tile, draw, false);
             shipping(t);
@@ -279,8 +282,12 @@
         sync(g);
         run();
       };
-      if (img.complete) mount();
-      else img.addEventListener("load", mount, { once: true });
+      const prepare = () => {
+        if (major) requestAnimationFrame(() => requestAnimationFrame(mount));
+        else mount();
+      };
+      if (img.complete) prepare();
+      else img.addEventListener("load", prepare, { once: true });
     });
   }
   document.querySelectorAll("[data-drift]").forEach(picture);

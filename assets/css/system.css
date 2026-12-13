@@ -1643,23 +1643,29 @@ small {
 .view2 .horizon {
   mask-image: radial-gradient(ellipse 32% 25% at 75% 31%, #000, transparent 90%);
 }
-.canopy {
-  transform-origin: 80% 77%;
+/* Restrict duplicated textures to the part of the panorama that can contribute. */
+:is(.shore, .sail) .canopy {
+  inset: 50% 0 0 50%;
+  background-size: 200% 200%;
+  background-position: right bottom;
+  transform-origin: 60% 54%;
   mask-image:
-    radial-gradient(ellipse 6% 7% at 90% 68%, #000 72%, transparent),
-    radial-gradient(ellipse 5% 5% at 72% 71%, #000 66%, transparent);
+    radial-gradient(ellipse 12% 14% at 80% 36%, #000 72%, transparent),
+    radial-gradient(ellipse 10% 10% at 44% 42%, #000 66%, transparent);
 }
 .sail .canopy {
-  transform-origin: 60% 91%;
+  transform-origin: 20% 82%;
   mask-image:
-    radial-gradient(ellipse 5% 4% at 62% 86%, #000 66%, transparent),
-    radial-gradient(ellipse 7% 5% at 81% 87%, #000 66%, transparent);
+    radial-gradient(ellipse 10% 8% at 24% 72%, #000 66%, transparent),
+    radial-gradient(ellipse 14% 10% at 62% 74%, #000 66%, transparent);
 }
 .pool .canopy {
   transform-origin: 20% 65%;
   mask-image: radial-gradient(ellipse 10% 16% at 23% 46%, #000 60%, transparent);
 }
 .specular {
+  contain: strict;
+  will-change: transform;
   mask-image: linear-gradient(transparent, black 12%, black 98%, transparent);
 }
 .pool .specular {
