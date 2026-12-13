@@ -112,7 +112,7 @@ select {
 a,
 button,
 summary {
-  min-height: 44px;
+  min-height: 48px;
   display: inline-flex;
   align-items: center;
 }
@@ -212,7 +212,6 @@ dt {
   transition: opacity 0.4s var(--ease);
   pointer-events: none;
 }
-.btn:hover:before,
 .card:hover .frame::after,
 .photo:hover:after {
   opacity: 1;
@@ -234,7 +233,7 @@ nav a,
   height: 1px;
   transform-origin: left;
   transform: scaleX(0);
-  transition: transform 0.36s var(--ease);
+  transition: transform 0.35s var(--ease);
 }
 :is(nav a, .textlink, .contact a, .picker a, .menu a, .bar button, .btn):hover:after,
 [aria-current="page"]:after,
@@ -293,7 +292,7 @@ footer nav {
 .picker summary {
   gap: 10px;
   letter-spacing: 0.12em;
-  min-width: 44px;
+  min-width: 48px;
   justify-content: center;
 }
 .picker .locales {
@@ -331,8 +330,12 @@ details:not([open]) > :not(summary) {
   background: white;
   border-top: 1px solid #0002;
 }
+nav a,
+.bar button {
+  min-width: 48px;
+}
 .menu summary {
-  width: 44px;
+  width: 48px;
   justify-content: flex-end;
 }
 .menu summary span {
@@ -418,7 +421,6 @@ footer {
 .scene:after,
 .veil,
 .glass,
-.lights,
 .tide,
 .wake,
 .glints {
@@ -494,13 +496,6 @@ footer {
   position: absolute;
   inset: 0;
   background: linear-gradient(98deg, transparent 28%, #ffdc9966 46%, #ffefa994 48%, transparent 63%);
-}
-.lights {
-  inset: 26% 18% 42% 77%;
-  background:
-    linear-gradient(#ffeac251, #ffd48968) 25% 4% / 6% 4% no-repeat,
-    linear-gradient(#ffdeb65a, #ffdea474) 78% 38% / 6% 4% no-repeat,
-    linear-gradient(#ffdeb65a, #ffc28985) 36% 92% / 5% 4% no-repeat;
 }
 .tide,
 .wake,
@@ -852,7 +847,7 @@ label span {
   font-size: 14px;
 }
 label span {
-  transition: transform 0.36s var(--ease);
+  transition: transform 0.35s var(--ease);
 }
 label:not([for="consent"]):focus-within span {
   transform: translateY(-5px);
@@ -862,7 +857,7 @@ select,
 textarea {
   display: block;
   width: 100%;
-  min-height: 44px;
+  min-height: 48px;
   border-bottom: 1px solid #68645e;
   font-size: 16px;
 }
@@ -871,7 +866,7 @@ textarea {
 }
 label[for="consent"] {
   display: flex;
-  min-height: 44px;
+  min-height: 48px;
   align-items: center;
   gap: 12px;
   cursor: pointer;
@@ -1292,7 +1287,7 @@ small {
     font-size: 13px;
   }
   .bar button {
-    min-width: 44px;
+    min-width: 48px;
   }
   .live canvas,
   .start .photo {
@@ -1384,4 +1379,494 @@ small {
 }
 .hero:not(.ready) :is(.traffic, .effects) {
   opacity: 0;
+}
+
+/* Exterior study. The attribution stays on the scene, including in photo mode. */
+#tower {
+  background: var(--linen);
+  --edge: clamp(20px, 3vw, 64px);
+}
+.viewport {
+  position: relative;
+  height: clamp(430px, 76svh, 1080px);
+  overflow: hidden;
+  isolation: isolate;
+}
+.viewport .model {
+  touch-action: none;
+  cursor: grab;
+  position: absolute;
+  inset: 0;
+  outline-offset: -4px;
+}
+.viewport .model:active {
+  cursor: grabbing;
+}
+.placeholder,
+.model-cover,
+.still {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.still img {
+  object-position: 72% 50%;
+  transform-origin: 70% 12%;
+}
+.placeholder {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 24px;
+  padding: var(--edge);
+  text-align: center;
+  background: var(--linen);
+  font: 300 clamp(44px, 5vw, 110px)/1 var(--serif);
+}
+.placeholder:after {
+  content: "";
+  width: 140px;
+  height: 1px;
+  background: var(--gold);
+  animation: sounding 1.8s var(--ease) infinite alternate;
+}
+@keyframes sounding {
+  from {
+    transform: scaleX(0.14);
+    opacity: 0.45;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+.model-caption,
+.hour,
+#factCard {
+  position: absolute;
+  color: var(--ink);
+  background: var(--linen);
+}
+.model-caption,
+.hour {
+  top: var(--edge);
+  min-height: 48px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+}
+.model-caption {
+  left: var(--edge);
+  font-size: 10px;
+  letter-spacing: 0.26em;
+}
+.hour {
+  right: var(--edge);
+  font-size: 14px;
+}
+.hour:before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  clip-path: circle(50%);
+  box-shadow: inset 0 0 0 1px currentColor;
+  margin-right: 9px;
+}
+.presets,
+.unsupported {
+  display: flex;
+  gap: 0 clamp(24px, 4vw, 82px);
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 16px var(--edge);
+  min-height: 80px;
+}
+.unsupported {
+  font-size: 14px;
+  text-align: center;
+}
+.presets button {
+  min-width: 48px;
+  position: relative;
+  justify-content: center;
+  font-size: 15px;
+}
+:is(.hour, .presets button):after {
+  content: "";
+  position: absolute;
+  inset: auto 0 5px;
+  height: 1px;
+  background: var(--gold);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.35s var(--ease);
+}
+:is(.hour, .presets button):is(:hover, :focus-visible, [aria-pressed="true"]):after {
+  transform: scaleX(1);
+}
+.point {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 48px;
+  height: 48px;
+  justify-content: center;
+}
+.point:before,
+.point:after {
+  content: "";
+  position: absolute;
+  clip-path: circle(50%);
+  width: 18px;
+  height: 18px;
+  background: #17130dc9;
+}
+.point:after {
+  width: 8px;
+  height: 8px;
+  background: white;
+  transition: transform 0.35s var(--ease);
+}
+.point:is(:hover, :focus-visible, [aria-expanded="true"]):after {
+  transform: scale(1.4);
+}
+#factCard {
+  bottom: var(--edge);
+  left: var(--edge);
+  padding-left: 18px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: calc(100% - 2 * var(--edge));
+  border-top: 1px solid var(--gold);
+}
+#factCard button {
+  min-width: 48px;
+  justify-content: center;
+  font-size: 24px;
+}
+#factCard p {
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  .viewport {
+    height: clamp(455px, 69svh, 780px);
+  }
+  .model-caption,
+  .hour {
+    padding: 0 9px;
+  }
+  .model-caption {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    max-width: calc(100% - 174px);
+  }
+  .hour {
+    font-size: 13px;
+  }
+  .presets {
+    gap: 0 19px;
+    padding: 8px 16px 12px;
+  }
+  .presets button {
+    font-size: 14px;
+  }
+}
+
+.viewport[data-state="loading"] + .presets[hidden] {
+  display: flex !important;
+  visibility: hidden;
+}
+
+/* The moving exposures and their registered optical layers share a single crop. */
+.exposure,
+.daylight,
+.paper-depth,
+.cloud-drift,
+.horizon,
+.canopy,
+.specular {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  margin: 0;
+}
+.exposure {
+  transform-origin: 50% 20%;
+}
+.sail .exposure {
+  transform-origin: 70% 14%;
+}
+.daylight {
+  inset: -20%;
+  background: linear-gradient(110deg, transparent 28%, #ffebb8 53%, transparent 78%);
+  opacity: 0.02;
+  z-index: 1;
+}
+[data-drift="0"] .daylight {
+  background: linear-gradient(112deg, #f3daa8 10%, #fffefa 46%, transparent 78%);
+}
+.cloud-drift {
+  bottom: 64%;
+  background: url(../media/cirrus.webp) center/100% 100%;
+  mask-image: linear-gradient(transparent, #000, transparent);
+}
+.pool .cloud-drift {
+  left: 50%;
+  right: 4%;
+  top: 7%;
+}
+.shot-hero .cloud-drift {
+  right: 46%;
+}
+.horizon,
+.canopy {
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.horizon {
+  mask-image: radial-gradient(ellipse 49% 56% at 38% 24%, #111 54%, transparent 80%);
+}
+.sail .horizon {
+  mask-image: radial-gradient(ellipse 44% 58% at 37% 27%, #111 42%, transparent 63%);
+}
+.bay .horizon {
+  mask-image: linear-gradient(#111 0 39%, transparent 64%);
+}
+.shot-hero .horizon {
+  mask-image: radial-gradient(ellipse 42% 58% at 20% 12%, #000 55%, transparent 83%);
+}
+.pool .horizon,
+.view2 .horizon {
+  mask-image: radial-gradient(ellipse 32% 25% at 75% 31%, #000, transparent 90%);
+}
+.canopy {
+  transform-origin: 80% 77%;
+  mask-image:
+    radial-gradient(ellipse 6% 7% at 90% 68%, #000 72%, transparent),
+    radial-gradient(ellipse 5% 5% at 72% 71%, #000 66%, transparent);
+}
+.sail .canopy {
+  transform-origin: 60% 91%;
+  mask-image:
+    radial-gradient(ellipse 5% 4% at 62% 86%, #000 66%, transparent),
+    radial-gradient(ellipse 7% 5% at 81% 87%, #000 66%, transparent);
+}
+.pool .canopy {
+  transform-origin: 20% 65%;
+  mask-image: radial-gradient(ellipse 10% 16% at 23% 46%, #000 60%, transparent);
+}
+.specular {
+  mask-image: linear-gradient(transparent, black 12%, black 98%, transparent);
+}
+.pool .specular {
+  clip-path: polygon(0 0, 100% 54%, 100% 100%, 0 100%);
+}
+.view2 .specular {
+  clip-path: polygon(0 10%, 100% 0, 53% 100%, 0 100%);
+}
+.flag :is(.tide, .wake, .glints) {
+  top: 91.5%;
+}
+.flag .yacht {
+  top: 92%;
+  width: clamp(80px, 10vw, 216px);
+}
+.flock {
+  width: clamp(95px, 10vw, 176px);
+}
+.preview img {
+  position: relative;
+  z-index: 1;
+}
+.paper-depth {
+  inset: 12% 3%;
+  background: radial-gradient(ellipse closest-side, #32251552, transparent);
+  transform-origin: center;
+}
+.reading {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--gold);
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 8;
+  pointer-events: none;
+}
+main :is(h1, h2, h3) {
+  position: relative;
+}
+.waiting {
+  opacity: 0;
+}
+.line-mask {
+  display: block;
+  position: absolute;
+  right: 0;
+  overflow: clip;
+  overflow-clip-margin: 0.09em;
+  pointer-events: none;
+  text-align: left;
+}
+.line-copy {
+  display: block;
+  white-space: nowrap;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.btn {
+  overflow: hidden;
+  transition: color 0.35s var(--ease);
+}
+.btn:before {
+  z-index: -1;
+  background: white;
+  opacity: 1;
+  transform: translateY(101%);
+  transition: transform 0.35s var(--ease);
+}
+.btn.ghost {
+  border-color: white;
+}
+.btn:is(:hover, :focus-visible) {
+  color: var(--ink);
+}
+.btn:is(:hover, :focus-visible):before {
+  transform: translateY(0);
+}
+.brand,
+.gallery a,
+.card {
+  position: relative;
+}
+:is(.brand, .gallery a, .card):after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--gold);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.35s var(--ease);
+}
+:is(.brand, .gallery a, .card):hover:after {
+  transform: scaleX(1);
+}
+.card:after,
+.gallery a:after {
+  bottom: -6px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card {
+    transition: transform 0.35s var(--ease);
+  }
+  .card:hover {
+    transform: translateY(-4px);
+  }
+  .card:before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    aspect-ratio: 4/3;
+    box-shadow: 0 15px 30px #30211021;
+    opacity: 0;
+    transition: opacity 0.35s var(--ease);
+  }
+  .card:hover:before {
+    opacity: 1;
+  }
+}
+::view-transition-old(root) {
+  animation: leave 0.35s var(--ease) both;
+}
+::view-transition-new(root) {
+  animation: arrive 0.4s var(--ease) both;
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@supports not selector(::view-transition-new(root)) {
+  main {
+    animation: arrive 0.4s var(--ease) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .waiting {
+    opacity: 1;
+  }
+  :is(.horizon, .specular, .canopy, .daylight, .paper-depth, .cloud-drift) {
+    display: none;
+  }
+  .card:hover {
+    transform: none;
+  }
+  ::view-transition-new(root) {
+    animation: fade-in 0.35s var(--ease) both;
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 520px) {
+  .presets:not([hidden]),
+  .viewport[data-state="loading"] + .presets[hidden] {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .presets button {
+    grid-column: span 2;
+    justify-self: center;
+    max-width: 100%;
+    line-height: 1.24;
+  }
+  .presets button:nth-child(4) {
+    grid-column: 2 / 4;
+  }
+}
+.exposure {
+  container-type: inline-size;
+}
+.exposure .flock {
+  width: 8%;
+  top: 21%;
+  opacity: 0.74;
+}
+.exposure .yacht {
+  width: 9%;
+  top: 92%;
+}
+.bay .exposure .yacht {
+  top: 70%;
+}
+.shot-hero .exposure .yacht {
+  top: 63%;
+  mask-image: linear-gradient(90deg, transparent, #000);
+}
+.shot-hero .exposure .yacht,
+.shot-hero .exposure .flock {
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  .exposure .flock,
+  .exposure .yacht {
+    display: none;
+  }
 }

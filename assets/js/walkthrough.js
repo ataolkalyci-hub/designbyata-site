@@ -15,7 +15,7 @@
     start.disabled = true;
     status.textContent = stage.dataset.loading;
     try {
-      const T = await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js");
+      const T = await import("../vendor/three.module.min.js");
       const sky = await new T.TextureLoader().loadAsync(stage.dataset.sky);
       launch(T, sky);
     } catch {
@@ -287,7 +287,7 @@
       if (!visible || disposed || document.hidden) return;
       if (from) {
         let t = motion.matches ? 1 : Math.max(0, Math.min(1, (now - begin) / 600));
-        t = (1 - Math.cos(Math.PI * t)) / 2;
+        t = window.studioMotion.ease(t);
         point = from.map((v, i) => v + (views[index][i] - v) * t);
         if (t === 1) from = null;
         else queue();

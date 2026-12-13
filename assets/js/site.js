@@ -1,4 +1,13 @@
 (() => {
+  // Historic demo pages manage their own navigation and do not opt into
+  // cross-document transitions. A cancelled transition still navigates.
+  window.addEventListener("pageswap", (event) => {
+    const transition = event.viewTransition;
+    if (!transition) return;
+    transition.ready.catch(() => {});
+    if (event.activation?.entry?.url && new URL(event.activation.entry.url).pathname.startsWith("/demo-"))
+      transition.skipTransition();
+  });
   const menus = [...document.querySelectorAll("header details")];
   for (const menu of menus)
     menu.ontoggle = () => {
@@ -42,7 +51,10 @@
   const initial = button.textContent;
   if (pack) {
     fields.interest.selectedIndex = 3;
-    document.querySelector(".guidance").textContent = "Aston Martin Residences Miami · " + copy.notice;
+    document.querySelector(".guidance").textContent =
+      "Aston Martin Residences Miami" +
+      (document.documentElement.lang === "tr" ? " — " : " · ") +
+      copy.notice;
     fields.source.value = location.pathname + "?package";
   }
   fields.interest.onchange = interest;

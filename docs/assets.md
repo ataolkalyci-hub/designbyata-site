@@ -26,6 +26,11 @@
 ## Yazı ve yazılım
 
 - [Cormorant Garamond](https://github.com/google/fonts/tree/main/ofl/cormorantgaramond) ve [Inter](https://github.com/google/fonts/tree/main/ofl/inter) Google Fonts üzerinden alındı. Latin ve Türkçe karakterleri içeren WOFF2 alt kümelerine dönüştürüldü. SIL Open Font License 1.1 metinleri assets/fonts dizinindedir.
-- [Three.js r170](https://github.com/mrdoob/three.js/blob/r170/LICENSE) MIT lisanslıdır. Tarayıcı modülü jsDelivr üzerinden 0.170.0 sürümüne sabitlenmiştir. Canlı tur başlatılınca istenir.
+- [Three.js r170](https://github.com/mrdoob/three.js/blob/r170/LICENSE) MIT lisanslıdır. Tarayıcı modülü, yükleyiciler ve kamera denetimi assets/vendor dizinindedir. Dış cephe ve iç mekân aynı modülü kullanır.
 - Geometri, yumuşak temas gölgeleri ve ahşap, kumaş, taş dokuları turda kodla oluşturulur. Fotoğraf galerisi WebGL gerektirmez.
 - [Taste Skill](https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0) 2.5.1 tasarım incelemesinde kullanıldı. Sitenin çalışması için gerekli değildir.
+
+
+## Dış cephe çalışması
+
+Kule profili, kat döşemeleri ve korkuluklar studio/geometry altında bulunan kodla üretildi. assets/model dizininde Meshopt sıkıştırmalı iki GLB dosyası ve KTX2 dokular bulunur. Gökyüzü için shore görselinin küçültülmüş bir kopyası kullanılır. Cam cephe, bulut yoğunluğu ve su yüzeyine ait dokular hesaplanarak oluşturuldu. Kıyı çizgisi, çevre yapılar ve yerleşim temsili olarak modellenmiştir. Tarayıcıda kullanılan Three.js, Meshoptimizer, KTX-Parse, Zstandard ve Basis Universal bileşenlerinin lisansları assets/vendor altındadır.

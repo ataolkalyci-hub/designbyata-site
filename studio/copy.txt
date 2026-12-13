@@ -91,3 +91,14 @@ failed|Delivery could not be confirmed. Email hello@designbyata.com.|Gönderim d
 required|Required field.|Zorunlu alan.|Pflichtfeld.|Campo obligatorio.|Champ obligatoire.|Campo obrigatório.
 invalid|Enter a valid email address.|Geçerli bir e-posta adresi girin.|Gültige E-Mail-Adresse eingeben.|Introduzca un correo válido.|Indiquez une adresse e-mail valide.|Indique um e-mail válido.
 missing|Page not found|Sayfa bulunamadı|Seite nicht gefunden|Página no encontrada|Page introuvable|Página não encontrada
+
+# Exterior study
+overview|Overview|Genel görünüm|Überblick|Vista general|Vue générale|Visão geral
+facade|Facade|Cephe|Fassade|Fachada|Façade|Fachada
+deck|Pool Deck|Havuz terası|Poolterrasse|Terraza de la piscina|Terrasse piscine|Terraço da piscina
+penthouse|Penthouse|Çatı katı|Penthouse|Ático|Penthouse|Cobertura
+marina|Marina|Marina|Marina|Marina|Marina|Marina
+dusk|Dusk|Alacakaranlık|Dämmerung|Anochecer|Crépuscule|Anoitecer
+golden|Golden hour|Altın saat|Goldene Stunde|Hora dorada|Heure dorée|Hora dourada
+unavailable|3D unavailable on this device|Bu cihazda 3D kullanılamıyor|3D ist auf diesem Gerät nicht verfügbar|3D no disponible en este dispositivo|3D indisponible sur cet appareil|3D indisponível neste dispositivo
+illustration|Independent concept|Temsili görsel|Unabhängiges Konzept|Concepto independiente|Concept indépendant|Conceito independente
