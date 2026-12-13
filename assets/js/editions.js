@@ -86,7 +86,21 @@ window.edition = (() => {
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
         dialog.close();
     });
+  // Warm alternate views only once their section approaches the viewport.
+  function prepare(container, start) {
+    if (!window.IntersectionObserver) return start();
+    const watcher = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        watcher.disconnect();
+        start();
+      },
+      { rootMargin: "640px 0px" },
+    );
+    watcher.observe(container);
+  }
   return {
+    prepare,
     pick,
     reduced,
     get lang() {

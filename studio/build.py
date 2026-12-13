@@ -216,7 +216,7 @@ def walkthrough():
     <div class="look" role="group" aria-label="{c['directions']}">
       <div class="surround"><img src="/assets/media/salon.webp" width="2172" height="724" loading="lazy" alt="{c['room']}"></div>
       <i class="room-light" aria-hidden="true"></i>
-      <img class="portal" src="/assets/media/entry.webp" width="1672" height="941" fetchpriority="low" alt="" hidden>
+      <img class="portal" loading="lazy" src="/assets/media/entry.webp" width="1672" height="941" fetchpriority="low" alt="" hidden>
     </div>
     <div class="room-label tag">360° <i></i> {c["illustration"]}</div>
     <button class="expand" aria-label="{c['expand']}" data-open="{c['expand']}" data-close="{c['close']}" hidden>
