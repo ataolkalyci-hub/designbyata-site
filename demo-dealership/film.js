@@ -109,19 +109,22 @@
     canRun() && !document.body.classList.contains("paused");
   function syncVideo() {
     const wants = automatic() && clipVisible;
-    if (wants) prepareVideo();
+    if (wants && !video.hasAttribute("src")) {
+      prepareVideo();
+      return;
+    }
     if (wants !== videoRunning) {
       videoRunning = wants;
-      if (wants && video.hasAttribute("src"))
+      if (wants)
         video.play().catch(() => {
           videoRunning = false;
-          video.hidden = true;
+          video.style.opacity = "0";
         });
       else video.pause();
     }
     const needsPoster =
       reduced.matches || video.readyState < 2 || !!video.error;
-    if (video.hidden !== needsPoster) video.hidden = needsPoster;
+    video.style.opacity = needsPoster ? "0" : "1";
   }
   function schedule() {
     if (!frame && canRun()) frame = requestAnimationFrame(tick);
@@ -209,17 +212,32 @@
     document.body.classList.toggle("film-onstage", visible);
     resetClock();
   }).observe(shell);
-  function prepareVideo() {
-    if (
-      reduced.matches ||
-      navigator.connection?.saveData ||
-      video.hasAttribute("src")
-    )
-      return;
-    video.preload = "auto";
-    video.src = matchMedia("(max-width:800px)").matches
+  let loadingFilm = false;
+  async function prepareVideo() {
+    if (loadingFilm || navigator.connection?.saveData) return;
+    loadingFilm = true;
+    const src = matchMedia("(max-width:800px)").matches
       ? "images/collection-film-mobile.mp4"
       : video.dataset.src;
+    video.style.opacity = "0";
+    video.hidden = false;
+    video.preload = "auto";
+    // Keep this short clip local. WebKit can stall on a second HTTP range seek.
+    try {
+      const response = await fetch(src);
+      if (!response.ok) throw new Error("Film unavailable");
+      const clip = await response.blob();
+      video.src = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(clip);
+      });
+    } catch {
+      video.src = src;
+    }
+    loadingFilm = false;
+    syncVideo();
   }
   reduced.addEventListener("change", () => {
     layout();
@@ -230,6 +248,7 @@
     document.addEventListener(e, resetClock),
   );
   video.addEventListener("loadeddata", syncVideo);
+  video.addEventListener("error", syncVideo);
   layout();
   // Show text and the primary exposure immediately, including on slow networks.
   ready = true;
