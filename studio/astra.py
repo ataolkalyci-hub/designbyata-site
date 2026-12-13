@@ -48,7 +48,7 @@ stories = {
      ('Biscayne Körfezi, Miami şehir merkezi ile Miami Beach arasına uzanıyor. Villa Astra’nın yerleşiminde bu su yolu belirleyici oldu. İskele suya en yakın noktada, çatıdaki oturma alanı ise şehir silüetine dönük.', 'Biscayne Bay stretches between downtown Miami and Miami Beach. The waterway guided the layout of Villa Astra, from the jetty at the water’s edge to the rooftop seating turned towards the skyline.'),
      'contact', ('Proje dosyasına ulaş','Get the project brochure'))],
 }
-back=('DesignByAta projelerine dön','Back to DesignByAta projects')
+back=('DesignByAta projeleri','DesignByAta projects')
 credit=('Villa Astra, DesignByAta’nın Miami için hazırladığı kurgusal bir konut projesidir. Görseller temsilidir.',
         'Villa Astra is a fictional residential concept by DesignByAta for Miami. All views are illustrative.')
 stages=[
@@ -74,9 +74,10 @@ def link(dest,label,cls="link"):
         meta=f'data-page="{dest}" data-shot="{pages[dest][1]}"'
     return f'<a class="{cls}" {meta} href="{href}">{txt(label)}{arrow}</a>'
 
-def nav(dest):
+def nav(dest, preview=False):
     current='aria-current="page"' if dest==key else ''
-    return f'<a href="{path(dest)}" data-page="{dest}" data-shot="{pages[dest][1]}" {current}>{txt(pages[dest][0])}</a>'
+    image=f'<img src="{prefix}media/{pages[dest][1]}-760.webp" alt="" loading="lazy" width="80" height="54">' if preview else ''
+    return f'<a href="{path(dest)}" data-page="{dest}" data-shot="{pages[dest][1]}" {current}>{image}{txt(pages[dest][0])}</a>'
 
 def photo(name,hero=False):
     w,h=(1536,1024) if name in ('suite','loggia') else ((1671,941) if name=='roof' else (1672,941))
@@ -210,9 +211,8 @@ def document():
     media=prefix+'media/'+image+'.webp'
     brand=f'<a class="brand" href="{prefix}" data-page="home" data-shot="coast"><img src="{prefix}emblem.svg" width="46" height="46" alt="">ASTRA</a>'
     home=key=='home'
-    previous=f'<a id="back" href="{prefix}" {"hidden" if home else ""}>{arrow}{txt(("Geri","Back"))}</a>'
     scripts=['construction','elements','tour','astra']
-    js=''.join(f'<script defer src="{prefix}{script}.js?v=tour2"></script>' for script in scripts)
+    js=''.join(f'<script defer src="{prefix}{script}.js?v=sections1"></script>' for script in scripts)
     preload=f'<link rel="preload" as="image" href="{prefix}media/land.webp" fetchpriority="high">' if home else ''
     return f"""<!doctype html>
 <html lang="tr" data-base="{prefix}" data-current="{key}">
@@ -229,7 +229,7 @@ def document():
 <link rel="icon" href="{prefix}emblem.svg" type="image/svg+xml">
 {preload}<link rel="preload" as="image" href="{media}">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="{prefix}type/display.woff2">
-<link rel="stylesheet" href="{prefix}astra.css?v=tour2">
+<link rel="stylesheet" href="{prefix}astra.css?v=sections1">
 <script>
 const root=document.documentElement;
 if (new URLSearchParams(location.search).get('lang')==='en') root.lang='en';
@@ -246,12 +246,10 @@ if (root.dataset.current==='home' && !matchMedia('(prefers-reduced-motion: reduc
 </head>
 <body>
 <header>
-<div class="brand-rail">{brand}{previous}</div>
-<nav aria-label="Sayfalar" data-label="Pages">{''.join(nav(k) for k in pages if k!='contact')}{tour_link()}</nav>
+{brand}
 <div class="tools">
 <a class="lang" href="?lang=en" hreflang="en" lang="en" aria-label="English">EN</a>
-{nav("contact")}
-<button id="menu" aria-controls="directory" aria-expanded="false" aria-label="Menü" data-label="Menu"><i></i><i></i></button>
+<button id="menu" aria-controls="directory" aria-haspopup="dialog" aria-expanded="false">{txt(('Bölümler','Sections'))}<i aria-hidden="true"></i></button>
 </div>
 </header>
 {main(key)}
@@ -260,9 +258,10 @@ if (root.dataset.current==='home' && !matchMedia('(prefers-reduced-motion: reduc
 <div class="row">{brand}<div class="sitemap">{''.join(nav(k) for k in pages)}{tour_link()}</div></div>
 <div class="row">{txt(credit,'p')}<a class="studio-back" href="/tr/projects/#selected">{txt(back)}{arrow}</a></div>
 </footer>
-<dialog id="directory" aria-label="Menü" data-label="Menu">
-<div class="directory-top">{brand}<button id="close" aria-label="Kapat" data-label="Close"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 4l22 22M26 4 4 26"/></svg></button></div>
-<div class="routes">{''.join(nav(k) for k in pages)}{tour_link()}</div>
+<dialog id="directory" aria-label="Bölümler" data-label="Sections">
+<div class="directory-top">{txt(("Bölümler","Sections"))}<button id="close" autofocus aria-label="Kapat" data-label="Close"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 4l22 22M26 4 4 26"/></svg></button></div>
+<nav class="routes" aria-label="Sayfalar" data-label="Pages">{''.join(nav(k,True) for k in pages)}
+<a href="#tour" data-tour-link><span class="degrees" aria-hidden="true">360°</span>{txt(tour_title)}</a></nav>
 <a class="studio-back" href="/tr/projects/#selected">{txt(back)}{arrow}</a>
 </dialog>
 <div id="notice" role="status" hidden></div>

@@ -16,7 +16,7 @@ Her adres doğrudan bir HTML belgesi sunar. Varsayılan dil Türkçedir. `?lang=
 
 ## Geçişler ve gezinme
 
-Her belgede diğer dört sayfanın içeriği etkisiz HTML şablonları olarak bulunur. Bağlantılar doğrudan açılabilir. Normal gezinmede görüntü çözüldükten sonra önceki sahne yenisinin üzerinde saydamlaşır. Görüntü yüklenemezse mevcut sayfa ekranda kalır. Geçmiş kaydında seçili durak, yapı aşaması ve kaydırma konumu tutulur. Üst çubuktaki Geri bağlantısı önceki sayfaya döner. Alt sayfaya doğrudan girenleri proje ana sayfasına götürür. Dil değişimi ve sayfa içi bağlantılar geçmişe yeni bir adım eklemez.
+Her belgede diğer dört sayfanın içeriği etkisiz HTML şablonları olarak bulunur. Bağlantılar doğrudan açılabilir. Normal gezinmede görüntü çözüldükten sonra önceki sahne yenisinin üzerinde saydamlaşır. Görüntü yüklenemezse mevcut sayfa ekranda kalır. Geçmiş kaydında seçili durak, yapı aşaması ve kaydırma konumu tutulur. Üstteki Bölümler düğmesi beş sayfayı ve o sayfanın 3D incelemesini tek menüde sunar. Dil değişimi ve sayfa içi bağlantılar geçmişe yeni bir adım eklemez.
 
 Konum sayfasındaki `#story` bölümünde dört durak düğmeyle, yatay kaydırmayla veya klavyeyle seçilebilir. Harita bağlantıları halka açık yerlere gider. Kurgusal konutun konumu işaretlenmez. `elements.js` içindeki kıyı çizgileri, iskele ve tekneleri su hareketinin dışında tutar.
 
@@ -28,7 +28,7 @@ Mekân adı ya da görüntü içindeki ok ile konum değiştirilebilir. Kamera s
 
 ## Bakım
 
-`studio/astra.py` dosyasında sayfa metinleri, bağlantılar ve şablon bulunur. Değişiklikten sonra depo kökünde `python3 studio/astra.py` çalıştırıp oluşan HTML belgelerini kaydedin. Projeler listesinin altı dildeki metinleri `studio/copy.txt` ve `studio/build.py` ile yönetilir. Sunucu tarafında derleme yapılmaz. Yerel test için depo kökünde `python3 -m http.server 3000` çalıştırılabilir. Python Playwright ve Chromium kuruluysa aynı sunucu açıkken `python3 studio/test_astra.py` komutu beş sayfadaki turu, Geri düğmesini ve doğrudan girişleri doğrular.
+`studio/astra.py` dosyasında sayfa metinleri, bağlantılar ve şablon bulunur. Değişiklikten sonra depo kökünde `python3 studio/astra.py` çalıştırıp oluşan HTML belgelerini kaydedin. Projeler listesinin altı dildeki metinleri `studio/copy.txt` ve `studio/build.py` ile yönetilir. Sunucu tarafında derleme yapılmaz. Yerel test için depo kökünde `python3 -m http.server 3000` çalıştırılabilir. Python Playwright ve Chromium kuruluysa aynı sunucu açıkken `python3 studio/test_astra.py` komutu beş sayfadaki turu, sayfa seçimini ve doğrudan girişleri doğrular.
 
 Açılış çizimi yaklaşık 4,65 saniye sürer. `construction.js` içindeki kolonlar, donatılar ve katlar 1672 × 941 piksel referans düzleminde yerleştirilmiştir. Aşamalar arasında geçen süreyi `duration` belirler. İlk girişte bina otomatik yükselir. Alt sayfalardan dönüşte ve hareketi azaltma açıkken tamamlanmış villa gösterilir. `elements.js` su, ateş, ışık ve rüzgâr hareketlerini işler. Sahne ekran dışındayken hesaplar durur. `astra.js` sayfalar arasında geçişleri ve katman seçimini yönetir.
 

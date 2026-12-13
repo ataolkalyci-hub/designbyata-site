@@ -64,7 +64,6 @@
   all('.studio-back').forEach((a) => (a.href = portfolio));
   const language = $('.lang');
   const header = $('header');
-  const back = $('#back');
   const tourRoot = $('#tour');
   const notice = $('#notice');
   const routes = new Map([[current, $('main').cloneNode(true)]]);
@@ -107,9 +106,6 @@
         a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     }
-    const parent = history.state?.parentPage;
-    back.hidden = !parent && current === 'home';
-    back.href = hrefFor(parent || 'home') + (english ? '?lang=en' : '');
     language.textContent = english ? 'TR' : 'EN';
     language.lang = language.hreflang = english ? 'tr' : 'en';
     language.href = '?lang=' + language.lang + location.hash;
@@ -133,6 +129,9 @@
     controller.sync();
   };
   $('#close').onclick = () => menu.close();
+  menu.addEventListener('click', (event) => {
+    if (event.target === menu && event.clientX < menu.getBoundingClientRect().left) menu.close();
+  });
   menu.addEventListener('close', () => {
     trigger.setAttribute('aria-expanded', 'false');
     controller.sync();
@@ -151,7 +150,6 @@
   function remember() {
     const rect = tourRoot.getBoundingClientRect();
     return {
-      parentPage: history.state?.parentPage,
       y: scrollY,
       tourTop: rect.top < innerHeight && rect.bottom > 0 ? rect.top : undefined,
       tour: tour?.pose(),
@@ -238,9 +236,8 @@
     compact();
     lastSwap = performance.now();
   }
-  let pendingURL,
-    traversing = false;
-  async function go(url, restore = null, replace = false) {
+  let pendingURL;
+  async function go(url, restore = null) {
     if (!restore && pendingURL === url.href) return;
     pendingURL = null;
     const id = ++serial;
@@ -284,10 +281,10 @@
     // controls belong to the current page, even after several selections.
     const previous = remember();
     if (!restore && location.href !== url.href) {
-      if (switchPage && !replace) {
+      if (switchPage) {
         history.replaceState(previous, '');
-        history.pushState({ parentPage: current }, '', url);
-      } else history.replaceState(switchPage ? {} : previous, '', url);
+        history.pushState({}, '', url);
+      } else history.replaceState(previous, '', url);
     }
     if (restore || switchPage) {
       departure?.remove();
@@ -312,7 +309,7 @@
 
   // Keep the independent HTML URLs and native new-tab behavior.
   document.addEventListener('click', (event) => {
-    const link = event.target.closest('a[data-page],a.lang,a#back,a[href^="#"]');
+    const link = event.target.closest('a[data-page],a.lang,a[href^="#"]');
     if (
       !link ||
       event.defaultPrevented ||
@@ -329,18 +326,7 @@
       (link.matches('.primary,.down') && performance.now() - lastSwap < 460)
     )
       return;
-    if (link === back && traversing) return;
-    if (link === back && history.state?.parentPage) {
-      // Back wins over a destination whose hero is still decoding.
-      ++serial;
-      pendingURL = null;
-      header.classList.remove('waiting');
-      traversing = true;
-      save();
-      history.back();
-      return;
-    }
-    go(new URL(link.href), null, link === back);
+    go(new URL(link.href));
   });
   function warm(event) {
     const a = event.target.closest('a[data-shot]');
@@ -356,9 +342,7 @@
     if (english) url.searchParams.set('lang', 'en');
     else url.searchParams.delete('lang');
     if (url.href !== location.href) history.replaceState(e.state, '', url);
-    go(url, e.state || {}).finally(() => {
-      traversing = false;
-    });
+    go(url, e.state || {});
   });
   window.addEventListener('pageshow', (e) => {
     if (e.persisted) {
