@@ -765,7 +765,8 @@ footer .sunlight {
   overflow: visible;
 }
 .enquiry .sunlight {
-  inset: 0;
+  /* Let the 3.5% lateral sweep finish inside the form section. */
+  inset: 0 4%;
 }
 .enquiry .grid {
   align-items: start;
@@ -1835,7 +1836,7 @@ html:has(#walkthrough dialog[open]) {
   background: linear-gradient(108deg, transparent 38%, #ffe2b311 47%, transparent 60%);
 }
 @media (prefers-reduced-motion: no-preference) {
-  html:has(.hero.home) {
+  html:has(.hero.home):not(:has(:focus-visible)) {
     scroll-behavior: smooth;
   }
 }

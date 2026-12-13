@@ -217,3 +217,7 @@ html.inactive *:before {
     scroll-behavior: auto !important;
   }
 }
+/* Tab must place the new control on screen in the same frame as focus. */
+:root:has(:focus-visible) {
+  scroll-behavior: auto;
+}
