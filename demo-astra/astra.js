@@ -101,7 +101,12 @@
     for (const a of all('a[data-page]')) {
       if (a.closest('.departing')) continue;
       a.search = english ? '?lang=en' : '';
-      if (a.dataset.page === current && !a.classList.contains('brand') && !a.closest('main'))
+      if (
+        a.dataset.page === current &&
+        !a.classList.contains('brand') &&
+        !a.closest('main') &&
+        !a.hasAttribute('data-tour-link')
+      )
         a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     }
@@ -146,6 +151,7 @@
   function remember() {
     return {
       y: scrollY,
+      tour: controller?.tour?.pose(),
       place: main.querySelector('[data-place][aria-pressed=true]')?.dataset.place,
       stage: main.querySelector('[data-at][aria-pressed=true]')?.dataset.at,
     };
@@ -735,13 +741,18 @@
     setup();
     const setStage = layers(),
       setPlace = bayTour(page, signal);
+    const viewer = $('#tour');
+    const tour =
+      viewer && window.AstraTour?.(viewer, { signal, base, motion, menu, controls, save, message });
     function restore(saved) {
+      if (saved?.tour) tour?.restore(saved.tour);
       if (saved?.place) setPlace?.(saved.place);
       if (saved?.stage) setStage?.(saved.stage);
     }
     restore(state);
     return {
       sync,
+      tour,
       restore,
       destroy() {
         lifetime.abort();
