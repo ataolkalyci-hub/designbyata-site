@@ -18,6 +18,7 @@ domain = "https://designbyata.com"
 title = "Aston Martin Residences Miami"
 # Name, route, collection, available languages, small image and width, large image and dimensions.
 demo = {
+    "astra": ("Villa Astra", "astra", "property", ("tr", "en"), "coast-760", 760, "coast", 1672, 941),
     "nacar": ("Nácar", "residences", "property", ("en", "tr", "es"), "bay-760", 760, "bay-1672", 1672, 941),
     "nella": ("Nella", "sailing", "leisure", ("en", "tr", "es"), "deck-860", 860, "deck-1672", 1672, 941),
     "miralba": ("Miralba", "atelier", "retail", ("en", "tr", "es"), "cover-760", 760, "cover-1672", 1672, 941),
@@ -29,6 +30,7 @@ demo = {
 }
 # The second exposure in each study is fetched only once the cover is on screen.
 studies = {
+    "astra": ("pool-760", 760, 428, "pool", 1672),
     "nacar": ("suite-760", 760, 507, "suite-1536", 1536),
     "nella": ("wind-650", 650, 812, "wind-830", 830),
     "miralba": ("bench-790", 790, 527, "bench-1536", 1536),
@@ -161,9 +163,9 @@ def cinema(flag=False):
 
 def card(k):
     name, slug, category, locales, small, low, large, width, height = demo[k]
-    base = f"/demo-{slug}/images/"
+    base = f"/demo-{slug}/media/" if k == "astra" else f"/demo-{slug}/images/"
     selected = lang if lang in locales else "en"
-    landing = f"?lang={selected}" if selected != "en" or k == "seven" else ""
+    landing = f"?lang={selected}" if selected != "en" or locales[0] != "en" else ""
     available = " · ".join(loc.upper() for loc in locales)
     detail, dw, dh, full, fw = studies[k]
     choice = f' srcset="{base}{detail}.webp {dw}w, {base}{full}.webp {fw}w"' if full else ""

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#121718" />
+    <meta name="robots" content="noindex" />
+    <title>Villa Astra · Kaş, Türkiye</title>
+    <meta
+      name="description"
+      content="Kaş’ta kayalıkların üzerinde bir ev. Villa Astra yükselirken havuzdan salona geç ve terasta gün batımını yaşa. DesignByAta mimari konsepti."
+    />
+    <meta property="og:title" content="Villa Astra · Kaş, Türkiye" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://designbyata.com/demo-astra/media/coast.webp" />
+    <link rel="icon" href="emblem.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="media/land.webp" fetchpriority="high" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="type/display.woff2" />
+    <link rel="stylesheet" href="astra.css" />
+    <script defer src="construction.js"></script>
+    <script defer src="elements.js"></script>
+    <script defer src="sound.js"></script>
+    <script defer src="astra.js"></script>
+    <script defer src="../assets/js/demos.js"></script>
+  </head>
+  <body>
+    <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 28 24"><path d="M1 12h25m-9-9 9 9-9 9" /></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" /></symbol>
+      <symbol id="contract" viewBox="0 0 24 24">
+        <path d="M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6" />
+      </symbol>
+      <symbol id="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="5" />
+        <path
+          d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"
+        />
+      </symbol>
+      <symbol id="moon" viewBox="0 0 24 24">
+        <path d="M20.9 14.7A9.2 9.2 0 0 1 9.3 3.1 9.2 9.2 0 1 0 20.9 14.7Z" />
+      </symbol>
+      <symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16m0-16L4 20" /></symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M19.4 10C19.4 15 12 22 12 22S4.6 15 4.6 10a7.4 7.4 0 0 1 14.8 0Z" />
+        <circle cx="12" cy="10" r="2.6" />
+      </symbol>
+    </svg>
+    <main id="experience" data-view="0">
+      <div
+        id="world"
+        role="img"
+        aria-label="Kaş kıyısında, kayalığın üzerinde kavisli terasları olan Villa Astra."
+      >
+        <div class="plane" id="coast">
+          <img
+            id="terrain"
+            src="media/land.webp"
+            alt=""
+            width="1672"
+            height="941"
+            fetchpriority="high"
+          /><img
+            class="day"
+            hidden
+            src="media/coast.webp"
+            width="1672"
+            height="941"
+            fetchpriority="high"
+            alt=""
+          />
+        </div>
+      </div>
+      <div class="shade"></div>
+      <header>
+        <button class="brand" data-viewto="0" aria-label="Astra">
+          <img src="emblem.svg" alt="" width="46" height="46" />ASTRA
+        </button>
+        <nav aria-label="Mekânlar">
+          <button data-viewto="0" aria-current="page" data-t="v0">Dış cephe</button>
+          <button data-viewto="1" data-t="v1">Havuz</button>
+          <button data-viewto="2" data-t="v2">Salon</button>
+          <button data-viewto="3" data-t="v3">Çatı terası</button>
+        </nav>
+        <div class="utilities">
+          <button id="language" aria-label="Switch to English" title="English">
+            TR<svg aria-hidden="true" viewBox="0 0 16 10"><path d="M1 1.5 8 8l7-6.5" /></svg>
+          </button>
+          <i class="separator"></i>
+          <button class="menu" id="menu" aria-haspopup="dialog" aria-controls="directory">
+            <span data-t="menu">Menü</span><i></i>
+          </button>
+        </div>
+      </header>
+      <section id="identity">
+        <h1>Villa Astra</h1>
+        <div class="place">
+          <svg aria-hidden="true"><use href="#pin" /></svg><span data-t="location">Kaş, Türkiye</span>
+        </div>
+        <div class="actions">
+          <button id="approach" class="primary" data-viewto="1">
+            <span data-t="fly">Binaya yaklaş</span><svg aria-hidden="true"><use href="#arrow" /></svg>
+          </button>
+        </div>
+      </section>
+      <section id="visiting" hidden>
+        <button class="leave" data-viewto="0">
+          <svg aria-hidden="true"><use href="#back" /></svg><span data-t="back">Dış cepheye dön</span>
+        </button>
+        <h2></h2>
+        <button id="further" class="primary">
+          <span></span><svg aria-hidden="true"><use href="#arrow" /></svg>
+        </button>
+      </section>
+      <div id="portals"></div>
+      <section id="building" hidden>
+        <button id="exit">
+          <svg aria-hidden="true"><use href="#back" /></svg><span data-t="exit">Tura dön</span>
+        </button>
+        <div id="buildCaption">
+          <span id="step"></span>
+          <h2 id="phase"></h2>
+          <p id="detail"></p>
+        </div>
+        <div class="sequence">
+          <div class="run">
+            <input
+              type="range"
+              id="progress"
+              min="0"
+              max="1000"
+              step="1"
+              value="0"
+              aria-label="Yapım aşaması"
+            />
+            <i class="rail"></i><i class="passed"></i><i class="cursor"></i>
+            <div id="chapters"></div>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <div class="panels">
+          <button id="audio" aria-pressed="false">
+            <span class="waves" aria-hidden="true"
+              ><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span
+            ><span data-t="sound">Ses kapalı</span>
+          </button>
+          <i class="separator"></i>
+          <button id="full" aria-label="Tam ekran">
+            <svg aria-hidden="true"><use href="#expand" /></svg>
+          </button>
+        </div>
+        <div id="dimmer">
+          <button id="day" aria-label="Gün batımı">
+            <svg aria-hidden="true"><use href="#sun" /></svg>
+          </button>
+          <label class="sky-clock">
+            <input
+              id="hour"
+              aria-label="Günün saati"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              value="0"
+            />
+            <span class="ticks"></span><i></i><output aria-live="off" for="hour">18:42</output>
+          </label>
+          <button id="night" aria-label="Gece">
+            <svg aria-hidden="true"><use href="#moon" /></svg>
+          </button>
+        </div>
+      </footer>
+      <div class="status" role="status" aria-live="polite"></div>
+      <noscript
+        ><style>
+          .plane .day[hidden] {
+            display: block !important;
+          }
+          button,
+          .sky-clock {
+            visibility: hidden;
+          }</style
+        >Villa Astra · Kaş. Hareketli tur için JavaScript’i etkinleştirin.</noscript
+      >
+    </main>
+    <dialog id="directory" aria-labelledby="mapTitle">
+      <div class="sheet">
+        <div class="drawer-head">
+          <h2 id="mapTitle" data-t="map">Mekânlar</h2>
+          <button id="close" aria-label="Kapat">
+            <svg aria-hidden="true"><use href="#close" /></svg>
+          </button>
+        </div>
+        <div class="routes">
+          <button data-viewto="0">
+            <img width="92" height="55" loading="lazy" src="media/coast.webp" alt="" /><span data-t="v0"
+              >Dış cephe</span
+            >
+          </button>
+          <button data-viewto="1">
+            <img width="92" height="55" loading="lazy" src="media/pool.webp" alt="" /><span data-t="v1"
+              >Havuz</span
+            >
+          </button>
+          <button data-viewto="2">
+            <img width="92" height="55" loading="lazy" src="media/room.webp" alt="" /><span data-t="v2"
+              >Salon</span
+            >
+          </button>
+          <button data-viewto="3">
+            <img width="92" height="55" loading="lazy" src="media/roof.webp" alt="" /><span data-t="v3"
+              >Çatı terası</span
+            >
+          </button>
+          <button data-build>
+            <img width="92" height="55" loading="lazy" src="media/frame.webp" alt="" /><span
+              data-t="process"
+              >Yapı katmanları</span
+            >
+          </button>
+        </div>
+        <p data-t="help">
+          Etrafa bakmak için sürükle, yaklaşmak için çift dokun. Gün batımından geceye geçmek için saati
+          kaydır.
+        </p>
+        <a class="portfolio" href="/projects/#selected">
+          <svg aria-hidden="true"><use href="#back" /></svg>
+          <span data-t="portfolio">DesignByAta projeleri</span>
+        </a>
+        <p data-t="credit">
+          Villa Astra, DesignByAta’nın Kaş için geliştirdiği kurgusal bir mimari konsepttir.
+        </p>
+      </div>
+    </dialog>
+  </body>
+</html>
