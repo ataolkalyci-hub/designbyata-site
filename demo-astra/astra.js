@@ -64,6 +64,8 @@
   all('.studio-back').forEach((a) => (a.href = portfolio));
   const language = $('.lang');
   const header = $('header');
+  const back = $('#back');
+  const tourRoot = $('#tour');
   const notice = $('#notice');
   const routes = new Map([[current, $('main').cloneNode(true)]]);
   for (const template of all('template[data-route]')) {
@@ -101,15 +103,13 @@
     for (const a of all('a[data-page]')) {
       if (a.closest('.departing')) continue;
       a.search = english ? '?lang=en' : '';
-      if (
-        a.dataset.page === current &&
-        !a.classList.contains('brand') &&
-        !a.closest('main') &&
-        !a.hasAttribute('data-tour-link')
-      )
+      if (a.dataset.page === current && !a.classList.contains('brand') && !a.closest('main'))
         a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     }
+    const parent = history.state?.parentPage;
+    back.hidden = !parent && current === 'home';
+    back.href = hrefFor(parent || 'home') + (english ? '?lang=en' : '');
     language.textContent = english ? 'TR' : 'EN';
     language.lang = language.hreflang = english ? 'tr' : 'en';
     language.href = '?lang=' + language.lang + location.hash;
@@ -149,15 +149,24 @@
     header.classList.toggle('compact', scrollY > Math.min(innerHeight * 0.58, 460));
   }
   function remember() {
+    const rect = tourRoot.getBoundingClientRect();
     return {
+      parentPage: history.state?.parentPage,
       y: scrollY,
-      tour: controller?.tour?.pose(),
+      tourTop: rect.top < innerHeight && rect.bottom > 0 ? rect.top : undefined,
+      tour: tour?.pose(),
       place: main.querySelector('[data-place][aria-pressed=true]')?.dataset.place,
       stage: main.querySelector('[data-at][aria-pressed=true]')?.dataset.at,
     };
   }
   function save() {
     history.replaceState(remember(), '');
+  }
+  function restoreScroll(state) {
+    // Translated chapters can change height above the shared tour.
+    const top =
+      state.tourTop == null ? state.y : scrollY + tourRoot.getBoundingClientRect().top - state.tourTop;
+    scrollTo({ top, behavior: 'instant' });
   }
   function jump(hash, smooth = false) {
     const node = hash && document.getElementById(hash.slice(1));
@@ -181,7 +190,10 @@
     layer.inert = true;
     layer.setAttribute('aria-hidden', 'true');
     layer.style.top = -top + 'px';
-    if (top + innerHeight >= old.offsetHeight) layer.append($('body>footer').cloneNode(true));
+    if (!motion.matches && top + innerHeight >= old.offsetHeight) {
+      // The live viewer remains mounted. Include its last frame in the outgoing fade.
+      layer.append(tour?.snapshot() || tourRoot.cloneNode(true), $('body>footer').cloneNode(true));
+    }
     controller.destroy();
     old.before(next);
     main = next;
@@ -221,13 +233,14 @@
     localize();
     controller = mount(main, restore);
     main.focus({ preventScroll: true });
-    if (restore?.y != null) scrollTo({ top: restore.y, behavior: 'instant' });
+    if (restore?.y != null) restoreScroll(restore);
     else jump(location.hash);
     compact();
     lastSwap = performance.now();
   }
-  let pendingURL;
-  async function go(url, restore = null) {
+  let pendingURL,
+    traversing = false;
+  async function go(url, restore = null, replace = false) {
     if (!restore && pendingURL === url.href) return;
     pendingURL = null;
     const id = ++serial;
@@ -267,9 +280,14 @@
       }
       if (id !== serial) return;
     }
+    // Only changing pages adds a step to Back. Language, hash and viewer
+    // controls belong to the current page, even after several selections.
+    const previous = remember();
     if (!restore && location.href !== url.href) {
-      save();
-      history.pushState(switchPage ? {} : { ...remember(), y: undefined }, '', url);
+      if (switchPage && !replace) {
+        history.replaceState(previous, '');
+        history.pushState({ parentPage: current }, '', url);
+      } else history.replaceState(switchPage ? {} : previous, '', url);
     }
     if (restore || switchPage) {
       departure?.remove();
@@ -282,16 +300,19 @@
       if (switchLang) localize();
       if (restore?.y != null) {
         controller.restore(restore);
-        scrollTo({ top: restore.y, behavior: 'instant' });
+        restoreScroll(restore);
       } else if (!switchLang) jump(url.hash, true);
-      if (switchLang && !restore) save();
+      if (switchLang && !restore) {
+        if (previous.tourTop != null) restoreScroll(previous);
+        save();
+      }
     }
     language.hash = url.hash;
   }
 
   // Keep the independent HTML URLs and native new-tab behavior.
   document.addEventListener('click', (event) => {
-    const link = event.target.closest('a[data-page],a.lang,a[href^="#"]');
+    const link = event.target.closest('a[data-page],a.lang,a#back,a[href^="#"]');
     if (
       !link ||
       event.defaultPrevented ||
@@ -308,7 +329,18 @@
       (link.matches('.primary,.down') && performance.now() - lastSwap < 460)
     )
       return;
-    go(new URL(link.href));
+    if (link === back && traversing) return;
+    if (link === back && history.state?.parentPage) {
+      // Back wins over a destination whose hero is still decoding.
+      ++serial;
+      pendingURL = null;
+      header.classList.remove('waiting');
+      traversing = true;
+      save();
+      history.back();
+      return;
+    }
+    go(new URL(link.href), null, link === back);
   });
   function warm(event) {
     const a = event.target.closest('a[data-shot]');
@@ -319,7 +351,15 @@
     document.addEventListener(type, warm, { passive: true });
   history.scrollRestoration = 'manual';
   window.addEventListener('scroll', compact, { passive: true });
-  window.addEventListener('popstate', (e) => go(new URL(location.href), e.state || {}));
+  window.addEventListener('popstate', (e) => {
+    const url = new URL(location.href);
+    if (english) url.searchParams.set('lang', 'en');
+    else url.searchParams.delete('lang');
+    if (url.href !== location.href) history.replaceState(e.state, '', url);
+    go(url, e.state || {}).finally(() => {
+      traversing = false;
+    });
+  });
   window.addEventListener('pageshow', (e) => {
     if (e.persisted) {
       if (menu.open) menu.close();
@@ -741,18 +781,13 @@
     setup();
     const setStage = layers(),
       setPlace = bayTour(page, signal);
-    const viewer = $('#tour');
-    const tour =
-      viewer && window.AstraTour?.(viewer, { signal, base, motion, menu, controls, save, message });
     function restore(saved) {
-      if (saved?.tour) tour?.restore(saved.tour);
       if (saved?.place) setPlace?.(saved.place);
       if (saved?.stage) setStage?.(saved.stage);
     }
     restore(state);
     return {
       sync,
-      tour,
       restore,
       destroy() {
         lifetime.abort();
@@ -769,6 +804,22 @@
     };
   }
   localize();
+  // One tour for all routes. Swapping <main> cannot destroy the WebGL context,
+  // interrupt a pending panorama or replace the visitor's current camera.
+  const lifetime = new AbortController();
+  const tour = window.AstraTour?.(tourRoot, {
+    signal: lifetime.signal,
+    base,
+    motion,
+    menu,
+    controls,
+    save,
+    message,
+  });
+  if (history.state?.tour) tour?.restore(history.state.tour);
+  window.addEventListener('pagehide', (e) => {
+    if (!e.persisted) lifetime.abort();
+  });
   controller = mount(main, history.state);
   compact();
 })();

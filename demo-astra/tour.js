@@ -559,11 +559,23 @@ window.AstraTour = (() => {
       observer.disconnect();
       preload.disconnect();
       sizing.disconnect();
-      if (visible && loaded && !motion.matches) hold();
       renderer?.destroy();
       images.clear();
     });
     return {
+      snapshot() {
+        const copy = root.cloneNode(true);
+        copy.removeAttribute('id');
+        copy.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+        if (loaded) {
+          paint();
+          copy.querySelectorAll('canvas').forEach((out, i) => {
+            const input = i === 0 ? canvas : cover;
+            if (input) out.getContext('2d').drawImage(input, 0, 0);
+          });
+        }
+        return copy;
+      },
       pose: () => (loaded ? { ...(flight ? camera : pose) } : null),
       restore(saved) {
         if (sites[saved.i]) visit(saved.i, saved);

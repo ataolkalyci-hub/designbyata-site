@@ -148,6 +148,32 @@ header {
 .brand img {
   width: clamp(36px, 3.15vw, 54px);
 }
+.brand-rail,
+#back {
+  display: flex;
+  align-items: center;
+}
+.brand-rail {
+  gap: clamp(18px, 2.1vw, 38px);
+}
+#back {
+  min-width: 48px;
+  min-height: 48px;
+  gap: 8px;
+  position: relative;
+  justify-content: center;
+  font-size: 14px;
+}
+#back svg {
+  width: 21px;
+  transform: rotate(180deg);
+  transition: transform 0.35s var(--ease);
+}
+@media (hover: hover) {
+  #back:hover svg {
+    transform: translateX(-3px) rotate(180deg);
+  }
+}
 nav {
   position: absolute;
   left: 50%;
@@ -165,6 +191,7 @@ nav a,
   align-items: center;
   position: relative;
 }
+#back:after,
 nav a:after,
 .tools a:after,
 .sitemap a:after,
@@ -690,6 +717,20 @@ footer .studio-back {
     padding-inline: 28px;
   }
 }
+@media (min-width: 871px) and (max-width: 1200px) {
+  header nav {
+    position: static;
+    transform: none;
+    gap: clamp(16px, 2vw, 24px);
+  }
+  header,
+  #back {
+    font-size: 13px;
+  }
+  .brand-rail {
+    gap: 14px;
+  }
+}
 @media (max-width: 1020px) {
   nav {
     gap: 20px;
@@ -786,6 +827,19 @@ footer .studio-back {
   }
 }
 @media (max-width: 600px) {
+  header .tools {
+    gap: 8px;
+  }
+  .brand-rail {
+    gap: 14px;
+  }
+  #back {
+    font-size: 13px;
+    gap: 5px;
+  }
+  #back svg {
+    width: 18px;
+  }
   :root {
     --block: 80px;
   }
@@ -893,6 +947,26 @@ footer .studio-back {
     column-gap: 20px;
   }
 }
+@media (max-width: 350px) {
+  .brand-rail {
+    gap: 8px;
+  }
+  .brand-rail .brand {
+    letter-spacing: 0.2em;
+    gap: 5px;
+  }
+  header .tools {
+    gap: 1px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .routes {
+    grid-template-columns: 1fr 1fr;
+  }
+  dialog[open] {
+    gap: 8px;
+  }
+}
 @media (max-height: 570px) and (orientation: landscape) {
   .hero {
     min-height: 320px;
@@ -997,7 +1071,8 @@ footer .studio-back {
 
 /* The masthead stays in place as the photographs change. */
 main:focus,
-main [tabindex='-1']:focus {
+main [tabindex='-1']:focus,
+.tour-section[tabindex='-1']:focus {
   outline: none;
 }
 header {
@@ -1293,14 +1368,17 @@ section[id] {
 }
 
 /* Villa Astra · tour */
-#tour {
+.tour-section {
+  max-width: 1900px;
+  margin-inline: auto;
+  padding: 0 var(--gutter) var(--block);
   min-width: 0;
   scroll-margin-top: max(86px, 10svh);
 }
 .tour-bar,
 .tour-stops,
 .tour-legend,
-#look-help,
+.tour-help,
 .tour-tools {
   display: flex;
   align-items: center;
@@ -1353,8 +1431,8 @@ section[id] {
   height: clamp(328px, min(48vw, 62svh), 850px);
 }
 .tour-frame > .plate,
-#look,
-#look canvas {
+.tour-camera,
+.tour-camera canvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1366,21 +1444,21 @@ section[id] {
   object-position: 67% 50%;
   pointer-events: none;
 }
-#look {
+.tour-camera {
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
-#look:active {
+.tour-camera:active {
   cursor: grabbing;
 }
-#look:focus-visible {
+.tour-camera:focus-visible {
   outline: 2px solid var(--white);
   outline-offset: -5px;
 }
-#look canvas {
+.tour-camera canvas {
   pointer-events: none;
 }
 .tour-frame[aria-busy='true']:after {
@@ -1442,7 +1520,7 @@ section[id] {
 .tour-legend {
   margin-top: 8px;
 }
-#look-help {
+.tour-help {
   font-size: 14px;
   color: var(--muted);
   gap: 16px;
@@ -1527,7 +1605,7 @@ section[id] {
   .tour-tools button:last-child:before {
     left: 0;
   }
-  #look-help {
+  .tour-help {
     gap: 8px;
     font-size: 12px;
   }
@@ -1539,7 +1617,7 @@ section[id] {
   }
 }
 @media (max-width: 430px) {
-  #look-help {
+  .tour-help {
     display: grid;
     gap: 1px;
   }

@@ -153,6 +153,9 @@ tour_stops=[
     ('roof',('Çatı terası','Rooftop')),
 ]
 
+def tour_link():
+    return f'<a href="#tour" data-tour-link>{txt(tour_title)}</a>'
+
 def tour():
     stops=''.join(f'<button data-stop="{name}" aria-controls="look" aria-pressed="{str(i==0).lower()}">{txt(label)}</button>' for i,(name,label) in enumerate(tour_stops))
     tools=[
@@ -161,16 +164,16 @@ def tour():
         ('reset',('İlk açıya dön','Reset view'),'M4 10a8.2 8.2 0 1 1 1.8 7.6M4 4v6h6'),
     ]
     controls=''.join(f'<button data-lens="{key}" aria-label="{tr}" data-label="{en}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="{icon}"/></svg></button>' for key,(tr,en),icon in tools)
-    return f"""<section id="tour" aria-labelledby="tour-title">
+    return f"""<section id="tour" class="tour-section" aria-labelledby="tour-title">
     <div class="tour-bar">{txt(tour_title,'h2','id="tour-title"')}
     <div class="tour-stops" role="group" aria-labelledby="tour-title">{stops}</div></div>
     <div class="tour-frame">
     {photo('coast')}
-    <div id="look" tabindex="0" role="group" aria-label="Villa Astra, 360 derece" data-label="Villa Astra, 360 degrees" aria-describedby="look-help"></div>
+    <div id="look" class="tour-camera" tabindex="0" role="group" aria-label="Villa Astra, 360 derece" data-label="Villa Astra, 360 degrees" aria-describedby="look-help"></div>
     <button class="tour-gate" hidden aria-controls="look"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg><span></span></button>
     </div>
     <div class="tour-legend">
-    <p id="look-help"><span class="degrees">360°</span>{txt(('Bakmak için sürükleyin','Drag to look around'))}</p>
+    <p id="look-help" class="tour-help"><span class="degrees">360°</span>{txt(('Bakmak için sürükleyin','Drag to look around'))}</p>
     <div class="tour-tools">{controls}</div></div>
     <p class="tour-status" aria-live="polite"></p>
     </section>"""
@@ -181,8 +184,6 @@ def main(key):
     home=key=='home'
     kicker=('Miami, Florida','Miami, Florida') if home or key=='location' else ('Villa Astra','Villa Astra')
     content=bay_section() if key=='location' else ''.join(story(item,i) for i,item in enumerate(stories.get(key,[])))
-    if home:
-        content+=tour()
     if key=='architecture':
         content+=stages_section()
     if key=='contact':
@@ -209,8 +210,9 @@ def document():
     media=prefix+'media/'+image+'.webp'
     brand=f'<a class="brand" href="{prefix}" data-page="home" data-shot="coast"><img src="{prefix}emblem.svg" width="46" height="46" alt="">ASTRA</a>'
     home=key=='home'
+    previous=f'<a id="back" href="{prefix}" {"hidden" if home else ""}>{arrow}{txt(("Geri","Back"))}</a>'
     scripts=['construction','elements','tour','astra']
-    js=''.join(f'<script defer src="{prefix}{script}.js?v=tour1"></script>' for script in scripts)
+    js=''.join(f'<script defer src="{prefix}{script}.js?v=tour2"></script>' for script in scripts)
     preload=f'<link rel="preload" as="image" href="{prefix}media/land.webp" fetchpriority="high">' if home else ''
     return f"""<!doctype html>
 <html lang="tr" data-base="{prefix}" data-current="{key}">
@@ -227,7 +229,7 @@ def document():
 <link rel="icon" href="{prefix}emblem.svg" type="image/svg+xml">
 {preload}<link rel="preload" as="image" href="{media}">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="{prefix}type/display.woff2">
-<link rel="stylesheet" href="{prefix}astra.css?v=tour1">
+<link rel="stylesheet" href="{prefix}astra.css?v=tour2">
 <script>
 const root=document.documentElement;
 if (new URLSearchParams(location.search).get('lang')==='en') root.lang='en';
@@ -244,8 +246,8 @@ if (root.dataset.current==='home' && !matchMedia('(prefers-reduced-motion: reduc
 </head>
 <body>
 <header>
-{brand}
-<nav aria-label="Sayfalar" data-label="Pages">{''.join(nav(k) for k in pages if k!='contact')}</nav>
+<div class="brand-rail">{brand}{previous}</div>
+<nav aria-label="Sayfalar" data-label="Pages">{''.join(nav(k) for k in pages if k!='contact')}{tour_link()}</nav>
 <div class="tools">
 <a class="lang" href="?lang=en" hreflang="en" lang="en" aria-label="English">EN</a>
 {nav("contact")}
@@ -253,13 +255,14 @@ if (root.dataset.current==='home' && !matchMedia('(prefers-reduced-motion: reduc
 </div>
 </header>
 {main(key)}
+{tour()}
 <footer>
-<div class="row">{brand}<div class="sitemap">{''.join(nav(k) for k in pages)}<a href="{prefix}#tour" data-page="home" data-tour-link>{txt(tour_title)}</a></div></div>
+<div class="row">{brand}<div class="sitemap">{''.join(nav(k) for k in pages)}{tour_link()}</div></div>
 <div class="row">{txt(credit,'p')}<a class="studio-back" href="/tr/projects/#selected">{txt(back)}{arrow}</a></div>
 </footer>
 <dialog id="directory" aria-label="Menü" data-label="Menu">
 <div class="directory-top">{brand}<button id="close" aria-label="Kapat" data-label="Close"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 4l22 22M26 4 4 26"/></svg></button></div>
-<div class="routes">{''.join(nav(k) for k in pages)}</div>
+<div class="routes">{''.join(nav(k) for k in pages)}{tour_link()}</div>
 <a class="studio-back" href="/tr/projects/#selected">{txt(back)}{arrow}</a>
 </dialog>
 <div id="notice" role="status" hidden></div>
