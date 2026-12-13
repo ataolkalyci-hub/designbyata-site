@@ -242,7 +242,16 @@
           }
         }
         if (major) {
-          hero.closest(".hero").classList.add("ready");
+          // Start the camera right away. Load one texture for the three water
+          // layers after the lead photo and fade it in once it can be drawn.
+          const surface = new Image();
+          surface.onload = surface.onerror = () => {
+            if (surface.naturalWidth)
+              hero.style.setProperty("--water-texture", 'url("' + surface.src + '")');
+            hero.closest(".hero").classList.add("ready");
+          };
+          surface.fetchPriority = "low";
+          surface.src = "/assets/media/swell.webp";
           const find = (sel) => hero.querySelector(sel);
           const loop = (sel, s, p) => layer(g, find(sel), s, p, phase);
           loop(".sky-a", 17, move(22, 3, 0.23, 0.68));

@@ -223,7 +223,7 @@ def walkthrough():
     <span id="tower" aria-hidden="true"></span>
     <div class="suite">
     <div class="look" role="group" aria-label="{c['directions']}">
-      <div class="surround"><img src="/assets/media/salon.webp" width="2172" height="724" loading="lazy" alt="{c['room']}"></div>
+      <div class="surround"><img src="/assets/media/salon.webp" width="2172" height="724" loading="lazy" fetchpriority="low" alt="{c['room']}"></div>
       <i class="room-light" aria-hidden="true"></i>
       <img class="portal" loading="lazy" src="/assets/media/entry.webp" width="1672" height="941" fetchpriority="low" alt="" hidden>
     </div>

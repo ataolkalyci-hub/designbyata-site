@@ -517,7 +517,7 @@ footer {
 .wake,
 .glints {
   inset: 78.8% -2% -3%;
-  background: url(../media/swell.webp) center/100% 100%;
+  background: var(--water-texture, none) center/100% 100%;
   opacity: 0.7;
 }
 .wake {
@@ -1298,6 +1298,9 @@ small {
   .sunlight {
     display: none;
   }
+}
+.hero :is(.traffic, .effects) {
+  transition: opacity 1s var(--ease);
 }
 .hero:not(.ready) :is(.traffic, .effects) {
   opacity: 0;

@@ -239,5 +239,19 @@
     },
     { rootMargin: "1200px 0px" },
   );
-  nearby.observe(suite);
+  // Do not race the opening photograph for bandwidth. Follow an immediate
+  // scroll or an anchor link straight to the room without waiting.
+  const lead = document.querySelector(".hero .base img");
+  function prepare() {
+    lead?.removeEventListener("load", prepare);
+    lead?.removeEventListener("error", prepare);
+    window.removeEventListener("scroll", prepare);
+    nearby.observe(suite);
+  }
+  if (!lead || lead.complete || location.hash || scrollY) prepare();
+  else {
+    lead.addEventListener("load", prepare);
+    lead.addEventListener("error", prepare);
+    window.addEventListener("scroll", prepare, { passive: true });
+  }
 })();
