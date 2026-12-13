@@ -2991,6 +2991,12 @@ html.room-open body {
   --film-port: 100dvh;
   --stage-h: calc(var(--film-port) - var(--mast-h, 81px));
 }
+@media (max-width: 800px) {
+  .hero {
+    /* Match the compact header before the film script measures it. */
+    --mast-h: 65px;
+  }
+}
 @media (max-width: 650px) {
   .hero {
     --film-port: calc(100dvh - 52px - env(safe-area-inset-bottom));
