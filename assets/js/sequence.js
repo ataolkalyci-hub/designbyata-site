@@ -234,34 +234,13 @@
       }),
     );
   }
-  const footer = document.querySelector(".footRow:last-child");
-  const heroBar = document.querySelector(".film .lower");
-  for (const parent of [footer, heroBar]) {
-    if (!parent) continue;
-    const control = document.createElement("button");
-    control.className = "pause";
-    parent.append(control);
-  }
-  const controls = document.querySelectorAll("button.pause");
+  // No on-screen motion controls anywhere: the cinema runs on its own.
   function refresh() {
     mountFilm();
     for (const track of tracks.values()) sync(track);
-    for (const button of controls) {
-      button.setAttribute(
-        "aria-label",
-        paused() ? (tr ? "Hareketi başlat" : "Play motion") : tr ? "Hareketi durdur" : "Pause motion",
-      );
-    }
     if (reduce.matches) film?.classList.remove("playing");
     sample();
   }
-  controls.forEach(
-    (button) =>
-      (button.onclick = () => {
-        body.classList.toggle("paused");
-        refresh();
-      }),
-  );
   // Finite entrances and CSS transitions also retain their position across a tab switch.
   let suspended = [];
   document.addEventListener("visibilitychange", () => {
