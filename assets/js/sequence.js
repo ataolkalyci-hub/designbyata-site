@@ -68,7 +68,7 @@
       const poster = find(".base img");
       function mount() {
         section.classList.add("ready");
-        ctx = canvas?.getContext("2d");
+        ctx = canvas?.getContext("2d", { willReadFrequently: true });
         loop(".camera", 40, (v) => ({
           transform: "translate3d(" + v * 0.83 + "%,0,0) scale(" + (1 + 0.045 * v) + ")",
         }));
@@ -85,8 +85,16 @@
           birds(0);
         }
       }
-      if (poster.complete) requestAnimationFrame(mount);
-      else poster.addEventListener("load", () => requestAnimationFrame(mount), { once: true });
+      // Do not upload all optical layers in the same composite as the large plate.
+      poster
+        .decode()
+        .then(() => {
+          requestAnimationFrame(() => requestAnimationFrame(mount));
+        })
+        .catch(() => {
+          if (poster.naturalWidth) mount();
+          else poster.addEventListener("load", mount, { once: true });
+        });
     } else {
       const shade = document.createElement("i");
       shade.setAttribute("aria-hidden", "true");
