@@ -1521,3 +1521,9 @@ nav a:hover::before {
     animation: none;
   }
 }
+
+/* Cinema has no controls — no skip, no pause, no counter (2026-12-12) */
+.controls,
+button.pause {
+  display: none !important;
+}
