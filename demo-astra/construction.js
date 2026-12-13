@@ -1,405 +1,520 @@
-// Astra · the assembly uses a 17.2-unit drawing timeline. All the geometry uses the same
-// calibrated 1672 × 941 camera. Seeking redraws the actual parts at that instant.
+// Villa Astra, calibrated to the three 1672 × 941 plates. Coordinates are relative
+// to the left edge of the building site. The same clock is seekable on Architecture.
 window.AstraSite = (() => {
-  const W = 1672,
-    H = 941,
-    clamp = (x) => Math.max(0, Math.min(1, x));
-  const s = (x) => {
-    x = clamp(x);
+  const duration = 4650,
+    end = 17.2;
+  const progress = (t, start, length) => {
+    const x = Math.min(1, Math.max(0, (t - start) / length));
     return x * x * (3 - 2 * x);
   };
-  const at = (t, start, span) => s((t - start) / span);
-  const end = 17.2;
-  const duration = 4650;
-  // Projected pier width, base and soffit from rear to front, in camera pixels.
+  // Each storey has its own projection. [left, right, bearing, springing]
   const piers = [
     [
-      [833, 868, 524, 451],
-      [929, 956, 522, 450],
-      [1068, 1094, 520, 453],
-      [1140, 1148, 521, 461],
-      [1231, 1250, 519, 453],
-      [1342, 1360, 521, 452],
-      [1444, 1460, 521, 447],
-      [804, 826, 524, 439],
-      [1038, 1068, 524, 435],
-      [1266, 1297, 525, 421],
-      [1419, 1442, 525, 415],
-      [1506, 1535, 520, 420],
+      [269, 303, 498, 407],
+      [367, 393, 496, 425],
+      [509, 530, 494, 431],
+      [564, 583, 494, 431],
+      [667, 687, 493, 429],
+      [776, 794, 494, 430],
+      [943, 975, 490, 398],
+      [239, 262, 497, 418],
+      [354, 375, 497, 420],
+      [473, 504, 501, 400],
+      [702, 732, 502, 395],
+      [854, 885, 502, 390],
     ],
     [
-      [926, 958, 402, 359],
-      [1076, 1095, 392, 348],
-      [1261, 1285, 384, 356],
-      [1501, 1528, 379, 347],
-      [804, 827, 405, 344],
-      [902, 930, 400, 337],
-      [1056, 1086, 393, 315],
-      [1420, 1449, 383, 296],
-      [1508, 1552, 389, 295],
+      [371, 393, 375, 334],
+      [509, 529, 369, 342],
+      [667, 686, 359, 339],
+      [699, 718, 359, 338],
+      [935, 952, 365, 319],
+      [239, 263, 379, 321],
+      [337, 364, 375, 291],
+      [491, 520, 370, 274],
+      [854, 885, 357, 260],
+      [943, 965, 368, 272],
+      [972, 993, 372, 276],
     ],
     [
-      [952, 976, 264, 218],
-      [1088, 1117, 256, 187],
-      [1248, 1256, 244, 172],
-      [1358, 1366, 240, 172],
-      [1434, 1462, 247, 165],
-      [1523, 1541, 249, 180],
+      [386, 411, 240, 187],
+      [522, 552, 232, 151],
+      [869, 897, 222, 145],
+      [954, 976, 238, 174],
+      [984, 994, 249, 201],
     ],
   ];
-  // Real slab silhouettes. Front fascia, soffit and upper deck are cast separately.
-  const slabs = [
+  // The outer edge, the underside, and the beams behind the curved cantilever.
+  const plates = [
     [
-      'M624 539 Q677 532 832 533 L1474 519 1460 559 Q1020 578 660 561 Q620 552 624 539Z',
-      'M624 539 Q642 572 1390 558 L1530 518 1496 573 1360 605 Q956 618 702 602 Q634 595 624 581 Z',
-      622,
-      1520,
-      551,
-      571,
+      'M100 413V394C120 375 379 376 538 366S842 353 870 356Q965 361 1004 375V399Q888 375 749 385C595 399 151 397 100 413Z',
+      'M100 410Q147 398 460 393L780 378Q906 373 1004 397L1004 418Q725 449 224 425Q118 419 100 413Z',
+      [
+        [100, 412],
+        [182, 403],
+        [262, 401],
+        [359, 399],
+        [454, 396],
+        [538, 395],
+        [621, 391],
+        [724, 387],
+        [807, 383],
+        [885, 384],
+        [954, 389],
+        [1004, 399],
+      ],
     ],
     [
-      'M649 449 C742 419 993 428 1270 414 Q1450 409 1553 426 L1550 465 858 464 Q680 464 649 449Z',
-      'M649 451 L649 426 C748 396 998 404 1308 389 Q1474 381 1552 405 L1552 432 C1420 397 1082 433 906 431 Q713 433 649 451Z',
-      649,
-      1550,
-      442,
-      402,
+      'M101 305V283C126 246 349 241 514 232L807 216Q882 212 1002 251V281Q902 246 822 244L551 260Q120 271 101 305Z',
+      'M101 305Q121 272 532 256L823 239Q898 241 1002 277V313Q775 352 421 353Q116 331 101 305Z',
+      [
+        [101, 304],
+        [165, 284],
+        [239, 276],
+        [326, 270],
+        [410, 266],
+        [503, 263],
+        [584, 258],
+        [665, 253],
+        [735, 249],
+        [817, 244],
+        [886, 248],
+        [947, 261],
+        [1002, 280],
+      ],
     ],
     [
-      'M660 334 Q754 280 1050 282 L1498 256 1595 301 1555 389 Q891 394 668 344Z',
-      'M660 337 L660 311 C682 270 931 271 1190 256 Q1454 228 1598 286 L1598 313 C1398 256 1215 285 957 293 Q692 303 660 337Z',
-      660,
-      1597,
-      323,
-      267,
+      'M287 189V163Q325 94 459 101Q721 122 927 109L972 145Q763 153 465 128Q327 117 287 189Z',
+      'M287 189Q322 117 463 124Q775 148 955 131L997 224L913 232L821 215L531 235Q282 221 287 189Z',
+      [
+        [287, 189],
+        [340, 146],
+        [400, 130],
+        [462, 127],
+        [522, 132],
+        [608, 138],
+        [696, 141],
+        [772, 142],
+        [869, 141],
+        [940, 144],
+        [995, 175],
+      ],
     ],
-    [
-      'M828 217 L916 144 1432 137 1625 223 1615 288 Q1318 234 1043 259 Q829 247 828 217Z',
-      'M828 218 L828 194 Q874 121 1025 126 L1392 134 Q1477 124 1512 176 L1477 183 Q1442 151 1282 167 Q893 124 828 218Z',
-      827,
-      1514,
-      196,
-      149,
-    ],
-  ].map(([a, b, ...bounds]) => [new Path2D(a), new Path2D(b), ...bounds]);
-  const intervals = [
-    'M624 539 L623 522 L646 519 V451 L791 432 L1344 391 L1554 419 L1554 551 1400 560 1256 559 1227 606 1143 609 1103 615 Q620 615 624 575Z',
-    'M648 450 L648 350 672 352 659 335 Q825 307 1003 286 L1350 260 1594 300 1597 402 1543 436 Q1470 405 1179 425 L842 443Z',
-    'M659 336 L659 283 710 254 912 239 829 224 828 175 924 119 1035 116 1183 119 1233 73 1341 58 1349 133 1471 115 1540 186 1614 215 1616 296 1568 307 Q1461 271 1311 281 Q668 288 659 336Z',
-  ].map((v) => new Path2D(v));
-  const decks = [
-    new Path2D('M625 523 Q765 502 1117 534 L1112 568 Q675 570 625 544Z'),
-    new Path2D('M665 443 V409 Q786 387 1014 378 L1360 357 1529 373 V405 L1270 427 Q800 429 665 443Z'),
-    new Path2D('M665 335 V281 Q770 259 1043 249 L1497 219 1550 267 Q799 318 665 335Z'),
-    new Path2D('M845 215 Q849 128 1007 117 L1473 119 1486 159 Q877 150 845 215Z'),
   ];
+  const shell = plates.map(([face, under, points]) => ({
+    face: new Path2D(face),
+    under: new Path2D(under),
+    points,
+  }));
+  // Continuous returns carry the temporary props all the way to their foot plates.
+  const bays = [
+    'M179 414L980 399L979 494L178 496Z',
+    'M198 300L993 292V372Q903 346 678 360L198 379Z',
+    'M350 187L675 159L954 158L996 244Q844 205 666 224L350 240Z',
+  ].map((d) => new Path2D(d));
+  const plinth = new Path2D(
+    'M59 552V513C60 491 258 498 482 495L975 491V579H851L687 579Q411 599 164 575Q70 566 59 552Z',
+  );
+  const basin = new Path2D('M60 499Q95 484 268 489L871 503V548Q478 552 170 538Q72 532 60 524Z');
+  const frames = [
+    [236, 255, 286, 305, 351, 401, 451, 496, 544, 596, 635, 680, 720, 776, 816, 863, 922, 971],
+    [149, 201, 244, 286, 322, 357, 403, 453, 497, 547, 598, 640, 683, 721, 768, 810, 847, 899, 963],
+    [381, 411, 453, 499, 552, 590, 629, 677, 730, 785, 846, 907, 971],
+  ];
+  // Profiles follow the glazing, not rectangular bands across the photograph.
+  const rooms = [
+    new Path2D('M212 414L514 390L838 374L998 393V504L856 507L210 500Z'),
+    new Path2D('M192 335L306 319L363 293L857 228L991 265V375L828 350L402 376L182 388Z'),
+    new Path2D('M350 196L491 150L900 138L987 158V246L810 209L350 247Z'),
+  ];
+  const screens = [
+    [[255, 416], [286, 414], 486, 4],
+    [[597, 390], [720, 384], 496, 6.8],
+    [[872, 389], [957, 395], 486, 5.8],
+    [[597, 256], [720, 243], 353, 6.9],
+    [[872, 243], [963, 263], 346, 6],
+    [[552, 148], [722, 144], 210, 6.5],
+  ];
+  const gardens = [
+    'M95 384Q108 374 138 367L156 326L213 329L233 326L292 309L320 321L325 368Z',
+    'M93 285L103 250L135 222L204 168L273 176L311 216L369 221L382 232Q148 249 93 285Z',
+    'M110 484L132 423L238 425L240 484Z',
+  ].map((path) => new Path2D(path));
 
-  const golden = '#ffe5ae';
-  function painter(canvas, assets) {
-    canvas.width = W;
-    canvas.height = H;
-    const c = canvas.getContext('2d'),
-      { frame, land, coast } = assets;
-    const photo = (img, a = 1) => {
+  function painter(canvas, { land, frame, coast }) {
+    canvas.width = 1672;
+    canvas.height = 941;
+    const c = canvas.getContext('2d', { alpha: false });
+    c.translate(565, 25);
+    function plate(image, a = 1) {
       if (a <= 0) return;
-      c.globalAlpha = clamp(a);
-      c.drawImage(img, 0, 0, W, H);
+      c.globalAlpha = a;
+      c.drawImage(image, -565, -25, 1672, 941);
       c.globalAlpha = 1;
-    };
-    function mask(path, fn) {
+    }
+    function inside(outline, fn) {
       c.save();
-      c.clip(path);
+      c.clip(outline);
       fn();
       c.restore();
     }
-    function rect(x, y, w, h, fn) {
-      if (w <= 0 || h <= 0) return;
-      c.save();
-      c.beginPath();
-      c.rect(x, y, w, h);
-      c.clip();
-      fn();
-      c.restore();
-    }
-    function line(x, y, u, v, color, width = 1, a = 1) {
-      if (a <= 0) return;
-      c.globalAlpha = clamp(a);
+    function line(x, y, u, v, color, w = 1) {
       c.strokeStyle = color;
-      c.lineWidth = width;
+      c.lineWidth = w;
       c.beginPath();
       c.moveTo(x, y);
       c.lineTo(u, v);
       c.stroke();
+    }
+    function block(x, y, w, h, color) {
+      c.fillStyle = color;
+      c.fillRect(x, y, w, h);
+    }
+    // Ribbed steel projections remain above the concrete until the form closes.
+    function steel(x, y, w, h) {
+      if (h < 1) return;
+      const n = w > 15 ? 4 : 3;
+      for (let j = 0; j < n; j++) {
+        const u = x + (j * w) / (n - 1),
+          top = y - h + Math.sin(x + j * 3) * 1.8;
+        line(u, y, u, top, '#392d23', 1.45);
+        line(u - 0.48, y, u - 0.48, top, '#c4966d', 0.55);
+      }
+      for (let v = y - 4; v > y - h + 3; v -= 7) {
+        line(x - 1, v, x + w + 1, v - 0.7, '#564538', 1.3);
+        line(x + w, v - 0.7, x + w + 2, v - 2, '#352b22');
+      }
+    }
+    function footings(t) {
+      const bed = progress(t, 0.17, 0.73);
+      if (!bed) return;
+      inside(plinth, () => {
+        const excavation = c.createLinearGradient(0, 494, 0, 583);
+        excavation.addColorStop(0, '#554737');
+        excavation.addColorStop(0.42, '#a28467');
+        excavation.addColorStop(1, '#c19e7b');
+        c.globalAlpha = bed * 0.83;
+        const bedLine = new Path2D(
+          'M57 513Q63 494 411 497L939 495L923 546Q258 555 115 537Q66 532 57 513Z',
+        );
+        c.save();
+        c.clip(bedLine);
+        block(58, 490, 929, 96, excavation);
+        c.globalAlpha = bed * 0.78;
+        for (let n = 0; n < 48; n++) {
+          const x = 64 + n * 19;
+          line(x, 582, x + (555 - x) * 0.21, 498, '#36271b', 1.5);
+          line(x, 581, x + (555 - x) * 0.21, 498, '#f1bf83', 0.58);
+        }
+        for (let n = 0; n < 15; n++) line(57, 505 + n * 5, 960, 499 + n * 6, '#493a2b');
+        c.restore();
+        c.globalAlpha = 1;
+        c.lineWidth = 2.5;
+        c.strokeStyle = 'rgba(81,52,31,' + bed + ')';
+        c.stroke(bedLine);
+        for (let i = 0; i < 16; i++) {
+          const cast = progress(t, 0.45 + Math.abs(i - 7) * 0.054, 0.93);
+          if (!cast) continue;
+          const x = 52 + i * 60;
+          const section = new Path2D();
+          section.rect(x, 584 - 98 * cast, 61, 110);
+          inside(section, () => plate(frame));
+        }
+      });
+      const a = progress(t, 0.2, 0.58) * (1 - progress(t, 0.8, 0.62));
+      if (a > 0)
+        for (let i = 0; i < 12; i++) {
+          c.globalAlpha = a;
+          steel(143 + i * 59, 531 + Math.sin(i * 0.22) * 10, 12, 29 * a);
+        }
       c.globalAlpha = 1;
     }
-    function face(points, tint) {
-      c.fillStyle = tint;
-      c.beginPath();
-      c.moveTo(...points[0]);
-      for (let i = 1; i < points.length; i++) c.lineTo(...points[i]);
-      c.closePath();
-      c.fill();
-    }
-    // A rectangular prism with receding side and cap, lit from the sea.
-    function pier(x, y, w, h, d) {
-      const u = x + w,
-        v = y - h,
-        dx = 0.44 * d,
-        dy = -0.22 * d;
-      face(
-        [
-          [x, y],
-          [u, y],
-          [u, v],
-          [x, v],
-        ],
-        '#ad7850',
-      );
-      face(
-        [
-          [u, y],
-          [u + dx, y + dy],
-          [u + dx, v + dy],
-          [u, v],
-        ],
-        '#69402b',
-      );
-      face(
-        [
-          [x, v],
-          [u, v],
-          [u + dx, v + dy],
-          [x + dx, v + dy],
-        ],
-        '#f1c7a0',
-      );
-      line(x, y, x, v, golden, 1, 0.84);
-    }
-    function survey(t) {
-      const rise = at(t, 0.14, 0.8),
-        a = rise * (1 - at(t, 1.32, 0.78));
-      if (!a) return;
-      for (let l = 0; l <= 13; l++) {
-        const x = 627 + 62 * l;
-        line(x, 564, x + 130 * rise, 564 - 41 * rise, '#fff0ca', 1.2, a * 0.76);
-        line(x - 6, 564, x + 6, 564, golden, 1.4, a);
-        line(x, 556, x, 572, golden, 1.4, a);
-      }
-      for (let l = 0; l < 6; l++)
-        line(636 + 24 * l, 563 - l * 7, 636 + 24 * l + 820 * rise, 572 - l * 11, golden, 1.2, a * 0.72);
-      line(629, 594, 638 + 769 * rise, 606, golden, 1, a);
-      for (let l = 0; l < 8; l++) {
-        const p = at(t, 0.48 + l * 0.075, 0.45) * (1 - at(t, 1.42 + l * 0.05, 0.39));
-        if (p) pier(735 + l * 91, 558, 54, p * 25, 36);
-      }
-    }
-    function cage(x, w, y, h, head, alpha) {
-      if (h < 1 || alpha <= 0) return;
-      const a = alpha;
-      w = Math.min(25, w);
-      // Four longitudinal bars tied together with bent links.
-      for (let k = 0; k < 4; k++) {
-        const u = x + (w * k) / 3;
-        line(u, y, u, y - h, '#493728', 1.7, a);
-        line(u - 0.6, y, u - 0.6, y - h, golden, 0.65, a * 0.65);
-      }
-      for (let v = y - 6; v > y - h + 3; v -= 8) {
-        line(x, v, x + w, v - 1, '#584332', 1.4, a);
-        line(x, v - 1, x + w, v - 2, golden, 0.6, a * 0.55);
-      }
-      line(x - 3, y - h, x + w + 3, y - h - 1, golden, 1, a * head);
-    }
-    function posts(t, level) {
-      const group = piers[level],
-        start = 2.17 + level * 2.6;
-      group.forEach(([x, u, y, top], i) => {
-        let width = u - x;
-        const offset = (i / (group.length - 1)) * 0.79 + Math.sin(i * 2.4) * 0.034;
-        const bar = at(t, start + offset, 0.59),
-          cast = at(t, start + 0.26 + offset, 0.63);
-        if (!bar) return;
-        const h = (y - top) * cast;
-        if (width > 9) cage(x + 3, width - 6, y, (y - top + 15) * bar, 1, 1 - at(t, start + 1.65, 0.5));
-        if (h <= 0) return;
-        if (cast < 1) {
-          line(x - 2, y, x + width * 1.9, y - 1, '#34220f', 4, 0.48 * cast);
-          pier(x + 1, y, Math.min(width - 3, 21), h, 10);
-        }
-        rect(x, y - h, width, h + 0.5, () => photo(frame));
-        if (cast < 1) line(x, y - h, u, y - h - 1, golden, 1.7, 0.95);
-      });
-    }
-    function pour(t, i) {
-      const [body, edge, x, u, y, z] = slabs[i];
-      const f = at(t, i === 0 ? 1.12 : 3.58 + (i - 1) * 2.6, 1.12);
-      if (!f) return;
-      const front = (u - x) * f;
-      const pos = i === 0 ? x + front : u - front;
-      const x0 = i === 0 ? x - 2 : pos;
-      const r = y + ((z - y) * (pos - x)) / (u - x);
-      // Perspective formwork rails lead the concrete, then its thicker face follows.
-      if (f < 1) {
-        const a = Math.min(1, (1 - f) * 7, f * 12);
-        line(i ? u : x, i ? z : y, pos, r, golden, 1.5, 0.83 * a);
-        for (let k = 0; k < 8; k++) {
-          const off = 9 * k * (i ? 1 : -1);
-          line(pos + off, r + 14, pos + off + 18, r - 19, golden, 0.9, a * 0.85);
+    function columns(now, floor) {
+      for (const [x, u, y, top] of piers[floor]) {
+        const lag = (0.47 * Math.abs(x - 525)) / 490 + (x % 13) * 0.013;
+        const rods = progress(now, lag, 0.64),
+          form = progress(now, lag + 0.3, 0.65);
+        if (!rods) continue;
+        const w = u - x,
+          head = Math.round(y - (y - top) * form);
+        const exposed =
+          Math.max(0, (y - top + 11) * rods - (y - head)) * (1 - progress(now, 1.51, 0.63));
+        const footing = c.createRadialGradient(x + w * 0.7, y, 0, x + w * 0.7, y, 38);
+        footing.addColorStop(0, 'rgba(45,27,13,.6)');
+        footing.addColorStop(1, 'rgba(48,29,11,0)');
+        c.globalAlpha = rods;
+        block(x - 4, y - 1, w + 8, 3, footing);
+        c.globalAlpha = 1;
+        steel(x + 3, head, w - 7, exposed);
+        if (form <= 0) continue;
+        c.drawImage(frame, x + 565, head + 25, w, y - head + 1, x, head, w, y - head + 1);
+        if (form < 1) {
+          block(x, head, w, 2, '#d4aa7d');
+          block(x - 1, head + 3, w + 2, 1.3, '#79533e');
+          line(x + 1, head + 1, x + 1, y, '#f5c9948a');
         }
       }
-      rect(x0, 50, front + 4, 600, () => mask(body, () => photo(frame)));
-      const cast = at(f, 0.08, 0.92);
-      mask(edge, () => {
-        const dx = (u - x + 4) * cast;
-        rect(i ? u - dx : x - 2, 60, dx, 620, () => photo(frame));
-        if (cast < 1) {
-          c.fillStyle = '#ffdc97a8';
-          c.fillRect(i ? u - dx : x + dx, 87, 2, 526);
+    }
+
+    // Telescopic props are set up below the work face, then stripped as the
+    // concrete sets. Move from the central bearings towards each free end.
+    function shores(now, i, points) {
+      if (now < 0.65 || now > 2.98) return;
+      for (let j = 0; j < points.length - 1; j++) {
+        const [x, y] = points[j],
+          [u, v] = points[j + 1],
+          mid = (x + u) / 2;
+        const delay = 0.67 + (0.47 * Math.abs(mid - 567)) / 500;
+        const height = progress(now, delay, 0.55);
+        if (!height) continue;
+        const opacity = height * (1 - progress(now, delay + 1.35, 0.42));
+        if (!opacity) continue;
+        c.globalAlpha = opacity;
+        for (const k of [0.2, 0.78]) {
+          const a = x + (u - x) * k;
+          const base = i === 0 ? 502 : i === 1 ? 389 - (a - 100) * 0.031 : 244 - (a - 290) * 0.033;
+          const cap = base - (base - y - (v - y) * k) * height;
+          block(a - 4, base - 2, 8, 2, '#372f28');
+          block(a - 1, cap, 2.8, base - cap, '#422f20');
+          line(a - 0.8, base, a - 0.8, cap, '#cc915d');
+          line(a, cap, a, cap + 24, '#85796c', 2);
+          block(a - 2.4, cap + 23, 5, 4, '#8f5330');
+          block(a - 4.5, cap, 9, 3, '#4c3626');
         }
-      });
-    }
-    function services(t, i) {
-      const time = t - (3.64 + i * 2.6);
-      if (time < 0) return;
-      const y = [540, 395, 267][i],
-        z = [425, 288, 161][i];
-      // Temporary shoring, receding steel trusses and their ties.
-      for (let j = 0; j < 14; j++) {
-        const x = (i === 2 ? 954 : 740) + j * (i === 2 ? 42 : 56);
-        const h = (y - z) * at(time, j * 0.04, 0.48);
-        if (h <= 0) continue;
-        const a = (1 - at(time, 0.78, 0.45)) * at(time, j * 0.04, 0.16);
-        line(x, y, x, y - h, '#644321', 2.7, a);
-        line(x - 1, y, x - 1, y - h, '#f7bf77', 0.9, a);
-        if (j > 0) line(x - 56, y, x, y - h, '#685442', 1, 0.72 * a);
+        if (height > 0.9) {
+          line(x, y + 3, u, v + 3, '#533d28', 3);
+          line(x, y + 1, u, v + 1, '#cfa479', 1.2);
+        }
+        c.globalAlpha = 1;
       }
-      const p = at(time, 0.55, 0.76);
-      mask(intervals[i], () => {
-        if (p > 0) rect(605, 48, 1035 * p, 612, () => photo(frame));
-      });
     }
-    function fitout(t, i) {
-      const time = t - (10.27 + i * 0.66);
-      if (time < 0) return;
-      // Once closed the bays share a single opaque draw.
-      if (time >= 1.98) return mask(intervals[i], () => photo(coast));
-      // Each glass bay and its bronze stile are installed separately.
-      const base = [548, 425, 315][i],
-        top = [402, 272, 128][i],
-        start = [614, 639, 643][i];
-      mask(intervals[i], () => {
-        for (let k = 0; k < 22; k++) {
-          const x = start + k * 46;
-          const r = at(time, 0.052 * k, 0.56);
-          if (!r) continue;
-          const yy = base + 42 - (base + 65 - top) * r;
-          rect(x - 0.4, yy, 47, 611 - yy, () => {
-            photo(coast);
-            if (r < 1) {
-              c.fillStyle = '#fff2ce38';
-              c.fillRect(x, yy, 46, (base - yy) * 0.76);
-              line(x, yy, x, base + 18, '#ffe4aa', 1.5, 1 - r);
-              line(x, yy, x + 46, yy - 2, golden, 1.4, 1 - r);
+    function span(now, i) {
+      const { points, face, under } = shell[i];
+      if (now < 1.15) return;
+      const returns = progress(now, 1.84, 0.52);
+      if (returns) inside(bays[i], () => plate(frame, returns));
+      if (now >= 2.62) {
+        inside(under, () => plate(frame));
+        inside(face, () => plate(frame));
+        return;
+      }
+      for (let j = 0; j < points.length - 1; j++) {
+        const [x, y] = points[j],
+          [u, v] = points[j + 1];
+        const mid = (x + u) / 2;
+        const delay = 1.19 + (0.77 * Math.abs(mid - 565)) / 510 + 0.04 * Math.sin(j * 4);
+        const deck = progress(now, delay, 0.41),
+          edge = progress(now, delay + 0.18, 0.44);
+        if (!deck) continue;
+        const a = (565 - x) * 0.148,
+          b = (565 - u) * 0.148;
+        // Bevels radiate back to a shared vanishing point under the soffit.
+        const panel = new Path2D();
+        panel.moveTo(x - 1, y - 6);
+        panel.lineTo(u + 1, v - 6);
+        panel.lineTo(u + b + 1, v + 120);
+        panel.lineTo(x + a - 1, y + 120);
+        panel.closePath();
+        inside(under, () => inside(panel, () => plate(frame, deck)));
+        if (edge) {
+          const mold = new Path2D();
+          mold.rect(x - 1, 75, u - x + 2, 375);
+          inside(face, () =>
+            inside(mold, () => {
+              plate(frame, edge);
+            }),
+          );
+        }
+      }
+    }
+    function structure(t) {
+      plate(land);
+      if (t < 2.1) footings(t);
+      else inside(plinth, () => plate(frame));
+      for (let i = 0; i < 3; i++) {
+        const time = t - 1.72 - 2.7 * i;
+        if (time <= 0) break;
+        columns(time, i);
+        shores(time, i, shell[i].points);
+        span(time, i);
+      }
+      plate(frame, progress(t, 9.64, 0.56));
+    }
+
+    // Mask out the cedar screens and the planting until after the glazing.
+    const openings = new Path2D();
+    openings.rect(-565, -25, 1672, 941);
+    for (const [[x, y], [u, z], base] of screens) {
+      openings.moveTo(x, y);
+      openings.lineTo(u, z);
+      openings.lineTo(u, base);
+      openings.lineTo(x, base);
+      openings.closePath();
+    }
+    const planting = new Path2D();
+    planting.rect(-565, -25, 1672, 941);
+    for (const bed of gardens) planting.addPath(bed);
+    planting.addPath(basin);
+    function glaze(t, i) {
+      const time = t - 10.1 - i * 0.58;
+      if (time <= 0) return;
+      const row = frames[i];
+      inside(rooms[i], () => {
+        if (time > 2.39) return plate(coast);
+        let sealed = row[0];
+        for (let j = 0; j < row.length - 1; j++) {
+          const x = row[j],
+            u = row[j + 1];
+          const f = progress(time, 0.083 * j, 0.8);
+          if (!f) break;
+          if (f === 1) {
+            sealed = u;
+            continue;
+          }
+          // The unit slides into its track. A reflection travels along the moving stile.
+          const travel = (1 - f) * Math.min(12, u - x);
+          const unit = new Path2D();
+          unit.rect(x - 1, 126, u - x + 2, 380);
+          inside(unit, () => {
+            c.translate(-Math.round(travel), 0);
+            plate(coast, f);
+            if (f < 1) {
+              c.globalAlpha = Math.sin(f * Math.PI) * 0.5;
+              line(u, 120, u, 500, '#fff4d4', 1.6);
+              c.globalAlpha = 1;
             }
           });
         }
-        if (time > 1.4) photo(coast, at(time, 1.4, 0.58));
+        if (sealed > row[0]) {
+          const glazing = new Path2D();
+          glazing.rect(row[0], 126, sealed - row[0], 380);
+          inside(glazing, () => plate(coast));
+        }
       });
     }
-    function fins(t) {
-      const runs = [
-        [816, 86, 438, 517, 6],
-        [1136, 114, 429, 520, 9],
-        [1296, 84, 421, 510, 8],
-        [1171, 77, 288, 370, 7],
-        [1119, 42, 175, 253, 6],
-      ];
-      for (let n = 0; n < runs.length; n++) {
-        const [x, w, y, v, step] = runs[n];
-        const a = at(t, 10.26 + n * 0.23, 0.24);
-        if (!a) continue;
-        if (t >= 13.5 + n * 0.17 + w * 0.0053) {
-          rect(x, y, Math.ceil(w / step) * step, v - y, () => photo(coast));
-          continue;
-        }
-        c.fillStyle = 'rgba(41,29,18,' + 0.81 * a + ')';
-        c.fillRect(x, y, w, v - y);
-        for (let l = 0; l < w; l += step) {
-          const start = 12.71 + n * 0.17 + l * 0.0053,
-            arrive = at(t, start, 0.5);
-          if (arrive <= 0) continue;
-          const h = (v - y) * arrive;
-          rect(x + l - 0.5, v - h, step + 1, h, () => photo(coast));
-          line(x + l, v - h, x + l, v, '#ffce8c', 1.2, 0.66 * (1 - at(t, start + 0.33, 0.46)));
-        }
-      }
-    }
-    function landscape(t) {
-      // Plantings, pool glazing and pool fill occupy distinct contours.
-      const parts = [
-        [665, 222, 185, 92],
-        [680, 341, 131, 72],
-        [1178, 131, 265, 164],
-        [1216, 301, 327, 152],
-        [1362, 394, 241, 161],
-        [873, 4, 446, 140],
-      ];
-      for (let i = 0; i < parts.length; i++) {
-        let [x, y, w, h] = parts[i];
-        let f = at(t, 14.34 + i * 0.19, 0.9);
-        if (!f) continue;
-        const opening = new Path2D();
-        opening.ellipse(
-          x + w * 0.5,
-          y + h * (1 - f * 0.5),
-          w * 0.76 * f,
-          h * 0.78 * f,
-          0,
-          0,
-          Math.PI * 2,
-        );
-        rect(x, y, w, h, () => mask(opening, () => photo(coast, f)));
-      }
-      // The water line climbs behind the glass.
-      mask(decks[0], () => {
-        const fill = at(t, 15.45, 1.45);
-        photo(frame, 1 - fill);
-        rect(615, 573 - fill * 74, 530, 90, () => photo(coast));
-      });
-      photo(coast, at(t, 15.98, 1.18));
-    }
-    // Reuse the registered shell while installing glass, louvers and landscaping.
-    // The cache is independent of time, including when seeking backwards.
-    let shell;
-    function structure(t) {
-      photo(land);
-      survey(t);
-      pour(t, 0);
-      for (let i = 0; i < 3; i++) {
-        posts(t, i);
-        pour(t, i + 1);
-        services(t, i);
-      }
-    }
-    return function draw(t) {
-      if (t >= end) return photo(coast);
-      if (t < 10.25) return structure(t);
-      if (!shell) {
-        structure(10.25);
-        shell = document.createElement('canvas');
-        shell.width = W;
-        shell.height = H;
-        shell.getContext('2d').drawImage(canvas, 0, 0);
+    // Blend the two exposures only in the sky, with a sharp edge at the roof.
+    // Keeping this small plate avoids a hard seam around the tree before it arrives.
+    const sky = document.createElement('canvas');
+    sky.width = 810;
+    sky.height = 170;
+    const skyCtx = sky.getContext('2d');
+    skyCtx.drawImage(frame, -735, 0);
+    const feather = skyCtx.createLinearGradient(0, 0, 810, 0);
+    for (const [position, alpha] of [
+      [0, 0],
+      [0.24, 1],
+      [0.86, 1],
+      [1, 0],
+    ])
+      feather.addColorStop(position, 'rgba(0,0,0,' + alpha + ')');
+    skyCtx.globalCompositeOperation = 'destination-in';
+    skyCtx.fillStyle = feather;
+    skyCtx.fillRect(0, 0, 810, 170);
+    const skyline = new Path2D('M170 122V-25H980V106L891 111Q699 120 523 108Q383 91 329 122Z');
+    function finish(t) {
+      plate(frame);
+      c.save();
+      c.clip(planting, 'evenodd');
+      if (t >= 14.21) {
+        // All glass and cedar now meet their final coordinates.
+        plate(coast);
       } else {
-        photo(shell);
+        c.save();
+        c.clip(openings, 'evenodd');
+        for (let i = 0; i < 3; i++) {
+          glaze(t, i);
+          const amount = progress(t, 11.52 + i * 0.59, 1.09);
+          if (amount) {
+            inside(shell[i].face, () => plate(coast, amount));
+            inside(shell[i].under, () => plate(coast, amount));
+          }
+        }
+        // The balustrades, remaining stone joints and glass returns meet the finished edges.
+        plate(coast, progress(t, 12.72, 1.44));
+        c.restore();
+        const fitted = new Path2D();
+        screens.forEach(([[x, y], [u, z], base, step], index) => {
+          const glazed = progress(t, 10.64 + index * 0.34, 0.74);
+          if (glazed) {
+            const height = base - Math.min(y, z);
+            c.globalAlpha = glazed;
+            const source = [286, 534, 829, 517, 809, 504][index];
+            const back = new Path2D();
+            back.moveTo(x, y);
+            back.lineTo(u, z);
+            back.lineTo(u, base);
+            back.lineTo(x, base);
+            back.closePath();
+            inside(back, () => {
+              c.drawImage(
+                coast,
+                565 + source,
+                25 + Math.min(y, z),
+                index === 0 ? 16 : 41,
+                height,
+                x,
+                Math.min(y, z),
+                u - x,
+                height,
+              );
+            });
+            c.globalAlpha = 1;
+          }
+          const time = t - 11.64 - index * 0.175;
+          if (time <= 0) return;
+          for (let offset = 0; offset < u - x; offset += step) {
+            const f = progress(time, offset * 0.008, 0.69);
+            if (!f) continue;
+            const head = y + ((z - y) * offset) / (u - x) - 1;
+            fitted.rect(
+              x + offset - 0.6,
+              head,
+              Math.min(step, u - x - offset) + 1.2,
+              (base - head + 1) * f,
+            );
+            if (f < 1) {
+              const bottom = head + (base - head) * f;
+              line(x + offset, head, x + offset, bottom, '#d49e6477', 1);
+            }
+          }
+        });
+        inside(fitted, () => plate(coast));
       }
-      for (let i = 0; i < 3; i++) fitout(t, i);
-      fins(t);
-      // Warm limestone caps replace the grey slab edges independently of the bays.
-      for (let i = 1; i < 4; i++) {
-        const a = at(t, 13.16 + (i - 1) * 0.34, 0.86);
-        if (a) mask(decks[i], () => rect(620, 70, 972 * a, 500, () => photo(coast)));
+      c.restore();
+      for (const [i, bed] of gardens.entries()) {
+        const f = progress(t, 13.37 + i * 0.34, 0.94);
+        if (f)
+          inside(bed, () => {
+            plate(coast, f);
+          });
       }
-      landscape(t);
+      if (t < 16.1)
+        inside(skyline, () => {
+          c.globalAlpha = 1 - progress(t, 15.04, 1.06);
+          c.drawImage(sky, 170, -25);
+        });
+      // The waterline rises inside the curved glass. Do not move the stone surround.
+      inside(basin, () => {
+        const water = progress(t, 15.27, 1.7);
+        if (!water) return;
+        const lineY = 550 - 68 * water;
+        const fill = new Path2D();
+        fill.moveTo(55, lineY - 10);
+        fill.quadraticCurveTo(320, lineY + 3, 880, lineY);
+        fill.lineTo(880, 562);
+        fill.lineTo(55, 562);
+        fill.closePath();
+        inside(fill, () => plate(coast));
+        c.strokeStyle = '#ffdda9aa';
+        c.lineWidth = 1;
+        c.stroke(fill);
+      });
+      plate(coast, progress(t, 16.58, 0.62));
+    }
+    return (t) => {
+      if (t >= end) return plate(coast);
+      if (t <= 10.15) structure(t);
+      else finish(t);
     };
   }
   return { duration, end, painter };
