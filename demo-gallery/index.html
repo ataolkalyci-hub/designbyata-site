@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en" data-type="place">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="page-type" content="place" />
+    <meta name="site-kind" content="other" />
+    <meta name="page-kind" content="place" />
+    <meta name="theme-color" content="#fbfaf6" />
+    <title>Caliza Gallery Miami — The Shape of Heat by Lucía Serrat</title>
+    <meta
+      name="description"
+      content="Step into Caliza in Little River, Miami. Explore Lucía Serrat’s three paintings in a 360° exhibition. A fictional gallery by DesignByAta."
+    />
+    <meta name="robots" content="noindex" />
+    <meta property="og:title" content="Caliza Gallery — The Shape of Heat" />
+    <meta
+      property="og:description"
+      content="A virtual exhibition in Little River, Miami. A gallery concept by DesignByAta."
+    />
+    <meta property="og:image" content="https://designbyata.com/demo-gallery/images/opening.webp" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="preload" href="../fonts/baskervville-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/baskervville-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="images/opening.webp"
+      imagesrcset="images/opening-800.webp 800w, images/opening-920.webp 920w, images/opening.webp 1672w"
+      imagesizes="(max-width: 900px) 165vw, 100vw"
+      as="image"
+      fetchpriority="high"
+    />
+    <link rel="stylesheet" href="gallery.css" />
+    <script defer src="../assets/js/demos.js"></script>
+    <script defer src="../assets/js/panorama.js"></script>
+    <script defer src="gallery.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="ne" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></symbol>
+      <symbol id="east" viewBox="0 0 24 24"><path d="M1 12h21m-8-8 8 8-8 8" /></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13M6 9l6 6 6-6M3 16v5h18v-5" /></symbol>
+      <symbol id="cross" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4" /></symbol>
+      <symbol id="rotate" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7" /></symbol>
+      <symbol id="orbit" viewBox="0 0 40 26">
+        <path d="M21 22C11 22 2 19.7 2 16s7-5 7-5m22 0s7 1.5 7 5c0 2-4 4-9 5M17 18l4 4-4 3" />
+        <g stroke-width="1.4">
+          <path
+            d="M11 4q4-3 4 1 0 2-3 2 3.5-.4 3.5 2t-4.9 1.6M22 3q-4.8 0-4.8 5.5c0 4 5 4 5 .25S18 6 17.3 8"
+          />
+          <ellipse cx="26.6" cy="7.4" rx="2.4" ry="4.4" />
+          <circle cx="32.7" cy="3.2" r="1.45" />
+        </g>
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18" /></symbol>
+    </svg>
+    <header class="nav">
+      <a class="skip" href="#exhibition" data-es="Ir a la exposición">Skip to exhibition</a>
+      <div class="mast wrap">
+        <a href="#exhibition" class="wordmark" aria-label="Caliza Gallery Miami">Caliza</a>
+        <nav id="navigation" aria-label="Main" data-label="Principal">
+          <a href="#exhibition" aria-current="location" data-es="Exposición">Exhibition</a>
+          <a href="#walkthrough" data-es="Sala virtual">Viewing room</a>
+          <a href="#works" data-es="Obras">Works</a>
+          <a href="#artist" data-es="Artista">Artist</a>
+          <a class="mobile-visit" href="#visit" data-es="Visita">Visit</a>
+        </nav>
+        <div class="tools">
+          <div class="locales" role="group" aria-label="Language" data-label="Idioma">
+            <button data-language="en" aria-pressed="true" aria-label="English" lang="en">EN</button>
+            <span aria-hidden="true">/</span>
+            <button data-language="es" aria-pressed="false" aria-label="Español" lang="es">ES</button>
+          </div>
+          <a class="visit-link" href="#visit"
+            ><span data-es="Planea tu visita">Plan a visit</span><svg><use href="#ne" /></svg
+          ></a>
+          <button
+            type="button"
+            id="menu"
+            aria-controls="navigation"
+            aria-expanded="false"
+            aria-label="Menu"
+            data-label="Menú"
+          >
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="exhibition" class="hero" tabindex="-1">
+        <div class="opening">
+          <img
+            src="images/opening.webp"
+            srcset="images/opening-800.webp 800w, images/opening-920.webp 920w, images/opening.webp 1672w"
+            sizes="(max-width: 900px) 165vw, 100vw"
+            alt="A visitor stands before Lucía Serrat’s sweeping red painting in a sunlit gallery"
+            data-alt="Una visitante ante el gran lienzo rojo de Lucía Serrat en una sala iluminada por el sol"
+            width="1672"
+            height="941"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="wrap intro">
+          <div class="exhibition-copy">
+            <p class="eyebrow on-view" data-es="En exposición">Now on view</p>
+            <h1><span data-es="La forma">The Shape</span> <em data-es="del calor">of Heat</em></h1>
+            <p class="name">Lucía Serrat</p>
+            <p class="dates" data-es="3 dic 2026 — 20 feb 2027">December 3, 2026 — February 20, 2027</p>
+            <a class="solid enter" href="#walkthrough"
+              ><svg class="orbit" viewBox="0 0 40 26"><use href="#orbit" /></svg
+              ><span data-es="Entrar a la sala">Enter viewing room</span></a
+            >
+          </div>
+        </div>
+      </section>
+      <section id="walkthrough" aria-labelledby="room-title">
+        <div class="suite">
+          <div
+            class="look"
+            role="group"
+            aria-label="Drag to turn or use the arrow keys. Select a painting to see it close up."
+            data-label="Arrastra para girar o usa las flechas. Elige una obra para verla de cerca."
+          >
+            <div class="surround">
+              <img
+                src="images/panorama.webp"
+                width="2172"
+                height="724"
+                loading="lazy"
+                data-fallback="images/threshold.webp"
+                alt="Umbral, Mediodía and Marea installed from left to right"
+                data-alt="Umbral, Mediodía y Marea de izquierda a derecha"
+              />
+              <div class="wall" aria-hidden="true">
+                <span data-es="La forma">The Shape</span><em data-es="del calor">of Heat</em
+                ><small>Lucía Serrat</small>
+              </div>
+            </div>
+            <i class="room-light" aria-hidden="true"></i>
+            <img
+              class="portal"
+              src="images/threshold.webp"
+              srcset="images/threshold-920.webp 920w, images/threshold.webp 1672w"
+              sizes="(max-width: 600px) 155vw,100vw"
+              width="1672"
+              height="941"
+              fetchpriority="low"
+              alt=""
+              hidden
+            />
+          </div>
+          <h2 class="eyebrow room-name" id="room-title">
+            <svg class="orbit" viewBox="0 0 40 26"><use href="#orbit" /></svg
+            ><span data-es="Sala virtual">Viewing room</span>
+          </h2>
+          <div class="room-tools">
+            <button class="again" aria-label="Replay the entrance" data-label="Repetir la entrada" hidden>
+              <svg><use href="#rotate" /></svg>
+            </button>
+            <button class="expand" aria-label="Full screen" data-open="Full screen" data-close="Close" hidden>
+              <svg viewBox="0 0 24 24">
+                <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" />
+                <path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6" />
+              </svg>
+            </button>
+          </div>
+          <div class="room-guide" hidden>
+            <span class="hint"
+              ><svg viewBox="0 0 32 20"><path d="M1 10h30M7 4l-6 6 6 6m18-12 6 6-6 6" /></svg
+              ><span data-es="Arrastra para girar">Drag to explore</span></span
+            >
+            <div class="bar" role="group" aria-label="Face a painting" data-label="Girar hacia una obra">
+              <button data-angle="0.2265" aria-pressed="false">Umbral</button>
+              <button data-angle="0.5" aria-pressed="true">Mediodía</button>
+              <button data-angle="0.757" aria-pressed="false">Marea</button>
+            </div>
+            <button class="text-link" id="inspect">
+              <span data-es="Ver obra">View work</span><svg><use href="#ne" /></svg>
+            </button>
+          </div>
+        </div>
+        <dialog class="full" aria-labelledby="room-title"></dialog>
+      </section>
+      <section id="works">
+        <div class="wrap space">
+          <div class="split-heading">
+            <div>
+              <p class="eyebrow" data-es="Lucía Serrat · Obras seleccionadas">
+                Lucía Serrat · Selected works
+              </p>
+              <h2 data-es="Tres lienzos">Three canvases</h2>
+            </div>
+            <a class="text-link guide" href="caliza-en.pdf" download
+              ><span data-es="Descargar guía">Exhibition guide</span><small>PDF</small
+              ><svg><use href="#download" /></svg
+            ></a>
+          </div>
+          <div class="plates">
+            <button class="work" data-work="0" aria-label="See Umbral" data-label="Ver Umbral">
+              <span class="art umbral"
+                ><img
+                  src="images/studies.webp"
+                  srcset="images/studies-700.webp 700w, images/studies.webp 1499w"
+                  sizes="(max-width:620px) 88vw,36vw"
+                  width="1499"
+                  height="1049"
+                  loading="lazy"
+                  alt="Dry black arcs on natural linen"
+                  data-alt="Arcos negros sobre lino natural"
+              /></span>
+              <span class="work-name"
+                >Umbral <svg><use href="#ne" /></svg
+              ></span>
+            </button>
+            <button class="work" data-work="1" aria-label="See Mediodía" data-label="Ver Mediodía">
+              <span class="art mediodia"
+                ><img
+                  src="images/vermilion.webp"
+                  srcset="images/vermilion-744.webp 744w, images/vermilion.webp 1774w"
+                  sizes="(max-width:620px) 89vw,50vw"
+                  width="1774"
+                  height="887"
+                  loading="lazy"
+                  alt="A dark red loop sweeps across a vermilion field"
+                  data-alt="Un trazo rojo oscuro sobre un campo bermellón"
+              /></span>
+              <span class="work-name"
+                >Mediodía <svg><use href="#ne" /></svg
+              ></span>
+            </button>
+            <button class="work" data-work="2" aria-label="See Marea" data-label="Ver Marea">
+              <span class="art marea"
+                ><img
+                  src="images/studies.webp"
+                  srcset="images/studies-700.webp 700w, images/studies.webp 1499w"
+                  sizes="(max-width:620px) 88vw,36vw"
+                  width="1499"
+                  height="1049"
+                  loading="lazy"
+                  alt="A pale blue stroke rising through indigo"
+                  data-alt="Una pincelada celeste asciende sobre el índigo"
+              /></span>
+              <span class="work-name"
+                >Marea <svg><use href="#ne" /></svg
+              ></span>
+            </button>
+          </div>
+          <p
+            class="note"
+            data-es="Serrat pinta el mismo gesto tres veces. En el lino seco se quiebra. Sobre el bermellón se cierra en un lazo. En azul, apenas roza el borde."
+          >
+            Serrat paints a single gesture three times. On dry linen it breaks apart. In vermilion it doubles
+            back on itself. In blue it barely touches the edge.
+          </p>
+        </div>
+      </section>
+      <section id="artist">
+        <div class="wrap space duo">
+          <div class="photograph studio">
+            <img
+              src="images/studio.webp"
+              srcset="images/studio-920.webp 920w, images/studio.webp 1536w"
+              sizes="(max-width:760px) 100vw, 53vw"
+              width="1536"
+              height="1024"
+              loading="lazy"
+              alt="Lucía working with a wide brush in her studio"
+              data-alt="Lucía trabajando con una brocha ancha en su taller"
+            />
+          </div>
+          <div class="essay">
+            <p class="eyebrow" data-es="En el taller">In the studio</p>
+            <h2>Lucía Serrat</h2>
+            <p
+              data-es="En su taller de Little River, Lucía Serrat fija el lino sin preparar a la pared. Antes de mojar la brocha, recorre la tela de un extremo al otro con el brazo extendido."
+            >
+              In her Little River studio, Lucía Serrat pins unprimed linen to the wall. Before she dips a
+              brush in paint, she walks the length of the canvas with one arm outstretched.
+            </p>
+            <p
+              data-es="Mediodía mide cuatro metros de ancho. Para seguir la curva de un lado al otro del cuadro, sus pies tienen que avanzar al ritmo de la mano."
+            >
+              Mediodía is four metres wide. To carry the curve from one side of the painting to the other, her
+              feet have to keep pace with her hand.
+            </p>
+            <button class="text-link" data-work="1">
+              <span data-es="Ver Mediodía de cerca">Look closer at Mediodía</span
+              ><svg><use href="#ne" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="visit">
+        <div class="wrap space duo">
+          <div class="essay">
+            <p class="eyebrow" data-es="Little River · Miami">Little River · Miami</p>
+            <h2 data-es="Visita Caliza">Visit Caliza</h2>
+            <p
+              data-es="La entrada a la exposición es gratuita. Puedes venir sin cita o planear un recorrido privado."
+            >
+              Admission to the exhibition is free. Drop in during gallery hours or plan a private viewing.
+            </p>
+            <dl data-assumed="hours">
+              <div>
+                <dt data-es="Martes a sábado">Tuesday to Saturday</dt>
+                <dd data-es="11:00 – 18:00">11 am – 6 pm</dd>
+              </div>
+              <div>
+                <dt data-es="Domingo y lunes">Sunday &amp; Monday</dt>
+                <dd data-es="Cerrado">Closed</dd>
+              </div>
+            </dl>
+            <button class="solid" id="plan">
+              <span data-es="Planear visita privada">Plan a private visit</span
+              ><svg><use href="#east" /></svg>
+            </button>
+            <small class="disclosure" data-es="Galería ficticia de DesignByAta. Las visitas son simuladas."
+              >A fictional gallery by DesignByAta. Visits are simulated.</small
+            >
+          </div>
+          <div class="photograph facade">
+            <img
+              src="images/gallery.webp"
+              srcset="images/gallery-920.webp 920w, images/gallery.webp 1536w"
+              sizes="(max-width:760px) 100vw,53vw"
+              width="1536"
+              height="1024"
+              loading="lazy"
+              alt="Palm shadows falling across the entrance to Caliza"
+              data-alt="Sombras de palmeras sobre la entrada de Caliza"
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="wordmark" href="#exhibition" aria-label="Caliza Gallery">Caliza</a>
+        <a class="studio-credit" href="/projects/#selected"
+          ><span data-es="Más proyectos de DesignByAta">More by DesignByAta</span><svg><use href="#ne" /></svg
+        ></a>
+        <a class="top" href="#exhibition"
+          ><span data-es="Subir">Back to top</span><svg><use href="#east" /></svg
+        ></a>
+      </div>
+    </footer>
+    <dialog id="catalogue" aria-labelledby="work-title">
+      <div class="catalog-layout">
+        <div class="details">
+          <p class="eyebrow">Lucía Serrat <span id="edition"></span></p>
+          <h2 aria-live="polite" id="work-title"></h2>
+          <p id="medium"></p>
+          <p id="size"></p>
+          <p id="description"></p>
+          <div class="browse">
+            <button class="previous" aria-label="Previous work" data-label="Obra anterior">
+              <svg><use href="#east" /></svg>
+            </button>
+            <button class="next" aria-label="Next work" data-label="Obra siguiente">
+              <svg><use href="#east" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="inspection">
+          <div
+            class="surface"
+            tabindex="0"
+            role="group"
+            aria-label="Use plus or minus to zoom and arrow keys to pan"
+            data-label="Usa más o menos para ampliar y las flechas para desplazarte"
+          ></div>
+          <div class="zoom">
+            <button aria-label="Zoom out" data-label="Reducir" id="less">
+              <svg viewBox="0 0 24 24"><path d="M3 12h18" /></svg>
+            </button>
+            <button id="fit" aria-label="Reset zoom" data-label="Restablecer zoom">100%</button>
+            <button aria-label="Zoom in" data-label="Ampliar" id="more">
+              <svg><use href="#plus" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <button class="close" autofocus aria-label="Close work" data-label="Cerrar obra">
+        <svg><use href="#cross" /></svg>
+      </button>
+    </dialog>
+    <dialog id="planner" aria-labelledby="visit-title">
+      <div class="planner-inner">
+        <button class="close" aria-label="Close" data-label="Cerrar">
+          <svg><use href="#cross" /></svg>
+        </button>
+        <p class="eyebrow" data-es="Caliza · Visita de muestra">Caliza · Demo visit</p>
+        <h2 id="visit-title" data-es="Visita privada">Private visit</h2>
+        <p
+          data-es="Visita simulada de 45 minutos. Horario de Miami. No se enviarán datos ni se realizará una reserva."
+        >
+          Preview a 45-minute visit in Miami local time. This demo sends no data and makes no reservation.
+        </p>
+        <form method="dialog">
+          <label
+            ><span data-es="Fecha">Date</span
+            ><select id="day" required></select
+          ></label>
+          <div class="form-pair">
+            <label
+              ><span data-es="Hora">Time</span
+              ><select id="hour" required></select
+            ></label>
+            <label
+              ><span data-es="Visitantes">Guests</span
+              ><select id="people">
+                <option>1</option>
+                <option selected>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+              </select></label
+            >
+          </div>
+          <button class="solid">
+            <span data-es="Vista previa de la visita">Preview visit</span><svg><use href="#east" /></svg>
+          </button>
+        </form>
+        <div id="itinerary" hidden>
+          <p class="eyebrow" data-es="Tu itinerario de muestra">Your sample itinerary</p>
+          <p role="status"></p>
+          <button class="text-link" data-es="Cambiar detalles">Change details</button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
