@@ -3,30 +3,20 @@
   const $ = (s) => document.querySelector(s),
     all = (s) => Array.from(document.querySelectorAll(s));
   const html = document.documentElement,
-    { current, base } = html.dataset;
-  const english = html.lang === 'en',
-    lang = english ? 'en' : 'tr';
+    { base } = html.dataset;
+  let current = html.dataset.current;
+  let english = html.lang === 'en';
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const ease = 'cubic-bezier(.22,1,.36,1)';
   const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
-  const poster = $('.scene .plate'),
-    scene = $('.scene'),
-    lens = $('.lens'),
-    windowFrame = $('.window');
-  const assembly = $('.building'),
-    intro = $('.terrain'),
-    isHome = !!assembly;
-  const variant = scene.dataset.scene;
-  const camera = ['coast', 'pool', 'room', 'roof', 'loggia'].indexOf(variant);
-
   const menu = $('#directory'),
     trigger = $('#menu');
   const plateCache = new Map();
 
   function readImage(name) {
     if (plateCache.has(name)) return plateCache.get(name);
-    const image = name === variant ? poster : name === 'land' && intro ? intro : new Image();
-    if (!image.hasAttribute('src')) image.src = base + 'media/' + name + '.webp';
+    const image = new Image();
+    image.src = base + 'media/' + name + '.webp';
     const ready = image
       .decode()
       .catch((error) => {
@@ -73,53 +63,229 @@
   const portfolio = catalogue();
   all('.studio-back').forEach((a) => (a.href = portfolio));
   const language = $('.lang');
-  if (english) {
-    all('[data-en]').forEach((e) => (e.textContent = e.dataset.en));
-    all('[data-alt]').forEach((e) => (e.alt = e.dataset.alt));
-    all('[data-label]').forEach((e) => e.setAttribute('aria-label', e.dataset.label));
-    language.textContent = 'TR';
-    language.lang = language.hreflang = 'tr';
-    language.href = '?lang=tr';
-    language.setAttribute('aria-label', 'Türkçe');
-    if (!isHome) document.title = $('h1').textContent + ' · Villa Astra Miami';
-    if ($('[data-brochure]')) $('[data-brochure]').href = 'villa-astra-en.pdf';
-    const description = $('.prose p:not(.rubric)') || $('footer p');
-    $('meta[name="description"]').content = description.textContent;
+  const header = $('header');
+  const notice = $('#notice');
+  const routes = new Map([[current, $('main').cloneNode(true)]]);
+  for (const template of all('template[data-route]')) {
+    routes.set(template.dataset.route, template.content.firstElementChild);
   }
-  for (const link of all('[data-page]')) {
-    if (english) link.search = '?lang=en';
-    const warm = () => {
-      if (!navigator.connection?.saveData) readImage(link.dataset.shot).catch(() => {});
-    };
-    link.addEventListener('pointerenter', warm, { once: true });
-    link.addEventListener('focus', warm, { once: true });
-    link.addEventListener('touchstart', warm, { once: true, passive: true });
+  const hrefFor = (key) => base + (key === 'home' ? '' : key + '/');
+  let main = $('main'),
+    controller,
+    serial = 0,
+    departure,
+    lastSwap = -Infinity,
+    timeout;
+  function message(en, tr) {
+    notice.textContent = english ? en : tr;
+    notice.hidden = false;
+    clearTimeout(timeout);
+    timeout = setTimeout(() => (notice.hidden = true), 4000);
+  }
+  function localize() {
+    html.lang = english ? 'en' : 'tr';
+    for (const [key, attr] of [
+      ['en', 'textContent'],
+      ['alt', 'alt'],
+      ['label', 'aria-label'],
+    ]) {
+      for (const el of all('[data-' + key + ']')) {
+        if (el.closest('.departing')) continue;
+        if (!el.hasAttribute('data-original'))
+          el.dataset.original = attr === 'aria-label' ? el.getAttribute(attr) : el[attr];
+        const value = english ? el.dataset[key] : el.dataset.original;
+        if (attr === 'aria-label') el.setAttribute(attr, value);
+        else if (el[attr] !== value) el[attr] = value;
+      }
+    }
+    for (const a of all('a[data-page]')) {
+      if (a.closest('.departing')) continue;
+      a.search = english ? '?lang=en' : '';
+      if (a.dataset.page === current && !a.classList.contains('brand') && !a.closest('main'))
+        a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    }
+    language.textContent = english ? 'TR' : 'EN';
+    language.lang = language.hreflang = english ? 'tr' : 'en';
+    language.href = '?lang=' + language.lang + location.hash;
+    language.setAttribute('aria-label', english ? 'Türkçe' : 'English');
+    const file = main.querySelector('[data-brochure]');
+    if (file) file.href = base + 'contact/villa-astra-' + html.lang + '.pdf';
+    document.title =
+      current === 'home'
+        ? 'Villa Astra · Miami, Florida'
+        : main.querySelector('h1').textContent + ' · Villa Astra Miami';
+    $('meta[property="og:title"]').content = document.title;
+    $('meta[property="og:image"]').content = main.querySelector('.scene .plate').src;
+    $('meta[name="description"]').content = (
+      main.querySelector('.prose p:not(.rubric)') || $('body>footer p')
+    ).textContent;
   }
   all('.routes a').forEach((el, i) => el.style.setProperty('--i', i));
   trigger.onclick = () => {
     menu.showModal();
     trigger.setAttribute('aria-expanded', 'true');
-    sync();
+    controller.sync();
   };
   $('#close').onclick = () => menu.close();
   menu.addEventListener('close', () => {
     trigger.setAttribute('aria-expanded', 'false');
-    sync();
+    controller.sync();
   });
 
-  // A page-specific focal point keeps the camera on the next threshold.
   const targets = {
-    architecture: '61% 56%',
-    interiors: '67% 52%',
-    location: '71% 43%',
+    architecture: '60% 54%',
+    interiors: '65% 53%',
+    location: '69% 45%',
     contact: '39% 62%',
     home: '50% 52%',
   };
-  const nativeTransition =
-    'onpageswap' in window && 'onpagereveal' in window && 'CSSViewTransitionRule' in window;
-  let leaving = false;
+  function compact() {
+    header.classList.toggle('compact', scrollY > Math.min(innerHeight * 0.58, 460));
+  }
+  function remember() {
+    return {
+      y: scrollY,
+      place: main.querySelector('[data-place][aria-pressed=true]')?.dataset.place,
+      stage: main.querySelector('[data-at][aria-pressed=true]')?.dataset.at,
+    };
+  }
+  function save() {
+    history.replaceState(remember(), '');
+  }
+  function jump(hash, smooth = false) {
+    const node = hash && document.getElementById(hash.slice(1));
+    const behavior = smooth && !motion.matches ? 'smooth' : 'instant';
+    if (node) {
+      node.tabIndex = -1;
+      node.focus({ preventScroll: true });
+      node.scrollIntoView({ behavior, block: 'start' });
+    } else scrollTo({ top: 0, behavior });
+  }
+
+  // Keep the actual previous frame (including the water and any unfinished construction)
+  // over the decoded destination. Only its opacity falls, so the page never shows through.
+  function dissolve(next, restore) {
+    const top = scrollY;
+    const old = main;
+    const atHero = top < 50 && !restore?.y;
+    const layer = old;
+    layer.classList.add('departing');
+    layer.querySelector('h1').removeAttribute('id');
+    layer.inert = true;
+    layer.setAttribute('aria-hidden', 'true');
+    layer.style.top = -top + 'px';
+    if (top + innerHeight >= old.offsetHeight) layer.append($('body>footer').cloneNode(true));
+    controller.destroy();
+    old.before(next);
+    main = next;
+    if (!motion.matches) {
+      next.classList.add('arriving');
+      departure = layer;
+      const windowNode = old.querySelector('.window');
+      const shot = next.querySelector('.window');
+      const anim = (node, frames, duration, delay = 0, easing = ease) =>
+        node.animate(frames, { duration, delay, easing, fill: 'both' });
+      if (atHero) {
+        windowNode.style.transformOrigin = targets[current];
+        anim(
+          windowNode,
+          [{ transform: 'none' }, { transform: 'scale(1.26)' }],
+          960,
+          0,
+          'cubic-bezier(.37,0,.63,1)',
+        );
+        anim(old.querySelector('.heading'), [{ opacity: 1 }, { opacity: 0 }], 345);
+        shot.style.transformOrigin = targets[current];
+        anim(shot, [{ transform: 'scale(1)' }, { transform: 'scale(1.046)' }], 1350, 145);
+      }
+      const fade = anim(
+        layer,
+        [{ opacity: 1 }, { opacity: 0 }],
+        atHero ? 660 : 490,
+        atHero ? 145 : 0,
+        'cubic-bezier(.37,0,.63,1)',
+      );
+      fade.onfinish = () => {
+        layer.remove();
+        if (departure === layer) departure = null;
+      };
+    } else old.remove();
+    html.dataset.current = current;
+    localize();
+    controller = mount(main, restore);
+    main.focus({ preventScroll: true });
+    if (restore?.y != null) scrollTo({ top: restore.y, behavior: 'instant' });
+    else jump(location.hash);
+    compact();
+    lastSwap = performance.now();
+  }
+  let pendingURL;
+  async function go(url, restore = null) {
+    if (!restore && pendingURL === url.href) return;
+    pendingURL = null;
+    const id = ++serial;
+    header.classList.remove('waiting');
+    const key = [...routes.keys()].find((k) => hrefFor(k) === url.pathname);
+    if (!key) return;
+    notice.hidden = true;
+    if (menu.open) menu.close();
+    const switchPage = key !== current;
+    const switchLang = (url.searchParams.get('lang') === 'en') !== english;
+    let next;
+    if (switchPage) {
+      pendingURL = url.href;
+      next = document.importNode(routes.get(key), true);
+      next.querySelector('.terrain')?.removeAttribute('src');
+      const incoming = next.querySelector('.scene .plate');
+      const wait = setTimeout(() => {
+        if (id === serial) header.classList.add('waiting');
+      }, 240);
+      try {
+        await incoming.decode();
+      } catch {
+        if (!incoming.naturalWidth) {
+          if (id === serial) {
+            if (restore)
+              history.replaceState(remember(), '', hrefFor(current) + (english ? '?lang=en' : ''));
+            message('Image unavailable. Please try again.', 'Görüntü yüklenemedi. Yeniden deneyin.');
+          }
+          return;
+        }
+      } finally {
+        clearTimeout(wait);
+        if (id === serial) {
+          pendingURL = null;
+          header.classList.remove('waiting');
+        }
+      }
+      if (id !== serial) return;
+    }
+    if (!restore && location.href !== url.href) {
+      save();
+      history.pushState(switchPage ? {} : { ...remember(), y: undefined }, '', url);
+    }
+    if (restore || switchPage) {
+      departure?.remove();
+      departure = null;
+    }
+    english = url.searchParams.get('lang') === 'en';
+    current = key;
+    if (switchPage) dissolve(next, restore);
+    else {
+      if (switchLang) localize();
+      if (restore?.y != null) {
+        controller.restore(restore);
+        scrollTo({ top: restore.y, behavior: 'instant' });
+      } else if (!switchLang) jump(url.hash, true);
+      if (switchLang && !restore) save();
+    }
+    language.hash = url.hash;
+  }
+
+  // Keep the independent HTML URLs and native new-tab behavior.
   document.addEventListener('click', (event) => {
-    const link = event.target.closest('a[data-page]');
+    const link = event.target.closest('a[data-page],a.lang,a[href^="#"]');
     if (
       !link ||
       event.defaultPrevented ||
@@ -130,299 +296,468 @@
       event.altKey
     )
       return;
-    const next = link.dataset.page;
-    if (menu.open) menu.close();
-    if (current === next) {
-      event.preventDefault();
-      window.scrollTo({ top: 0, behavior: motion.matches ? 'instant' : 'smooth' });
-      return;
-    }
-    if (motion.matches) return;
-    if (leaving) {
-      event.preventDefault();
-      return;
-    }
-    if (nativeTransition) {
-      if (scrollY > 40) html.dataset.scrolled = 'true';
-      return;
-    }
-    // Browsers without cross-document view transitions get a brief dolly and a matching arrival.
     event.preventDefault();
-    leaving = true;
-    const atHero = scrollY < 40;
-    const focus = targets[next];
-    const cameraNode = atHero ? windowFrame : document.querySelector('main');
-    cameraNode.style.transformOrigin = focus;
-    cameraNode.animate(
-      [{ transform: 'scale(1)' }, { transform: atHero ? 'scale(1.36)' : 'scale(1.018)' }],
-      { duration: 670, easing: 'cubic-bezier(.4,0,.5,1)', fill: 'forwards' },
-    );
-    const cover = document.createElement('div');
-    cover.className = 'transfer';
-    const pic = new Image();
-    pic.src = base + 'media/' + link.dataset.shot + '.webp';
-    pic.alt = '';
-    pic.style.objectPosition = focus;
-    cover.append(pic);
-    document.body.append(cover);
-    cover.animate([{ opacity: 0 }, { opacity: 1 }], {
-      duration: 420,
-      delay: 180,
-      fill: 'both',
-      easing: ease,
-    });
-    pic.animate([{ transform: 'scale(1.16)' }, { transform: 'scale(1.04)' }], {
-      duration: 870,
-      fill: 'both',
-      easing: ease,
-    });
-    setTimeout(() => location.assign(link.href), 570);
+    if (
+      link.closest('.departing') ||
+      (link.matches('.primary,.down') && performance.now() - lastSwap < 460)
+    )
+      return;
+    go(new URL(link.href));
   });
+  function warm(event) {
+    const a = event.target.closest('a[data-shot]');
+    if (a && !navigator.connection?.saveData && a.dataset.page !== current)
+      readImage(a.dataset.shot).catch(() => {});
+  }
+  for (const type of ['pointerover', 'pointerdown', 'focusin'])
+    document.addEventListener(type, warm, { passive: true });
+  history.scrollRestoration = 'manual';
+  window.addEventListener('scroll', compact, { passive: true });
+  window.addEventListener('popstate', (e) => go(new URL(location.href), e.state || {}));
   window.addEventListener('pageshow', (e) => {
-    delete html.dataset.scrolled;
-    if (!e.persisted) return;
-    if (leaving) {
-      for (const node of [windowFrame, $('main')]) node.getAnimations().forEach((a) => a.cancel());
-      $('.transfer')?.remove();
-      leaving = false;
+    if (e.persisted) {
+      if (menu.open) menu.close();
+      controller.sync();
     }
-    if (menu.open) menu.close();
-    sync();
+  });
+  document.addEventListener('visibilitychange', () => controller.sync());
+  motion.addEventListener('change', () => {
+    if (motion.matches) departure?.remove();
+    controller.sync();
   });
 
-  // A single ambient clock drives the registered water, fire and foreground.
-  const W = 1672,
-    H = 941;
-  const focus = [
-    [0.12, 0.16],
-    [0.64, 0.54],
-    [0.67, 0.55],
-    [0.41, 0.54],
-    [0.49, 0.5],
-  ][camera];
-  let width = 0,
-    height = 0,
-    x = 0,
-    y = 0,
-    portrait = false;
-  let elapsed = 0,
-    last = 0,
-    raf = 0,
-    slow = false,
-    frames = 0,
-    period = 0;
-  let painter = null,
-    climate = null,
-    time = 0,
-    ended = !html.classList.contains('assemble');
-  let inView = true;
-  const tree = window.AstraSite;
-  function measure() {
-    width = windowFrame.clientWidth;
-    height = windowFrame.clientHeight;
-    portrait = width / height < 1;
-    const ratio = camera === 4 ? 1.5 : W / H;
-    const fitHeight = isHome && portrait ? 0.815 : 1;
-    const w = Math.max(width, height * ratio * fitHeight),
-      h = w / ratio;
-    const fx = isHome ? clamp(0.1 + (1.66 - width / height) * 0.62, 0.07, 0.41) : focus[0];
-    x = (width - w) * (portrait && isHome ? 0.662 : fx);
-    y = (height - h) * (portrait && isHome ? 0 : focus[1]);
-
-    scene.style.width = w + 'px';
-    scene.style.height = h + 'px';
-    scene.style.left = x + 'px';
-    scene.style.top = y + 'px';
-    scene.style.transform = 'none';
-
-    if (!raf) paint(0);
-  }
-  function complete() {
-    if (!isHome) return;
-    html.classList.remove('assemble');
-    ended = true;
-    assembly.hidden = true;
-    painter = null;
-  }
-  function paint(dt) {
-    const still = motion.matches;
-    const phase = still ? 0 : (1 - Math.cos(elapsed * 0.25)) * 0.5;
-    const gain = slow ? 0.64 : 1;
-    let extra = 0;
-    if (!ended && painter) {
-      time = Math.min(tree.duration, time + dt * 1000);
-      const p = time / tree.duration;
-      if (p >= 1 || still) complete();
-      else {
-        // Column groups advance at a constant rate before a gentler pool fill.
-        const progress = p + 0.035 * Math.sin(Math.PI * p);
-        painter(progress * tree.end);
-        extra = 0.047 * (1 - p) ** 2;
-      }
-    }
-    const zoom = still ? 1 : 1.016 + 0.031 * phase * gain + extra;
-    const u = still ? 0 : Math.sin(elapsed * 0.235) * 0.006 * width * gain;
-    const v = still ? 0 : Math.sin(elapsed * 0.19) * 0.005 * height * gain;
-    lens.style.transform = 'translate3d(' + u + 'px,' + v + 'px,0) scale(' + zoom + ')';
-    if (climate && !still)
-      climate(elapsed, ended ? 18 : (time / tree.duration) * tree.end, slow, portrait);
-  }
-  function animate(now) {
-    raf = 0;
-    if (!inView || document.hidden || motion.matches || menu.open) return;
-    const dt = last ? Math.min(0.14, (now - last) / 1000) : 0;
-    last = now;
-    elapsed += dt;
-    period += dt;
-    frames++;
-    if (period >= 2) {
-      if (frames / period < 32) slow = true;
-      if (frames / period > 50) slow = false;
-      period = frames = 0;
-    }
-    paint(dt);
-    raf = requestAnimationFrame(animate);
-  }
-  function sync() {
-    if (motion.matches) complete();
-    cancelAnimationFrame(raf);
-    raf = last = 0;
-    if (!motion.matches && !document.hidden && !menu.open && inView)
-      raf = requestAnimationFrame(animate);
-    else if (motion.matches) paint(0);
-  }
-  async function setup() {
-    try {
-      if (!ended && tree) {
-        const [land, frame, coast] = await Promise.all(['land', 'frame', 'coast'].map(readImage));
-        if (!ended && html.classList.contains('assemble')) {
-          clearTimeout(window.astraTimeout);
-          painter = tree.painter(assembly, { land, frame, coast });
-          painter(0);
-          assembly.hidden = false;
-        } else complete();
-      } else await poster.decode();
-    } catch {
-      complete();
-    }
-    if (camera < 4 && poster.naturalWidth) {
-      const air = document.createElement('div');
-      air.className = 'air';
-      scene.append(air);
-      try {
-        climate = window.AstraClimate(air, camera, poster);
-      } catch {
-        air.remove();
-      }
-    }
-    sync();
-  }
-
-  // On Architecture, inspect exact structural layers without replaying the introduction.
-  function layers() {
-    const panel = $('#structure');
-    if (!panel) return;
-    const canvas = panel.querySelector('canvas'),
-      buttons = all('[data-at]');
-    let draw,
-      position = tree.end,
-      target = position,
-      requested = 0;
-    const ensure = async () => {
-      if (draw) return;
-      const [land, frame, coast] = await Promise.all(['land', 'frame', 'coast'].map(readImage));
-      draw = tree.painter(canvas, { land, frame, coast });
-    };
-    const select = async (index) => {
-      const id = ++requested;
-      try {
-        await ensure();
-      } catch {
-        $('.captions').textContent = english
-          ? 'The layers could not load. Try again.'
-          : 'Katmanlar yüklenemedi. Yeniden deneyin.';
-        return;
-      }
-      if (id !== requested) return;
-      buttons.forEach((btn, i) => btn.setAttribute('aria-pressed', index === i));
-      all('.captions p').forEach((p, i) => (p.hidden = i !== index));
-      target = +buttons[index].dataset.at;
-      const start = position,
-        from = performance.now();
-      const length = clamp(Math.abs(target - start) * 100, 600, 1320);
-      function step(now) {
-        if (id !== requested) return;
-        const p = motion.matches ? 1 : clamp((now - from) / length);
-        position = start + (target - start) * (0.5 - 0.5 * Math.cos(p * Math.PI));
-        draw(position);
-        canvas.hidden = position >= tree.end;
-        if (p < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    };
+  // Both selectors retain every choice. The last request wins even if images decode out of order.
+  function controls(buttons, select) {
     buttons.forEach((button, i) => {
       button.onclick = () => select(i);
       button.onkeydown = (e) => {
         if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
         e.preventDefault();
-        const n = buttons.length,
-          j =
-            e.key === 'Home'
-              ? 0
-              : e.key === 'End'
-                ? n - 1
-                : (i + (e.key === 'ArrowRight' ? 1 : -1) + n) % n;
-        buttons[j].focus();
+        const n = buttons.length;
+        const j =
+          e.key === 'Home'
+            ? 0
+            : e.key === 'End'
+              ? n - 1
+              : (i + (e.key === 'ArrowRight' ? 1 : -1) + n) % n;
+        buttons[j].focus({ preventScroll: true });
         select(j);
       };
     });
-    const load = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          load.disconnect();
-          ensure().catch(() => {});
-        }
-      },
-      { rootMargin: '300px' },
-    );
-    load.observe(panel);
   }
+  function bayTour(page, signal) {
+    const figure = page.querySelector('.panorama');
+    if (!figure) return;
+    const find = (s) => Array.from(page.querySelectorAll(s));
+    const buttons = find('[data-place]'),
+      views = find('.vista'),
+      details = find('.detail');
+    let desired = 0,
+      active = 0,
+      serial = 0,
+      start;
 
-  new ResizeObserver(measure).observe(windowFrame);
-  measure();
-  new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting;
-    if (!inView && scrollY > windowFrame.clientHeight * 0.95) complete();
-    sync();
-  }).observe(windowFrame);
-  const reveal = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        const node = entry.target;
-        node.classList.toggle('visible', entry.isIntersecting);
-        if (!entry.isIntersecting || node.dataset.arrived) continue;
-        node.dataset.arrived = '1';
-        if (motion.matches) continue;
-        const picture = node.matches('.photograph');
-        node.animate(
-          picture
-            ? [
-                { clipPath: 'inset(0 0 14% 0)', opacity: 0.35 },
-                { clipPath: 'inset(0 0 0 0)', opacity: 1 },
-              ]
-            : [
-                { transform: 'translateY(16px)', opacity: 0 },
-                { transform: 'none', opacity: 1 },
-              ],
-          { duration: 1150, easing: ease },
+    // One water simulation for the visible panorama. Its photograph and canvas
+    // share a single crop, so landmarks stay registered through a resize.
+    let frame = 0,
+      visible = false,
+      previous = 0;
+    const tides = new Map();
+    function tick(now) {
+      frame = 0;
+      if (signal.aborted || !visible || document.hidden || menu.open || motion.matches) return;
+      const view = views[active],
+        img = view.querySelector('img');
+      if (now - previous >= 33 && img.complete && img.naturalWidth) {
+        previous = now;
+        const source = img.currentSrc;
+        if (tides.get(view)?.source !== source) {
+          view.querySelector('canvas')?.remove();
+          try {
+            const draw = window.AstraClimate.tide(
+              view.firstElementChild,
+              buttons[active].dataset.place,
+              img,
+            );
+            tides.set(view, { source, draw });
+          } catch {
+            tides.set(view, { source });
+          }
+        }
+        tides.get(view).draw?.(now / 1000);
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    function resume() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(tick);
+    }
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      resume();
+    });
+    visibility.observe(figure);
+    signal.addEventListener('abort', () => {
+      visibility.disconnect();
+      cancelAnimationFrame(frame);
+    });
+    for (const [node, type] of [
+      [document, 'visibilitychange'],
+      [motion, 'change'],
+      [menu, 'close'],
+    ])
+      node.addEventListener(type, resume, { signal });
+    async function select(index, instant = false) {
+      desired = index;
+      const request = ++serial;
+      figure.removeAttribute('aria-busy');
+      if (active === index) return;
+      const view = views[index],
+        img = view.querySelector('img');
+      figure.setAttribute('aria-busy', 'true');
+      img.loading = 'eager';
+      try {
+        await img.decode();
+      } catch {
+        if (!img.naturalWidth) {
+          if (request === serial && !signal.aborted) {
+            desired = active;
+            figure.removeAttribute('aria-busy');
+            message('Image unavailable. Please try again.', 'Görüntü yüklenemedi. Yeniden deneyin.');
+            img.src = img.src;
+          }
+          return;
+        }
+      }
+      if (request !== serial || signal.aborted) return;
+      figure.removeAttribute('aria-busy');
+      views.forEach((v, i) => {
+        v.getAnimations().forEach((a) => a.cancel());
+        v.hidden = i !== index && i !== active;
+        v.style.zIndex = i === index ? '1' : '0';
+        buttons[i].setAttribute('aria-pressed', i === index);
+        details[i].hidden = i !== index;
+      });
+      const prior = views[active];
+      active = index;
+      if (!instant) save();
+      if (instant || motion.matches) prior.hidden = true;
+      else {
+        const fade = view.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 650, easing: ease });
+        fade.onfinish = () => {
+          if (prior !== views[active]) prior.hidden = true;
+        };
+        details[index].animate(
+          [
+            { opacity: 0, transform: 'translateY(8px)' },
+            { opacity: 1, transform: 'none' },
+          ],
+          { duration: 620, easing: ease },
         );
       }
-    },
-    { threshold: 0.12 },
-  );
-  all('.prose,.photograph,.studio>div,#structure').forEach((el) => reveal.observe(el));
-  document.addEventListener('visibilitychange', sync);
-  motion.addEventListener('change', sync);
-  setup();
-  layers();
+    }
+    controls(buttons, select);
+    figure.ontouchstart = (e) => {
+      start = e.touches.length === 1 ? e.touches[0] : null;
+    };
+    figure.ontouchend = (e) => {
+      if (!start) return;
+      const dx = e.changedTouches[0].clientX - start.clientX;
+      const dy = e.changedTouches[0].clientY - start.clientY;
+      if (Math.abs(dx) > Math.max(38, Math.abs(dy) * 1.45))
+        select((desired + (dx < 0 ? 1 : -1) + views.length) % views.length);
+      start = null;
+    };
+    const nearby = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        nearby.disconnect();
+        if (!navigator.connection?.saveData) for (const img of find('.vista img')) img.loading = 'eager';
+      },
+      { rootMargin: '160px' },
+    );
+    nearby.observe(figure);
+    signal.addEventListener('abort', () => nearby.disconnect());
+    return (name) => {
+      const i = buttons.findIndex((el) => el.dataset.place === name);
+      if (i >= 0) select(i, true);
+    };
+  }
+
+  function mount(page, state) {
+    const $ = (s) => page.querySelector(s),
+      all = (s) => Array.from(page.querySelectorAll(s));
+    const lifetime = new AbortController();
+    const { signal } = lifetime;
+    const poster = $('.scene .plate'),
+      scene = $('.scene'),
+      lens = $('.lens'),
+      windowFrame = $('.window');
+    const assembly = $('.building'),
+      isHome = !!assembly;
+    const variant = scene.dataset.scene;
+    const camera = ['coast', 'pool', 'room', 'roof', 'loggia'].indexOf(variant);
+
+    // A single ambient clock drives the registered water, fire and foreground.
+    const W = 1672,
+      H = 941;
+    const focus = [
+      [0.12, 0.16],
+      [0.64, 0.54],
+      [0.67, 0.55],
+      [0.41, 0.54],
+      [0.49, 0.5],
+    ][camera];
+    let width = 0,
+      height = 0,
+      x = 0,
+      y = 0,
+      portrait = false;
+    let elapsed = 0,
+      last = 0,
+      raf = 0,
+      slow = false,
+      frames = 0,
+      period = 0;
+    let painter = null,
+      climate = null,
+      time = 0,
+      ended = !html.classList.contains('assemble');
+    let inView = true;
+    const tree = window.AstraSite;
+    function measure() {
+      width = windowFrame.clientWidth;
+      height = windowFrame.clientHeight;
+      portrait = width / height < 1;
+      const ratio = camera === 4 ? 1.5 : W / H;
+      const fitHeight = isHome && portrait ? 0.815 : 1;
+      const w = Math.max(width, height * ratio * fitHeight),
+        h = w / ratio;
+      const fx = isHome ? clamp(0.1 + (1.66 - width / height) * 0.62, 0.07, 0.41) : focus[0];
+      x = (width - w) * (portrait && isHome ? 0.662 : fx);
+      y = (height - h) * (portrait && isHome ? 0 : focus[1]);
+
+      scene.style.width = w + 'px';
+      scene.style.height = h + 'px';
+      scene.style.left = x + 'px';
+      scene.style.top = y + 'px';
+      scene.style.transform = 'none';
+
+      if (!raf) paint(0);
+    }
+    function complete() {
+      if (!isHome || signal.aborted) return;
+      html.classList.remove('assemble');
+      ended = true;
+      assembly.hidden = true;
+      painter = null;
+    }
+    function paint(dt) {
+      const still = motion.matches;
+      const phase = still ? 0 : (1 - Math.cos(elapsed * 0.25)) * 0.5;
+      const gain = slow ? 0.64 : 1;
+      let extra = 0;
+      if (!ended && painter) {
+        time = Math.min(tree.duration, time + dt * 1000);
+        const p = time / tree.duration;
+        if (p >= 1 || still) complete();
+        else {
+          // Column groups advance at a constant rate before a gentler pool fill.
+          const progress = p + 0.035 * Math.sin(Math.PI * p);
+          painter(progress * tree.end);
+          extra = 0.047 * (1 - p) ** 2;
+        }
+      }
+      const zoom = still ? 1 : 1.016 + 0.031 * phase * gain + extra;
+      const u = still ? 0 : Math.sin(elapsed * 0.235) * 0.006 * width * gain;
+      const v = still ? 0 : Math.sin(elapsed * 0.19) * 0.005 * height * gain;
+      lens.style.transform = 'translate3d(' + u + 'px,' + v + 'px,0) scale(' + zoom + ')';
+      if (climate && !still)
+        climate(elapsed, ended ? 18 : (time / tree.duration) * tree.end, slow, portrait);
+    }
+    function animate(now) {
+      raf = 0;
+      if (signal.aborted || !inView || document.hidden || motion.matches || menu.open) return;
+      const dt = last ? Math.min(0.14, (now - last) / 1000) : 0;
+      last = now;
+      elapsed += dt;
+      period += dt;
+      frames++;
+      if (period >= 2) {
+        if (frames / period < 32) slow = true;
+        if (frames / period > 50) slow = false;
+        period = frames = 0;
+      }
+      paint(dt);
+      raf = requestAnimationFrame(animate);
+    }
+    function sync() {
+      if (signal.aborted) return;
+      if (motion.matches) {
+        complete();
+        windowFrame.getAnimations().forEach((a) => a.cancel());
+      }
+      cancelAnimationFrame(raf);
+      raf = last = 0;
+      if (!motion.matches && !document.hidden && !menu.open && inView)
+        raf = requestAnimationFrame(animate);
+      else if (motion.matches) paint(0);
+    }
+    async function setup() {
+      try {
+        if (!ended && tree) {
+          const [land, frame, coast] = await Promise.all(['land', 'frame', 'coast'].map(readImage));
+          if (signal.aborted) return;
+          if (!ended && html.classList.contains('assemble')) {
+            clearTimeout(window.astraTimeout);
+            painter = tree.painter(assembly, { land, frame, coast });
+            painter(0);
+            assembly.hidden = false;
+          } else complete();
+        } else await poster.decode();
+      } catch {
+        complete();
+      }
+      if (signal.aborted) return;
+      if (camera < 4 && poster.naturalWidth) {
+        const air = document.createElement('div');
+        air.className = 'air';
+        scene.append(air);
+        try {
+          climate = window.AstraClimate(air, camera, poster);
+        } catch {
+          air.remove();
+        }
+      }
+      sync();
+    }
+
+    // On Architecture, inspect exact structural layers without replaying the introduction.
+    function layers() {
+      const panel = $('#structure');
+      if (!panel) return;
+      const canvas = panel.querySelector('canvas'),
+        buttons = all('[data-at]');
+      let preparation,
+        draw,
+        position = tree.end,
+        target = position,
+        requested = 0;
+      const ensure = () =>
+        (preparation ??= (async () => {
+          const [land, frame, coast] = await Promise.all(['land', 'frame', 'coast'].map(readImage));
+          if (!signal.aborted) draw = tree.painter(canvas, { land, frame, coast });
+        })().catch((err) => {
+          preparation = null;
+          throw err;
+        }));
+      const select = async (index, instant = false) => {
+        const id = ++requested;
+        try {
+          await ensure();
+        } catch {
+          if (!signal.aborted)
+            message('The layers could not load. Try again.', 'Katmanlar yüklenemedi. Yeniden deneyin.');
+          return;
+        }
+        if (id !== requested || signal.aborted) return;
+        buttons.forEach((btn, i) => btn.setAttribute('aria-pressed', index === i));
+        all('.captions p').forEach((p, i) => (p.hidden = i !== index));
+        if (!instant) save();
+        target = +buttons[index].dataset.at;
+        const start = position,
+          from = performance.now();
+        const length = clamp(Math.abs(target - start) * 100, 600, 1320);
+        function step(now) {
+          if (id !== requested || signal.aborted) return;
+          const p = instant || motion.matches ? 1 : clamp((now - from) / length);
+          position = start + (target - start) * (0.5 - 0.5 * Math.cos(p * Math.PI));
+          draw(position);
+          canvas.hidden = position >= tree.end;
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      };
+      controls(buttons, select);
+      const load = new IntersectionObserver(
+        (entries) => {
+          if (entries[0].isIntersecting) {
+            load.disconnect();
+            ensure().catch(() => {});
+          }
+        },
+        { rootMargin: '300px' },
+      );
+      load.observe(panel);
+      signal.addEventListener('abort', () => load.disconnect());
+      return (stage) => {
+        const i = buttons.findIndex((btn) => btn.dataset.at === stage);
+        if (i >= 0) select(i, true);
+      };
+    }
+
+    const sizing = new ResizeObserver(measure);
+    sizing.observe(windowFrame);
+    measure();
+    const visible = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if (!inView && scrollY > windowFrame.clientHeight * 0.95) complete();
+      sync();
+    });
+    visible.observe(windowFrame);
+    const reveal = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const node = entry.target;
+          node.classList.toggle('visible', entry.isIntersecting);
+          if (!entry.isIntersecting || node.dataset.arrived) continue;
+          node.dataset.arrived = '1';
+          if (motion.matches) continue;
+          const picture = node.matches('.photograph');
+          node.animate(
+            picture
+              ? [
+                  { clipPath: 'inset(0 0 14% 0)', opacity: 0.35 },
+                  { clipPath: 'inset(0 0 0 0)', opacity: 1 },
+                ]
+              : [
+                  { transform: 'translateY(16px)', opacity: 0 },
+                  { transform: 'none', opacity: 1 },
+                ],
+            { duration: 1150, easing: ease },
+          );
+        }
+      },
+      { threshold: 0.12 },
+    );
+    all('.prose,.photograph,.studio>div,#structure').forEach((el) => reveal.observe(el));
+
+    setup();
+    const setStage = layers(),
+      setPlace = bayTour(page, signal);
+    function restore(saved) {
+      if (saved?.place) setPlace?.(saved.place);
+      if (saved?.stage) setStage?.(saved.stage);
+    }
+    restore(state);
+    return {
+      sync,
+      restore,
+      destroy() {
+        lifetime.abort();
+        clearTimeout(window.astraTimeout);
+        cancelAnimationFrame(raf);
+        sizing.disconnect();
+        visible.disconnect();
+        reveal.disconnect();
+        if (isHome && html.classList.contains('assemble')) {
+          page.classList.add('assembling');
+          html.classList.remove('assemble');
+        }
+      },
+    };
+  }
+  localize();
+  controller = mount(main, history.state);
+  compact();
 })();

@@ -107,7 +107,10 @@ window.AstraClimate = (() => {
       }
       rows.push(spans);
     }
-    read.drawImage(base, l, t, width, height, 0, 0, w, h);
+    // The smaller bay photographs use responsive source sets. Sample the full
+    // intrinsic image independently of its density-corrected display width.
+    if (width === W && height === H) read.drawImage(base, 0, 0, w, h);
+    else read.drawImage(base, l, t, width, height, 0, 0, w, h);
     const source = new Uint32Array(read.getImageData(0, 0, w, h).data.buffer);
     const chamber = kind === 'stove',
       branch = kind === 'crown' || kind === 'hanging',
@@ -249,7 +252,7 @@ window.AstraClimate = (() => {
     c.globalAlpha = 1;
   }
   // Material patches share one clock and keep the photograph as their source.
-  return function climate(node, id, base) {
+  function climate(node, id, base) {
     const patches = regions[id].map((def) => surface(node, base, def));
     const air = makeCanvas(node, 0, 0, W, H, 0.86),
       c = air.getContext('2d');
@@ -369,5 +372,22 @@ window.AstraClimate = (() => {
       c.globalAlpha = 1;
       c.globalCompositeOperation = 'source-over';
     };
+  }
+
+  // These shorelines exclude the pier, sailboat hull, rocks and foreground trees.
+  const shorelines = {
+    bay: [
+      1.58,
+      'M0 357L459 348L780 304H1469L1183 476L1063 555L1136 620L946 707L940 729L1118 815L1237 941H0Z M626 501L735 490L696 533L628 536Z',
+    ],
+    pier: [2.1, 'M0 553L556 677L930 941H0Z M1252 287H1672V941H1096L1109 764L844 650Q1200 533 1252 287Z'],
+    cape: [2.68, 'M0 660H107L84 683L500 702L806 732L1672 763V941H0Z'],
+    grove: [2.18, 'M166 638L823 623L934 584H993L1010 639H1045L1040 588L1672 540V941H236L190 750Z'],
   };
+  climate.tide = (node, id, img) => {
+    const [power, contour] = shorelines[id];
+    const draw = surface(node, img, [0, 0, W, H, power, contour]);
+    return (time) => draw(time, 0.54);
+  };
+  return climate;
 })();

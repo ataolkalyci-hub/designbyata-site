@@ -1,6 +1,7 @@
 """Render the five separate documents for Villa Astra, including their English copy."""
 from pathlib import Path
 from html import escape as esc
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1] / "demo-astra"
 # Page name, hero image, headline, primary destination and link text
@@ -17,6 +18,9 @@ photos = {
     'room': ('Şömineli salondan Miami silüetine bakış', 'The fireplace and the Miami skyline from the living room'),
     'roof': ('Biscayne Körfezi’ne bakan çatı terası ve ateş çanağı', 'The fire bowl on the rooftop terrace overlooking Biscayne Bay'),
     'loggia': ('Traverten döşemede sedir kanatların gölgeleri', 'Cedar fins casting shadows across travertine'),
+    'cape': ('Key Biscayne kıyısındaki Cape Florida Deniz Feneri', 'Cape Florida Lighthouse on the shore of Key Biscayne'),
+    'pier': ('South Pointe iskelesinden Miami Beach kıyısına bakış', 'The shoreline of Miami Beach beyond South Pointe Pier'),
+    'grove': ('Dinner Key kıyısında demirlemiş yelkenliler', 'Sailboats at anchor off Dinner Key'),
     'bay': ('Körfezdeki adaların üzerinden Miami şehir merkezi', 'Downtown Miami beyond the islands of Biscayne Bay'),
     'suite': ('Özel terasa açılan yatak odası', 'Bedroom with a private terrace'),
 }
@@ -48,10 +52,10 @@ back=('DesignByAta projelerine dön','Back to DesignByAta projects')
 credit=('Villa Astra, DesignByAta’nın Miami için hazırladığı kurgusal bir konut projesidir. Görseller temsilidir.',
         'Villa Astra is a fictional residential concept by DesignByAta for Miami. All views are illustrative.')
 stages=[
-    (2.3,('Temel','Base'),('Kıyı duvarının arkasında havuz ve zemin döşemesi şekilleniyor.','The pool and the ground slab take shape behind the seawall.')),
-    (4.96,('Kolonlar','Columns'),('Betonarme kolonlar ilk terasın kavisli döşemesini taşıyor.','Reinforced concrete columns carry the curved slab of the first terrace.')),
+    (1.76,('Temel','Base'),('Kıyı duvarının arkasında havuz ve zemin döşemesi şekilleniyor.','The pool and the ground slab take shape behind the seawall.')),
+    (4.38,('Kolonlar','Columns'),('Betonarme kolonlar ilk terasın kavisli döşemesini taşıyor.','Reinforced concrete columns carry the curved slab of the first terrace.')),
     (10.2,('Karkas','Frame'),('Üst katlar geri çekildikçe teraslar körfeze açılıyor.','The upper floors step back to open the terraces to the bay.')),
-    (14.4,('Cephe','Façade'),('Cam panellerin önüne sedir güneş kırıcılar yerleşiyor.','Cedar fins shade the glazed façade.')),
+    (14.96,('Cephe','Façade'),('Cam panellerin önüne sedir güneş kırıcılar yerleşiyor.','Cedar fins shade the glazed façade.')),
     (17.2,('Peyzaj','Garden'),('Havuz, çatı ağacı ve teras bitkileri yapıyı tamamlıyor.','The pool, the rooftop tree and the terrace gardens complete the residence.')),
 ]
 def txt(pair,tag="span",attrs=""):
@@ -88,6 +92,39 @@ def story(s,i):
     <div class="prose">{txt(label,'p','class="rubric"')}{txt(title,'h2')}{txt(copy,'p')}{link(dest,cta)}</div>
     </section>"""
 
+# Four real, public landmarks. The imagined villa itself has no map pin.
+places = [
+    ('bay', 'Venetian Islands', ('Adaların arasından', 'Between the islands'),
+     ('Köprüler, Miami ile Miami Beach arasında uzanan altı adayı birbirine bağlıyor. Villanın terası bu su yoluna dönük.',
+      'Low bridges link six islands between Miami and Miami Beach. The terrace of Villa Astra faces this stretch of water.')),
+    ('pier', 'South Pointe', ('Okyanusa açılan iskele', 'The ocean pier'),
+     ('Miami Beach’in güney ucunda, iskelenin bir yanında kumsal, diğer yanında limandan çıkan gemiler var.',
+      'At the southern tip of Miami Beach, the pier looks up the long curve of the beach on one side and across the shipping channel on the other.')),
+    ('cape', 'Cape Florida', ('Key Biscayne feneri', 'The lighthouse'),
+     ('Key Biscayne’in güneyinde, beyaz kulenin önünde dar bir kumsal var. Burada körfez Atlantik’e açılıyor.',
+      'At the southern end of Key Biscayne, a narrow beach runs below the white tower. Here the bay opens to the Atlantic.')),
+    ('grove', 'Coconut Grove', ('Dinner Key’de akşam', 'Evening at Dinner Key'),
+     ('Dinner Key’de yelkenliler kıyı boyunca demirliyor. Gün batımına doğru suyun üzerinde direklerin uzun yansımaları kalıyor.',
+      'Sailboats lie at anchor off the Coconut Grove waterfront. In the last light, the reflections of their masts stretch across the water.')),
+]
+
+def bay_section():
+    pins = ['Venetian Islands, Miami Beach', 'South Pointe Pier, Miami Beach', 'Cape Florida Lighthouse, Key Biscayne', 'Dinner Key Marina, Coconut Grove']
+    buttons, pics, details = [], [], []
+    for i, (name, label, title, copy) in enumerate(places):
+        buttons.append(f'<button data-place="{name}" aria-pressed="{str(not i).lower()}" aria-controls="viewpoint">{label}</button>')
+        pics.append(f'<div class="vista" {"" if not i else "hidden"}><div class="tide">{photo(name)}</div></div>')
+        href="https://www.google.com/maps/search/?api=1&amp;query="+quote(pins[i])
+        maps=txt(("Haritada aç", "View on map"))
+        details.append(f'<div class="detail" {"" if not i else "hidden"}>{txt(title,"h2")}{txt(copy,"p")}<a class="map link" target="_blank" rel="noopener noreferrer" href="{href}">{maps}{arrow}</a></div>')
+    return f"""<section id="story" class="bay-tour">
+    <div class="shoreline">{txt(('Körfez boyunca','Along the bay'),'p','class="rubric"')}
+    <div class="places" role="group" aria-label="Biscayne Körfezi" data-label="Biscayne Bay">{''.join(buttons)}</div></div>
+    <figure class="panorama photograph">{''.join(pics)}</figure>
+    <div class="prose"><div id="viewpoint" aria-live="polite" aria-atomic="true">{''.join(details)}</div>
+    {link('contact', stories['location'][0][-1])}</div>
+    </section>"""
+
 def stages_section():
     buttons=''.join(f'<button data-at="{t}" aria-pressed="{str(t==17.2).lower()}">{txt(label)}</button>' for t,label,_ in stages)
     captions=''.join(txt(pair,'p','hidden' if t!=17.2 else '') for t,_,pair in stages)
@@ -102,25 +139,17 @@ def contact():
     return f"""<section id="studio" class="studio">
     <div>{txt(('Proje dosyası','Project brochure'),'h2')}
     {txt(('Villa Astra’nın mimarisini, odalarını ve körfez manzarasını tek dosyada inceleyin.', 'Explore the architecture, rooms and bay views of Villa Astra in one document.'),'p')}
-    <a href="villa-astra-tr.pdf" data-brochure download class="link">{txt(('Dosyayı indir (PDF)','Download brochure (PDF)'))}{arrow}</a></div>
+    <a href="{prefix}contact/villa-astra-tr.pdf" data-brochure download class="link">{txt(('Dosyayı indir (PDF)','Download brochure (PDF)'))}{arrow}</a></div>
     <div><h2>DesignByAta</h2>
     {txt(('Projenin mimari sunumu hakkında stüdyoya yazabilirsiniz.', 'Contact the studio about this architectural presentation.'),'p')}
     <a class="link" href="mailto:hello@designbyata.com?subject=Villa%20Astra%20Miami"><span>hello@designbyata.com</span>{arrow}</a></div>
     </section>"""
 
-def document():
+def main(key):
     _,image,title,dest,cta=pages[key]
-    page_title='Villa Astra · Miami, Florida' if key=='home' else f'{title[0]} · Villa Astra Miami'
-    intro=stories[key][0][3][0] if key in stories else credit[0]
-    media=prefix+'media/'+image+'.webp'
-    brand=f'<a class="brand" href="{prefix}" data-page="home" data-shot="coast"><img src="{prefix}emblem.svg" width="46" height="46" alt="">ASTRA</a>'
     home=key=='home'
     kicker=('Miami, Florida','Miami, Florida') if home or key=='location' else ('Villa Astra','Villa Astra')
-    scripts=['construction'] if key in ('home','architecture') else []
-    scripts+=['elements','astra']
-    js=''.join(f'<script defer src="{prefix}{script}.js"></script>' for script in scripts)
-    preload=f'<link rel="preload" as="image" href="{prefix}media/land.webp" fetchpriority="high">' if home else ''
-    content=''.join(story(item,i) for i,item in enumerate(stories.get(key,[])))
+    content=bay_section() if key=='location' else ''.join(story(item,i) for i,item in enumerate(stories.get(key,[])))
     if key=='architecture':
         content+=stages_section()
     if key=='contact':
@@ -128,6 +157,28 @@ def document():
     terrain=f'<img class="terrain" src="{prefix}media/land.webp" width="1672" height="941" fetchpriority="high" alt=""><canvas class="building" width="1672" height="941" hidden aria-hidden="true"></canvas>' if home else ''
     anchor="studio" if key=='contact' else "story"
     scroll=f'<a class="down" href="#{anchor}" aria-label="Devam et" data-label="Continue"><svg viewBox="0 0 24 36" aria-hidden="true"><path d="M12 1v31M3 23l9 9 9-9"/></svg></a>' if dest in pages else ''
+    return f"""<main data-view="{key}" tabindex="-1">
+<section class="hero" aria-labelledby="name">
+<div class="window"><div class="lens"><div class="scene {image}" data-scene="{image}">{photo(image,True)}{terrain}</div></div></div>
+<div class="shade"></div>
+<div class="heading">{txt(kicker,'p','class="place"')}{txt(title,"h1",'id="name"')}{link(dest,cta,"primary")}</div>
+{scroll}
+</section>
+<div class="chapters">{content}</div>
+</main>"""
+
+
+def document():
+    templates=''.join(f'<template data-route="{k}">{main(k)}</template>' for k in pages if k!=key)
+    _,image,title,dest,cta=pages[key]
+    page_title='Villa Astra · Miami, Florida' if key=='home' else f'{title[0]} · Villa Astra Miami'
+    intro=stories[key][0][3][0] if key in stories else credit[0]
+    media=prefix+'media/'+image+'.webp'
+    brand=f'<a class="brand" href="{prefix}" data-page="home" data-shot="coast"><img src="{prefix}emblem.svg" width="46" height="46" alt="">ASTRA</a>'
+    home=key=='home'
+    scripts=['construction','elements','astra']
+    js=''.join(f'<script defer src="{prefix}{script}.js?v=bay2"></script>' for script in scripts)
+    preload=f'<link rel="preload" as="image" href="{prefix}media/land.webp" fetchpriority="high">' if home else ''
     return f"""<!doctype html>
 <html lang="tr" data-base="{prefix}" data-current="{key}">
 <head>
@@ -143,7 +194,7 @@ def document():
 <link rel="icon" href="{prefix}emblem.svg" type="image/svg+xml">
 {preload}<link rel="preload" as="image" href="{media}">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="{prefix}type/display.woff2">
-<link rel="stylesheet" href="{prefix}astra.css">
+<link rel="stylesheet" href="{prefix}astra.css?v=bay2">
 <script>
 const root=document.documentElement;
 if (new URLSearchParams(location.search).get('lang')==='en') root.lang='en';
@@ -168,15 +219,7 @@ if (root.dataset.current==='home' && !matchMedia('(prefers-reduced-motion: reduc
 <button id="menu" aria-controls="directory" aria-expanded="false" aria-label="Menü" data-label="Menu"><i></i><i></i></button>
 </div>
 </header>
-<main>
-<section class="hero" aria-labelledby="name">
-<div class="window"><div class="lens"><div class="scene {image}" data-scene="{image}">{photo(image,True)}{terrain}</div></div></div>
-<div class="shade"></div>
-<div class="heading">{txt(kicker,'p','class="place"')}{txt(title,"h1",'id="name"')}{link(dest,cta,"primary")}</div>
-{scroll}
-</section>
-<div class="chapters">{content}</div>
-</main>
+{main(key)}
 <footer>
 <div class="row">{brand}<div class="sitemap">{''.join(nav(k) for k in pages)}</div></div>
 <div class="row">{txt(credit,'p')}<a class="studio-back" href="/tr/projects/#selected">{txt(back)}{arrow}</a></div>
@@ -186,12 +229,14 @@ if (root.dataset.current==='home' && !matchMedia('(prefers-reduced-motion: reduc
 <div class="routes">{''.join(nav(k) for k in pages)}</div>
 <a class="studio-back" href="/tr/projects/#selected">{txt(back)}{arrow}</a>
 </dialog>
+<div id="notice" role="status" hidden></div>
+{templates}
 </body></html>
 """
 
 if __name__=='__main__':
     for key in pages:
-        prefix='../' if key!='home' else './'
+        prefix='/demo-astra/'
         folder=ROOT if key=='home' else ROOT/key
         folder.mkdir(exist_ok=True)
         (folder/'index.html').write_text(document())
