@@ -571,7 +571,7 @@ body:has(dialog[open]) {
     gap: 0.9rem;
   }
   .socials .iconlink {
-    min-width: 44px;
+    min-width: 48px;
   }
   .hero-grid {
     gap: 2rem;
@@ -1488,7 +1488,6 @@ dialog img {
   }
 }
 
-.shop-view {overflow:hidden}
 @media(max-width:900px) {
   .hero .ctas, .booking .ctas {display:none}
   .shop-view img {width:100%;aspect-ratio:1.4;object-fit:cover;object-position:50% 30%}

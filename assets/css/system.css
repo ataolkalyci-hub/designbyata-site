@@ -154,6 +154,7 @@ footer :focus-visible {
 .row p {
   max-width: min(35%, 484px);
 }
+.textlink { min-width: 48px; }
 .tag,
 .kicker,
 .textlink,
@@ -305,6 +306,7 @@ footer nav {
   background: var(--ink);
   transform: translateY(-160%);
 }
+.skip:not(:focus) { clip-path: inset(50%); pointer-events: none; }
 .skip:focus { transform: none; }
 .picker .locales {
   max-height: calc(100dvh - var(--head) - 16px);
@@ -599,19 +601,14 @@ footer {
 .frame {
   aspect-ratio: 16/10;
 }
-.collection .card:has(.caliza) {
-  grid-column: 1 / -1;
+.frame.caliza img, .frame.aurelo img {
+  object-position: 86% center;
 }
-.frame.caliza {
-  aspect-ratio: 2.2;
+.frame.icarus img, .frame.miralba img {
+  object-position: 73% 42%;
 }
-.frame.caliza img {
-  object-position: 92% 56%;
-}
-@media (max-width: 760px) {
-  .frame.caliza {
-    aspect-ratio: 1.24;
-  }
+.frame.odysseus img {
+  object-position: center 38%;
 }
 .card .tag {
   display: block;
@@ -1890,4 +1887,86 @@ html:has(#walkthrough dialog[open]) {
   .waiting { opacity: 1; }
   .card, .copy, .facts, dl { break-inside: avoid; }
   * { print-color-adjust: exact; }
+}
+
+
+/* Portfolio index. The full list remains available without JavaScript. */
+.archive .scope {
+  max-width: min(43%, 500px);
+}
+.archive .scope > p {
+  max-width: none;
+}
+.archive .scope a {
+  margin-top: 15px;
+}
+#selected .row:has(#found) {
+  align-items: baseline;
+  margin-bottom: 26px;
+}
+#found {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .14em;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(26px, 3.35vw, 72px);
+  align-items: center;
+  border-block: 1px solid #17130f36;
+  margin-bottom: clamp(38px, 4vw, 76px);
+  padding-block: 6px;
+}
+.filters button {
+  min-width: 48px;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  font-size: clamp(14px, 1vw, 18px);
+  font-weight: 400;
+  line-height: 1.35;
+}
+.filters button:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 4px;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .35s var(--ease);
+}
+.filters button[aria-pressed="true"]:after, .filters button:focus-visible:after {
+  transform: scaleX(1);
+}
+.card .available {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 1.1em;
+  gap: 1.1em;
+  letter-spacing: .13em;
+}
+.card .available:before {
+  content: "";
+  width: 2em;
+  height: 1px;
+  background: var(--gold);
+}
+@media (hover:hover) {
+  .filters button:hover:after { transform:scaleX(1) }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) and (max-width: 1050px) {
+  .archive .scope { max-width: 35em }
+  .archive .scope a { margin-top: 6px }
+  .filters { column-gap: 20px; padding-block: 4px }
+  .filters button { font-size: 14px }
+}
+@media (max-width: 400px) {
+  .filters { column-gap: 16px }
+  .filters button { font-size: 13px }
+  .card .available { gap: .7em; margin-left: .7em }
+  .card .available:before { width: 1.5em }
+}
+@media print {
+  .filters, #found { display: none !important }
 }

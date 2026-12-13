@@ -265,7 +265,9 @@ h1 {
   background: var(--ink);
 }
 .units button:focus-visible {
-  outline-offset: -4px;
+  position: relative;
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 .chooser {
   display: grid;

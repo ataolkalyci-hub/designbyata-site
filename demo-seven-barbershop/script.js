@@ -6,6 +6,8 @@
   } catch {
     /* Language switching also works without storage. */
   }
+  const requested = new URL(location.href).searchParams.get("lang");
+  if (requested === "en" || requested === "es") language = requested;
   const nav = document.querySelector(".navlinks");
   const toggle = document.querySelector(".toggle");
   const narrow = matchMedia("(max-width: 900px)");
@@ -58,6 +60,9 @@
     const button = event.target.closest("button[data-lang]");
     if (!button) return;
     setLanguage(button.dataset.lang);
+    const current = new URL(location.href);
+    current.searchParams.set("lang", language);
+    history.replaceState(history.state, "", current);
     try {
       localStorage.setItem(storageKey, language);
     } catch {

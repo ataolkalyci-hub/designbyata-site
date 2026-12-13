@@ -331,13 +331,13 @@ h3 {
 #menu {
   display: flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 48px;
 }
 
 .saved-link {
   gap: 5px;
   justify-content: center;
-  min-width: 44px;
+  min-width: 48px;
   font-size: 12px;
 }
 .clock {
@@ -582,7 +582,7 @@ h3 {
   flex: 1;
   display: grid;
   place-items: center;
-  min-height: 44px;
+  min-height: 48px;
   color: inherit;
   font: inherit;
   text-transform: inherit;
@@ -656,7 +656,7 @@ h3 {
 }
 .filters button {
   font-size: 13px;
-  min-height: 44px;
+  min-height: 48px;
   padding: 0 16px;
   border: 1px solid var(--hair);
 }
@@ -688,7 +688,7 @@ h3 {
 }
 .spec summary {
   cursor: pointer;
-  min-height: 44px;
+  min-height: 48px;
   padding-block: 12px;
 }
 .spec dl > div,
@@ -997,7 +997,7 @@ h3 {
 .viewing address a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 48px;
 }
 .enquiry-form {
   min-width: 0;
@@ -1069,7 +1069,7 @@ footer {
 .legal a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 48px;
 }
 .foot-col {
   display: flex;
@@ -1191,7 +1191,7 @@ footer {
     display: grid;
     place-items: center;
     width: 44px;
-    min-width: 44px;
+    min-width: 48px;
   }
 
   .hours-band {
@@ -1560,7 +1560,7 @@ footer {
 .form-status a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 48px;
 }
 @media (max-width: 650px) {
   .mast-inner {
@@ -1584,7 +1584,7 @@ footer {
 }
 .filters button,
 .foot-col a {
-  min-width: 44px;
+  min-width: 48px;
 }
 
 /* Collection film and scroll-bound opening sequence */
@@ -1660,7 +1660,7 @@ body:has(.saved-link span:empty) .saved-link {
   display: block;
   position: relative;
   width: 100%;
-  min-height: 44px;
+  min-height: 48px;
   padding: 0;
   touch-action: pan-y;
   cursor: zoom-in;
@@ -1959,7 +1959,7 @@ html.room-open body {
 .finance input,
 .finance select {
   width: 100%;
-  min-height: 44px;
+  min-height: 48px;
   accent-color: var(--ivory);
 }
 .finance select {
@@ -2289,8 +2289,8 @@ html.room-open body {
 }
 .showcase-paging button,
 .fee-switch {
-  min-height: 44px;
-  min-width: 44px;
+  min-height: 48px;
+  min-width: 48px;
   border: 1px solid var(--hair);
   font: inherit;
 }
@@ -2303,7 +2303,6 @@ html.room-open body {
   display: flex;
   gap: var(--gap);
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   padding: 12px 0 4px;
@@ -2320,8 +2319,10 @@ html.room-open body {
     rotate(calc(var(--arc-r, 0) * 1deg));
   transform-origin: 50% 90%;
 }
+#showcase.browsing:not(.dragging) {
+  scroll-snap-type: x mandatory;
+}
 #showcase.dragging {
-  scroll-snap-type: none;
   cursor: grabbing;
   user-select: none;
 }
@@ -2607,7 +2608,7 @@ html.room-open body {
 .compare-bar #clear-selection {
   font-size: 24px;
   text-decoration: none;
-  min-width: 44px;
+  min-width: 48px;
 }
 @media (hover: none), (pointer: coarse), (max-width: 800px) {
   .car .card-actions {
@@ -2654,7 +2655,7 @@ html.room-open body {
     margin: 0 0 10px;
   }
   .hero .btn {
-    min-height: 46px;
+    min-height: 48px;
     padding: 10px 16px;
   }
 
@@ -2809,7 +2810,7 @@ html.room-open body {
   }
 }
 .desktop-nav a {
-  min-width: 44px;
+  min-width: 48px;
 }
 @media (max-width: 350px) {
   .mast-inner {
@@ -2829,7 +2830,7 @@ html.room-open body {
     letter-spacing: 0;
   }
   .mast .saved-link {
-    min-width: 44px;
+    min-width: 48px;
   }
 
   #menu {
@@ -3234,7 +3235,7 @@ footer .wordmark span {
 .text-link:hover {
   position: relative;
   letter-spacing: 0.12em;
-  min-height: 46px;
+  min-height: 48px;
   width: fit-content;
   font-size: 11px;
   color: inherit;
@@ -3271,7 +3272,7 @@ footer .wordmark span {
   border-radius: 0;
   background: none;
   color: inherit;
-  min-height: 44px;
+  min-height: 48px;
   margin: 0;
 }
 .card-actions > * + * {
@@ -3320,7 +3321,7 @@ footer .wordmark span {
   background: none;
   border: 0;
   font: inherit;
-  min-height: 44px;
+  min-height: 48px;
   width: auto;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -3386,14 +3387,11 @@ footer .wordmark span {
   height: clamp(480px, 65vw, 840px);
 }
 @media (max-width: 1050px) {
-  .brand-row {
-    grid-template-columns: repeat(7, minmax(112px, 1fr));
-    overflow: auto;
-    scrollbar-width: thin;
-    scroll-snap-type: x proximity;
-  }
   .brand-row a {
-    scroll-snap-align: start;
+    padding-inline: 6px;
+  }
+  .brand-row img {
+    height: clamp(30px, 4.25vw, 44px);
   }
   .services {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.7fr);
@@ -3626,7 +3624,7 @@ footer .wordmark span {
     font-size: 17px;
   }
   .fee-switch {
-    min-height: 44px;
+    min-height: 48px;
   }
   .car .spec {
     margin-top: 8px;
@@ -3703,3 +3701,12 @@ footer .wordmark span {
 }
 #room { overscroll-behavior:contain; }
 #room::backdrop { touch-action:none; }
+
+
+/* Keep the showroom credits and visit links as easy to tap as the card actions. */
+.identity > a:not(.wordmark), .legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  min-width: 48px;
+}

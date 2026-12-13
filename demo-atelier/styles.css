@@ -228,6 +228,8 @@ footer {
   align-items: center;
   gap: 12px;
   color: #241108;
+  background: var(--paper);
+  padding: 8px 12px;
 }
 .options {
   max-width: 674px;
@@ -273,7 +275,11 @@ legend {
   font-size: 14px;
 }
 .samples input {
-  opacity: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  color: inherit;
+  border: 0;
+  background: transparent;
   position: absolute;
   inset: 0;
   width: 100%;
@@ -281,7 +287,7 @@ legend {
   cursor: pointer;
   margin: 0;
 }
-.samples label:has(:focus-visible) {
+.samples input:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }

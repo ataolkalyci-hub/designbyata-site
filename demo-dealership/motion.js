@@ -263,6 +263,15 @@
   );
   rail.addEventListener("scroll", update, { passive: true });
   new ResizeObserver(() => requestAnimationFrame(update)).observe(rail);
+  // Scroll snap can leave the first link on the next card partly clipped.
+  rail.addEventListener("focusin", ({ target }) => {
+    const card = target.closest(".car");
+    if (!card || !target.matches(":focus-visible")) return;
+    const left = card.offsetLeft - rail.scrollLeft;
+    if (left < -1 || left + card.offsetWidth > rail.clientWidth + 1) {
+      rail.scrollTo({ left: card.offsetLeft, behavior: "instant" });
+    }
+  });
   rail.onkeydown = (e) => {
     if (e.target !== rail) return;
     if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) {
@@ -276,7 +285,12 @@
       );
     }
   };
+  // Let WebKit finish the first layout before offering multiple snap targets.
+  // Keyboard navigation already uses the measured card positions.
+  const enableSnap = () => rail.classList.add("browsing");
+  rail.addEventListener("wheel", enableSnap, { once: true, passive: true });
   rail.addEventListener("pointerdown", (e) => {
+    enableSnap();
     if (
       e.pointerType === "mouse" &&
       e.button === 0 &&

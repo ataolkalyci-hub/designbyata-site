@@ -41,11 +41,37 @@
   window.addEventListener("resize", () => {
     for (const menu of menus) if (menu.open && !menu.getClientRects().length) menu.open = false;
   });
+  const filters = document.querySelector(".filters");
+  if (filters) {
+    const cards = [...document.querySelectorAll(".card[data-category]")];
+    const options = [...filters.querySelectorAll("[data-filter]")];
+    function choose(button, remember = true) {
+      const key = button.dataset.filter;
+      for (const option of options) option.setAttribute("aria-pressed", option === button);
+      let visible = 0;
+      for (const card of cards) {
+        card.hidden = key !== "all" && key !== card.dataset.category;
+        if (!card.hidden) visible++;
+      }
+      document.querySelector("#found").textContent = visible + " / " + cards.length;
+      if (!remember) return;
+      const current = new URL(location.href);
+      if (key === "all") current.searchParams.delete("work");
+      else current.searchParams.set("work", key);
+      current.hash = "selected";
+      history.replaceState(history.state, "", current);
+    }
+    const initial = new URL(location.href).searchParams.get("work");
+    choose(options.find((option) => option.dataset.filter === initial) || options[0], false);
+    for (const button of options) button.onclick = () => choose(button);
+    filters.hidden = false;
+  }
   const form = document.querySelector("form");
   const pack = !!form && new URLSearchParams(location.search).has("package");
   document.querySelectorAll(".locales a").forEach((link) => {
     link.addEventListener("click", () => {
       link.hash = location.hash;
+      if (filters) link.search = location.search;
     });
   });
   if (!form) return;

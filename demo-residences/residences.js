@@ -144,7 +144,9 @@
     const h = record(active);
     $("#modal-title").textContent = homeName(active);
     const drawing = $("#drawing");
-    drawing.src = "images/plan-" + h.plan + ".svg";
+    const src = "images/plan-" + h.plan + ".svg";
+    if (drawing.getAttribute("src") !== src) drawing.src = src;
+    drawing.loading = "eager";
     drawing.alt = homeName(active) + " · " + pick("Floor plan", "Kat planı", "Plano");
     const items = [
       pick("Living and dining", "Salon ve yemek alanı", "Sala y comedor"),

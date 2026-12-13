@@ -16,13 +16,20 @@ paths = dict(
 )
 domain = "https://designbyata.com"
 title = "Aston Martin Residences Miami"
+# Name, route, collection, available languages, small image and width, large image and dimensions.
 demo = {
-    "caliza": ("Caliza Gallery", "gallery", 920),
-    "aurelo": ("Aurelo Motors", "dealership", 720),
-    "seven": ("Seven Barbershop", "seven-barbershop", 480),
-    "fade": ("Fade & Co.", "barbershop", 736),
-    "olive": ("Olive & Ember", "restaurant", 736),
+    "nacar": ("Nácar", "residences", "property", ("en", "tr", "es"), "bay-760", 760, "bay-1672", 1672, 941),
+    "icarus": ("Icarus laughed as he fell", "icarus", "art", ("en", "tr"), "fall-900", 900, "fall-1672", 1672, 941),
+    "odysseus": ("Odysseus", "odysseus", "art", ("en", "tr"), "penelope-804", 804, "penelope-1536", 1536, 1024),
+    "nella": ("Nella", "sailing", "leisure", ("en", "tr", "es"), "deck-860", 860, "deck-1672", 1672, 941),
+    "miralba": ("Miralba", "atelier", "retail", ("en", "tr", "es"), "cover-760", 760, "cover-1672", 1672, 941),
+    "caliza": ("Caliza Gallery", "gallery", "art", ("en", "es"), "opening-920", 920, "opening", 1672, 941),
+    "aurelo": ("Aurelo Motors", "dealership", "retail", ("en",), "roma-bay-760", 760, "roma-bay", 1774, 887),
+    "olive": ("Olive & Ember", "restaurant", "leisure", ("en",), "hero-small", 736, "hero", 1440, 960),
+    "fade": ("Fade & Co.", "barbershop", "grooming", ("en",), "hero-small", 736, "hero", 1440, 960),
+    "seven": ("Seven Barbershop", "seven-barbershop", "grooming", ("es","en"), "sillon-480", 480, "sillon-1600", 1600, 959),
 }
+categories = ("all", "property", "art", "leisure", "retail", "grooming")
 
 
 def url(page, loc):
@@ -140,22 +147,18 @@ def cinema(flag=False):
 
 
 def card(k):
-    name, slug, low = demo[k]
-    small, large, width, height = {
-        "caliza": ("opening-920", "opening", 1672, 941),
-        "aurelo": ("story-2-720", "story-2-1920", 1920, 1200),
-        "olive": ("hero-small", "hero", 1440, 960),
-        "fade": ("hero-small", "hero", 1440, 960),
-        "seven": ("sillon-480", "sillon-1600", 1600, 959),
-    }[k]
+    name, slug, category, locales, small, low, large, width, height = demo[k]
+    if k == "icarus" and lang == "tr":
+        name = "İkarus düşerken güldü"
     base = f"/demo-{slug}/images/"
-    sizes = "100vw" if k == "caliza" else "(max-width:760px) 100vw, 44vw"
-    landing = "?lang=es" if k == "caliza" and lang == "es" else ""
-    return f"""<a class="card" href="/demo-{slug}/{landing}">
+    selected = lang if lang in locales else "en"
+    landing = f"?lang={selected}" if selected != "en" or k == "seven" else ""
+    available = " · ".join(loc.upper() for loc in locales)
+    return f"""<a class="card" data-category="{category}" href="/demo-{slug}/{landing}">
     <span data-drift="0.04" class="frame {k}"><img width="{width}" height="{height}" alt="{escape(c[k+'Alt'])}"
     src="{base}{large}.webp" srcset="{base}{small}.webp {low}w, {base}{large}.webp {width}w"
-    sizes="{sizes}" loading="lazy"></span>
-    <span class="tag">{c['demo']}</span>
+    sizes="(max-width:760px) 100vw, (max-aspect-ratio:4/5) and (max-width:1050px) 100vw, 44vw" loading="lazy"></span>
+    <span class="tag">{c['demo']}<span class="available">{available}</span></span>
     <h3>{escape(name)}</h3><p>{c[k]}</p></a>"""
 
 
@@ -190,11 +193,16 @@ def feature():
 
 
 def websites(all_projects=False):
-    works = ['caliza','aurelo','olive','fade','seven'] if all_projects else ['aurelo','olive']
-    more = "" if all_projects else f'<a class="textlink" href="{link("projects")}#selected">{c["projects"]}</a>'
+    works = list(demo) if all_projects else ["nacar", "icarus", "odysseus", "nella", "miralba", "caliza"]
+    more = f'<a class="textlink" href="{link("projects")}#selected">{c["browse"]}</a>'
+    filters = ""
+    if all_projects:
+        more = '<span class="tag" role="status" id="found" aria-atomic="true"></span>'
+        options = "".join(f'<button type="button" data-filter="{key}" aria-pressed="false">{c[key]}</button>' for key in categories)
+        filters = f'<div class="filters" hidden role="group" aria-label="{c["portfolio"]}">{options}</div>'
     return f"""<section class="chapter" id="selected"><div class="rail">
     <div class="row"><h2>{c["selected"]}</h2>{more}</div>
-    {collection(works)}</div></section>"""
+    {filters}{collection(works)}</div></section>"""
 
 
 def home():
@@ -203,7 +211,8 @@ def home():
 
 def projects():
     return f"""<section class="archive" id="start"><div class="rail">
-    <div class="row"><h1>{c["projects"]}</h1><p>{c["workIntro"]}</p></div>
+    <div class="row"><h1>{c["projects"]}</h1><div class="scope"><p>{c["workIntro"]}</p>
+    <a href="#selected" class="textlink">{c["browse"]}</a></div></div>
     </div></section>""" + feature() + websites(True) + invitation()
 
 
