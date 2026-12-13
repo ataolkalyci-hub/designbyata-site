@@ -67,12 +67,15 @@ summary,
 dl > div {
   justify-content: space-between;
 }
-.mast,
-.hero,
-footer {
+.hero {
   padding-inline: var(--gutter);
 }
+footer {
+  padding-inline: var(--edge);
+}
 .mast {
+  /* Line up the pennant with the heading and the languages with the photograph. */
+  padding-inline: var(--edge) var(--gutter);
   height: var(--mast);
 }
 .mark,

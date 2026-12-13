@@ -193,7 +193,8 @@ h3 {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(#100e09a6, transparent 28%), linear-gradient(0deg, #070e09ad, transparent 60%),
+    linear-gradient(#100e09b3, #100e0996 clamp(60px, 5.2vw, 136px), transparent max(28%, 170px)),
+    linear-gradient(0deg, #070e09ad, transparent 60%),
     linear-gradient(75deg, #030903b0, transparent 67%);
 }
 .coast {
@@ -1151,7 +1152,14 @@ tr > :not(:first-child) {
     height: 48.5%;
   }
   .hero-layer:after {
-    background: linear-gradient(#150a03ad, transparent 22%, transparent 43%, #0207028f 65%, #050903ad);
+    background: linear-gradient(
+      #150a03b3,
+      #150a0396 60px,
+      transparent 23%,
+      transparent 43%,
+      #0207028f 65%,
+      #050903ad
+    );
   }
   .hero {
     padding-bottom: clamp(64px, 10.5svh, 150px);

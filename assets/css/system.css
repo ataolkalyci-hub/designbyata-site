@@ -1354,6 +1354,27 @@ small {
 .sail .horizon {
   mask-image: radial-gradient(ellipse 44% 58% at 37% 27%, #111 42%, transparent 63%);
 }
+/* Keep the hero's original source coordinates, but leave transparent
+   pixels outside the sky and moving light off the compositor surfaces. */
+.base.shore .horizon {
+  inset: 0 22% 30% 0;
+  transform-origin: 64.103% 71.429%;
+  background-size: 128.205% 142.857%;
+  mask-image: radial-gradient(ellipse 62.82% 80% at 48.718% 34.286%, #111 54%, transparent 80%);
+}
+.base.sail .horizon {
+  inset: 0 35% 36% 9%;
+  transform-origin: 73.214% 78.125%;
+  background-size: 178.571% 156.25%;
+  background-position: 20.455% 0;
+  mask-image: radial-gradient(ellipse 78.571% 90.625% at 50% 42.188%, #111 42%, transparent 63%);
+}
+.base .daylight {
+  inset: -3% -3% -3% 6%;
+  background-size: 144.33% 132.075%;
+  background-position: 60.465% 50%;
+  background-repeat: no-repeat;
+}
 .bay .horizon {
   mask-image: linear-gradient(#111 0 39%, transparent 64%);
 }
