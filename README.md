@@ -8,7 +8,7 @@ The studio site ships as static HTML at the domain root. Use `python3 -m http.se
 - The panorama and artwork are independent interpretations. Keep the developer disclaimer, the presentation package enquiry and its independent status together. See [research](docs/sources.md) and [asset credits](docs/assets.md).
 - Only studio contact forms submit to FormSubmit. All demo forms run locally. Intercept the endpoint in tests. A package request starts at `/enquiry/?package` or its language equivalent. Email activation and inbox delivery are separate from browser validation.
 - Shared layout is in `assets/css/system.css`. Navigation and form logic are in `assets/js/site.js`. The scene in `assets/js/sequence.js` uses the native 2116 × 743 composition and CSS alignment in the shared stylesheet. Changing these images requires registering the waterline and façade masks again. The older numbered frames and MP4s are retained for reference.
-- The eight demo directories are independently editable. The newer sites share a few scripts, styles and fonts under `assets/`. Their paths, CNAME and DNS configuration must be preserved. GitHub Pages publishes the root of main. Review new versions on a separate branch before publishing.
+- The nine demo directories are independently editable. The newer sites share a few scripts, styles and fonts under `assets/`. Their paths, CNAME and DNS configuration must be preserved. GitHub Pages publishes the root of main. Review new versions on a separate branch before publishing.
 
 ## Scene motion
 
@@ -40,6 +40,7 @@ The Projects page supports `?work=property`, `art`, `leisure`, `retail` and `gro
 
 | Demo | Languages | Checks when editing |
 | --- | --- | --- |
+| `/demo-astra/` | TR, EN | Check the automatic build, four camera views, seven stages, sunset and night. Use `?lang=en` for English. |
 | `/demo-residences/` | EN, TR, ES | Match seven homes to the façade, plans, areas, comparison and print view. Check the five panoramas and Miami visit times. |
 | `/demo-atelier/` | EN, TR, ES | Try both metals and all three stones. Check ring size, engraving and the downloaded design card. Keep engraving out of the URL. |
 | `/demo-sailing/` | EN, TR, ES | Match all three itineraries to the map, party size, picnic, estimate and printout. Test all four views and Miami sunsets near both daylight saving changes. |

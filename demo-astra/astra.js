@@ -44,6 +44,7 @@
     menu: ['Menü', 'Menu'],
     map: ['Mekânlar', 'Explore'],
     process: ['Yapı katmanları', 'Building layers'],
+    portfolio: ['DesignByAta projeleri', 'DesignByAta projects'],
     help: [
       'Etrafa bakmak için sürükle, yaklaşmak için çift dokun. Gün batımından geceye geçmek için saati kaydır.',
       'Drag to look around. Double-tap to move closer. Slide the clock from sunset to night.',

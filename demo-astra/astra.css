@@ -860,6 +860,19 @@ dialog button:focus-visible {
   font-size: 14px;
   margin: 0 0 16px;
 }
+.portfolio {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  min-height: 48px;
+  color: inherit;
+  font-size: 14px;
+  text-underline-offset: 4px;
+}
+.portfolio svg {
+  width: 18px;
+}
 .sheet p:last-child {
   font-size: 13px;
   color: var(--quiet);
