@@ -24,6 +24,10 @@
   font-display: swap;
 }
 :root {
+  --inter: Inter, Arial, sans-serif;
+  --ivory: #fffdf6;
+  --salt: #181815;
+  --ash: #53534e;
   --ink: #0c0c0c;
   --linen: #f3eee7;
   --coal: #313131;
@@ -31,7 +35,7 @@
   --gap: clamp(24px, 2.6vw, 48px);
   --gutter: clamp(48px, 6.25vw, 136px);
   --head: 96px;
-  --section: 160px;
+  --section: clamp(104px,9.4vw,164px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --serif: "Cormorant Garamond", Georgia, serif;
 }
@@ -163,12 +167,8 @@ header nav,
 .tools,
 .legal,
 dt {
-  font:
-    500 11px/1.55 Inter,
-    Arial,
-    sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.25em;
+  font: 400 14px/1.48 var(--inter);
+  letter-spacing: 0;
 }
 .kicker {
   display: flex;
@@ -189,8 +189,7 @@ dt {
   align-items: center;
   justify-content: center;
   white-space: nowrap;
-  letter-spacing: 0.22em;
-  padding: 0 32px;
+  padding: 0 28px;
   background: #090909;
   color: white;
   border: 1px solid #090909;
@@ -241,6 +240,7 @@ nav a,
 .bar [aria-pressed="true"]:after {
   transform: scaleX(1);
 }
+.btn:disabled {opacity:.6;cursor:wait}
 .btn.btn:after {
   bottom: 0;
 }
@@ -340,9 +340,12 @@ details:not([open]) > :not(summary) {
   left: 0;
   top: 100%;
   width: 100%;
-  max-height: calc(100dvh - var(--head));
+  height: calc(100dvh - var(--head));
+  display:flex;
+  flex-direction:column;
   overflow: auto;
-  padding: 24px var(--gutter) max(40px, env(safe-area-inset-bottom));
+  overscroll-behavior:contain;
+  padding: clamp(24px,6svh,68px) var(--gutter) max(36px, env(safe-area-inset-bottom));
   background: white;
   border-top: 1px solid #0002;
 }
@@ -372,17 +375,20 @@ nav a,
 .menu[open] summary span::before { transform:rotate(45deg) }
 .menu[open] summary span::after { transform:rotate(-45deg) }
 .menu .panel nav {
-  align-items: stretch;
+  align-items: start;
   flex-direction: column;
-  gap: 4px;
-  font: 300 32px/1.1 var(--serif);
+  gap:clamp(4px,1.6svh,18px);
+  padding-bottom:28px;
+  font: 300 clamp(32px, min(10.7vw, 6svh), 56px)/1.1 var(--serif);
   letter-spacing: -0.03em;
   text-transform: none;
 }
+.menu .panel nav a,.menu .locales a {width:fit-content}
+.menu .panel nav a:after {bottom:0}
 .menu .locales {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  margin-top: 24px;
+  margin-top:auto;
   border-top: 1px solid #0002;
   padding-top: 16px;
   gap: 0 16px;
@@ -396,47 +402,20 @@ footer {
   overflow: clip;
 }
 .hero {
-  background: #111;
-  color: white;
-  min-height: calc(100svh - var(--head));
   display: grid;
   align-items: center;
+  background:var(--salt);
+  color:var(--ivory);
+  min-height:max(100svh,38vw);
 }
-.hero .rail {
-  position: relative;
-  padding-block: 88px;
-}
+.hero .rail {position:relative}
 .caption {
   width: 54%;
   max-width: 940px;
 }
-.hero h1 {
-  font-size: clamp(76px, 7.3vw, 152px);
-  line-height: 0.96;
-  letter-spacing: -0.046em;
-  text-shadow: none;
-}
-.hero .lead {
-  margin: 32px 0 40px;
-  color: inherit;
-  font-size: clamp(17px, 1.24vw, 22px);
-  max-width: 25em;
-  line-height: 1.65;
-}
-.hero .kicker {
-  letter-spacing: 0.3em;
-  margin-bottom: 32px;
-}
-.hero .kicker:before {
-  background: #dfbe81;
-}
-.flag h1 {
-  font-size: clamp(68px, 6.45vw, 144px);
-}
-.flag .lead {
-  max-width: 26em;
-  font-size: clamp(16px, 1.12vw, 21px);
-}
+.hero h1 {line-height:.96; letter-spacing:-.036em}
+.hero .lead {color:inherit}
+.flag h1 {font-size:clamp(68px,6.45vw,144px)}
 .scene,
 .camera,
 .traffic,
@@ -454,12 +433,7 @@ footer {
   overflow: hidden;
   contain: strict;
 }
-.scene:after {
-  content: "";
-  right: auto;
-  width: 66%;
-  background: linear-gradient(90deg, rgba(11, 12, 13, 0.69), rgba(19, 15, 12, 0.51) 52%, transparent);
-}
+.scene:after {content:""}
 .camera {
   transform-origin: 65% 18%;
 }
@@ -506,15 +480,15 @@ footer {
   opacity: 0.08;
 }
 .glass {
-  inset: 8% 16% 26% 75%;
+  inset: 8.8% 18.2% 29% 77.21%;
   overflow: hidden;
-  clip-path: polygon(3% 11%, 56% 0, 94% 16%, 98% 100%, 0 100%);
+  clip-path: polygon(0 8%, 51% 0, 80% 2%, 100% 10%, 91% 19%, 58% 28%, 48% 51%, 38% 72%, 0 94%);
 }
 .flag .glass {
   inset: 12% 28% 13% 65.5%;
+  clip-path: polygon(3% 11%, 56% 0, 94% 16%, 98% 100%, 0 100%);
 }
-.glass:before {
-  content: "";
+.glass i {
   position: absolute;
   inset: 0;
   background: linear-gradient(98deg, transparent 28%, #ffdc9966 46%, #ffefa994 48%, transparent 63%);
@@ -550,11 +524,6 @@ footer {
 }
 .traffic {
   overflow: hidden;
-}
-@media (min-aspect-ratio: 5/2) and (min-width: 1101px) {
-  .hero {
-    min-height: max(38vw, calc(100svh - var(--head)));
-  }
 }
 
 /* Portfolio and reading rhythm. */
@@ -605,10 +574,7 @@ footer {
 .frame.miralba img {
   object-position: 73% 42%;
 }
-.card .tag {
-  display: block;
-  margin: 28px 0 12px;
-}
+
 .card p {
   margin-top: 12px;
   font-size: clamp(14px, 1vw, 18px);
@@ -617,9 +583,7 @@ footer {
   display: block;
   text-wrap: pretty;
 }
-.archive {
-  padding-top: 96px;
-}
+
 .split .photo {
   grid-column: 1/7;
   aspect-ratio: 16/10;
@@ -860,26 +824,13 @@ small {
   }
   header nav {
     gap: 24px;
-    font-size: 11px;
-  }
-  .head .btn {
-    padding: 0 18px;
-    font-size: 11px;
+    font-size: 14px;
   }
   .caption {
     width: 61%;
   }
-  .hero h1 {
-    font-size: 7.8vw;
-  }
   .flag h1 {
     font-size: 7.2vw;
-  }
-  .hero .lead {
-    max-width: 23em;
-  }
-  .card h3 {
-    font-size: 30px;
   }
   .facts dl,
   .formbox {
@@ -915,14 +866,6 @@ small {
   .menu {
     display: block;
   }
-  .hero .lead {
-    font-size: 16px;
-    max-width: 22em;
-  }
-  .hero .kicker {
-    letter-spacing: 0.23em;
-    font-size: 11px;
-  }
   .caption {
     width: 66%;
   }
@@ -932,16 +875,10 @@ small {
   .intro p:last-child {
     grid-column: 8/-1;
   }
-  .card h3 {
-    font-size: 27px;
-  }
   .collection {
     column-gap: 20px;
   }
-  .card .tag {
-    font-size: 11px;
-    letter-spacing: 0.19em;
-  }
+
   .hero .plate {
     left: 79.5%;
     transform: translateX(-79.5%);
@@ -1021,10 +958,7 @@ small {
   .picker .locales {
     right: -16px;
   }
-  .head > nav {
-    font-size: 11px;
-    letter-spacing: 0.1em;
-  }
+  .head > nav {font-size: 13px;}
   .picker summary {
     font-size: 11px;
     gap: 5px;
@@ -1059,54 +993,23 @@ small {
   .card h3 {
     font-size: clamp(30px, 7.9vw, 42px);
   }
-  .kicker,
-  .tag,
-  .textlink,
-  .card .tag,
-  dt {
-    font-size: 11px;
-    letter-spacing: 0.25em;
-  }
-  .kicker,
-  .hero .kicker {
+  .kicker, .tag, .textlink, dt {font-size:13px;}
+  .kicker {
     margin-bottom: 20px;
     gap: 14px;
-    letter-spacing: 0.25em;
   }
   .kicker:before {
     width: 32px;
   }
-  .hero .kicker {
-    white-space: normal;
-  }
   .btn {
     width: 100%;
-    font-size: 11px;
-    padding-inline: 5px;
-  }
-  .hero {
-    align-items: stretch;
-    grid-template-rows: minmax(0, 1fr) auto;
-    min-height: calc(100svh - var(--head));
-    background: #101010;
-  }
-  .scene {
-    position: absolute;
-    height: 69%;
+    font-size: 14px;
+    padding-inline: 8px;
   }
   .hero .rail {
     grid-row: 2;
-    margin-top: min(76vw, 37svh);
-  }
-  .scene:after {
-    inset: 0;
-    width: auto;
-    background: linear-gradient(0deg, #101010 0%, #100f0d9c 9%, #100e0b55 21%, transparent 41%);
-  }
-  /* Expose a strip of the actual reflections above the dark text area. */
-  .flag .scene {height:64%}
-  .flag .scene:after {
-    background:linear-gradient(0deg,#101010,rgba(16,16,16,.48) 6.2%,rgba(16,16,16,.35) 13%,transparent 34%);
+    display: flex;
+    min-width: 0;
   }
   .hero .plate {
     left: 82%;
@@ -1116,27 +1019,12 @@ small {
     left: 69%;
     transform: translateX(-69%);
   }
-  .hero .rail {
-    display: flex;
-    align-items: center;
-    padding-block: clamp(8px, 2.2svh, 28px) max(36px, env(safe-area-inset-bottom));
-  }
-  .hero h1,
   .flag h1 {
     font-size: clamp(42px, 12.6vw, 82px);
     line-height: 0.98;
   }
-  .hero .lead {
-    font-size: clamp(15px, 3.84vw, 17px);
-    max-width: 34em;
-    margin: 20px 0 24px;
-    line-height: 1.56;
-  }
   .hero .caption {
     width: 100%;
-  }
-  .hero .rail {
-    min-width: 0;
   }
   .yacht {
     width: clamp(130px, 34vw, 176px);
@@ -1156,14 +1044,11 @@ small {
   .collection {
     gap: 48px;
   }
-  .archive,
   .intro,
   .enquiry {
     padding-top: 72px;
   }
-  .card .tag {
-    margin: 20px 0 8px;
-  }
+
   .card p {
     margin-top: 8px;
   }
@@ -1267,10 +1152,6 @@ small {
   .head .brand {
     font-size: 22px;
   }
-  .hero .kicker {
-    letter-spacing: 0.22em;
-  }
-  .hero h1,
   .flag h1 {
     font-size: 12.1vw;
   }
@@ -1279,9 +1160,7 @@ small {
   .head .brand svg {
     display: none;
   }
-  .btn {
-    letter-spacing: 0.14em;
-  }
+
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -1360,7 +1239,7 @@ small {
   inset: 0 22% 30% 0;
   transform-origin: 64.103% 71.429%;
   background-size: 128.205% 142.857%;
-  mask-image: radial-gradient(ellipse 62.82% 80% at 48.718% 34.286%, #111 54%, transparent 80%);
+  mask-image: radial-gradient(ellipse 62.82% 80% at 48.718% 34.286%, #111 46%, transparent 69%);
 }
 .base.sail .horizon {
   inset: 0 35% 36% 9%;
@@ -1498,21 +1377,17 @@ main :is(h1, h2, h3) {
   .card .frame {
     transition: transform 0.35s var(--ease);
   }
-  .card:hover .frame {
-    transform: translateY(-4px);
-  }
+  .card:hover .frame {transform: translateY(-2px);}
   .card:before {
     content: "";
     position: absolute;
     inset: 0 0 auto;
     aspect-ratio: var(--crop);
-    box-shadow: 0 15px 30px #30211021;
+    box-shadow: 0 12px 24px #0002;
     opacity: 0;
     transition: opacity 0.35s var(--ease);
   }
-  .card:hover:before {
-    opacity: 1;
-  }
+  .card:hover:before {opacity:.46;}
 }
 ::view-transition-old(root) {
   animation: leave 0.35s var(--ease) both;
@@ -1585,18 +1460,19 @@ main :is(h1, h2, h3) {
   }
 }
 
-/* One architectural study, then the independent web commissions. */
-.archive .row {
-  margin: 0;
-}
+/* Portfolio and independent concept study. */
 #facts + .chapter {
   padding-top: 0;
 }
 .feature-photo:hover .photo:after {
   opacity: 1;
 }
-.archive + .feature {
-  padding-top: clamp(40px, 5vw, 96px);
+#selected + .feature { padding-top: 0; }
+.feature .copy .independent {
+  color:var(--ash);
+  font-size:14px;
+  line-height:1.45;
+  margin-top:16px;
 }
 .feature-photo {
   display: block;
@@ -1614,10 +1490,8 @@ main :is(h1, h2, h3) {
   padding-left: 2vw;
 }
 .feature .copy h2 {
+  max-width:7.5em;
   font-size: clamp(44px, 4.85vw, 94px);
-}
-.feature h2 em {
-  display: block;
 }
 #selected {
   padding-top: 0;
@@ -1644,29 +1518,26 @@ main :is(h1, h2, h3) {
 .frame.caliza .detail { object-position: 35% 46%; }
 .frame.aurelo .detail { object-position: 73% 40%; }
 .frame.seven .detail { object-position: 65% center; }
+.card:not([hidden]) {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  column-gap:18px;
+}
+.card .frame, .card p {grid-column:1/-1}
+.card .frame {margin-bottom:clamp(16px,1.6vw,32px)}
 .card .tag {
-  display: flex;
-  gap: 0.5em;
-  align-items: center;
+  display:flex;
+  gap:clamp(12px,1.5vw,28px);
+  align-items:center;
+  font-size:12px;
+  white-space:nowrap;
+  color:var(--ash);
 }
-.card .visit {
-  position: absolute;
-  top: auto;
-  right: 0;
-  margin-top: -0.48em;
-  width: clamp(18px, 1.5vw, 34px);
-  height: auto;
-  transform: translate(-4px, -100%);
-  transition: transform .35s var(--ease);
-}
-.card:is(:hover,:focus-visible) .visit {
-  transform: translate(0, calc(-100% - 4px));
-}
-.card h3 {
-  padding-right: 40px;
-  font-size: clamp(34px, 3.2vw, 60px);
-}
-.card p { max-width: 53ch; }
+.card .visit { transition: transform .42s var(--ease); color:var(--ink); }
+.card:is(:hover,:focus-visible) .visit { transform:translate(3px,-3px); }
+.card h3 {font-size:clamp(34px,3.2vw,60px)}
+.card p {max-width:46ch; color:var(--ash); line-height:1.54; font-size:clamp(15px,1.1vw,19px)}
 @media (min-width: 1060px) {
   .collection:not(:has(.card[hidden])) {
     grid-template-columns: repeat(12, minmax(0,1fr));
@@ -1689,7 +1560,9 @@ main :is(h1, h2, h3) {
 }
 @media (max-width: 760px) {
   .card h3 { font-size: clamp(30px,8.6vw,44px); }
-  .card .visit { margin-top: -.34em; }
+  .card .tag {font-size:11px; gap:10px}
+  .card .visit {width:17px; height:17px}
+  .card:not([hidden]) {column-gap:8px}
 }
 @media (max-width: 760px), (max-aspect-ratio: 4/5) and (max-width: 1050px) {
   .feature .photo {
@@ -1916,31 +1789,13 @@ html:has(#walkthrough dialog[open]) {
 /* Keep both the image and action in view on compact phones and landscape screens. */
 @media (max-width: 480px) and (max-height: 740px) {
   :root { --head: 64px; }
-  .hero .rail {
-    margin-top: min(68vw, 34svh);
-    padding-block: 12px max(18px, env(safe-area-inset-bottom));
-  }
-  .hero .lead { margin: 14px 0 24px; line-height: 1.46; }
-  .hero .kicker { margin-bottom: 14px; }
-  .scene:after,.flag .scene:after {
-    background:linear-gradient(0deg,#101010,#100e0b9e 10%,#100e0bac 25%,transparent 60%);
-  }
+
 }
 @media (max-height: 580px) and (min-width: 481px) {
   :root { --head: 56px; --gutter: clamp(20px, 4vw, 72px); }
-  .hero { display: grid; grid-template-rows: auto; align-items: center; }
-  .hero .rail { grid-row: 1; margin-top: 0; padding-block: 16px; display: block; }
   .hero .caption { width: 61%; }
-  .hero .kicker { font-size: 11px; margin-bottom: 12px; }
-  .hero h1, .flag h1 { font-size: clamp(35px, min(6.7vw,12.8svh),80px); }
-  .hero .lead { font-size: clamp(14px, 1.75vw, 17px); margin: 13px 0 20px; line-height: 1.4; max-width: 28em; }
+  .flag h1 { font-size: clamp(35px, min(6.7vw,12.8svh),80px); }
   .hero .btn { width: auto; padding-inline: 18px; }
-  .scene { height: 100%; }
-  .scene:after {
-    inset: 0;
-    width: 81%;
-    background: linear-gradient(90deg, #0c0b0add 0%, #0d0b09a3 52%, transparent);
-  }
   .hero .plate { left: 84%; transform: translateX(-84%); }
   .flag .plate { left: 54%; transform: translateX(-54%); }
   .suite { height: max(264px, 100svh - var(--head)); }
@@ -1950,11 +1805,8 @@ html:has(#walkthrough dialog[open]) {
 }
 @media (max-width: 600px) and (max-height: 475px) {
   .hero .caption { width: 68%; }
-  .hero .btn { font-size: 11px; letter-spacing: .14em; height: 48px; }
-  .hero h1, .flag h1 { font-size: 6.4vw; }
-  .hero .lead { margin: 10px 0 13px; }
-  .hero .kicker { margin-bottom: 9px; }
-  .hero .rail { padding-block: 10px; }
+  .hero .btn { font-size: 13px; height: 48px; }
+  .flag h1 {font-size:6.4vw}
 }
 @media print {
   header, footer nav, .reading, .room-guide, .expand, .portal, .sunlight { display: none !important; }
@@ -2045,23 +1897,20 @@ html:has(#walkthrough dialog[open]) {
 }
 
 /* Portfolio index. The full list remains available without JavaScript. */
-.archive .scope {
-  max-width: min(43%, 500px);
+.archive {padding-block:clamp(38px,5.6vw,116px) clamp(32px,4.4vw,74px);}
+.archive .row {align-items:end; margin-bottom:0}
+.archive .row p {max-width:46ch; margin-top:20px;}
+.archive p a {
+  display:inline;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-decoration-color:var(--gold);
+  text-underline-offset:.2em;
+  transition:text-decoration-color .35s var(--ease);
 }
-.archive .scope > p {
-  max-width: none;
-}
-.archive .scope a {
-  margin-top: 15px;
-}
-#selected .row:has(#found) {
-  align-items: baseline;
-  margin-bottom: 26px;
-}
-#found {
-  font-variant-numeric: tabular-nums;
-  letter-spacing: .14em;
-}
+.archive p a:is(:hover,:focus-visible) {text-decoration-color:currentColor}
+.archive + #selected .rail {padding-top:0; border:0}
+#found {font-variant-numeric:tabular-nums; color:var(--ash); margin-left:auto; font-size:13px;}
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -2093,87 +1942,267 @@ html:has(#walkthrough dialog[open]) {
 .filters button[aria-pressed="true"]:after, .filters button:focus-visible:after {
   transform: scaleX(1);
 }
-.card .available {
-  display: inline-flex;
-  align-items: center;
-  margin-left: 1.1em;
-  gap: 1.1em;
-  letter-spacing: .13em;
-}
-.card .available:before {
-  content: "";
-  width: 2em;
-  height: 1px;
-  background: var(--gold);
-}
 @media (hover:hover) {
   .filters button:hover:after { transform:scaleX(1) }
 }
 @media (max-width: 760px), (max-aspect-ratio: 4/5) and (max-width: 1050px) {
-  .archive .scope { max-width: 35em }
-  .archive .scope a { margin-top: 6px }
+  .archive .row {align-items:stretch; gap:28px;}
+  .archive .row p {margin-top:14px;}
+  #found {position:absolute; clip-path:inset(50%);}
+
   .filters { column-gap: 20px; padding-block: 4px }
   .filters button { font-size: 14px }
 }
 @media (max-width: 400px) {
   .filters { column-gap: 16px }
   .filters button { font-size: 13px }
-  .card .available { gap: .7em; margin-left: .7em }
-  .card .available:before { width: 1.5em }
+
 }
 @media print {
   .filters, #found { display: none !important }
 }
 
-/* The new project sits in the document flow and scrolls away with the cover. */
-#main { --latest-height: 60px; }
-.letter-flight {
-  position:absolute;
-  z-index:3;
-  pointer-events:none;
+/* A single masthead over the bay. The permanent navigation stays on paper below it. */
+.sr {
+  position:absolute !important;
+  width:1px;
+  height:1px;
+  margin:-1px;
+  padding:0;
+  overflow:clip;
+  clip-path:inset(50%);
+  white-space:nowrap;
 }
-.latest {
-  display:flex;
-  justify-content:center;
-  gap:18px;
-  padding:6px 12px;
-  min-height:var(--latest-height);
-  background:var(--linen);
-  color:var(--ink);
+.letter-flight { position:absolute; z-index:3; pointer-events:none }
+html,body {overflow-x:clip}
+::selection {background:var(--linen); color:var(--ink)}
+@media (scripting:none) {
+  body:has(.hero) header {position:relative}
 }
-.latest span {
-  font:500 11px/1.25 Inter, sans-serif;
-  text-transform:uppercase;
-  letter-spacing:.17em;
+body:has(.hero) header {
+  margin-bottom:calc(-1 * var(--head));
+  transition:color .36s var(--ease);
+  background:none;
+  isolation:isolate;
 }
-.latest img { width:66px; height:40px; }
-.latest strong {
-  font:300 29px/1 var(--serif);
-  letter-spacing:-.035em;
-  position:relative;
-}
-.latest strong:after {
+body:has(.hero) header:before {
   content:"";
   position:absolute;
-  inset:auto 0 -4px;
+  z-index:-1;
+  inset:0;
+  background:white;
+  transition:opacity .36s var(--ease);
+}
+body:has(.hero) header:not(.on-paper):not(:has(.menu[open])) {color:var(--ivory)}
+body:has(.hero) header:not(.on-paper):not(:has(.menu[open])):before {opacity:0}
+header .locales,header .panel {color:var(--ink)}
+header .btn {
+  padding:0;
+  height:48px;
+  border:none;
+  background:none;
+  color:inherit;
+}
+header .btn:is(:hover,:focus-visible) {color:inherit}
+header .btn:before {
+  background:currentColor;
+  inset:auto 0 7px;
+  height:1px;
+  transform:none;
+  opacity:.55;
+}
+header .btn.btn:after {bottom:7px}
+header .brand {letter-spacing:-.035em}
+header .picker summary {font-size:13px;letter-spacing:.04em}
+header .picker summary svg {width:16px}
+.hero.home .rail,.hero.flag .rail {
+  padding-top:calc(var(--head) + 40px);
+  padding-bottom:clamp(92px,12svh,160px);
+}
+.hero .scene:after {
+  width:100%;
+  background:linear-gradient(to bottom, #130f0b99, transparent 23%,transparent 68%, #100d0a86),
+             linear-gradient(to right,#16120ede,#13100c72 40%, transparent 69%);
+}
+.hero .plate {
+  --shoreline:8%;
+  top:var(--shoreline);
+  height:calc(100% - var(--shoreline));
+}
+.hero .plate:before {
+  content:"";
+  position:absolute;
+  inset:-9% 0 99.8%;
+  background:var(--sky,linear-gradient(#9f8b7a,#ad998a)) center top / 100% 3800%;
+  transform:scaleY(-1);
+}
+/* Keep the pointed crown out of the sky extension. */
+.flag .plate:before {background-size:100% 7600%}
+/* The mask travels over the plate. The line drawing stays on the same
+   balcony edge at every crop, including while the camera is moving. */
+.drawing {
+  position:absolute;
+  left:71.361%;
+  top:0;
+  width:16.068%;
+  height:82.773%;
+  mask-image:linear-gradient(transparent,black 9%,black 90%,transparent);
+  opacity:0;
+}
+.drawing .paper {display:block;width:100%;height:100%;object-fit:fill}
+.home .yacht {top:83%;width:clamp(100px,13vw,268px); opacity:.86}
+.flag .yacht {top:92.8%}
+@media (prefers-reduced-motion:no-preference) {
+  /* Keep all copy readable on the very first paint. Only the typeset
+     lines settle, without duplicating glyphs while the fonts load. */
+  .hero h1 span {
+    transform-origin:left center;
+    animation:compose 960ms var(--ease) backwards;
+  }
+  .hero h1 span + span {animation-delay:90ms}
+  @keyframes compose {
+    from {transform:translateY(9px) scaleX(1.012)}
+    to {transform:none}
+  }
+}
+.hero.home h1 { font-size:clamp(68px,min(8.25vw,13.8svh),164px); line-height:1.075 }
+.hero .lead {text-wrap:balance;font-size:clamp(16px,1.19vw,21px);max-width:24em;line-height:1.55;margin-block:28px}
+.enter-view {
+  display:inline-flex;
+  gap:16px;
+  align-items:center;
+  font-size:clamp(15px,1.07vw,20px);
+}
+.enter-view svg {width:48px; height:32px;}
+.enter-view span {position:relative}
+.enter-view span:after {
+  content:"";
+  position:absolute;
+  inset:auto 0 -5px;
   height:1px;
   background:var(--gold);
   transform-origin:left;
   transform:scaleX(0);
+  transition:transform .38s var(--ease);
 }
-.latest small { font-size:13px; color:var(--coal); }
-.latest:focus-visible { outline-offset:-4px; }
-.latest:is(:hover,:focus-visible) strong:after { transform:scaleX(1); }
-.latest:is(:hover,:focus-visible) svg { transform:translate(2px,-2px); }
-.latest + .hero { min-height:calc(100svh - var(--head) - var(--latest-height)); }
-@media (prefers-reduced-motion:no-preference) {
-  .latest strong:after, .latest svg { transition:transform .36s var(--ease); }
+.enter-view:is(:hover,:focus-visible,:active) span:after {transform:scaleX(1)}
+.enter-view .turn-tip {transition:transform .4s var(--ease)}
+.enter-view:is(:hover,:focus-visible) .turn-tip {transform:translateX(3px)}
+/* A small cut from exterior to living room identifies the newest addition. */
+.latest {
+  display:flex;
+  width:fit-content;
+  flex:none;
+  gap:20px;
+  align-items:center;
 }
-@media(max-width:620px) {
-  #main { --latest-height:54px; }
-  .latest { gap:clamp(10px, 3.6vw, 18px); }
-  .latest small { display:none; }
-  .latest span { font-size:10px; letter-spacing:.12em; }
-  .latest strong { font-size:25px; }
-  .latest img { width:53px; height:33px; }
+.proof {
+  position:relative;
+  display:block;
+  width:clamp(104px,8.1vw,150px);
+  aspect-ratio:1.62;
+  flex:none;
+  overflow:clip;
+}
+.proof img {position:absolute; inset:0}
+.proof img + img {opacity:0}
+.credit {display:flex; flex-direction:column; align-items:start; gap:5px}
+.credit small {font-size:13px;line-height:1.2}
+.credit strong {font:300 clamp(29px,2.4vw,43px)/1 var(--serif); letter-spacing:-.03em}
+.latest svg {transition:transform .4s var(--ease)}
+.latest:is(:hover,:focus-visible,:active) svg {transform:translate(3px,-3px)}
+.home .latest {
+  position:absolute;
+  bottom:var(--edge);
+  right:0;
+}
+.hero.home {--edge:max(32px,5svh)}
+.hero.home .rail {display:flex; align-items:center; min-height:100svh}
+.archive .latest {align-self:center;}
+.archive .proof {width:clamp(104px,11vw,174px)}
+@media (max-width:1000px) {
+  .hero.home h1 {font-size:7.9vw}
+  .hero .lead {max-width:22em}
+  .latest {gap:14px}
+  .latest svg {width:17px}
+}
+@media (max-width:760px),(max-aspect-ratio:4/5) and (max-width:1050px) {
+  /* The horizon follows the space left above the translated caption.
+     Keep the boat and its wake clear of the text in every language. */
+  .hero.home {grid-template-rows:minmax(42svh,1fr) auto;align-items:end; min-height:100svh}
+  .hero.flag {display:flex;align-items:end;min-height:100svh}
+  .hero.home .rail,.hero.flag .rail {
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:flex-end;
+    min-height:100svh;
+    padding-top:clamp(200px,46svh,675px);
+    padding-bottom:max(22px,env(safe-area-inset-bottom));
+  }
+  .hero.home .rail {min-height:0;padding-top:0}
+  .hero.home .scene {grid-row:1 / 2; height:116%; bottom:auto}
+  .hero.flag .scene {height:72%; min-height:370px}
+  .hero .plate {--shoreline:13%}
+  .hero .plate:before {inset:-16% 0 99.8%}
+  .home .yacht {top:81.6%;width:clamp(83px,21vw,124px)}
+  .hero .scene:after {
+    background:linear-gradient(to bottom,#171411ab, transparent 29%, transparent 52%, #18181575 65%, var(--salt) 100%);
+  }
+  .hero.home h1 {font-size:clamp(44px,min(13.5vw,7.7svh),92px);line-height:1.11}
+  .hero .lead {font-size:clamp(15px,3.8vw,18px);line-height:1.48;max-width:31em;margin:17px 0 11px}
+  .enter-view {font-size:15px;gap:12px}
+  .enter-view svg {width:40px}
+  .home .latest,.archive .latest {
+    position:relative;
+    bottom:auto;
+    width:100%;
+    gap:16px;
+  }
+  .home .latest {
+    margin-top:clamp(20px,3.8svh,56px);
+    padding-top:clamp(14px,2.35svh,28px);
+    border-top:1px solid #ffffff54;
+  }
+  .latest .proof {width:clamp(82px,22vw,116px)}
+  .credit {gap:4px}
+  .credit small {font-size:12px}
+  .credit strong {font-size:clamp(26px,6.6vw,36px)}
+  .latest svg {margin-left:auto}
+  .flag .btn {width:fit-content; padding-inline:20px; margin-top:12px}
+}
+@media (max-width:480px) and (max-height:740px) {
+  .hero.home .rail,.hero.flag .rail {padding-bottom:max(16px,env(safe-area-inset-bottom))}
+  .hero.flag .rail {padding-top:39svh}
+  .hero.home .plate {--shoreline:15%}
+  .hero.home .plate:before {inset:-18% 0 99.8%}
+  .hero .lead {font-size:14px; margin:12px 0 6px;}
+  .home .latest {margin-top:14px; padding-top:12px}
+  .latest .proof {width:74px}
+  .hero.home h1 {font-size:clamp(39px,11.9vw,52px)}
+}
+@media (max-height:580px) and (min-width:481px) {
+  .hero.home,.hero.flag {display:grid;grid-template-rows:auto;align-items:center}
+  .hero.home .rail,.hero.flag .rail {
+    padding-block:calc(var(--head) + 12px) 16px;
+    grid-row:1;min-height:100svh;
+    margin-top:0;
+    align-items:center;
+    flex-direction:row;
+    justify-content:start;
+  }
+  .hero.home h1 {font-size:clamp(34px,min(6.8vw,12.5svh),70px)}
+  .hero .lead {font-size:14px;line-height:1.4;margin-block:12px 8px;max-width:24em}
+  .hero.home .scene,.hero.flag .scene {height:100%;min-height:0}
+  .hero .plate {--shoreline:14%}
+  .hero .plate:before {inset:-17% 0 99.8%}
+  .hero .scene:after {background:linear-gradient(#16120e8a,transparent 28%,transparent 55%,#16120e96),linear-gradient(90deg,#171410bf,transparent 70%)}
+  .home .latest {position:absolute;bottom:18px;gap:12px;width:fit-content;margin-top:0;padding-top:0;border:0;}
+  .home .proof {width:74px}
+  .latest strong {font-size:24px}
+  .credit small {font-size:11px}
+  .home .latest svg {display:none}
+}
+@media (max-width:650px) and (max-height:580px) and (min-width:481px) {
+  .home .proof {display:none}
+  .hero .caption {width:74%}
 }

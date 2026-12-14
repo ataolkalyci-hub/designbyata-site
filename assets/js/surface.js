@@ -38,6 +38,26 @@
     return (((a & rb) * (256 - f) + (b & rb) * f) >>> 8 & rb)
       | (((a & g) * (256 - f) + (b & g) * f) >>> 8 & g) | 0xff000000;
   }
+  // Only crests already catching the sun in the photograph can glint.
+  // Sample contrast across each ridge once, widening the reflection in
+  // the foreground. Attach the light to the displaced source coordinates.
+  function sunlight(source, w, h, axis) {
+    const ridge = new Uint8Array(w * h);
+    for (let y = 1; y < h - 1; y++) {
+      const radius = w * (.027 + .049 * y / h);
+      const center = w * axis;
+      const right = Math.min(w, center + radius);
+      for (let x = Math.max(0, Math.ceil(center - radius)); x < right; x++) {
+        const i = y * w + x;
+        const red = source[i] & 255;
+        const contrast = red - ((source[i-w] & 255) + (source[i+w] & 255)) / 2;
+        if (red < 104 || contrast < 3) continue;
+        const falloff = 1 - ((x - center) / radius) ** 2;
+        ridge[i] = Math.min(116, contrast * 2.3) * falloff ** 2;
+      }
+    }
+    return ridge;
+  }
   function refract(photo, frame, region, mirror) {
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
@@ -52,16 +72,18 @@
     const replica = mirror && canvas.cloneNode();
     if (replica) mirror.append(replica);
     const twin = replica?.getContext("2d");
-    let setup, source, buffer, pixels, previous = -1, w, h;
+    let setup, source, buffer, pixels, ridges, previous = -1, w, h;
     register(photo, (fit, portrait, width, height) => {
-      const { bounds, clip = "none", amount = 1 } = region(portrait);
+      const { bounds, clip = "none", amount = 1, sun } = region(portrait);
       const [l,t,r,b] = bounds;
       fit(canvas, l, t, r, b);
       canvas.style.clipPath = clip;
-      const scale = Math.min(1, 1120 / (width * (r-l)), Math.sqrt((mirror ? 99000 : 152000) / (width * height * (r-l) * (b-t))));
+      // Use the full pixel budget for the exceptionally wide sunset strip.
+      const maxWidth = sun == null ? 1120 : 1380;
+      const scale = Math.min(1, maxWidth / (width * (r-l)), Math.sqrt((mirror ? 99000 : 152000) / (width * height * (r-l) * (b-t))));
       w = Math.max(12, Math.round(width * (r-l) * scale));
       h = Math.max(10, Math.round(height * (b-t) * scale));
-      setup = { l,t,r,b,amount };
+      setup = { l,t,r,b,amount,sun };
       source = null;
       canvas.style.visibility = "hidden";
       if (replica) replica.style.cssText = canvas.style.cssText;
@@ -75,6 +97,7 @@
       canvas.height = h;
       ctx.drawImage(photo, -l*w/(r-l), -t*h/(b-t), w/(r-l), h/(b-t));
       source = new Uint32Array(ctx.getImageData(0,0,w,h).data.buffer);
+      if (setup.sun != null) ridges = sunlight(source, w, h, setup.sun);
       buffer = ctx.createImageData(w,h);
       pixels = new Uint32Array(buffer.data.buffer);
       canvas.style.visibility = "";
@@ -107,14 +130,20 @@
           const c = sin(p * .31 + phase * 2.87 + time * 3.1 + .8 * b);
           const stepX = (amp * (a * 1.54 + b + c * .64) - dx) / 8;
           const stepY = (amp * (roll + .7 * a - b * .62 + c * .41) - dy) / 8;
+          const light = ridges && strength * Math.max(0, .32 + .41 * a - .28 * b);
           const end = Math.min(x + 8, w);
           for (let j = x; j < end; j++, dx += stepX, dy += stepY) {
             const sx = Math.max(0, Math.min(j + dx, w - 1.001));
             const sy = Math.max(0, Math.min(y + dy, h - 1.001));
             const i = (sy | 0) * w + (sx | 0);
             const f = (sx * 256) & 255;
-            pixels[y * w + j] = mix(mix(source[i], source[i+1], f),
-              mix(source[i+w], source[i+w+1], f), (sy * 256) & 255);
+            const fy = (sy * 256) & 255;
+            let color = mix(mix(source[i], source[i+1], f), mix(source[i+w], source[i+w+1], f), fy);
+            if (light) {
+              const glow = (ridges[i] * (256 - fy) + ridges[i+w] * fy) * light >> 8;
+              if (glow) color = mix(color, 0xffb9e6ff, glow);
+            }
+            pixels[y * w + j] = color;
           }
         }
       }

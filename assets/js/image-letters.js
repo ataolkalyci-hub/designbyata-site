@@ -66,6 +66,7 @@ export function mosaic(canvas, node, photo, type) {
   if (!cells.length) return;
   const scroll = type === 'architecture';
   const side = type === 'stone' && media.right < rect.left;
+  const facade = type === 'facade';
   // Only capture the strip of pixels used by this title.
   let w = Math.min(media.width * 0.83, Math.max(140, mask.width * 1.24));
   let h = Math.min(media.height * 0.24, Math.max(54, rect.height * 1.16));
@@ -76,6 +77,13 @@ export function mosaic(canvas, node, photo, type) {
     h = media.height * 0.417;
     left = media.left + media.width * 0.114;
     top = media.top + media.height * 0.278;
+  } else if (facade) {
+    // Sample the actual stack of curved balconies in the sail panorama,
+    // using the uncropped image box even on a narrow portrait display.
+    w = media.width * 0.064;
+    h = media.height * 0.46;
+    left = media.left + media.width * 0.657;
+    top = media.top + media.height * 0.324;
   } else if (side) {
     w = media.width * 0.52;
     h = Math.min(media.height * 0.46, h * 1.65);
@@ -136,7 +144,7 @@ export function mosaic(canvas, node, photo, type) {
   });
   const ctx = canvas.getContext('2d');
   ctx.setTransform(dpr, 0, 0, dpr, -x0 * dpr, -y0 * dpr);
-  const rows = scroll
+  const rows = facade ? 34 : scroll
     ? w < 550
       ? 13
       : 15
@@ -150,7 +158,8 @@ export function mosaic(canvas, node, photo, type) {
     const X = left + col * sw,
       Y = top + row * sh;
     const delay = 0.051 * (1 - Math.cos((col / cols) * 6.28)) + 0.125 * (1 - row / rows);
-    const bend = side ? -0.28 * h : 0.107 * h * Math.sin((col / cols) * 6.28 + row * 0.35);
+    const bend = facade ? -h * (0.08 + 0.12 * row / rows)
+      : side ? -0.28 * h : 0.107 * h * Math.sin((col / cols) * 6.28 + row * 0.35);
     return { x, y, X, Y, delay, bend, sway: w * 0.026 * Math.cos(row * 0.73) };
   });
   return (p) => {
@@ -220,7 +229,7 @@ export function titleFlights(preference) {
     const task = { canvas: overlay };
     active.set(node, task);
     const start = performance.now();
-    const duration = type === 'room' ? 1420 : type === 'card' ? 1180 : 1640;
+    const duration = type === 'room' || type === 'facade' ? 1420 : type === 'card' ? 1180 : 1640;
     function tick(t) {
       const p = clamp((t - start) / duration);
       if (p >= 1 || document.hidden || preference.matches) {
