@@ -585,3 +585,53 @@
 }
 .suite .retry-panorama:disabled {cursor:wait}
 .suite .retry-panorama:focus-visible {outline:2px solid white;outline-offset:4px}
+
+/* In the salon the window is the source. Its reflection follows the
+   diagonal of the stone floor and turns with the panorama. */
+[data-tour=tower] [data-scene=lounge] .room-light {display:none}
+@media (prefers-reduced-motion:no-preference) {
+  [data-tour=tower] [data-photo=lounge] .local-light::before {
+    inset:22% 25% 39% 59%;
+    background:radial-gradient(ellipse closest-side at 48% 54%,#fff9db 3%,#ffdda1 27%,transparent);
+    --reflected:bay-light;
+    --tempo:9s;
+    animation-delay:-4s;
+  }
+  [data-tour=tower] [data-photo=lounge] .local-light::after {
+    inset:59% 28% 1% 43%;
+    background:linear-gradient(122deg,transparent 46%,#ffdc9a 56%,#fff4cf 63%,transparent 73%);
+    mask-image:radial-gradient(ellipse 57% 96% at 63% 21%,black 7%,transparent 96%);
+    clip-path:polygon(77% 0,86% 0,72% 100%,0 100%,71% 32%);
+    --reflected:stone-light;
+    --tempo:9s;
+    animation-delay:-3.4s;
+  }
+  [data-tour=tower] [data-photo=lounge] .waterline {opacity:.95}
+  /* Glaze on the walnut table, masked around the bowl and the books. */
+  [data-tour=tower] .local-light .walnut {
+    position:absolute;
+    left:41.897%;
+    top:61.602%;
+    width:9.30%;
+    height:4.80%;
+    clip-path:polygon(0 98%,12% 0,17% 0,19% 43%,31% 74%,44% 74%,50% 47%,55% 32%,56% 49%,59% 75%,81% 75%,81% 24%,86% 0,88% 0,100% 98%);
+    background:linear-gradient(104deg,transparent 37%,#ffeac1 53%,transparent 64%,#ffd593 89%,transparent);
+    animation:wood-light 9s var(--sine) -3.4s infinite alternate paused;
+  }
+  [data-tour=tower] .awake .local-light .walnut {animation-play-state:running}
+  @keyframes wood-light {from {opacity:.02} to {opacity:.18}}
+  @keyframes bay-light {
+    from {opacity:.03;transform:scale(.94)}
+    to {opacity:.24;transform:scale(1.03)}
+  }
+  @keyframes stone-light {
+    from {opacity:.03;transform:translateX(-1%)}
+    to {opacity:.2;transform:translateX(1.5%)}
+  }
+}
+
+[data-tour=tower] .local-light canvas.passage {
+  inset:51.51934% auto auto 48.34254%;
+  width:11.04972%;
+  height:3.59116%;
+}

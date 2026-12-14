@@ -15,6 +15,10 @@
   const ease = (x) => 0.5 - 0.5 * Math.cos(Math.PI * x);
   const curve = "cubic-bezier(.22,1,.36,1)";
   const salon = Number(stops[1].dataset.angle);
+  const tower = host.dataset.tour === "tower";
+  const entranceAngle = (progress) => salon - .052 * (1 - ease(progress ** 1.18));
+  let dolly = 1, pitch = 0, returning = null;
+  let halfView, halfOpening, offset;
   const wave = window.studioMotion?.wave ?? "cubic-bezier(.37,0,.63,1)";
   let still = reduced.matches, index=0, intent=0;
   let angle = salon, zoom = 1, width = 1, lift=0, flight = 0, turn, lens, touch, speed = 0;
@@ -86,9 +90,12 @@
     for(const draw of streams) draw(elapsed);
   }
   function drift() {
-    const playing = visible && !document.hidden && !still && !touch && flight === 1 && !catalogue?.open;
-    suite.classList.toggle("awake",playing);
-    if (playing && streams.length) {
+    const exposed = visible && !document.hidden && !still && !catalogue?.open;
+    const playing = exposed && !touch && flight === 1 && !returning;
+    // The bay stays alive through the threshold and while looking around.
+    const lit = tower && !index ? exposed && started : playing;
+    suite.classList.toggle("awake",lit);
+    if (lit && streams.length) {
       if (!wetFrame) {
         wetLast = performance.now();
         wetFrame = requestAnimationFrame(ripple);
@@ -116,7 +123,8 @@
     drift();
   }
   function paint() {
-    track.style.transform = "translate(-50%,-50%) scale("+zoom+") translate("+ -wrap(angle-.5)*100+"%,"+lift+"%)";
+    track.style.transform = "translate(-50%,-50%) scale(" + zoom * dolly + ") translate(" +
+      -wrap(angle-.5)*100 + "%," + (lift + pitch) + "%)";
     if(index===0){
       for(const stop of stops){
         const active=String(Math.abs(distance(angle-Number(stop.dataset.angle)))<.085);
@@ -126,6 +134,16 @@
   }
   function resize() {
     width=track.offsetWidth || 1;
+    if (tower && door) {
+      // Frame once per resize. The portrait shot passes one full-size
+      // jamb. In landscape retain enough overscan for the lateral step.
+      const w = suite.clientWidth, h = suite.clientHeight;
+      const span = Math.max(w * 1.075, h * 1.82);
+      halfView = w / 2;
+      halfOpening = span * .2226;
+      offset = w < h ? halfOpening - .14 * w : .032 * w;
+      door.style.width = span + "px";
+    }
     paint();
   }
   function reveal() {
@@ -134,8 +152,51 @@
     if(places)places.tray.hidden=false;
     suite.classList.add("entered");
   }
+  // The near jamb passes the lens before the view settles on the bay.
+  // The shot is independent of the user's zoom, so taking the controls
+  // halfway through a move doesn't jump to the final photograph.
+  function approachBay(dt) {
+    let back = 0;
+    if (returning) {
+      returning.t = Math.min(1, returning.t + dt / returning.duration);
+      back = 1 - ease(returning.t);
+      flight = returning.from * back;
+      zoom = 1 + (returning.zoom - 1) * back;
+      lift = returning.lift * back;
+      if (!back) returning = null;
+    } else {
+      flight = Math.min(1, flight + dt / (steered ? 1650 : 4460));
+    }
+    const progress = ease(flight);
+    const remaining = 1 - progress;
+    // Project the doorway and the far room from different depths. Keep
+    // the ceiling and floor beyond the two edges of the widening aperture.
+    dolly = 1 - .31 * remaining ** 2.55;
+    pitch = -2.1 * remaining ** 2 - 3.4 * progress ** 2;
+    const near = 1 / (1 - .855 * progress);
+    const lateral = offset * remaining ** 2;
+    // The aperture is 63.63% of a 106%-high sheet. Reveal the controls
+    // as soon as both the lintel and the closer upright leave the frame.
+    door.hidden = near * .6363 * 1.06 > 1.01 && near * halfOpening > halfView + lateral + 2;
+    if (!door.hidden)
+      door.style.transform = "translateX(" + lateral + "px) scale(" + near + ")";
+    if (!steered) {
+      angle = entranceAngle(flight);
+      if (returning) angle += back * returning.offset;
+    }
+    if (door.hidden) reveal();
+    if (flight === 1 && !returning) drift();
+  }
+  function takeControl() {
+    if (returning) {
+      returning = null;
+      drift();
+    }
+    steered = true;
+  }
   function move(dt) {
-    if(flight<1){
+    if (tower && (flight < 1 || returning)) approachBay(dt);
+    else if(flight<1){
       flight=Math.min(1,flight+dt/3900);
       const approach=ease(flight);
       door.style.transform="scale("+1/(1-.81*approach)+")";
@@ -168,20 +229,22 @@
     // A timed entrance or turn follows elapsed visible time. Only
     // pointer inertia needs a bounded integration step on a slow device.
     const dt = last ? Math.max(0, now - last) : 0;
-    move(flight < 1 || turn || lens ? dt : Math.min(dt,60));
+    move(flight < 1 || returning || turn || lens ? dt : Math.min(dt,60));
     last=now;
     run();
   }
   function run() {
     if(!ready || !started || !visible || document.hidden || frame || still)return;
-    if(flight<1||turn||lens||(speed&&!touch)) {
+    if(flight<1||returning||turn||lens||(speed&&!touch)) {
       // Count from the input, including the wait for the first paint.
       if (!last) last = performance.now();
       frame=requestAnimationFrame(tick);
     } else last=0;
   }
   function finish(){
-    flight=zoom=1;
+    flight=zoom=dolly=1;
+    pitch=tower && !index ? -3.4 : 0;
+    returning=null;
     if(door)door.hidden=true;
     turn=lens=null;
     speed=lift=0;
@@ -191,7 +254,7 @@
   }
   function go(target) {
     speed=0;
-    steered=true;
+    takeControl();
     if(still){angle=target;paint();}
     else {
       const delta=distance(target-angle);
@@ -203,7 +266,8 @@
     go((turn?turn.start+turn.delta:angle)+sign/12);
   }
   function magnify() {
-    if(flight<1)finish();
+    if (tower) takeControl();
+    else if(flight<1)finish();
     const to=(lens?.to??zoom)>1?1:1.32;
     places.magnify.setAttribute("aria-pressed",String(to>1));
     if(still){zoom=to;lift=0;paint();return;}
@@ -240,11 +304,12 @@
     const dx=touch.x-e.clientX,dy=touch.y-e.clientY;
     if(!touch.moving){
       if(Math.max(Math.abs(dx),Math.abs(dy))<4||(zoom<=1&&Math.abs(dx)<Math.abs(dy)))return;
-      steered=touch.moving=true;
+      takeControl();
+      touch.moving=true;
       turn=null;
-      if(flight<1)finish();
+      if(!tower && flight<1)finish();
     }
-    const change=dx/(width*zoom);
+    const change=dx/(width*zoom*dolly);
     angle+=change;
     if(zoom>1&&!lens)lift=Math.max(-10,Math.min(10,lift-dy/width*220));
     const dt=Math.max(7,e.timeStamp-touch.t);
@@ -260,6 +325,21 @@
   };
 
   function replay(){
+    if (tower && !still && door?.naturalWidth) {
+      if (returning || flight < .08) return;
+      // Retrace the current view to the entrance without a blackout.
+      returning = {
+        from: flight, zoom, lift, offset: distance(angle - entranceAngle(flight)),
+        t: 0, duration: 700 + 760 * flight,
+      };
+      turn = lens = null;
+      speed = 0;
+      steered = false;
+      places?.magnify.setAttribute("aria-pressed", "false");
+      drift();
+      run();
+      return;
+    }
     finish();
     if(still||!door?.naturalWidth)return;
     look.animate([{opacity:.35},{opacity:1}],{duration:900,easing:curve});
@@ -277,8 +357,19 @@
     previous?.remove();
     dissolve=previous=null;
   }
-  // Bounds live on the unrolled photograph. Cut around the wheel, handrails,
-  // pool edges and jetty so they never sway with their own reflections.
+  // The visible water is split at the window mullions and cut around the
+  // island, the balcony planters and the reflection under the sun. Bounds
+  // are measured in the original 2172 × 724 panorama.
+  const bay = [
+    {bounds:[1096/2172,365/724,1194/2172,404/724], amount:1.45},
+    {bounds:[1204/2172,356/724,1334/2172,411/724], amount:1.04,
+      clip:"polygon(0 18%,21% 18%,21% 99%,24% 99%,24% 18%,50% 18%,50% 0,59% 0,59% 47%,62% 44%,62% 0,100% 0,100% 32%,72% 34%,49% 60%,44% 100%,0 95%)"},
+    {bounds:[1346/2172,356/724,1490/2172,422/724], amount:1.64, sun:104/144,
+      clip:"polygon(0 4%,32% 4%,32% 0,100% 0,100% 83%,78% 83%,78% 48%,56% 39%,46% 60%,56% 100%,26% 100%,24% 39%,0 26%)"},
+    {bounds:[1502/2172,357/724,1577/2172,389/724], amount:1.24},
+  ];
+  // Cut around the wheel, handrails, pool edges and jetty so they never
+  // sway with their own reflections.
   const water = {
     spa: {bounds:[.244,.613,.744,.825], amount:.67,
       clip:"polygon(20% 0,80% 0,100% 100%,0 100%)"},
@@ -304,6 +395,81 @@
         clip:"polygon(0 0,100% 0,100% 35%,90% 50%,70% 84%,62% 95%,51% 95%,32% 65%,23% 52%,0 14%)"},
     ],
   };
+  // Cut the launch from the original exposure. The 240 × 26 strip sits
+  // behind three panes of glass, at x=1050, y=373 on the unrolled room.
+  function crossing(details) {
+    const strip = document.createElement("canvas");
+    strip.width = 240;
+    strip.height = 26;
+    strip.className = "passage";
+    const twin = strip.cloneNode();
+    const ctx = strip.getContext("2d"), repeat = twin.getContext("2d");
+    if (!ctx || !repeat) return;
+    details[0].append(strip);
+    details[1].append(twin);
+
+    // Fill only the old hull and wake from the water above and below.
+    // Keeping the samples in the same column preserves the glass joints.
+    const sea = strip.cloneNode();
+    const clean = sea.getContext("2d");
+    if (!clean) return;
+    clean.drawImage(photo, 1050,373,240,26, 0,0,240,26);
+    const patch = clean.getImageData(0,0,240,26);
+    const px = patch.data;
+    const native = px.slice();
+    for (let x = 0; x < 240; x++) {
+      const hull = x > 67 && x < 101;
+      const line = Math.round(15 - .046 * (x - 85));
+      const top = hull ? 4 : line - 4, bottom = hull ? 21 : line + 4;
+      const first = (top * 240 + x) * 4, last = (bottom * 240 + x) * 4;
+      for (let y = 0; y < 26; y++) {
+        const i = (y * 240 + x) * 4;
+        if (x < 68 || y <= top || y >= bottom) {
+          px[i + 3] = 0;
+          continue;
+        }
+        const v = (y - top) / (bottom - top);
+        for (let c = 0; c < 3; c++) {
+          const mid = native[first+c] * (1-v) + native[last+c] * v;
+          // Preserve the fine surface texture inside the vacated hull.
+          px[i+c] = hull && (y < 6 || y > 16)
+            ? .45 * mid + .55 * native[i + 36*4 + c] : mid;
+        }
+      }
+    }
+    clean.putImageData(patch,0,0);
+    const cut = new Path2D("M-15 -4L-6 -5L-1 -9L3 -8L6 -5L10 -5L15 0L5 3L-11 3Z");
+    const glass = new Path2D();
+    glass.rect(4,0,34,26);
+    glass.rect(46,0,98,26);
+    glass.rect(154,0,86,26);
+    ctx.clip(glass);
+    return time => {
+      const travel = (time * 4.8 + 184) % 372 - 184;
+      const x = 85 - travel, y = 15 + .046 * travel + .28 * Math.sin(time * 1.6);
+      ctx.clearRect(0,0,240,26);
+      ctx.drawImage(sea,0,0);
+      ctx.save();
+      ctx.translate(x,y);
+      const wake = ctx.createLinearGradient(9,0,168,0);
+      wake.addColorStop(0,"rgba(255,250,224,.88)");
+      wake.addColorStop(.44,"rgba(244,246,224,.45)");
+      wake.addColorStop(1,"rgba(238,249,238,0)");
+      ctx.strokeStyle = wake;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(8,0);
+      for (let n = 14; n <= 168; n += 4)
+        ctx.lineTo(n,(10-n)*.046 + .38*Math.sin(n*.33 - time*1.7));
+      ctx.stroke();
+      ctx.clip(cut);
+      ctx.drawImage(photo,1120,379,30,12,-15,-9,30,12);
+      ctx.restore();
+      repeat.clearRect(0,0,240,26);
+      repeat.drawImage(strip,0,0);
+    };
+  }
+
   function dress(strip,img,scene) {
     const copy=img.cloneNode();
     copy.alt="";
@@ -327,12 +493,21 @@
       strip.append(detail);
     }
     const details = strip.querySelectorAll(".local-light");
-    const patches = water[scene.id];
+    const patches = tower && scene.id === "lounge" ? bay : water[scene.id];
     if (patches) {
       for (const patch of [patches].flat()) {
         const draw = window.photoSurface?.refract(copy, details[0], () => patch, details[1]);
         if (draw) streams.push(draw);
       }
+    }
+    if (tower && scene.id === "lounge") {
+      for (const detail of details) {
+        const reflection = document.createElement("span");
+        reflection.className = "walnut";
+        detail.append(reflection);
+      }
+      const launch = crossing(details);
+      if (launch) streams.push(launch);
     }
     if (scene.id === "spa") {
       for (const detail of details) {
@@ -472,6 +647,7 @@
     if(again)again.hidden=!door?.naturalWidth;
     ready=true;
     resize();sizeObserver.observe(track);
+    if (tower) sizeObserver.observe(suite);
     if(door?.naturalWidth&&!still)move(0);
     else finish();
     breathe();
