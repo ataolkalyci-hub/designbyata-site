@@ -267,6 +267,19 @@
         const dy = major ? -3 * (1.4 / 1.06) : -3;
         layer(g, sweep, 9 + ((i * 3) % 5), move(dx, dy, 0.018, amount ? 0.079 : 0.029), phase);
         if (!amount) {
+          // The compact plan view pans one full-width contact print. Keep its
+          // water on that moving plane, under the same mask as the 360° room.
+          const print = frame.querySelector(".negative .print");
+          if (print) {
+            // The pointer looks through the same small arc as the camera.
+            const axis = frame.closest("#sightlines").querySelector(".axis");
+            layer(g, print, 15, move(1.15, .25), .44);
+            layer(g, axis, 15, v => ({transform: "rotate(" + (0.5 - v) * 4.14 + "deg)"}), .44);
+            const waves = window.photoSurface?.lounge?.map(patch =>
+              window.photoSurface.refract(img, print, () => patch)
+            );
+            if (waves) g.ripple = (t, level) => waves.forEach(draw => draw(t, level));
+          }
           layer(g, decorative(frame, "window-light"), 9.7, move(22, -3, 0.012, 0.068), 0.42);
         } else {
           let world;
@@ -667,7 +680,7 @@
     if (!ready?.fly(el, photo, feature ? "facade" : "card")) headline(el, metrics);
   }
   const targets =
-    "main h1,main h2:not(.sr),main h3,.kicker,.card .tag,main p:not([role]),.frame,.band,.photo,.facts dl>div,.formbox,footer .bottom,footer .legal";
+    "main h1,main h2:not(.sr),main h3,.kicker,.card .tag,main p:not([role]),.frame,.band,.photo,.draft,.study-view,.facts dl>div,.formbox,footer .bottom,footer .legal";
   const entries = new IntersectionObserver(
     (batch) => {
       const ready = batch.filter((e) => e.intersectionRatio >= 0.18);
@@ -688,7 +701,10 @@
           const order = [...el.parentElement.children].indexOf(el);
           animate(el, { opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }, 960, 68 * order);
         }
-        else if (el.matches(".frame,.band,.photo"))
+        else if (el.matches(".draft"))
+          animate(el, { clipPath: "inset(0 100% 0 0)", opacity: .3 },
+            { clipPath: "inset(0 0 0 0)", opacity: 1 }, 1200);
+        else if (el.matches(".frame,.band,.photo,.study-view"))
           animate(
             el,
             { clipPath: "inset(8% 0 30%)", opacity: 0.18 },
