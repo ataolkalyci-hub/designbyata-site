@@ -85,33 +85,45 @@
   );
   all("main section").forEach((section) => sections.observe(section));
 
-  const watch = new IntersectionObserver((entries) => {
-    for (const entry of entries)
-      entry.target.classList.toggle("active", entry.intersectionRatio >= 0.001);
-  }, { threshold: 0.001 });
-  all(".opening,.photograph,.work").forEach((el) => watch.observe(el));
+  const watch = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) entry.target.classList.toggle("active", entry.intersectionRatio >= 0.001);
+    },
+    { threshold: 0.001 },
+  );
+  all(".opening,.photograph,.work,.note").forEach((el) => watch.observe(el));
   const present = () => document.documentElement.classList.toggle("away", document.hidden);
   document.addEventListener("visibilitychange", present);
   present();
 
-  const arrive = new IntersectionObserver((entries) => {
-    for (const item of entries) {
-      if (!item.isIntersecting) continue;
-      arrive.unobserve(item.target);
-      if (reduced.matches) continue;
-      const entry = item.target.animate([{opacity: .26, transform:"translateY(14px)"}, {opacity:1, transform:"none"}],
-        { duration: 1080, easing:"cubic-bezier(.22,1,.36,1)" });
-      const finish = () => entry.finish();
-      reduced.addEventListener("change",finish);
-      entry.onfinish = () => reduced.removeEventListener("change",finish);
-    }
-  }, {threshold:.12});
-  all("#works h2,.note,.essay").forEach(el=>arrive.observe(el));
+  const arrive = new IntersectionObserver(
+    (entries) => {
+      for (const item of entries) {
+        if (!item.isIntersecting) continue;
+        arrive.unobserve(item.target);
+        if (reduced.matches) continue;
+        const entry = item.target.animate(
+          [
+            { opacity: 0.26, transform: "translateY(14px)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 1080, easing: "cubic-bezier(.22,1,.36,1)" },
+        );
+        const finish = () => entry.finish();
+        reduced.addEventListener("change", finish);
+        entry.onfinish = () => reduced.removeEventListener("change", finish);
+      }
+    },
+    { threshold: 0.12 },
+  );
+  all("#works h2,.note,.essay").forEach((el) => arrive.observe(el));
 
   const works = [
     {
       title: "Umbral",
-      detail: [0.81, 0.29],
+      detail: [0.81, 0.24],
+      crop: [0.67, 0.212],
+      gesture: [0.68, 0.195],
       detailName: ["Dry brush", "Pincel seco"],
       size: "200 × 143 cm",
       ratio: 5 / 7,
@@ -125,6 +137,8 @@
     {
       title: "Mediodía",
       detail: [0.81, 0.79],
+      crop: [0.73, 0.732],
+      gesture: [0.424, 0.565],
       detailName: ["Raw linen", "Lino crudo"],
       size: "200 × 400 cm",
       ratio: 2,
@@ -138,6 +152,8 @@
     {
       title: "Marea",
       detail: [0.75, 0.29],
+      crop: [0.6, 0.306],
+      gesture: [0.326, 0.536],
       detailName: ["Indigo", "Índigo"],
       size: "200 × 143 cm",
       ratio: 5 / 7,
@@ -150,36 +166,244 @@
     },
   ];
   const plates = all(".work .art");
-  let current;
+  const stops = all("[data-angle]");
+  const catalogue = find("#catalogue");
+  const brush = find("#brush");
+  const motion = window.calizaTransitions(catalogue, reduced);
+  const look = find(".look"),
+    panorama = find(".surround img");
+  let current,
+    chosen,
+    origin,
+    closing = false,
+    intent = 0;
   const showArt = window.artworkViewer(
-    find("#catalogue"),
-    (delta) => inspect(current + delta),
+    catalogue,
+    (delta) => inspect(chosen + delta),
     () => local("Reset zoom", "Restablecer zoom"),
   );
-  function inspect(index) {
-    current = (index + works.length) % works.length;
-    const work = works[current];
+  function smallPlate(plate) {
+    const art = plate.cloneNode(true);
+    art.setAttribute("aria-hidden", "true");
+    const img = art.firstElementChild;
+    img.sizes = "80px";
+    img.alt = "";
+    delete img.dataset.alt;
+    return art;
+  }
+  const next = find(".next");
+  const miniatures = plates.map((plate, i) => {
+    stops[i].prepend(smallPlate(plate));
+    const button = document.createElement("button");
+    button.className = "miniature";
+    button.setAttribute("aria-label", works[i].title);
+    button.append(smallPlate(plate));
+    button.onclick = () => inspect(i);
+    next.before(button);
+    return button;
+  });
+
+  // The two strips are periodic. Use the copy nearest the current line of
+  // sight, measuring the actual rendered photograph even while it is drifting.
+  function position(i) {
+    if (origin?.closest(".readings")) {
+      const sample = all(".readings .sample")[i];
+      return { box: sample.firstElementChild.getBoundingClientRect(), edge: sample.getBoundingClientRect() };
+    }
+    if (origin?.classList.contains("work")) return { box: plates[i].getBoundingClientRect() };
+    if (origin !== look || !find(".portal").hidden) return;
+    const wall = panorama.getBoundingClientRect(),
+      view = look.getBoundingClientRect();
+    if (!wall.width) return;
+    const [l, r, t, b] = works[i].bounds;
+    const turn = Math.round((view.left + view.width / 2 - wall.left) / wall.width - (l + r) / 2);
+    return {
+      box: new DOMRect(
+        wall.left + (turn + l) * wall.width,
+        wall.top + t * wall.height,
+        (r - l) * wall.width,
+        (b - t) * wall.height,
+      ),
+    };
+  }
+
+  function swatch(area, art, point) {
+    area.style.setProperty("--crop-x", -100 * point[0] + "%");
+    area.style.setProperty("--crop-y", -100 * point[1] + "%");
+    area.replaceChildren(art);
+  }
+  all(".readings button").forEach((button, i) => {
+    const sample = document.createElement("span");
+    sample.className = "sample";
+    sample.setAttribute("aria-hidden", "true");
+    const art = smallPlate(plates[i]);
+    art.firstElementChild.sizes = "480px";
+    swatch(sample, art, works[i].gesture);
+    button.prepend(sample);
+    button.setAttribute("aria-haspopup", "dialog");
+    button.onclick = () => inspect(i, button);
+  });
+
+  function artworkLabel(work, art) {
     find("#work-title").textContent = work.title;
-    find("#edition").textContent = " · 2026";
     find("#medium").textContent = local(...work.medium);
     find("#size").textContent = work.size;
     find("#description").textContent = local(...work.description);
     const label = local(...work.detailName);
-    find("#brush span").textContent = label;
-    find("#brush").setAttribute("aria-label",local("Enlarge detail","Ampliar detalle") + " · " + label);
-    const art = plates[current].cloneNode(true);
-    // Fetch the original only on inspection. The contact sheet uses smaller images.
-    art.firstElementChild.removeAttribute("srcset");
-    art.firstElementChild.loading = "eager";
-    showArt(art, work.ratio);
+    find(".material").textContent = label;
+    swatch(find("#brush .sample"), art.cloneNode(true), work.crop);
+    detailState(false);
+    miniatures.forEach((b, i) => b.setAttribute("aria-pressed", i === current));
   }
-  find("#brush").onclick = () => showArt.detail(...works[current].detail);
-  all("[data-work]").forEach((button) => (button.onclick = () => inspect(Number(button.dataset.work))));
+  function detailState(active) {
+    brush.setAttribute("aria-pressed", active);
+    const label = active
+      ? local("Whole work", "Obra completa")
+      : local("Enlarge detail", "Ampliar detalle") + " · " + local(...works[current].detailName);
+    brush.setAttribute("aria-label", label);
+  }
 
-  // Resolve the artwork against either copy of the wrapping panorama, even mid-turn.
-  const look = find(".look"),
-    panorama = find(".surround img");
-  const angles = all("[data-angle]").map((button) => Number(button.dataset.angle));
+  // Present the decoded contact print immediately. Trade it for the larger
+  // source in place, without disturbing a close look or a pinch in progress.
+  async function inspect(index, source) {
+    if (closing) return;
+    find(".print-error")?.remove();
+    const i = (index + works.length) % works.length;
+    chosen = i;
+    const first = !catalogue.open;
+    if (!first && i === current) {
+      ++intent;
+      find("#fit").click();
+      return;
+    }
+    const key = ++intent;
+    const art = plates[i].cloneNode(true);
+    const img = art.firstElementChild;
+    const original = img.src;
+    img.removeAttribute("srcset");
+    img.removeAttribute("sizes");
+    const plate = plates[i].firstElementChild;
+    const preview = plate.srcset.split(" ")[0];
+    img.src = plate.currentSrc || preview;
+    img.loading = "eager";
+    try {
+      await img.decode();
+    } catch {
+      img.src = img.src === original ? preview : original;
+      try {
+        await img.decode();
+      } catch {
+        if (key === intent) {
+          chosen = current;
+          const note = document.createElement("p");
+          note.className = "print-error";
+          note.setAttribute("role", "status");
+          note.textContent = local(
+            "Couldn’t load the painting. Select it to try again.",
+            "No se pudo cargar la obra. Selecciónala para volver a intentarlo.",
+          );
+          (catalogue.open ? catalogue : find("dialog.full[open]") || document.body).append(note);
+          setTimeout(() => note.remove(), 4500);
+        }
+        return;
+      }
+    }
+    if (key !== intent) return;
+    motion.finish();
+    const previous = first ? null : motion.snapshot();
+    const direction = (i - current + works.length) % works.length === 1 ? 1 : -1;
+    if (first) origin = source;
+    const box = first && position(i);
+    current = i;
+    const work = works[i];
+    artworkLabel(work, art);
+    showArt(art, work.ratio);
+    art.getAnimations().forEach((a) => a.cancel());
+    if (first) {
+      if (box?.edge) {
+        art.style.transition = "none";
+        showArt.detail(...work.gesture, 2.75);
+      }
+      motion.passage(box, false);
+      art.style.transition = "";
+    } else motion.sweep(previous, i, direction);
+    // A canvas can also be picked at the edge of a free panorama. Bring it
+    // to the centre behind the page so it is still there on the return.
+    if (origin === look && i !== destination && (!first || stops[i].getAttribute("aria-pressed") !== "true"))
+      stops[i].click();
+    if (img.src !== original) {
+      const high = img.cloneNode();
+      high.src = original;
+      high
+        .decode()
+        .then(() => {
+          if (!catalogue.open || art !== find(".surface>.art")) return;
+          img.replaceWith(high);
+          find("#brush .sample .art").replaceChildren(high.cloneNode());
+        })
+        .catch(() => {}); // the smaller print stays usable offline
+    }
+  }
+  function leave() {
+    if (closing || !catalogue.open) return;
+    ++intent;
+    closing = true;
+    motion.finish();
+    motion.passage(position(current), true, () => {
+      catalogue.close();
+      closing = false;
+    });
+  }
+  find("#catalogue .close").onclick = leave;
+  catalogue.oncancel = (e) => {
+    e.preventDefault();
+    leave();
+  };
+  const manual = () => {
+    if (!catalogue.open || closing) return;
+    motion.finish();
+    detailState(false);
+  };
+  catalogue.addEventListener(
+    "pointerdown",
+    (event) => {
+      if (event.target.closest(".surface,.zoom")) manual();
+    },
+    true,
+  );
+  catalogue.addEventListener(
+    "keydown",
+    (event) => {
+      if (["0", "-", "+", "="].includes(event.key) || event.key.startsWith("Arrow")) manual();
+    },
+    true,
+  );
+  find(".zoom").addEventListener("click", manual, true);
+  brush.onclick = () => {
+    if (closing) return;
+    motion.finish();
+    if (brush.getAttribute("aria-pressed") === "true") find("#fit").click();
+    else {
+      showArt.detail(...works[current].detail);
+      detailState(true);
+    }
+  };
+  all("[data-work]").forEach((button) => (button.onclick = () => inspect(Number(button.dataset.work), button)));
+
+  // Record the visitor's destination, independently of the moving camera.
+  // A drag, a keyboard turn or a replay hands control back to the free view.
+  let destination;
+  stops.forEach((stop, i) => stop.addEventListener("click", () => (destination = i)));
+  const release = () => (destination = undefined);
+  look.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !find(".room-guide").hidden) {
+      e.preventDefault();
+      find("#inspect").click();
+    } else if (["Home", "ArrowLeft", "ArrowRight"].includes(e.key)) release();
+  });
+  look.addEventListener("pointerdown", release);
+  find(".again").addEventListener("click", release);
+  const angles = stops.map((button) => Number(button.dataset.angle));
   function fraction(clientX, rect) {
     const value = (clientX - rect.left) / rect.width;
     return value - Math.floor(value);
@@ -209,13 +433,13 @@
     if (e.pointerId !== tap?.pointerId) return;
     tap = null;
     const index = hit(e);
-    if (index >= 0) inspect(index);
+    if (index >= 0) inspect(index, look);
   });
   find("#inspect").onclick = () => {
     const rect = look.getBoundingClientRect();
     const u = fraction(rect.left + rect.width / 2, panorama.getBoundingClientRect());
     const distances = angles.map((a) => Math.abs(u - a - Math.round(u - a)));
-    inspect(distances.indexOf(Math.min(...distances)));
+    inspect(destination ?? distances.indexOf(Math.min(...distances)), look);
   };
 
   // Sample visits stay entirely in this tab. Only include open days in the show.
@@ -290,10 +514,7 @@
   form.onsubmit = (event) => {
     event.preventDefault();
     const time = clock();
-    if (
-      !archived &&
-      (day.value < time.date || (time.date === day.value && Number(hour.value) <= time.hour))
-    ) {
+    if (!archived && (day.value < time.date || (time.date === day.value && Number(hour.value) <= time.hour))) {
       populateCalendar();
       if (!archived)
         note.textContent = local(
@@ -317,7 +538,7 @@
     find("#itinerary button").focus();
   };
   find("#itinerary button").onclick = editVisit;
-  all("dialog .close").forEach((b) => (b.onclick = () => b.closest("dialog").close()));
+  find("#planner .close").onclick = () => planner.close();
   planner.onclick = (e) => {
     if (e.target === planner) planner.close();
   };
