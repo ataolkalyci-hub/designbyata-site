@@ -285,7 +285,8 @@
             )
           ? ["Heymis"]
           : [];
-    hint(site()[draft.service]);
+    hint([site()[draft.service], price(), service().promo ? t().promo : "",
+      "≈ " + service().duration + " min"].filter(Boolean).join(" · "));
     const field = group(t().staff, "ap-staff");
     for (const name of ["", ...names])
       radio(field, "staff", name, name || t().any, draft.staff === name, () => {
@@ -363,7 +364,7 @@
     });
     panel.append(receipt);
   }
-  function render(focus = true) {
+  function render(focus = true, opening = false) {
     title.textContent = sent ? t().sent : t().titles[step];
     dialog.querySelector("#ap-step").textContent = sent
       ? t().receipt
@@ -381,13 +382,13 @@
       body.scrollTop = 0;
       title.focus({ preventScroll: true });
     }
-    if (focus && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+    if (focus && !opening && !matchMedia("(prefers-reduced-motion: reduce)").matches)
       panel.animate(
         [
-          { opacity: 0.45, transform: "translateY(4px)" },
+          { opacity: .5, transform: "translateY(10px)" },
           { opacity: 1, transform: "translateY(0)" },
         ],
-        { duration: 350, easing: "cubic-bezier(.22,1,.36,1)" },
+        { duration: 520, easing: "cubic-bezier(.22,1,.36,1)" },
       );
   }
   function warn(message, input) {
@@ -401,7 +402,7 @@
   }
   next.onclick = () => {
     if (sent) {
-      dialog.close();
+      closeSevenSheet(dialog);
       return;
     }
     if (step === 0 && !service()) {
@@ -436,7 +437,7 @@
       render();
     }
   };
-  close.onclick = () => dialog.close();
+  close.onclick = () => closeSevenSheet(dialog);
   dialog.onclose = () => {
     if (sent) {
       draft = fresh();
@@ -453,13 +454,38 @@
     draft = fresh();
     step = 0;
   }
+  function openBooking(button) {
+    trigger = button;
+    dialog.showModal();
+    render(true, true);
+  }
   for (const button of document.querySelectorAll("[data-book]")) {
     button.hidden = false;
     button.onclick = () => {
-      trigger = button;
       if (!draft.service) draft = fresh();
-      dialog.showModal();
-      render();
+      openBooking(button);
     };
   }
+
+  // Choosing from the public price list is the same first step as choosing in the sheet.
+  const template = document.querySelector("[data-book] svg");
+  document.querySelectorAll(".prices dt").forEach((label, i) => {
+    const item = menu[i];
+    const button = el("button");
+    button.type = "button";
+    button.dataset.service = item.key;
+    button.setAttribute("aria-haspopup", "dialog");
+    const action = el("span", site().book, "ap-sr");
+    action.dataset.copy = "book";
+    const name = el("span", site()[item.key], "ap-sr");
+    name.dataset.copy = item.key;
+    button.append(action, name, el("small", "≈ " + item.duration + " min"),
+      el("span", item.list, "cost"), template.cloneNode(true));
+    label.nextElementSibling.replaceChildren(button);
+    button.onclick = () => {
+      if (draft.service !== item.key) draft = { ...fresh(), service: item.key, group: item.group };
+      step = 1;
+      openBooking(button);
+    };
+  });
 })();
