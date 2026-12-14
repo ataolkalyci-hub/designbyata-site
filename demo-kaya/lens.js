@@ -1,9 +1,11 @@
+import { lensSpan } from './passage.js?v=4';
 // A spherical lens for the six panoramas, and a rectilinear lens for the construction plate.
 // The two lenses share a continuous exposure while the camera travels through a threshold.
 const shader = `
 precision highp float;
 varying vec2 xy;
-uniform vec4 cameraA,cameraB;
+uniform vec4 cameraA,cameraB,aperture;
+uniform vec2 pier,slope;
 uniform float aspect,clock,life,fade,stage;
 uniform sampler2D sceneA,sceneB;
 const float pi=3.14159265;
@@ -32,8 +34,9 @@ vec3 shoot(sampler2D tex,vec4 cam){
   // Stereographic horizontal mapping and perspective verticals keep jambs upright.
   float hspan=mix(1.33,.794,small);
   if(id==1.)hspan+=.121;
+  hspan=min(hspan,1.55*aspect);
   float a=2.*atan(xy.x*hspan*.5/cam.z);
-  float h=atan(xy.y*min(hspan/aspect,1.33)*(.5+.5*cos(a))/cam.z);
+  float h=atan(xy.y*(hspan/aspect)*(.5+.5*cos(a))/cam.z);
   uv=vec2(fract(cam.x+a/(2.*pi)),cam.y+h/pi);
  }
  float x=uv.x,y=uv.y;
@@ -104,16 +107,47 @@ vec3 shoot(sampler2D tex,vec4 cam){
  return c;
 }
 void main(){
+ vec2 q=.5+.5*xy;
+ vec4 frame=aperture;
+ frame.yw+=slope*clamp((q.x-aperture.x)/(aperture.z-aperture.x),0.,1.);
+ float a = fade * area(q,frame);
  vec3 c;
- if(fade<.001)c=shoot(sceneA,cameraA);
- else {
-  // Light spreads from the optical axis, avoiding a dark frame between exposures.
-  float a=smoothstep(.0,1.,fade*1.85-.655*length(xy));
-  c=mix(shoot(sceneA,cameraA),shoot(sceneB,cameraB),a);
+ if (a < .001) c = shoot(sceneA, cameraA);
+ else if (a > .999) c = shoot(sceneB, cameraB);
+ else c = mix(shoot(sceneA, cameraA), shoot(sceneB, cameraB), a);
+ if (pier.y>pier.x) {
+   float x=(q.x-pier.x)/(pier.y-pier.x);
+   if(x>0. && x<1.) {
+     vec2 stone=vec2(.3518+.028*x,.371+q.y*.199);
+     vec2 d=vec2(.002,.0025);
+     vec3 post=texture2D(sceneB,stone).rgb*.36;
+     post+=.16*(texture2D(sceneB,stone-d).rgb+texture2D(sceneB,stone+d).rgb
+             +texture2D(sceneB,stone+vec2(-d.x,d.y)).rgb+texture2D(sceneB,stone+vec2(d.x,-d.y)).rgb);
+     c=mix(c,post, smoothstep(.0,.047,min(x,1.-x)));
+   }
  }
  gl_FragColor=vec4(c,1.);
 }`;
+const entire = [-1, -1, 2, 2],
+  none = [0, 0];
 export function optics(canvas) {
+  const render = renderer(canvas);
+  return (a, b, mix, time, life, stage, opening = entire, pier) => {
+    const [l, t, r, bottom, tr = t, br = bottom] = opening;
+    // Release the foreground as soon as the doorway fills the lens.
+    if (
+      !pier &&
+      mix === 1 &&
+      l < -0.01 &&
+      Math.max(t, tr) < -0.01 &&
+      r > 1.01 &&
+      Math.min(bottom, br) > 1.01
+    )
+      return render(b, b, 0, time, life, stage, entire);
+    render(a, mix ? b : a, mix, time, life, stage, opening, pier);
+  };
+}
+function renderer(canvas) {
   const probe = document.createElement('canvas').getContext('webgl');
   const debug = probe?.getExtension('WEBGL_debug_renderer_info');
   const cpu =
@@ -153,7 +187,7 @@ export function optics(canvas) {
   gl.vertexAttribPointer(coord, 2, gl.FLOAT, false, 0, 0);
   gl.enableVertexAttribArray(coord);
   const u = Object.fromEntries(
-    'cameraA cameraB aspect clock fade life stage sceneA sceneB'
+    'cameraA cameraB aperture pier slope aspect clock fade life stage sceneA sceneB'
       .split(' ')
       .map((k) => [k, gl.getUniformLocation(program, k)]),
   );
@@ -178,7 +212,7 @@ export function optics(canvas) {
         gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, img);
     }
   }
-  return (a, b, mix, time, life, stage) => {
+  return (a, b, mix, time, life, stage, opening, pier) => {
     gl.viewport(0, 0, canvas.width, canvas.height);
     bind(0, a.image);
     if (a.image === b.image) {
@@ -193,6 +227,10 @@ export function optics(canvas) {
       stage,
     }))
       gl.uniform1f(u[key], value);
+    const [l, t, r, floor, tr = t, br = floor] = opening;
+    gl.uniform4f(u.aperture, l, t, r, floor);
+    gl.uniform2f(u.slope, tr - t, br - floor);
+    gl.uniform2fv(u.pier, pier || none);
     gl.uniform4fv(u.cameraA, a.pose);
     gl.uniform4fv(u.cameraB, b.pose);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -208,6 +246,7 @@ export function optics(canvas) {
 // Longitude strips keep the same yaw, pitch and route on devices without WebGL.
 function strips(canvas) {
   const ctx = canvas.getContext('2d', { alpha: false });
+  let stone;
   const moving = document.createElement('canvas');
   const aux = moving.getContext('2d', { alpha: false });
   const flames = [
@@ -272,7 +311,7 @@ function strips(canvas) {
     }
     return moving;
   }
-  return (a, b, mix, time, life) => {
+  return (a, b, mix, time, life, stage, opening, pier) => {
     const W = canvas.width,
       H = canvas.height;
     function draw({ image, pose: [x, y, z, id] }, opacity) {
@@ -305,8 +344,7 @@ function strips(canvas) {
             k = Math.max(0, v - 0.185);
           const slope = ((q > 0 ? 1 - y : y) - 0.185) / limit;
           return (
-            (y +
-              Math.sign(q) * (v + k * (slope - 1) * (1 - Math.pow(Math.max(0, 1 - k / limit), 1.48)))) *
+            (y + Math.sign(q) * (v + k * (slope - 1) * (1 - Math.pow(Math.max(0, 1 - k / limit), 1.48)))) *
             h
           );
         }
@@ -317,30 +355,72 @@ function strips(canvas) {
         }
         return;
       }
-      const f = Math.max(0, Math.min(1, (ratio - 0.58) / 0.92));
-      const span = 0.794 + 0.536 * f * f * (3 - 2 * f) + (id === 1 ? 0.121 : 0);
-      const elev = Math.min(span / ratio, 1.33) / z;
+      const span = lensSpan(ratio, id);
+      const elev = span / (ratio * z);
+      // Strips are linear in latitude. Use their actual half-angle to
+      // match horizontal and vertical magnification at the focal point.
+      const width = ratio * Math.atan(elev);
       const step = Math.max(2, Math.floor(W / 410));
-      const lon = (i) => Math.atan(((i / W - 0.5) * span) / z);
+      const lon = (i) => Math.atan((i / W - 0.5) * width);
       for (let i = 0; i < W; i += step) {
         const u = lon(i),
           left = (x + u / Math.PI + 10) % 1;
         const height = Math.atan(elev * (0.5 + 0.5 * Math.cos(u * 2))) / Math.PI;
         const sw = ((lon(i + step) - u) * w) / Math.PI;
-        ctx.drawImage(
-          im,
-          Math.min(left * w, w - sw),
-          Math.max(0, Math.min(1 - 2 * height, y - height)) * h,
-          sw,
-          height * 2 * h,
-          i,
-          0,
-          step + 0.09,
-          H,
-        );
+        const top = Math.max(0, Math.min(1 - 2 * height, y - height)) * h;
+        const sx = Math.min(left * w, w - sw);
+        ctx.drawImage(im, sx, top, sw, height * 2 * h, i, 0, step + 0.09, H);
+        // Match the wrap at the north seam of the WebGL panorama.
+        const edge = Math.min(left, 1 - left);
+        if (edge < 0.024) {
+          const t = edge / 0.024;
+          ctx.globalAlpha = opacity * 0.5 * (1 - t * t * (3 - 2 * t));
+          ctx.drawImage(im, w - sx - sw, top, sw, height * 2 * h, i, 0, step + 0.09, H);
+          ctx.globalAlpha = opacity;
+        }
       }
     }
     draw(a, 1);
-    if (mix > 0) draw(b, mix * mix * (3 - 2 * mix));
+    if (mix > 0) {
+      const [l, t, r, bottom, tr = t, br = bottom] = opening;
+      ctx.save();
+      ctx.beginPath();
+      if (pier || opening === entire) {
+        ctx.rect(l * W, t * H, (r - l) * W, (bottom - t) * H);
+      } else {
+        // Vertical coordinates in the strip renderer are linear in angle.
+        // Keep the cut on the actual jamb, including the sloping lintel.
+        const span = lensSpan(W / H, a.pose[3]);
+        const rise = (span * H) / (W * a.pose[2]);
+        const x = (v) => W * (0.5 + ((v - 0.5) * rise) / Math.atan(rise));
+        const y = (v) => H * (0.5 + (0.5 * Math.atan((2 * v - 1) * rise)) / Math.atan(rise));
+        ctx.moveTo(x(l), y(t));
+        ctx.lineTo(x(r), y(tr));
+        ctx.lineTo(x(r), y(br));
+        ctx.lineTo(x(l), y(bottom));
+        ctx.closePath();
+      }
+      ctx.clip();
+      draw(b, mix);
+      ctx.restore();
+      if (pier) {
+        // Sample the same kitchen pier once, with a shallow depth of field.
+        if (!stone) {
+          stone = document.createElement('canvas');
+          stone.width = 24;
+          stone.height = 88;
+          const s = stone.getContext('2d');
+          const { naturalWidth: w, naturalHeight: h } = b.image;
+          s.drawImage(b.image, 0.3518 * w, 0.371 * h, 0.028 * w, 0.199 * h, 0, 0, 24, 88);
+          s.globalCompositeOperation = 'destination-in';
+          const edge = s.createLinearGradient(0, 0, 24, 0);
+          for (const u of [0, 0.045, 0.955, 1])
+            edge.addColorStop(u, u === 0 || u === 1 ? 'transparent' : 'black');
+          s.fillStyle = edge;
+          s.fillRect(0, 0, 24, 88);
+        }
+        ctx.drawImage(stone, W * pier[0], 0, W * (pier[1] - pier[0]), H);
+      }
+    }
   };
 }

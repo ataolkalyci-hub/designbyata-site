@@ -289,6 +289,10 @@ h1,
 .at-room h1 {
   opacity: 0;
 }
+.caption.crossing :is(h1, #room),
+#viewer-room.crossing {
+  visibility: hidden;
+}
 .departing {
   transition: opacity 0.34s var(--ease);
   opacity: 0 !important;
