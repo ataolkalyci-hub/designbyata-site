@@ -743,7 +743,12 @@
     requestAnimationFrame(() => {
       queued = false;
       const height = document.documentElement.scrollHeight - innerHeight;
-      if (hero) masthead.classList.toggle("on-paper", scrollY > 36);
+      if (hero) {
+        // Direct links to the interior can cross the entire cover in a
+        // single frame. Keep the two sets of text from showing together.
+        masthead.classList.toggle("past-cover", scrollY > innerHeight * .65);
+        masthead.classList.toggle("on-paper", scrollY > 36);
+      }
       reading.style.transform = "scaleX(" + (height ? Math.max(0, Math.min(1, scrollY / height)) : 0) + ")";
     });
   }

@@ -235,10 +235,15 @@ nav a,
   transform: scaleX(0);
   transition: transform 0.35s var(--ease);
 }
-:is(nav a, .textlink, .contact a, .picker a, .menu a, .bar button, .btn):hover:after,
+:is(nav a, .textlink, .contact a, .picker a, .menu a, .btn):hover:after,
 [aria-current="page"]:after,
 .bar [aria-pressed="true"]:after {
   transform: scaleX(1);
+}
+/* A pointer can land over a different angle after the entrance moves.
+   Reserve the full underline for the direction in view. */
+@media (hover:hover) and (pointer:fine) {
+  .bar [aria-pressed="false"]:hover:after {transform:scaleX(.38)}
 }
 .btn:disabled {opacity:.6;cursor:wait}
 .btn.btn:after {
@@ -1995,6 +2000,7 @@ body:has(.hero) header:before {
 }
 body:has(.hero) header:not(.on-paper):not(:has(.menu[open])) {color:var(--ivory)}
 body:has(.hero) header:not(.on-paper):not(:has(.menu[open])):before {opacity:0}
+body:has(.hero) header.past-cover,body:has(.hero) header.past-cover:before {transition:none}
 header .locales,header .panel {color:var(--ink)}
 header .btn {
   padding:0;
