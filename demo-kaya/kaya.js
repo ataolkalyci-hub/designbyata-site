@@ -1,5 +1,6 @@
 import { construction } from './site.js?v=3';
-import { optics } from './lens.js';
+import { optics } from './lens.js?v=4';
+import { crossing, clamp, mix, ease, wrap } from './passage.js?v=4';
 import { letterFlight } from './letters.js?v=2';
 
 const $ = (s) => document.querySelector(s),
@@ -17,39 +18,36 @@ viewerTitle.id = 'viewer-room';
 viewerTitle.setAttribute('aria-hidden', 'true');
 tour.prepend(viewerTitle);
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)),
-  mix = (a, b, t) => a + (b - a) * t;
-const ease = (x) => ((x = clamp(x)), x * x * x * (10 + x * (-15 + 6 * x)));
-const wrap = (t) => t - Math.floor(t + 0.5);
 const rooms = [
   ['front', 'Dış cephe', 'Exterior', 0.499, 0.495, 1.0],
-  ['pool', 'Havuz', 'Pool', 0.502, 0.467, 0.96],
+  ['pool', 'Havuz', 'Pool', 0.502, 0.494, 0.96],
   ['lounge', 'Salon', 'Living room', 0.478, 0.542, 0.986],
-  ['kitchen', 'Mutfak', 'Kitchen', 0.458, 0.53, 1.02],
+  ['kitchen', 'Mutfak', 'Kitchen', 0.506, 0.53, 0.982],
   ['suite', 'Yatak odası', 'Bedroom', 0.476, 0.531, 0.963],
   ['bath', 'Banyo', 'Bath', 0.474, 0.542, 0.94],
-  ['terrace', 'Teras', 'Terrace', 0.484, 0.552, 0.957],
+  ['terrace', 'Teras', 'Terrace', 0.486, 0.547, 0.966],
 ];
 // Optical centres of doorways, stair openings, pool crossing and views across the water.
 const gates = [
-  { 1: [0.495, 0.659], 2: [0.511, 0.537], 3: [0.699, 0.54], 4: [0.445, 0.345], 6: [0.735, 0.687] },
-  { 0: [0.495, 0.705], 2: [0.507, 0.507], 3: [0.637, 0.497], 4: [0.466, 0.345], 6: [0.825, 0.551] },
-  { 1: [0.066, 0.549], 3: [0.81, 0.514], 4: [0.304, 0.37], 6: [0.915, 0.533] },
-  { 2: [0.193, 0.515], 6: [0.802, 0.56] },
-  { 2: [0.04, 0.476], 5: [0.262, 0.506], 6: [0.888, 0.542] },
-  { 4: [0.784, 0.523], 6: [0.51, 0.528] },
-  { 0: [0.966, 0.461], 1: [0.745, 0.617], 2: [0.992, 0.491], 3: [0.026, 0.506], 4: [0.951, 0.357] },
+  { 1: [0.503, 0.518], 2: [0.511, 0.537], 3: [0.699, 0.54], 4: [0.445, 0.345], 6: [0.735, 0.687] },
+  { 0: [0.502, 0.507], 2: [0.516, 0.49], 3: [0.637, 0.497], 4: [0.466, 0.345], 6: [0.825, 0.551] },
+  { 1: [0.066, 0.549], 3: [0.834, 0.517], 4: [0.31, 0.343], 6: [0.915, 0.533] },
+  { 2: [0.19, 0.496], 6: [0.802, 0.56] },
+  { 2: [0.04, 0.476], 5: [0.26, 0.474], 6: [0.888, 0.542] },
+  { 4: [0.79, 0.532], 6: [0.518, 0.494] },
+  { 0: [0.936, 0.466], 1: [0.745, 0.617], 2: [0.992, 0.491], 3: [0.026, 0.506], 4: [0.951, 0.357] },
 ];
-// Dwell times, then the longitude and height of the detail that leads to the next door.
-// The terrace closes the circuit by looking back towards the finished house.
+// Each room has its own short move: step over the water, pass along the
+// shelving and table, lift towards the stair, then follow the light outside.
+// Seconds, final bearing, height, focal length, height of the intermediate arc.
 const survey = [
-  [1.8, 0.501, 0.5],
-  [4.8, 0.515, 0.507],
-  [5.8, 0.619, 0.531],
-  [5.8, 0.295, 0.553],
-  [5.5, 0.354, 0.52],
-  [4.8, 0.532, 0.531],
-  [6.1, 0.658, 0.564],
+  [1.68, 0.501, 0.501, 1.048, -0.004],
+  [4.48, 0.511, 0.51, 1.115, -0.018],
+  [6.1, 0.655, 0.525, 1.035, 0.009],
+  [6.35, 0.281, 0.531, 0.954, -0.024],
+  [5.65, 0.329, 0.52, 1.054, -0.006],
+  [4.9, 0.517, 0.514, 1.119, 0.012],
+  [6.35, 0.672, 0.552, 1.012, -0.031],
 ];
 const assets = new Map();
 function load(key) {
@@ -99,10 +97,17 @@ for (let i = 0; i < rooms.length; i++) {
   b.prepend(image);
   $('.destinations').append(b);
 }
-function announce(id = current) {
+function highlight(id) {
+  for (const b of all('button[data-room]')) {
+    const selected = String(Number(b.dataset.room) === id);
+    if (b.getAttribute('aria-pressed') !== selected) b.setAttribute('aria-pressed', selected);
+  }
+}
+function announce(id = current, through = false) {
+  $('.caption').classList.toggle('crossing', through);
+  viewerTitle.classList.toggle('crossing', through);
   document.querySelector('.departing')?.classList.remove('departing');
-  for (const b of all('button[data-room]'))
-    b.setAttribute('aria-pressed', Number(b.dataset.room) === id);
+  highlight(requested ?? id);
   lens.dataset.scene = rooms[id][0];
   const display = id ? names(id) : '';
   viewerTitle.textContent = display;
@@ -141,7 +146,7 @@ function language() {
   link.lang = phrase('en', 'tr');
   link.href = '?lang=' + link.lang + location.hash;
   for (const a of all('.catalog')) a.href = phrase('/tr/projects/#selected', '/projects/#selected');
-  announce(travel?.exposed ? travel.to : current);
+  announce(travel?.exposed ? travel.to : current, travel?.exposed && travel.through);
 }
 $('.lang').onclick = (e) => {
   e.preventDefault();
@@ -293,12 +298,18 @@ let seq = 0;
 function select(i) {
   manual = true;
   requested = i;
+  highlight(i);
   if (!started) return;
   if (stage < 1 && !motion.matches) {
     request();
     return;
   }
-  if (travel) return;
+  if (travel) {
+    // A new tap replaces the queued route. Finish the current physical
+    // threshold first, without advertising an intermediate room.
+    travel.through = travel.to !== i;
+    return;
+  }
   // A pending decode may finish later, but only the latest destination can take the lens.
   if (loading) {
     seq++;
@@ -342,8 +353,12 @@ async function next() {
     }
     const local = current === to;
     const gate = local ? target : gates[current][to] || [0.5, 0.52];
-    let delta = current ? wrap(gate[0] - camera[0]) : gate[0] - camera[0];
-    const duration = local ? 1.14 : (manual ? 2.1 : 3.25) + Math.abs(delta) * 1.7;
+    const delta = current ? wrap(gate[0] - camera[0]) : gate[0] - camera[0];
+    // On the climb from dinner, take in the stair without revisiting
+    // the centre of the lounge or introducing a second living-room title.
+    const through = route.length > 0;
+    if (through && to === 2 && route[0] === 4) target.splice(0, 3, 0.343, 0.458, 1.09);
+    const duration = local ? 1.14 : (manual ? 2.08 : 3.46) + Math.abs(delta) * 2.1;
     travel = {
       dest,
       from: camera.slice(),
@@ -353,13 +368,15 @@ async function next() {
       delta,
       gate,
       elapsed: 0,
-      duration: route.length ? duration * 0.83 : duration,
+      through,
+      duration: through ? duration * (manual ? 0.8 : 0.89) : duration,
     };
   } catch (e) {
     if (id === seq) {
       errorMessage(e);
       manual = true;
       requested = null;
+      announce();
       route = [];
     }
   } finally {
@@ -371,34 +388,7 @@ async function next() {
   }
 }
 function paths() {
-  const { from, target, to, delta, gate, elapsed, duration, local } = travel;
-  const p = clamp(elapsed / duration);
-  if (local) {
-    const f = ease(p);
-    return [
-      [from[0] + delta * f, mix(from[1], target[1], f), mix(from[2], target[2], f), to],
-      target,
-      0,
-    ];
-  }
-  // Align to the doorway along a shallow arc, dolly through it, then brake in the new room.
-  const throughDoor = from[3] === 1 && to === 2;
-  const aim = ease(p / 0.64),
-    entry = ease((p - 0.018) / 0.757),
-    arrive = ease((p - 0.424) / 0.576);
-  const shift = delta === 0 ? 1 : Math.sign(delta);
-  const x = from[0] + delta * aim;
-  const y = mix(from[1], gate[1], aim) - Math.sin(aim * Math.PI) * 0.021;
-  const z = mix(from[2], throughDoor ? 3.12 : from[3] === 0 ? 2.25 : 2.035, entry * entry);
-  const A = [x, y, z, from[3]];
-  const drift = throughDoor ? 0.029 : (to ? 0.056 : 0.016) * shift;
-  const B = [
-    target[0] - drift * (1 - arrive),
-    target[1] + (1 - arrive) * (to ? 0.017 : 0.006),
-    to ? mix(0.665, target[2], arrive) : 1 + 0.55 * (1 - arrive),
-    to,
-  ];
-  return [A, B, clamp((p - 0.474) / 0.26)];
+  return crossing(travel, W / H);
 }
 function renderPlane(t) {
   if (active !== hero || motion.matches || current !== 0 || travel) {
@@ -416,7 +406,7 @@ function renderPlane(t) {
 }
 function paint() {
   if (!image || !draw || waiting || !W || !H) return;
-  let [a, b, m] = travel ? paths() : [camera, camera, 0];
+  const [a, b, m, opening, pier] = travel ? paths() : [camera, camera, 0];
   const first = stage < 1 && film ? film.paint(stage) : image;
   if (stage < 1 || lens.dataset.phase !== '100')
     lens.dataset.phase = Math.min(100, Math.floor(stage * 100));
@@ -427,6 +417,8 @@ function paint() {
     clock,
     Number(started && !motion.matches),
     stage,
+    opening,
+    pier,
   );
   renderPlane(clock);
 }
@@ -469,8 +461,9 @@ function tick(now) {
     }
     if (!travel.exposed && travel.elapsed >= travel.duration * 0.605) {
       travel.exposed = true;
-      announce(travel.to);
-      if (!travel.local) arrival = active === hero ? (travel.to ? title : $('h1')) : viewerTitle;
+      announce(travel.to, travel.through);
+      if (!travel.local && !travel.through)
+        arrival = active === hero ? (travel.to ? title : $('h1')) : viewerTitle;
     }
     if (travel.elapsed >= travel.duration) {
       image = travel.dest;
@@ -479,11 +472,11 @@ function tick(now) {
       goal = camera.slice();
       age = 0;
       travel = null;
-      announce();
       if (requested !== null && current === requested) {
         route = [];
         requested = null;
       } else if (requested !== null && route.at(-1) !== requested) route = itinerary(current, requested);
+      announce(current, route.length > 0);
       if (route.length) next();
     }
   } else {
@@ -492,16 +485,16 @@ function tick(now) {
       // precise camera pose. The lower viewer stays under the visitor's control.
       age += dt;
       const onward = (current + 1) % rooms.length;
-      const [hold, lon, lat] = survey[current];
+      const [hold, lon, lat, zoom, lift] = survey[current];
       if (age >= 1 && age - dt < 1) {
         load(rooms[itinerary(current, onward)[0]][0]).catch(() => {});
       }
       if (!manual) {
-        const pass = ease(age / hold);
+        const pass = 0.5 - 0.5 * Math.cos(Math.PI * clamp(age / hold));
         const base = homePose(current);
         goal[0] = mix(base[0], lon, pass);
-        goal[1] = mix(base[1], lat, pass) - 0.008 * Math.sin(Math.PI * pass);
-        goal[2] = base[2] + (current ? -0.047 : 0.032) * pass;
+        goal[1] = mix(base[1], lat, pass) - lift * Math.sin(Math.PI * pass);
+        goal[2] = mix(base[2], zoom, pass);
       }
       if (age > (manual ? 7 : hold)) {
         manual = false;
@@ -533,11 +526,12 @@ function stopDriving() {
     }
     travel = null;
     announce();
-  }
+  } else if (started) announce();
   goal = camera.slice();
 }
 motion.addEventListener('change', () => {
   if (motion.matches) {
+    if (!started) return;
     stopDriving();
     stage = 1;
     camera = homePose(current);
@@ -558,15 +552,17 @@ async function begin(replay = false) {
     // Project the plot as soon as it decodes. On slower connections the
     // other two plates can arrive later without reframing the landscape.
     if (!draw) draw = optics(lens);
-    const opening = motion.matches ? null : load('land').then((plot) => {
-      if (id === seq && !replay && !motion.matches && active === hero) {
-        image = plot;
-        camera = buildPose(0);
-        dimensions();
-        paint();
-      }
-      return plot;
-    });
+    const opening = motion.matches
+      ? null
+      : load('land').then((plot) => {
+          if (id === seq && !replay && !motion.matches && active === hero) {
+            image = plot;
+            camera = buildPose(0);
+            dimensions();
+            paint();
+          }
+          return plot;
+        });
     const plates = await Promise.all([opening, opening && load('shell'), load('front')]);
     if (id !== seq) return;
     const quiet = motion.matches || !opening;
@@ -628,16 +624,27 @@ lens.onpointerdown = (e) => {
 function steer(dx, dy, dz = 0) {
   if (!started || stage < 1) return;
   age = 0;
-  if (!manual || travel || requested !== null || loading) stopDriving();
-  if (!current) {
-    goal[2] = clamp(goal[2] + dz, 1, 1.95);
-    const d = 0.5 - 0.5 / goal[2];
-    goal[0] = clamp(goal[0] + dx, 0.5 - d, 0.5 + d);
-    goal[1] = clamp(goal[1] + dy, 0.5 - d, 0.5 + d);
+  // Before the jamb enters the shot a drag takes over the current pose.
+  // Inside the doorway, steer the incoming camera so the foreground never
+  // disappears mid-gesture. Do not force a switch to either still.
+  const crossingNow = travel && !travel.local && travel.elapsed > travel.duration * 0.28;
+  if (crossingNow) {
+    manual = true;
+    requested = null;
+    route = [];
+    travel.through = false;
+    highlight(travel.to);
+  } else if (!manual || travel || requested !== null || loading) stopDriving();
+  const pose = crossingNow ? travel.target : goal;
+  if (!pose[3]) {
+    pose[2] = clamp(pose[2] + dz, 1, 1.95);
+    const d = 0.5 - 0.5 / pose[2];
+    pose[0] = clamp(pose[0] + dx, 0.5 - d, 0.5 + d);
+    pose[1] = clamp(pose[1] + dy, 0.5 - d, 0.5 + d);
   } else {
-    goal[0] += dx;
-    goal[1] = clamp(goal[1] + dy, 0.281, 0.718);
-    goal[2] = clamp(goal[2] + dz, 0.83, 1.85);
+    pose[0] += dx;
+    pose[1] = clamp(pose[1] + dy, 0.281, 0.718);
+    pose[2] = clamp(pose[2] + dz, 0.83, 1.85);
   }
   if (motion.matches) {
     camera = goal.slice();
@@ -660,7 +667,7 @@ lens.onpointermove = (e) => {
 };
 lens.onlostpointercapture = lens.onpointercancel = lens.onpointerup = (e) => touch.delete(e.pointerId);
 function zoom(i) {
-  if (!i) select(current || 1);
+  if (!i) select(requested ?? travel?.to ?? (current || 1));
   else steer(0, 0, 0.19 * i);
 }
 for (const b of all('[data-magnify]')) b.onclick = () => zoom(Number(b.dataset.magnify));
