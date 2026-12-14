@@ -103,73 +103,234 @@
     },
   });
 
-  // The sail leans into the current. For a change of course, blend its
-  // position into the new chart instead of jumping across the water.
-  let journey,
-    onScreen = false;
-  function sync() {
-    if (!journey) return;
-    if (reduced.matches || !onScreen || document.hidden || menu.open) journey.pause();
-    else journey.play();
-    if (reduced.matches) journey.currentTime = 7200;
-  }
-  function drawRoute(id) {
-    plot.dataset.active = id;
-    for (const a of vessel.getAnimations()) if (a.id === "alter-course") a.cancel();
-    const before = journey && !reduced.matches && onScreen && getComputedStyle(vessel).transform;
-    if (journey) journey.cancel();
-    const selected = document.querySelector('[data-course="' + id + '"]');
-    const length = selected.getTotalLength();
-    const frames = Array.from({ length: 101 }, (_, i) => {
-      const xy = selected.getPointAtLength((length * i) / 100);
-      return { transform: "translate(" + xy.x + "px," + xy.y + "px)" };
-    });
-    journey = vessel.animate(frames, { duration: 34000, iterations: Infinity });
-    journey.currentTime = 6300;
-    sync();
-    if (before) {
-      // No explicit endpoint; the underlying course keeps advancing.
-      const glide = vessel.animate([{ transform: before, offset: 0 }], {
-        duration: 970, easing: "cubic-bezier(.22,1,.36,1)"
-      });
-      glide.id = "alter-course";
+  // Work in chart units. Cache the shore-to-shore curves so drawing the
+  // plan view and its two wakes never needs to measure the DOM per frame.
+  const paths = all("[data-course]");
+  const boat = $(".voyage");
+  const streams = all(".foam path");
+  const memo = new Map();
+  const curve = "cubic-bezier(.22,1,.36,1)";
+  function trace(path) {
+    if (memo.has(path)) return memo.get(path);
+    const length = path.getTotalLength();
+    const n = Math.ceil(length / 3);
+    const points = Array.from({ length: n }, (_, i) => path.getPointAtLength((i * length) / n));
+    function sample(s) {
+      const at = ((((s / length) % 1) + 1) % 1) * n;
+      const j = Math.floor(at);
+      const a = points[j % n],
+        b = points[(j + 1) % n];
+      return { x: a.x + (b.x - a.x) * (at - j), y: a.y + (b.y - a.y) * (at - j) };
     }
+    const line = { length, sample };
+    memo.set(path, line);
+    return line;
   }
-  if (window.IntersectionObserver) {
-    new IntersectionObserver(([entry]) => {
-      onScreen = entry.intersectionRatio >= 0.001;
+  let track,
+    distance,
+    last,
+    frame,
+    visible = false;
+  function steer() {
+    const point = track.sample(distance);
+    const bow = track.sample(distance + 13),
+      stern = track.sample(distance - 13);
+    const angle = (Math.atan2(bow.y - stern.y, bow.x - stern.x) * 180) / Math.PI + 90;
+    vessel.setAttribute("transform", "translate(" + point.x + " " + point.y + ") rotate(" + angle + ")");
+    if (reduced.matches) return;
+    // Drag the wake around the turn. The free ends diverge and disperse
+    // while the first pair of crests stays close to the transom.
+    const trails = ["", "", ""];
+    const count = Math.min(13, Math.floor((distance - 10) / 6));
+    for (let i = 0; i <= count; i++) {
+      const s = distance - 17 - i * 6,
+        p = track.sample(s),
+        a = track.sample(s - 6),
+        b = track.sample(s + 6);
+      const dx = b.x - a.x,
+        dy = b.y - a.y;
+      const spread =
+        (5 + i * 0.94 + Math.sin(i * 1.34 - distance * 0.1) * i * 0.12) / Math.max(1, Math.hypot(dx, dy));
+      for (let k = 0; k < 3; k++) {
+        const d = k === 0 ? 0 : k === 1 ? -spread : spread;
+        if (k === 0 && i > 8) break;
+        trails[k] += (i ? "L" : "M") + (p.x + dy * d).toFixed(1) + " " + (p.y - dx * d).toFixed(1);
+      }
+    }
+    streams.forEach((el, k) => el.setAttribute("d", trails[k]));
+  }
+  function run(now) {
+    if (!last || now - last >= 30) {
+      if (last) distance += Math.min(now - last, 80) * 0.03;
+      last = now;
+      steer();
+    }
+    frame = requestAnimationFrame(run);
+  }
+  function sync() {
+    cancelAnimationFrame(frame);
+    last = 0;
+    if (!track) return;
+    if (reduced.matches) {
+      distance = track.length * 0.23;
+      steer();
+    } else if (visible && !document.hidden && !$("dialog[open]")) frame = requestAnimationFrame(run);
+  }
+  // Hash navigation can queue both an exit and an entry in the same delivery.
+  new IntersectionObserver(
+    (entries) => {
+      visible = entries.at(-1).intersectionRatio >= 0.001;
       sync();
-    }, { threshold: 0.001 }).observe(plot);
-  } else onScreen = true;
-  new MutationObserver(sync).observe(menu, { attributes: true, attributeFilter: ["open"] });
+    },
+    { threshold: 0.001 },
+  ).observe(plot);
+  const cover = new MutationObserver(sync);
+  for (const dialog of all("dialog")) cover.observe(dialog, { attributes: true, attributeFilter: ["open"] });
   document.addEventListener("visibilitychange", sync);
   reduced.addEventListener("change", sync);
-  edition.prepare($("#current"), () => {
-    for (const image of all("#current img")) image.loading = "eager";
+
+  function drawRoute(id) {
+    const first = !track;
+    const next = $("#course-" + id);
+    for (const path of paths) path.setAttribute("aria-current", path === next);
+    $(".logbook .plotted").setAttribute("href", "#" + next.id);
+    const moving = visible && !reduced.matches && !first;
+    if (moving) {
+      const previous = boat.cloneNode(true);
+      previous.classList.replace("voyage", "leaving");
+      previous.querySelector(".vessel").removeAttribute("class");
+      boat.before(previous);
+      const fade = previous.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: curve });
+      fade.oncancel = fade.onfinish = () => previous.remove();
+    }
+    plot.dataset.active = id;
+    track = trace(next);
+    distance = first ? track.length * 0.22 : 17;
+    steer();
+    sync();
+    if (moving) {
+      boat.getAnimations().forEach((anim) => anim.cancel());
+      boat.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 780, easing: curve });
+      next.animate([{ strokeDashoffset: 24 }, { strokeDashoffset: 0 }], { duration: 970, easing: curve });
+    }
+  }
+
+  const photos = all("#current img");
+  const gallery = $("#current");
+  let intent = 0;
+  edition.prepare(gallery, () => {
+    for (const image of photos) {
+      image.loading = "eager";
+      image.decode().catch(() => {});
+    }
   });
+  reduced.addEventListener("change", () => {
+    if (!reduced.matches) return;
+    for (const el of all(".leaving,.voyage,[data-course],#current figure,#current h3,#current p"))
+      el.getAnimations().forEach((a) => a.cancel());
+    for (const item of sails) item.classList.remove("departing");
+  });
+  async function showView(active) {
+    const token = ++intent;
+    const picture = active.querySelector("img");
+    const previous = $("#current [aria-hidden=false]");
+    const fault = $(".retry");
+    fault.textContent = "";
+    gallery.removeAttribute("aria-busy");
+    if (previous === active && !active.classList.contains("missing")) return;
+    picture.loading = "eager";
+    gallery.setAttribute("aria-busy", "true");
+    await picture.decode().catch(() => {});
+    if (token !== intent) return;
+    if (!picture.naturalWidth && picture.srcset) {
+      const other = picture.srcset
+        .split(",")
+        .map((s) => s.trim().split(" ")[0])
+        .find((src) => !picture.currentSrc.endsWith(src));
+      if (other) {
+        picture.removeAttribute("srcset");
+        picture.src = other;
+        await picture.decode().catch(() => {});
+      }
+    }
+    if (token !== intent) return;
+    gallery.removeAttribute("aria-busy");
+    active.classList.toggle("missing", !picture.naturalWidth);
+    if (!picture.naturalWidth) {
+      fault.textContent = pick(
+        "Select the route again to reload the view.",
+        "Manzarayı tekrar yüklemek için rotayı yeniden seçin.",
+        "Elige la ruta otra vez para volver a cargar la vista.",
+      );
+      picture.src = picture.src;
+    }
+    const animate = !reduced.matches && previous && picture.naturalWidth;
+    for (const item of sails) {
+      item.setAttribute("aria-hidden", item !== active);
+      item.inert = item !== active;
+      item.classList.toggle("departing", !!animate && item === previous);
+      for (const el of item.querySelectorAll("figure,h3,p")) el.getAnimations().forEach((m) => m.cancel());
+    }
+    if (animate) {
+      const dissolve = active
+        .querySelector("figure")
+        .animate([{ opacity: 0 }, { opacity: 1 }], { duration: 970, easing: "cubic-bezier(.37,0,.63,1)" });
+      dissolve.onfinish = () => previous.classList.remove("departing");
+      for (const [i, el] of [...active.querySelectorAll("h3,p")].entries())
+        el.animate(
+          [
+            { opacity: 0, transform: "translateY(10px)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 830, delay: i * 65, easing: curve, fill: "backwards" },
+        );
+    }
+  }
   function select(id, replace = true) {
     const active = lookup(id);
     if (!active) return;
-    const changed = plot.dataset.active !== id;
+    const changed = !track || plot.dataset.active !== id;
     for (const btn of controls) btn.setAttribute("aria-pressed", btn.dataset.route === id);
-    for (const item of sails) item.hidden = item !== active;
-    if (!journey || changed) drawRoute(id);
-    if (changed && !reduced.matches)
-      active.animate([{ opacity: 0.4 }, { opacity: 1 }], {
-        duration: 460,
-        easing: "cubic-bezier(.22,1,.36,1)",
-      });
+    if (changed) drawRoute(id);
+    showView(active);
     route.value = id;
     if (replace) {
       const dest = new URL(location.href);
       dest.searchParams.set("sail", id);
       history.replaceState(history.state, "", dest);
     }
+    if (!changed) return;
     cal.refresh();
     edit(false);
     summarize();
   }
-  for (const b of controls) b.onclick = () => select(b.dataset.route);
+  for (const b of controls) {
+    b.onclick = () => select(b.dataset.route);
+    b.onkeydown = (e) => {
+      if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) return;
+      e.preventDefault();
+      const group = controls.filter((el) => el.parentElement === b.parentElement);
+      let n = group.indexOf(b) + (e.key === "ArrowRight" ? 1 : -1);
+      if (e.key === "Home") n = 0;
+      if (e.key === "End") n = group.length - 1;
+      const next = group[(n + group.length) % group.length];
+      next.focus({ preventScroll: true });
+      next.click();
+    };
+  }
+  let start;
+  gallery.ontouchstart = (e) => (start = e.touches.length === 1 ? e.touches[0] : null);
+  gallery.ontouchcancel = () => (start = null);
+  gallery.ontouchend = (e) => {
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.clientX,
+      dy = e.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > Math.max(40, Math.abs(dy) * 1.45)) {
+      const index = sails.indexOf(lookup(route.value));
+      select(sails[(index + (dx < 0 ? 1 : -1) + sails.length) % sails.length].id);
+    }
+  };
   route.onchange = () => select(route.value);
   function party(change) {
     guests.value = String(Math.min(6, Math.max(1, Number(guests.value) + change)));
@@ -218,7 +379,7 @@
       cal.refresh();
       summarize();
       route.focus({ preventScroll: true });
-      form.scrollIntoView({ block: "start" });
+      $("#plan").scrollIntoView({ block: "start" });
     }
   }
   $("#revise").onclick = () => edit();
