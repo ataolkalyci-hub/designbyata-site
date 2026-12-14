@@ -154,6 +154,21 @@
     book.classList.add("bound");
     openPage();
     window.addEventListener("hashchange", openPage);
+    // WebKit can restore the old, unbound article position after the index
+    // has opened. Correct only a missed initial link, never a history return.
+    const opening = location.hash;
+    if (opening === "#" + current.id && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+      let moved = false;
+      const onMove = () => { moved = true; };
+      for (const type of ["touchstart", "wheel", "keydown"]) window.addEventListener(type, onMove, {passive:true});
+      window.addEventListener("pageshow", () => requestAnimationFrame(() => {
+        for (const type of ["touchstart", "wheel", "keydown"]) window.removeEventListener(type, onMove);
+        if (moved || location.hash !== opening) return;
+        const rect = list.querySelector("[aria-selected=true]").getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top >= innerHeight)
+          document.getElementById("services").scrollIntoView({behavior:"instant"});
+      }), {once:true});
+    }
   }
 
   const prints = document.querySelector(".interiors");
