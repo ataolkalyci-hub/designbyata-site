@@ -14,7 +14,7 @@
     />
 
     <meta name="robots" content="noindex,follow" />
-    <meta content="#22231f" name="theme-color" />
+    <meta content="#fcf8f5" name="theme-color" />
     <meta content="es_US" property="og:locale" />
     <meta content="Seven Barbershop Corp — Unisex" property="og:title" />
     <meta
@@ -34,21 +34,15 @@
       rel="preload"
       type="font/woff2"
     />
-    <link
-      as="image"
-      fetchpriority="high"
-      href="images/sillon-1600.webp"
-      imagesizes="(max-width: 740px) 90vw, 50vw"
-      imagesrcset="images/sillon-480.webp 480w, images/sillon-1600.webp 1600w"
-      rel="preload"
-      type="image/webp"
-    />
-    <link href="styles.css?v=seven-preview" rel="stylesheet" />
+    <link rel="preload" as="image" fetchpriority="high" type="image/webp"
+      href="images/degradado-1280.webp" imagesizes="(max-width:740px) 46vw, 27vw"
+      imagesrcset="images/degradado-480.webp 480w, images/degradado-1280.webp 1280w" />
     <link rel="stylesheet" href="/assets/css/shops.css" />
-    <script blocking="render" defer="" src="content.js?v=seven-preview"></script>
-    <script blocking="render" defer="" src="script.js?v=seven-preview"></script>
-    <link href="booking.css?v=2" rel="stylesheet" />
-    <script defer src="booking.js?v=2"></script>
+    <link href="styles.css?v=duo1" rel="stylesheet" />
+    <script blocking="render" defer="" src="content.js?v=duo1"></script>
+    <script blocking="render" defer="" src="script.js?v=duo1"></script>
+    <link href="booking.css?v=duo1" rel="stylesheet" />
+    <script defer src="booking.js?v=duo1"></script>
     <script defer src="/assets/js/demos.js"></script>
   </head>
   <body>
@@ -107,12 +101,21 @@
     </svg>
     <div class="page-scroll">
       <a class="skip" data-copy="skip" href="#contenido">Saltar al contenido</a>
-      <header class="mast dark" id="inicio">
+      <header class="mast" id="inicio">
         <div class="wrap mast-inner">
-          <a class="brand" href="#inicio"
-            ><span
+          <a class="brand" href="#inicio" aria-label="Seven Barbershop Corp · Unisex">
+            <svg viewBox="0 0 62 78" class="crest" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M3 14C20 -6 38 13 59 4C49 30 23 42 23 75"/>
+              <path d="M3 18C22 -3 35 16 55 9C42 30 20 42 20 74"/>
+              <path d="M3 22C22 1 33 19 50 14C36 31 17 43 17 72"/>
+              <path d="M3 26C21 6 29 21 45 19C31 33 14 44 14 69"/>
+              <path d="M3 30C18 12 25 24 40 23C26 35 11 46 11 65"/>
+              <path d="M3 34C16 18 23 25 34 28C23 37 8 48 8 61"/>
+              <path d="M3 38C15 22 22 30 28 31C18 38 7 48 5 56"/>
+            </svg>
+            <span
               >Seven<span class="brand-sub"
-                >Barbershop Corp · Unisex</span
+                >Barbershop<span> Corp · Unisex</span></span
               ></span
             ></a
           >
@@ -197,12 +200,9 @@
         </div>
       </header>
       <main id="contenido">
-        <section aria-labelledby="hero-title" class="hero dark">
+        <section aria-labelledby="hero-title" class="hero">
           <div class="wrap hero-grid">
             <div class="hero-copy">
-              <p class="kicker">
-                <span class="rule"></span>West Flagler · Miami
-              </p>
               <h1 id="hero-title">
                 <span data-copy="heroStart">Barbería</span><br /><em
                   data-copy="heroFinish"
@@ -233,37 +233,56 @@
                 <span data-copy="ratingCount">Leer cinco reseñas</span></a
               >
             </div>
-            <figure class="hero-photo">
-              <div class="shop-view" data-study="seven"><img
-                alt="El barbero perfila el corte de un cliente en Seven."
-                data-copy-alt="chairAlt"
-                decoding="async"
-                fetchpriority="high"
-                height="959"
-                loading="eager"
-                sizes="(max-width: 740px) 90vw, 50vw"
-                src="images/sillon-480.webp"
-                srcset="
-                  images/sillon-480.webp   480w,
-                  images/sillon-1600.webp 1600w
-                "
-                width="1600"
-              />
-                <template id="other-prints">
-                  <picture aria-hidden="true">
-                    <img src="images/degradado-480.webp" srcset="images/degradado-480.webp 480w, images/degradado-1280.webp 1280w"
-                      sizes="(max-width: 740px) 90vw, 45vw" alt="" width="1280" height="1914" decoding="async" fetchpriority="low" />
-                  </picture>
-                  <picture aria-hidden="true">
-                    <img src="images/manicura-480.webp" srcset="images/manicura-480.webp 480w, images/manicura-1600.webp 1600w"
-                      sizes="(max-width: 740px) 90vw, 45vw" alt="" width="1600" height="2000" decoding="async" fetchpriority="low" />
-                  </picture>
-                </template>
-              </div>
-              <figcaption>
-                <span>11361 W Flagler St</span><em>Miami, Florida</em>
-              </figcaption>
-            </figure>
+            <div class="portraits">
+              <span class="locality">West Flagler, Miami</span>
+              <a class="portrait" data-category="bar" href="#servicios">
+                <span class="cover" data-study="profile">
+                  <span class="negative">
+                    <img src="images/degradado-1280.webp" fetchpriority="high" alt=""
+                      sizes="(max-width:740px) 46vw, 27vw" width="1280" height="1914"
+                      srcset="images/degradado-480.webp 480w, images/degradado-1280.webp 1280w" />
+                    <svg class="reflection" aria-hidden="true" viewBox="0 0 276 412" fill="none">
+                      <defs>
+                        <linearGradient id="lustre" x1="0" y1=".4" x2="1" y2=".6">
+                          <stop stop-color="#fff9e8" stop-opacity="0"/>
+                          <stop offset=".5" stop-color="#fff9e8"/>
+                          <stop offset="1" stop-color="#fff9e8" stop-opacity="0"/>
+                        </linearGradient>
+                      </defs>
+                      <path class="crown" d="M40 120Q58 20 195 68Q230 81 258 140Q186 85 150 131Q79 146 40 120" fill="url(#lustre)"/>
+                      <path class="part" d="M155 137Q207 118 267 147" stroke="url(#lustre)" stroke-width="2"/>
+                      <path class="stud" d="M109 320L118 325L114 329L107 323Z" fill="#ffedc6"/>
+                    </svg>
+                  </span>
+                </span>
+                <span class="plate-label"><span data-copy="haircuts">Barbería</span>
+                  <svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>
+                </span>
+              </a>
+              <a class="portrait" data-category="beauty" href="#servicios">
+                <span class="cover" data-study="lacquer">
+                  <span class="negative">
+                    <img src="images/manicura-1600.webp" alt="" fetchpriority="high"
+                      sizes="(max-width:740px) 46vw, 27vw" width="1600" height="2000"
+                      srcset="images/manicura-480.webp 480w, images/manicura-1600.webp 1600w" />
+                    <svg class="reflection" aria-hidden="true" viewBox="0 0 330 412" stroke="white" stroke-linecap="round" fill="none">
+                      <g stroke-width="2">
+                        <path d="M38 193L46 184Q52 178 56 183"/>
+                        <path d="M57 222Q65 203 69 208L74 214"/>
+                        <path d="M91 231Q109 209 113 212"/>
+                        <path d="M156 207Q162 203 169 209"/>
+                        <path d="M155 280Q158 294 164 298"/>
+                        <path d="M202 285L208 306"/>
+                        <path d="M221 272L226 299"/>
+                      </g>
+                    </svg>
+                  </span>
+                </span>
+                <span class="plate-label"><span data-copy="beauty">Belleza</span>
+                  <svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>
+                </span>
+              </a>
+            </div>
           </div>
           <div class="promo">
             <div class="wrap promo-inner">
@@ -288,6 +307,12 @@
                 <em data-copy="prices">y precios.</em>
               </h2>
               <p class="intro" data-copy="choose">Elige tu servicio.</p>
+              <div class="counter" data-study="chair" aria-hidden="true">
+                <img width="1600" height="959" loading="lazy" alt="" sizes="(max-width:740px) 90vw, 35vw"
+                  src="images/sillon-480.webp" srcset="images/sillon-480.webp 480w, images/sillon-1600.webp 1600w" />
+                <img width="1600" height="2000" loading="lazy" alt="" sizes="(max-width:740px) 90vw, 35vw"
+                  src="images/manicura-480.webp" srcset="images/manicura-480.webp 480w, images/manicura-1600.webp 1600w" />
+              </div>
             </div>
             <div class="menu-list">
               <div
@@ -392,35 +417,37 @@
             </div>
           </div>
         </section>
-        <section class="gallery-section section" id="galeria">
-          <div class="wrap">
+        <section class="gallery-section section dark" id="galeria">
+          <div class="wrap album">
+            <div class="album-title">
             <p class="kicker" data-copy="gallery">Galería</p>
             <h2>
               <span data-copy="ourWork">Trabajos</span>
               <em data-copy="realWork">reales.</em>
             </h2>
+            </div>
             <div class="gallery">
               <figure>
                 <a
                   aria-label="Ampliar: Degradado al ras"
-                  class="photo" data-study="part"
+                  class="photo"
                   data-copy-aria-label="skinFadeZoom"
                   data-copy-data-title="skinFade"
                   data-title="Degradado al ras"
                   href="images/degradado-1280.webp"
-                  ><img
+                  ><span data-study="part"><img
                     alt="Vista de perfil del degradado y la raya marcada a navaja."
                     data-copy-alt="fadeAlt"
                     decoding="async"
                     height="1914"
                     loading="lazy"
-                    sizes="(max-width: 520px) 88vw, (max-width: 900px) 42vw, 24vw"
+                    sizes="(max-width: 740px) 26vw, 10vw"
                     src="images/degradado-480.webp"
                     srcset="
                       images/degradado-480.webp   480w,
                       images/degradado-1280.webp 1280w
                     "
-                    width="1280" /><span class="enlarge"
+                    width="1280" /></span><span class="enlarge"
                     ><svg aria-hidden="true" class="ic" focusable="false">
                       <use href="#i-plus"></use></svg></span
                 ></a>
@@ -429,24 +456,24 @@
               <figure>
                 <a
                   aria-label="Ampliar: Corte en el sillón"
-                  class="photo" data-study="cut"
+                  class="photo"
                   data-copy-aria-label="inChairZoom"
                   data-copy-data-title="inChair"
                   data-title="Corte en el sillón"
                   href="images/sillon-1600.webp"
-                  ><img
+                  ><span data-study="cut"><img
                     alt="El barbero perfila el corte de un cliente en Seven."
                     data-copy-alt="chairAlt"
                     decoding="async"
                     height="959"
                     loading="lazy"
-                    sizes="(max-width: 520px) 88vw, (max-width: 900px) 42vw, 24vw"
+                    sizes="(max-width: 740px) 26vw, 10vw"
                     src="images/sillon-480.webp"
                     srcset="
                       images/sillon-480.webp   480w,
                       images/sillon-1600.webp 1600w
                     "
-                    width="1600" /><span class="enlarge"
+                    width="1600" /></span><span class="enlarge"
                     ><svg aria-hidden="true" class="ic" focusable="false">
                       <use href="#i-plus"></use></svg></span
                 ></a>
@@ -455,30 +482,31 @@
               <figure>
                 <a
                   aria-label="Ampliar: Manicura con diseño"
-                  class="photo" data-study="nail"
+                  class="photo"
                   data-copy-aria-label="nailArtZoom"
                   data-copy-data-title="nailArt"
                   data-title="Manicura con diseño"
                   href="images/manicura-1600.webp"
-                  ><img
+                  ><span data-study="nail"><img
                     alt="Uñas rosadas con trazos blancos y detalles dorados."
                     data-copy-alt="nailAlt"
                     decoding="async"
                     height="2000"
                     loading="lazy"
-                    sizes="(max-width: 520px) 88vw, (max-width: 900px) 42vw, 24vw"
+                    sizes="(max-width: 740px) 26vw, 10vw"
                     src="images/manicura-480.webp"
                     srcset="
                       images/manicura-480.webp   480w,
                       images/manicura-1600.webp 1600w
                     "
-                    width="1600" /><span class="enlarge"
+                    width="1600" /></span><span class="enlarge"
                     ><svg aria-hidden="true" class="ic" focusable="false">
                       <use href="#i-plus"></use></svg></span
                 ></a>
                 <figcaption data-copy="nailArt">Manicura con diseño</figcaption>
               </figure>
-              <figure>
+            </div>
+            <figure class="proof" data-focus="pair">
                 <a
                   aria-label="Ampliar: Keratina, antes y después"
                   class="photo" data-study="hair"
@@ -486,30 +514,34 @@
                   data-copy-data-title="beforeAfter"
                   data-title="Keratina, antes y después"
                   href="images/keratina-1800.webp"
-                  ><img
+                  ><span class="halves"><img
                     alt="Comparación del cabello antes y después del tratamiento de keratina."
                     data-copy-alt="keratinAlt"
                     decoding="async"
                     height="1445"
                     loading="lazy"
-                    sizes="(max-width: 520px) 88vw, (max-width: 900px) 42vw, 24vw"
+                    sizes="(max-width: 740px) 90vw, 52vw"
                     src="images/keratina-480.webp"
                     srcset="
                       images/keratina-480.webp   480w,
                       images/keratina-1800.webp 1800w
                     "
-                    width="1800" /><span class="enlarge"
+                    width="1800" /></span><span class="enlarge"
                     ><svg aria-hidden="true" class="ic" focusable="false">
                       <use href="#i-plus"></use></svg></span
                 ></a>
                 <figcaption data-copy="beforeAfter">
                   Keratina, antes y después
                 </figcaption>
-              </figure>
-            </div>
+                <div class="proof-choices" role="group" data-copy-aria-label="beforeAfter" aria-label="Keratina, antes y después" hidden>
+                  <button type="button" data-side="before" data-copy="before" aria-pressed="false">Antes</button>
+                  <button type="button" data-side="pair" data-copy="compare" aria-pressed="true">Comparar</button>
+                  <button type="button" data-side="after" data-copy="after" aria-pressed="false">Después</button>
+                </div>
+            </figure>
           </div>
         </section>
-        <section class="team-section section dark" id="equipo">
+        <section class="team-section section" id="equipo">
           <div class="wrap team-grid">
             <div>
               <p class="kicker" data-copy="team">El equipo</p>
@@ -545,7 +577,7 @@
                 decoding="async"
                 height="653"
                 loading="lazy"
-                sizes="(max-width: 740px) 90vw, 52vw"
+                sizes="(max-width: 740px) 90vw, 58vw"
                 src="images/salon-480.webp"
                 srcset="
                   images/salon-480.webp   480w,
@@ -842,8 +874,9 @@
         ><span data-copy="call">Llamar</span></a
       >
     </nav>
-    <dialog aria-labelledby="viewer-title">
+    <dialog id="viewer" aria-labelledby="viewer-title">
       <form method="dialog">
+        <p aria-live="polite" id="viewer-title"></p>
         <button
           aria-label="Cerrar fotografía"
           class="iconlink"
@@ -854,7 +887,15 @@
           </svg>
         </button>
       </form>
-      <img alt="" id="viewer-image" />
+      <div class="light-table">
+        <div class="mount">
+          <div class="frame">
+            <div class="crop">
+              <img alt="" id="viewer-image" draggable="false" loading="lazy" src="images/degradado-480.webp" />
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="viewer-tools">
         <button
           aria-label="Fotografía anterior"
@@ -865,7 +906,17 @@
             <use href="#i-arrow"></use>
           </svg>
         </button>
-        <p aria-live="polite" id="viewer-title"></p>
+        <div class="views" role="group" aria-labelledby="viewer-title">
+          <div class="proof-choices" hidden>
+            <button type="button" data-side="before" data-copy="before">Antes</button>
+            <button type="button" data-side="pair" data-copy="compare">Comparar</button>
+            <button type="button" data-side="after" data-copy="after">Después</button>
+          </div>
+          <div class="detail-choices">
+            <button type="button" data-view="full" data-copy="whole">Foto</button>
+            <button type="button" data-view="detail" data-copy="detail">Detalle</button>
+          </div>
+        </div>
         <button
           aria-label="Fotografía siguiente"
           class="iconlink next"

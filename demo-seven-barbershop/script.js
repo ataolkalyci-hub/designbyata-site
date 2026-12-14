@@ -1,3 +1,28 @@
+// Keep the native modal and its focus trap in place until the print has closed.
+function closeSevenSheet(dialog) {
+  if (dialog.classList.contains("leaving")) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    dialog.close();
+    return;
+  }
+  const current = getComputedStyle(dialog);
+  const frames = dialog.id === "appointment" ? [
+    { opacity: current.opacity, transform: current.transform },
+    { opacity: 0, transform: "translateY(14px)", offset: .72 },
+    { opacity: 0, transform: "translateY(14px)" },
+  ] : [
+    { clipPath: current.clipPath === "none" ? "inset(0)" : current.clipPath, transform: current.transform },
+    { clipPath: "inset(50% 0)", transform: "translateY(8px)" },
+  ];
+  dialog.classList.add("leaving");
+  const close = dialog.animate(frames, { duration: 360, easing: "ease-in-out", fill: "both" });
+  close.onfinish = () => {
+    dialog.close();
+    close.cancel();
+    dialog.classList.remove("leaving");
+  };
+}
+
 (() => {
   const storageKey = "seven-barbershop-language";
   let language = "es";
@@ -134,20 +159,126 @@
   selectTab(tabs[0]);
   tablist.hidden = false;
 
-  const viewer = document.querySelector(
-    'dialog[aria-labelledby="viewer-title"]',
-  );
+  for (const cover of document.querySelectorAll("[data-category]")) {
+    cover.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      document.getElementById("t-" + cover.dataset.category).click();
+    });
+  }
+
+  const polish = document.querySelector('[data-study="lacquer"] img');
+  function setTexture() {
+    document.querySelector(".hero h1").style.setProperty("--polish", 'url("' + polish.currentSrc + '")');
+  }
+  polish.addEventListener("load", setTexture);
+  if (polish.complete && polish.naturalWidth) setTexture();
+
+  const proof = document.querySelector(".proof");
+  proof.querySelector(".proof-choices").hidden = false;
+  function bindViews(toolbar, key, select) {
+    const buttons = [...toolbar.querySelectorAll("button")];
+    const set = (mode) => {
+      select(mode);
+      buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset[key] === mode)));
+    };
+    buttons.forEach((button, i) => {
+      button.addEventListener("click", () => set(button.dataset[key]));
+      button.addEventListener("keydown", (event) => {
+        if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const offset = event.key === "ArrowRight" ? 1 : -1;
+        const next = buttons[(i + offset + buttons.length) % buttons.length];
+        next.focus({ preventScroll: true });
+        next.click();
+      });
+    });
+    return set;
+  }
+  const chooseSide = bindViews(proof.querySelector(".proof-choices"), "side", (side) => {
+    proof.dataset.focus = side;
+  });
+
+  for (const sheet of document.querySelectorAll("dialog")) {
+    sheet.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closeSevenSheet(sheet);
+    });
+  }
+  const viewer = document.getElementById("viewer");
   const image = document.getElementById("viewer-image");
   const photos = [...document.querySelectorAll(".photo")];
   let trigger;
   let current = 0;
-  function showPhoto(index) {
+  let request = 0;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+
+  const mount = image.closest(".mount");
+  const crop = image.closest(".crop");
+  const compare = viewer.querySelector(".proof-choices");
+  const detail = viewer.querySelector(".detail-choices");
+  const setSide = bindViews(compare, "side", (side) => {
+    chooseSide(side);
+    crop.dataset.focus = side;
+    compare.dataset.focus = side;
+  });
+  const setDetail = bindViews(detail, "view", (view) => {
+    crop.dataset.focus = view;
+    detail.dataset.focus = view;
+  });
+  const anchors = { part: "56% 35%", cut: "67% 44%", nail: "42% 64%" };
+
+  // Start with the downloaded print. The large file replaces it at the same size.
+  async function showPhoto(index) {
+    if (viewer.classList.contains("leaving")) return;
+    const id = ++request;
+    const forward = index > current;
     current = (index + photos.length) % photos.length;
     const link = photos[current];
-    image.src = link.href;
-    image.alt = link.querySelector("img").alt;
+    const thumb = link.querySelector("img");
+    const isPair = proof.contains(link);
+    viewer.querySelector(".outgoing")?.remove();
+    if (viewer.open && !reduced.matches) {
+      const old = mount.cloneNode(true);
+      old.querySelector("img").removeAttribute("id");
+      old.setAttribute("aria-hidden", "true");
+      old.classList.add("outgoing");
+      mount.after(old);
+      const frame = old.animate([
+        { clipPath: "inset(0%)" },
+        { clipPath: forward ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)" },
+      ], { duration: 730, easing: "cubic-bezier(.22,1,.36,1)" });
+      frame.onfinish = () => old.remove();
+    }
+
+    compare.hidden = !isPair;
+    detail.hidden = isPair;
+    mount.style.setProperty("--ratio", thumb.getAttribute("width") / thumb.getAttribute("height"));
+    crop.style.transformOrigin = isPair ? "50% 42%" : anchors[thumb.parentElement.dataset.study];
+    if (isPair) setSide(proof.dataset.focus);
+    else setDetail("full");
+    // A change of plate has its own transition. Set the incoming crop immediately.
+    crop.getAnimations().forEach((animation) => animation.finish());
+    image.src = thumb.currentSrc || thumb.src;
+    image.alt = thumb.alt;
     document.getElementById("viewer-title").textContent = link.dataset.title;
+    const high = new Image();
+    high.src = link.href;
+    try {
+      await high.decode();
+      if (id === request && viewer.open) image.src = high.src;
+    } catch {
+      // The thumbnail remains usable on a failed download.
+    }
   }
+  function syncLightTable() {
+    viewer.classList.toggle("lit", viewer.open && !document.hidden);
+  }
+  document.addEventListener("visibilitychange", syncLightTable);
+  viewer.querySelector("form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    closeSevenSheet(viewer);
+  });
   viewer
     .querySelector(".prev")
     .addEventListener("click", () => showPhoto(current - 1));
@@ -160,14 +291,14 @@
     showPhoto(current + (event.key === "ArrowLeft" ? -1 : 1));
   });
   let start;
-  image.addEventListener(
+  mount.addEventListener(
     "touchstart",
     (event) => {
       start = event.touches.length === 1 ? event.touches[0] : null;
     },
     { passive: true },
   );
-  image.addEventListener(
+  mount.addEventListener(
     "touchend",
     (event) => {
       if (!start || event.touches.length) return;
@@ -194,6 +325,7 @@
       trigger = link;
       showPhoto(index);
       viewer.showModal();
+      syncLightTable();
     });
   });
   viewer.addEventListener("click", (event) => {
@@ -205,9 +337,12 @@
       event.clientY < box.top ||
       event.clientY > box.bottom
     )
-      viewer.close();
+      closeSevenSheet(viewer);
   });
-  viewer.addEventListener("close", () =>
-    trigger?.focus({ preventScroll: true }),
-  );
+  viewer.addEventListener("close", () => {
+    request++;
+    syncLightTable();
+    viewer.querySelector(".outgoing")?.remove();
+    trigger?.focus({ preventScroll: true });
+  });
 })();

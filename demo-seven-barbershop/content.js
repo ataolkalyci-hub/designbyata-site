@@ -1,6 +1,11 @@
 // Seven Barbershop interface, metadata, and accessible labels.
 const SEVEN_COPY = {
   es: {
+    detail: "Detalle",
+    whole: "Foto",
+    before: "Antes",
+    after: "Después",
+    compare: "Comparar",
     book: "Probar reserva",
     bookClose: "Cerrar reserva",
     bookIntro:
@@ -108,6 +113,11 @@ const SEVEN_COPY = {
     heroStart: "Barbería",
   },
   en: {
+    detail: "Detail",
+    whole: "Full photo",
+    before: "Before",
+    after: "After",
+    compare: "Compare",
     book: "Try booking",
     bookClose: "Close booking",
     bookIntro:
