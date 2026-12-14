@@ -1,6 +1,6 @@
 import { construction } from './site.js';
 import { optics } from './lens.js';
-import { letterFlight } from './letters.js';
+import { letterFlight } from './letters.js?v=2';
 
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
@@ -9,7 +9,11 @@ const lens = $('#lens'),
   tour = $('#viewer'),
   menu = $('#directory'),
   title = $('#room'),
+  viewerTitle = document.createElement('span'),
   jet = $('#jet');
+viewerTitle.id = 'viewer-room';
+viewerTitle.setAttribute('aria-hidden', 'true');
+tour.prepend(viewerTitle);
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)),
   mix = (a, b, t) => a + (b - a) * t;
@@ -34,7 +38,17 @@ const gates = [
   { 4: [0.784, 0.523], 6: [0.51, 0.528] },
   { 0: [0.966, 0.461], 1: [0.745, 0.617], 2: [0.992, 0.491], 3: [0.026, 0.506], 4: [0.951, 0.357] },
 ];
-const sequence = [1, 2, 3, 4, 5, 6];
+// Dwell times, then the longitude and height of the detail that leads to the next door.
+// The terrace closes the circuit by looking back towards the finished house.
+const survey = [
+  [1.8, 0.501, 0.5],
+  [4.8, 0.515, 0.507],
+  [5.8, 0.619, 0.531],
+  [5.8, 0.295, 0.553],
+  [5.5, 0.354, 0.52],
+  [4.8, 0.532, 0.531],
+  [6.1, 0.658, 0.564],
+];
 const assets = new Map();
 function load(key) {
   if (!assets.has(key)) {
@@ -84,21 +98,13 @@ for (let i = 0; i < rooms.length; i++) {
   $('.destinations').append(b);
 }
 function announce(id = current) {
+  document.querySelector('.departing')?.classList.remove('departing');
   for (const b of all('button[data-room]'))
     b.setAttribute('aria-pressed', Number(b.dataset.room) === id);
   lens.dataset.scene = rooms[id][0];
   const display = id ? names(id) : '';
-  if (title.textContent !== display) {
-    title.textContent = display;
-    if (id && !motion.matches)
-      title.animate(
-        [
-          { opacity: 0, transform: 'translateY(12px)' },
-          { opacity: 1, transform: 'none' },
-        ],
-        { duration: 850, easing: 'cubic-bezier(.22,1,.36,1)' },
-      );
-  }
+  viewerTitle.textContent = display;
+  title.textContent = display;
   $('.caption').classList.toggle('at-room', id !== 0);
   lens.setAttribute(
     'aria-label',
@@ -133,9 +139,8 @@ function language() {
   link.lang = phrase('en', 'tr');
   link.href = '?lang=' + link.lang + location.hash;
   for (const a of all('.catalog')) a.href = phrase('/tr/projects/#selected', '/projects/#selected');
-  announce();
+  announce(travel?.exposed ? travel.to : current);
 }
-language();
 $('.lang').onclick = (e) => {
   e.preventDefault();
   english = !english;
@@ -144,6 +149,7 @@ $('.lang').onclick = (e) => {
   letters.reset();
 };
 $('#sections').onclick = () => {
+  letters.cancelTitle();
   menu.showModal();
   $('#sections').setAttribute('aria-expanded', 'true');
   sync();
@@ -168,8 +174,7 @@ let active = hero,
   travel = null,
   manual = false,
   loading = false,
-  route = [],
-  autoCursor = 0;
+  route = [];
 let live = false,
   waiting = false,
   frame = 0,
@@ -177,6 +182,7 @@ let live = false,
   rate = 1,
   slow = 0,
   draw;
+language();
 let W = 0,
   H = 0;
 function dimensions() {
@@ -202,8 +208,12 @@ function place(target) {
   if (active === target) return;
   active = target;
   target.append(lens);
+  age = 0;
+  letters.cancelTitle();
   dimensions();
   if (target === tour) {
+    // The circuit's exterior is a flat construction plate, never a viewer stop.
+    if (travel?.to === 0 && requested === null) stopDriving();
     if (started && stage < 1) {
       stage = 1;
       film = null;
@@ -211,7 +221,6 @@ function place(target) {
       goal = camera.slice();
     }
     manual = true;
-    autoCursor = sequence.length;
     if (current === 0 && !travel) select(requested ?? 2);
   }
   paint();
@@ -428,6 +437,7 @@ function tick(now) {
     slow = 0;
   }
   clock += dt;
+  let arrival;
   if (stage < 1) {
     stage = motion.matches ? 1 : Math.min(1, stage + dt / (requested !== null ? 1.18 : 7.8));
     camera = [0.491 + stage * 0.008, 0.5 - 0.005 * stage, 1 + 0.046 * (1 - stage), 0];
@@ -442,9 +452,14 @@ function tick(now) {
     }
   } else if (travel) {
     travel.elapsed += dt;
+    if (!travel.local && !travel.leaving && travel.elapsed >= travel.duration * 0.43) {
+      travel.leaving = true;
+      (active === hero ? (current ? title : $('h1')) : viewerTitle).classList.add('departing');
+    }
     if (!travel.exposed && travel.elapsed >= travel.duration * 0.605) {
       travel.exposed = true;
       announce(travel.to);
+      if (!travel.local) arrival = active === hero ? (travel.to ? title : $('h1')) : viewerTitle;
     }
     if (travel.elapsed >= travel.duration) {
       image = travel.dest;
@@ -461,25 +476,34 @@ function tick(now) {
       if (route.length) next();
     }
   } else {
-    age += dt;
-    const f = motion.matches ? 1 : 1 - Math.exp(-dt * 9);
-    if (!manual && !motion.matches) {
-      if (age > 1 && age - dt <= 1 && autoCursor < sequence.length) {
-        const neighbor = itinerary(current, sequence[autoCursor])[0];
-        load(rooms[neighbor][0]).catch(() => {});
+    if (active === hero && !motion.matches && !touch.size && !loading && !route.length) {
+      // Inspecting a room suspends the upper tour. On release, continue from that
+      // precise camera pose. The lower viewer stays under the visitor's control.
+      age += dt;
+      const onward = (current + 1) % rooms.length;
+      const [hold, lon, lat] = survey[current];
+      if (age >= 1 && age - dt < 1) {
+        load(rooms[itinerary(current, onward)[0]][0]).catch(() => {});
       }
-      const base = homePose(current);
-      goal[0] = base[0] + (current ? 0.036 : 0.006) * Math.sin(age * 0.32);
-      goal[1] = base[1] - 0.007 * Math.sin(age * 0.375);
-      goal[2] = base[2] + 0.042 * ease(age / 6);
-      if (!loading && age > (current ? 4.6 : 1.65) && autoCursor < sequence.length) {
-        route = itinerary(current, sequence[autoCursor++]);
+      if (!manual) {
+        const pass = ease(age / hold);
+        const base = homePose(current);
+        goal[0] = mix(base[0], lon, pass);
+        goal[1] = mix(base[1], lat, pass) - 0.008 * Math.sin(Math.PI * pass);
+        goal[2] = base[2] + (current ? -0.047 : 0.032) * pass;
+      }
+      if (age > (manual ? 7 : hold)) {
+        manual = false;
+        age = 0;
+        route = itinerary(current, onward);
         next();
       }
     }
+    const f = motion.matches ? 1 : 1 - Math.exp(-dt * 9);
     for (let j = 0; j < 3; j++) camera[j] = mix(camera[j], goal[j], f);
   }
   paint();
+  if (arrival) letters.arrive(arrival);
   if (!motion.matches || travel || stage < 1) request();
 }
 function stopDriving() {
@@ -489,6 +513,7 @@ function stopDriving() {
   seq++;
   loading = false;
   if (travel) {
+    letters.cancelTitle();
     const [a, b, m] = paths();
     camera = m < 0.5 ? a : b;
     if (m >= 0.5) {
@@ -528,7 +553,6 @@ async function begin(replay = false) {
     if (!draw) draw = optics(lens);
     current = 0;
     manual = quiet;
-    autoCursor = 0;
     clock = age = 0;
     camera = homePose(0);
     goal = camera.slice();
@@ -538,6 +562,7 @@ async function begin(replay = false) {
     announce();
     paint();
     lens.classList.add('live');
+    if (active === hero && !quiet && !requested) letters.arrive($('h1'));
     sync();
     last = 0;
     request();
@@ -580,7 +605,8 @@ lens.onpointerdown = (e) => {
 };
 function steer(dx, dy, dz = 0) {
   if (!started || stage < 1) return;
-  if (!manual || travel || requested !== null) stopDriving();
+  age = 0;
+  if (!manual || travel || requested !== null || loading) stopDriving();
   if (!current) {
     goal[2] = clamp(goal[2] + dz, 1, 1.95);
     const d = 0.5 - 0.5 / goal[2];

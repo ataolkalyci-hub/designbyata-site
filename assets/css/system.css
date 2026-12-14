@@ -2124,3 +2124,56 @@ html:has(#walkthrough dialog[open]) {
 @media print {
   .filters, #found { display: none !important }
 }
+
+/* The new project sits in the document flow and scrolls away with the cover. */
+#main { --latest-height: 60px; }
+.letter-flight {
+  position:absolute;
+  z-index:3;
+  pointer-events:none;
+}
+.latest {
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  padding:6px 12px;
+  min-height:var(--latest-height);
+  background:var(--linen);
+  color:var(--ink);
+}
+.latest span {
+  font:500 11px/1.25 Inter, sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.17em;
+}
+.latest img { width:66px; height:40px; }
+.latest strong {
+  font:300 29px/1 var(--serif);
+  letter-spacing:-.035em;
+  position:relative;
+}
+.latest strong:after {
+  content:"";
+  position:absolute;
+  inset:auto 0 -4px;
+  height:1px;
+  background:var(--gold);
+  transform-origin:left;
+  transform:scaleX(0);
+}
+.latest small { font-size:13px; color:var(--coal); }
+.latest:focus-visible { outline-offset:-4px; }
+.latest:is(:hover,:focus-visible) strong:after { transform:scaleX(1); }
+.latest:is(:hover,:focus-visible) svg { transform:translate(2px,-2px); }
+.latest + .hero { min-height:calc(100svh - var(--head) - var(--latest-height)); }
+@media (prefers-reduced-motion:no-preference) {
+  .latest strong:after, .latest svg { transition:transform .36s var(--ease); }
+}
+@media(max-width:620px) {
+  #main { --latest-height:54px; }
+  .latest { gap:clamp(10px, 3.6vw, 18px); }
+  .latest small { display:none; }
+  .latest span { font-size:10px; letter-spacing:.12em; }
+  .latest strong { font-size:25px; }
+  .latest img { width:53px; height:33px; }
+}

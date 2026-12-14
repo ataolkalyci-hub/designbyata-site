@@ -14,10 +14,15 @@ def check(browser):
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('response', lambda res: errors.append(res.url) if res.status >= 400 else None)
     for locale in ('', 'tr/', 'fr/', 'es/', 'pt/', 'de/'):
-        page.goto(ROOT + '/' + locale + 'projects/', wait_until='domcontentloaded')
-        link = page.locator('a.card[href^="/demo-kaya/"]')
-        expect(link).to_have_count(1)
-        assert link.get_attribute('href').endswith('?lang=' + ('tr' if locale == 'tr/' else 'en'))
+        destination = '/demo-kaya/?lang=' + ('tr' if locale == 'tr/' else 'en')
+        for path in ('', 'projects/'):
+            page.goto(ROOT + '/' + locale + path, wait_until='domcontentloaded')
+            shortcut = page.locator('a.latest')
+            expect(shortcut).to_have_attribute('href', destination)
+            expect(shortcut).to_be_in_viewport(ratio=1)
+            cards = page.locator('.collection a.card')
+            expect(cards.first).to_have_attribute('href', destination)
+            expect(page.locator('.card[href^="/demo-kaya/"]')).to_have_count(1)
     page.goto(ROOT + '/demo-kaya/?lang=en')
     lens = page.locator('#lens')
     expect(lens).to_have_attribute('data-phase', '100')
@@ -43,6 +48,7 @@ def check(browser):
             page.wait_for_timeout(150)
             expect(lens).to_have_attribute('data-scene', scene)
         expect(button).to_have_attribute('aria-pressed', 'true')
+    expect(page.locator('.letter-flight')).to_have_count(0)
     page.locator('.lang').tap()
     expect(page.locator('#room')).to_have_text('Teras')
     expect(lens).to_have_attribute('data-scene', 'terrace')
@@ -58,8 +64,20 @@ def check(browser):
         return m.construction(Array(3).fill(document.querySelector('.poster'))).layers;
     }""") == 100
     expect(lens).to_have_attribute('data-phase', '100', timeout=16000)
-    expect(lens).to_have_attribute('data-scene', 'pool', timeout=9000)
-    expect(lens).to_have_attribute('data-scene', 'lounge', timeout=16000)
+    # Follow the automatic tour to the terrace, then back to the completed
+    # exterior and the next lap. No taps or scrolling are needed.
+    for scene in [*SCENES, 'front', 'pool']:
+        expect(lens).to_have_attribute('data-scene', scene, timeout=22000)
+        expect(lens).to_have_attribute('data-phase', '100')
+        expect(page.locator('.letter-flight[data-source="room"]')).to_have_count(1)
+    page.evaluate("scrollTo({top: innerHeight * .55, behavior: 'instant'})")
+    expect(page.locator('#letters')).to_be_visible()
+    for selector, source in [('.matter h2', 'stone'), ('#tour-title', 'tour'), ('footer span', 'signature')]:
+        page.locator(selector).evaluate("el => el.scrollIntoView({block:'center',behavior:'instant'})")
+        expect(page.locator(f'.letter-flight[data-source="{source}"]')).to_have_count(1)
+    page.wait_for_timeout(1850)
+    expect(page.locator('.letter-flight')).to_have_count(0)
+    expect(page.locator('#viewer #lens')).to_have_count(1)
     assert not errors, errors
     page.close()
 

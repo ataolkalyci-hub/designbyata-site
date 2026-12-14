@@ -21,12 +21,12 @@
       href="../demo-astra/type/display.woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="kaya.css" />
+    <link rel="stylesheet" href="kaya.css?v=2" />
     <script>
       if (new URLSearchParams(location.search).get('lang') === 'en')
         document.documentElement.lang = 'en';
     </script>
-    <script type="module" src="kaya.js"></script>
+    <script type="module" src="kaya.js?v=2"></script>
   </head>
   <body>
     <header>
@@ -104,7 +104,7 @@
         >
       </section>
       <section id="architecture">
-        <canvas id="letters" aria-hidden="true"></canvas>
+        <canvas id="letters" hidden aria-hidden="true"></canvas>
         <div class="story">
           <h2 id="line" data-en="Stone and light">Taş ve ışık</h2>
           <p

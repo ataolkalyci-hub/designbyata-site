@@ -264,12 +264,6 @@ h1,
 #room {
   font-size: clamp(72px, 9.8vw, 187px);
   line-height: 0.9;
-  transition:
-    opacity 0.6s var(--ease),
-    transform 0.9s var(--ease);
-}
-h1 {
-  animation: enter 1.2s var(--ease) both;
 }
 #room {
   position: absolute;
@@ -277,17 +271,17 @@ h1 {
   bottom: 0;
   max-width: 78%;
   opacity: 0;
-  transform: translateY(14px);
   font-size: clamp(68px, 7.5vw, 140px);
 }
 .at-room #room {
   opacity: 1;
-  transform: none;
 }
 .at-room h1 {
-  animation: none;
   opacity: 0;
-  transform: translateY(-12px);
+}
+.departing {
+  transition: opacity 0.34s var(--ease);
+  opacity: 0 !important;
 }
 .text-link {
   gap: 17px;
@@ -336,13 +330,31 @@ footer :is(a, button):after,
   padding: clamp(104px, 19svh, 220px) var(--gutter) clamp(103px, 18svh, 212px);
   text-align: center;
 }
-#letters {
+#letters,
+.letter-flight {
   position: absolute;
-  left: 0;
-  bottom: 0;
   pointer-events: none;
-  width: 100%;
   z-index: 3;
+}
+#letters[hidden] {
+  display: none;
+}
+#viewer:after {
+  content: '';
+  position: absolute;
+  inset: 60% 0 0;
+  background: linear-gradient(transparent, var(--shade));
+  pointer-events: none;
+}
+#viewer-room {
+  position: absolute;
+  inset: auto auto 7% 5%;
+  z-index: 2;
+  max-width: 90%;
+  pointer-events: none;
+  color: var(--white);
+  font: 300 clamp(38px, 5vw, 95px)/1.02 var(--serif);
+  letter-spacing: -0.04em;
 }
 #line {
   font-size: clamp(74px, 12.7vw, 236px);
@@ -459,6 +471,7 @@ footer {
   padding: 70px var(--gutter);
 }
 footer span {
+  display: inline-block;
   font: 300 53px/1 var(--serif);
   letter-spacing: -0.04em;
 }
@@ -789,6 +802,7 @@ dialog[open] nav button {
     transition: none !important;
   }
   #jet,
+  .letter-flight,
   #letters {
     display: none;
   }

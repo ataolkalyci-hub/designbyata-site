@@ -216,7 +216,7 @@ def feature():
 
 
 def websites(all_projects=False):
-    works = list(demo) if all_projects else ["nacar", "nella", "miralba", "caliza"]
+    works = list(demo) if all_projects else ["kaya", "astra", "nacar", "nella", "miralba", "caliza"]
     more = f'<a class="textlink" href="{link("projects")}#selected">{c["browse"]}</a>'
     filters = ""
     if all_projects:
@@ -228,12 +228,21 @@ def websites(all_projects=False):
     {filters}{collection(works)}</div></section>"""
 
 
+def latest():
+    language = "tr" if lang == "tr" else "en"
+    return f"""<a class="latest" href="/demo-kaya/?lang={language}">
+    <span>{c['latest']}</span><img width="66" height="40" src="/demo-kaya/images/front-mini.webp" alt="">
+    <strong>Kaya Evi</strong><small>Gümüşlük, Bodrum</small>
+    <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none">
+    <path d="M3 17 17 3M5 3h12v12" stroke="currentColor" stroke-width="1.3"/></svg></a>"""
+
+
 def home():
-    return cinema() + walkthrough() + feature() + websites() + invitation()
+    return latest() + cinema() + walkthrough() + feature() + websites() + invitation()
 
 
 def projects():
-    return f"""<section class="archive" id="start"><div class="rail">
+    return latest() + f"""<section class="archive" id="start"><div class="rail">
     <div class="row"><h1>{c["projects"]}</h1><div class="scope"><p>{c["workIntro"]}</p>
     <a href="#selected" class="textlink">{c["browse"]}</a></div></div>
     </div></section>""" + feature() + websites(True) + invitation()

@@ -602,6 +602,25 @@
       if (i === rows.length - 1) a.onfinish = a.oncancel = clear;
     });
   }
+  // A card's own photograph forms its title. The ordinary headline reveal
+  // remains available if the photo or the optional module hasn't loaded.
+  const cardTitles = document.querySelector(".collection") && import("./image-letters.js")
+    .then(({ titleFlights }) => {
+      const flights = titleFlights(reduced);
+      document.querySelector(".filters")?.addEventListener("click", () => flights.clear());
+      return flights;
+    }).catch(() => null);
+  async function cardHeadline(el, metrics) {
+    const photo = el.parentElement.querySelector(".frame img:not(.detail)");
+    el.style.opacity = "0";
+    const ready = await Promise.race([
+      Promise.all([cardTitles, photo.decode()]).then(([renderer]) => renderer).catch(() => null),
+      new Promise(resolve => setTimeout(resolve, 450)),
+    ]);
+    el.style.opacity = "";
+    if (noMotion || el.parentElement.hidden) return;
+    if (!ready?.fly(el, photo, "card")) headline(el, metrics);
+  }
   const targets =
     "main h1,main h2,main h3,.kicker,.card .tag,.card .visit,main p:not([role]),.frame,.band,.photo,.facts dl>div,.formbox,footer .bottom,footer .legal";
   const entries = new IntersectionObserver(
@@ -619,7 +638,8 @@
           animate(el, { opacity: 0.65 }, { opacity: 1 }, 350);
           return;
         }
-        if (metrics[i]) headline(el, metrics[i]);
+        if (cardTitles && el.matches(".card h3")) cardHeadline(el, metrics[i]);
+        else if (metrics[i]) headline(el, metrics[i]);
         else if (el.matches(".visit"))
           animate(el, { opacity: 0 }, { opacity: 1 }, 950);
         else if (el.matches(".kicker,.tag"))
