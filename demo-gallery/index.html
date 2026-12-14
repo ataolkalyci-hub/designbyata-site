@@ -30,11 +30,12 @@
       as="image"
       fetchpriority="high"
     />
-    <link rel="stylesheet" href="gallery.css" />
+    <link rel="stylesheet" href="gallery.css?v=sala" />
     <script defer src="../assets/js/demos.js"></script>
     <script defer src="../assets/js/panorama.js"></script>
     <script defer src="../assets/js/inspection.js"></script>
-    <script defer src="gallery.js?v=pinch"></script>
+    <script defer src="sala.js"></script>
+    <script defer src="gallery.js?v=sala"></script>
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -46,9 +47,7 @@
       <symbol id="orbit" viewBox="0 0 40 26">
         <path d="M21 22C11 22 2 19.7 2 16s7-5 7-5m22 0s7 1.5 7 5c0 2-4 4-9 5M17 18l4 4-4 3" />
         <g stroke-width="1.4">
-          <path
-            d="M11 4q4-3 4 1 0 2-3 2 3.5-.4 3.5 2t-4.9 1.6M22 3q-4.8 0-4.8 5.5c0 4 5 4 5 .25S18 6 17.3 8"
-          />
+          <path d="M11 4q4-3 4 1 0 2-3 2 3.5-.4 3.5 2t-4.9 1.6M22 3q-4.8 0-4.8 5.5c0 4 5 4 5 .25S18 6 17.3 8" />
           <ellipse cx="26.6" cy="7.4" rx="2.4" ry="4.4" />
           <circle cx="32.7" cy="3.2" r="1.45" />
         </g>
@@ -92,24 +91,23 @@
       <section id="exhibition" class="hero" tabindex="-1">
         <div class="opening">
           <div class="lens">
-          <img
-            src="images/opening.webp"
-            srcset="images/opening-800.webp 800w, images/opening-920.webp 920w, images/opening.webp 1672w"
-            sizes="(max-width: 900px) 165vw, 100vw"
-            alt="A visitor stands before Lucía Serrat’s sweeping red painting in a sunlit gallery"
-            data-alt="Una visitante ante el gran lienzo rojo de Lucía Serrat en una sala iluminada por el sol"
-            width="1672"
-            height="941"
-            fetchpriority="high"
-          />
+            <img
+              src="images/opening.webp"
+              srcset="images/opening-800.webp 800w, images/opening-920.webp 920w, images/opening.webp 1672w"
+              sizes="(max-width: 900px) 165vw, 100vw"
+              alt="A visitor stands before Lucía Serrat’s sweeping red painting in a sunlit gallery"
+              data-alt="Una visitante ante el gran lienzo rojo de Lucía Serrat en una sala iluminada por el sol"
+              width="1672"
+              height="941"
+              fetchpriority="high"
+            />
             <i class="skylight" aria-hidden="true"></i>
           </div>
         </div>
         <div class="wrap intro">
           <div class="exhibition-copy">
-            <p class="eyebrow on-view" data-es="En exposición">Now on view</p>
             <h1><span data-es="La forma">The Shape</span> <em data-es="del calor">of Heat</em></h1>
-            <p class="name">Lucía Serrat</p>
+            <p class="name">Lucía Serrat <span class="eyebrow" data-es="En exposición">Now on view</span></p>
             <p class="dates" data-es="3 dic 2026 — 20 feb 2027">December 3, 2026 — February 20, 2027</p>
             <a class="solid enter" href="#walkthrough"
               ><svg class="orbit" viewBox="0 0 40 26"><use href="#orbit" /></svg
@@ -123,8 +121,8 @@
           <div
             class="look"
             role="group"
-            aria-label="Drag to turn or use the arrow keys. Select a painting to see it close up."
-            data-label="Arrastra para girar o usa las flechas. Elige una obra para verla de cerca."
+            aria-label="Drag or use arrow keys to turn. Tap a painting or press Enter to see it close up."
+            data-label="Arrastra o usa las flechas para girar. Toca una obra o pulsa Intro para verla de cerca."
           >
             <div class="surround">
               <img
@@ -143,7 +141,8 @@
             </div>
             <i class="room-light" aria-hidden="true"></i>
             <img
-              class="portal" loading="lazy"
+              class="portal"
+              loading="lazy"
               src="images/threshold.webp"
               srcset="images/threshold-920.webp 920w, images/threshold.webp 1672w"
               sizes="(max-width: 600px) 155vw,100vw"
@@ -189,12 +188,7 @@
       <section id="works">
         <div class="wrap space">
           <div class="split-heading">
-            <div>
-              <p class="eyebrow" data-es="Lucía Serrat · Obras seleccionadas">
-                Lucía Serrat · Selected works
-              </p>
-              <h2 data-es="Tres lienzos">Three canvases</h2>
-            </div>
+            <h2><span data-es="Tres">Three</span> <em data-es="lienzos">canvases</em></h2>
             <a class="text-link guide" href="caliza-en.pdf" download
               ><span data-es="Descargar guía">Exhibition guide</span><small>PDF</small
               ><svg><use href="#download" /></svg
@@ -250,13 +244,24 @@
               ></span>
             </button>
           </div>
-          <p
-            class="note"
-            data-es="Serrat pinta el mismo gesto tres veces. En el lino seco se quiebra. Sobre el bermellón se cierra en un lazo. En azul, apenas roza el borde."
-          >
-            Serrat paints a single gesture three times. On dry linen it breaks apart. In vermilion it doubles
-            back on itself. In blue it barely touches the edge.
-          </p>
+          <div class="note">
+            <p data-es="Serrat pinta el mismo gesto tres veces.">Serrat paints a single gesture three times.</p>
+            <div class="readings">
+              <button>
+                <span data-es="En el lino seco se quiebra.">On dry linen it breaks apart.</span
+                ><svg><use href="#ne" /></svg>
+              </button>
+              <button>
+                <span data-es="Sobre el bermellón se cierra en un lazo."
+                  >In vermilion it doubles back on itself.</span
+                ><svg><use href="#ne" /></svg>
+              </button>
+              <button>
+                <span data-es="En azul, apenas roza el borde.">In blue it barely touches the edge.</span
+                ><svg><use href="#ne" /></svg>
+              </button>
+            </div>
+          </div>
         </div>
       </section>
       <section id="artist">
@@ -274,13 +279,12 @@
             />
           </div>
           <div class="essay">
-            <p class="eyebrow" data-es="En el taller">In the studio</p>
-            <h2>Lucía Serrat</h2>
+            <h2>Lucía Serrat <em data-es="en el taller">in the studio</em></h2>
             <p
               data-es="En su taller de Little River, Lucía Serrat fija el lino sin preparar a la pared. Antes de mojar la brocha, recorre la tela de un extremo al otro con el brazo extendido."
             >
-              In her Little River studio, Lucía Serrat pins unprimed linen to the wall. Before she dips a
-              brush in paint, she walks the length of the canvas with one arm outstretched.
+              In her Little River studio, Lucía Serrat pins unprimed linen to the wall. Before she dips a brush
+              in paint, she walks the length of the canvas with one arm outstretched.
             </p>
             <p
               data-es="Mediodía mide cuatro metros de ancho. Para seguir la curva de un lado al otro del cuadro, sus pies tienen que avanzar al ritmo de la mano."
@@ -289,8 +293,7 @@
               feet have to keep pace with her hand.
             </p>
             <button class="text-link" data-work="1">
-              <span data-es="Ver Mediodía de cerca">Look closer at Mediodía</span
-              ><svg><use href="#ne" /></svg>
+              <span data-es="Ver Mediodía de cerca">Look closer at Mediodía</span><svg><use href="#ne" /></svg>
             </button>
           </div>
         </div>
@@ -298,8 +301,8 @@
       <section id="visit">
         <div class="wrap space duo">
           <div class="essay">
-            <p class="eyebrow" data-es="Little River · Miami">Little River · Miami</p>
             <h2 data-es="Visita Caliza">Visit Caliza</h2>
+            <p class="location">Little River · Miami</p>
             <p
               data-es="La entrada a la exposición es gratuita. Puedes venir sin cita o planear un recorrido privado."
             >
@@ -316,8 +319,7 @@
               </div>
             </dl>
             <button class="solid" id="plan">
-              <span data-es="Planear visita privada">Plan a private visit</span
-              ><svg><use href="#east" /></svg>
+              <span data-es="Planear visita privada">Plan a private visit</span><svg><use href="#east" /></svg>
             </button>
             <small class="disclosure" data-es="Galería ficticia de DesignByAta. Las visitas son simuladas."
               >A fictional gallery by DesignByAta. Visits are simulated.</small
@@ -350,50 +352,54 @@
       </div>
     </footer>
     <dialog id="catalogue" aria-labelledby="work-title">
-      <div class="catalog-layout">
-        <div class="details">
-          <p class="eyebrow">Lucía Serrat <span id="edition"></span></p>
-          <h2 aria-live="polite" id="work-title"></h2>
-          <p id="medium"></p>
-          <p id="size"></p>
-          <p id="description"></p>
-          <div class="browse">
-            <button class="previous" aria-label="Previous work" data-label="Obra anterior">
-              <svg><use href="#east" /></svg>
-            </button>
-            <button class="next" aria-label="Next work" data-label="Obra siguiente">
-              <svg><use href="#east" /></svg>
-            </button>
-          </div>
-        </div>
-        <div class="inspection">
-          <div
-            class="surface"
-            tabindex="0"
-            role="group"
-            aria-label="Use plus or minus to zoom and arrow keys to pan"
-            data-label="Usa más o menos para ampliar y las flechas para desplazarte"
-          ></div>
-          <div class="zoom">
-            <button id="brush" type="button">
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/>
-              </svg>
-              <span></span>
-            </button>
-            <button aria-label="Zoom out" data-label="Reducir" id="less">
-              <svg viewBox="0 0 24 24"><path d="M3 12h18" /></svg>
-            </button>
-            <button id="fit" aria-label="Reset zoom" data-label="Restablecer zoom">100%</button>
-            <button aria-label="Zoom in" data-label="Ampliar" id="more">
-              <svg><use href="#plus" /></svg>
-            </button>
-          </div>
-        </div>
-      </div>
       <button class="close" autofocus aria-label="Close work" data-label="Cerrar obra">
         <svg><use href="#cross" /></svg>
       </button>
+      <div class="paper" aria-hidden="true" hidden></div>
+      <div class="catalog-layout">
+        <div class="browse" role="group" aria-label="Selected works" data-label="Obras seleccionadas">
+          <button class="previous" aria-label="Previous work" data-label="Obra anterior">
+            <svg><use href="#east" /></svg>
+          </button>
+          <button class="next" aria-label="Next work" data-label="Obra siguiente">
+            <svg><use href="#east" /></svg>
+          </button>
+        </div>
+        <div
+          class="surface"
+          tabindex="0"
+          role="group"
+          aria-label="Use plus or minus to zoom and arrow keys to pan"
+          data-label="Usa más o menos para ampliar y las flechas para desplazarte"
+        ></div>
+        <div class="zoom">
+          <button aria-label="Zoom out" data-label="Reducir" id="less">
+            <svg viewBox="0 0 24 24"><path d="M3 12h18" /></svg>
+          </button>
+          <button id="fit" aria-label="Reset zoom" data-label="Restablecer zoom">100%</button>
+          <button aria-label="Zoom in" data-label="Ampliar" id="more">
+            <svg><use href="#plus" /></svg>
+          </button>
+        </div>
+        <div class="details">
+          <div class="label">
+            <h2 aria-live="polite" id="work-title"></h2>
+            <p class="credit">Lucía Serrat, 2026</p>
+            <p id="medium"></p>
+            <p id="size"></p>
+            <p id="description"></p>
+          </div>
+          <button id="brush" type="button" aria-pressed="false">
+            <span class="sample" aria-hidden="true"></span>
+            <span class="material"></span>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6M7 10h6" />
+              <path d="M10 7v6" />
+            </svg>
+          </button>
+        </div>
+      </div>
     </dialog>
     <dialog id="planner" aria-labelledby="visit-title">
       <div class="planner-inner">
