@@ -284,6 +284,50 @@ def walkthrough():
     </div><dialog aria-label="{c['walk']}"></dialog></section>"""
 
 
+def sightlines():
+    # Center the narrow crops on the doorway, the sunlit bay and the dining table.
+    angles = [("entrance", .21), ("living", .54), ("dining", .775)]
+    targets = "".join(f'<label class="aim-{key}" for="to-{key}" aria-hidden="true"></label>'
+                      for key, _ in angles)
+    bearings = "".join(
+        f'<input class="sr" type="radio" id="to-{key}" name="bearing" value="{angle}"{" checked" if key=="living" else ""}>'
+        f'<label for="to-{key}">{c[key]}</label>' for key, angle in angles
+    )
+    return f"""<section id="sightlines" class="linen" aria-labelledby="plan-title">
+    <div class="rail">
+      <div class="plan-heading"><p class="kicker">{c["planNote"]}</p><h2 id="plan-title">{c["plan"]}</h2></div>
+      <div class="draft">
+        <img loading="lazy" src="/assets/media/salon-plan.svg" width="960" height="610" alt="{c['planAlt']}">
+        <svg aria-hidden="true" viewBox="0 0 960 610" class="directions">
+          <defs><linearGradient id="angle-ink" x2="0" y2="1">
+            <stop stop-color="#3c3023" stop-opacity="0"/><stop offset="1" stop-color="#3c3023" stop-opacity=".25"/>
+          </linearGradient>
+          <clipPath id="plan-cut"><path d="M34 434H113V196Q477 31 894 155V529H34Z"/></clipPath></defs>
+          <g clip-path="url(#plan-cut)"><g class="view-cone"><g class="axis">
+          <path fill="url(#angle-ink)" d="M414 478L234 155Q414 62 594 155Z"/>
+          <path stroke="#393127" stroke-width="1" vector-effect="non-scaling-stroke" fill="none" d="M414 122V440" stroke-dasharray="5 5"/>
+          <circle cx="414" cy="478" r="19" fill="#fffdf7" stroke="#282522" stroke-width="2"/>
+          <path d="M414 436L426 457Q414 451 402 457Z" fill="#282522"/>
+          <circle cx="414" cy="478" r="10" fill="#282522"/>
+          </g></g></g>
+        </svg>
+        {targets}
+      </div>
+      <div class="finder">
+        <div class="study-view detail" aria-hidden="true" data-drift="0">
+          <div class="negative"><div class="print"><img src="/assets/media/salon.webp" width="2172" height="724" loading="lazy" alt=""></div></div>
+        </div>
+        <div class="bearings" role="group" aria-labelledby="plan-title">
+          {bearings}
+          <button type="button" class="to-tour" aria-label="{c["planOpen"]}" title="{c["planOpen"]}" hidden>
+            360°<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.25">
+              <path d="M9 17V1.5M2 8.5L9 1.5L16 8.5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div></section>"""
+
+
 def flag():
     specs = "".join(
         f"<div><dt>{c[k]}</dt><dd>{v}</dd></div>"
@@ -299,6 +343,7 @@ def flag():
     return (
         cinema(True)
         + walkthrough()
+        + sightlines()
         + f"""<section class="chapter" id="facts"><div class="rail grid facts">
     <div><p class="kicker">{c['facts']}</p><h2>{c['flagLead']}</h2></div>
     <dl>{specs}</dl></div></section>"""
@@ -445,7 +490,7 @@ def document(missing=False):
 {preload}
 <link rel="preload" href="/assets/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/system.css">{'<link rel="stylesheet" href="/assets/css/places.css">' if page in ("home","flag") and not missing else ''}
+<link rel="stylesheet" href="/assets/css/system.css">{'<link rel="stylesheet" href="/assets/css/places.css">' if page in ("home","flag") and not missing else ''}{'<link rel="stylesheet" href="/assets/css/sightlines.css">' if page=="flag" else ''}
 {meta}
 <script defer src="/assets/js/site.js"></script>
 {'<script defer src="/assets/js/surface.js"></script>' if page in ("home","flag","projects","about","services") and not missing else ''}

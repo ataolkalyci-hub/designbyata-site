@@ -151,5 +151,16 @@
       twin?.putImageData(buffer,0,0);
     };
   }
-  window.photoSurface = Object.freeze({ register, refract });
+  // The visible water is split at the window mullions and cut around the
+  // island, the balcony planters and the reflection under the sun. Bounds
+  // are measured in the original 2172 × 724 panorama.
+  const lounge = [
+    {bounds:[1096/2172,365/724,1194/2172,404/724], amount:1.45},
+    {bounds:[1204/2172,356/724,1334/2172,411/724], amount:1.04,
+      clip:"polygon(0 18%,21% 18%,21% 99%,24% 99%,24% 18%,50% 18%,50% 0,59% 0,59% 47%,62% 44%,62% 0,100% 0,100% 32%,72% 34%,49% 60%,44% 100%,0 95%)"},
+    {bounds:[1346/2172,356/724,1490/2172,422/724], amount:1.64, sun:104/144,
+      clip:"polygon(0 4%,32% 4%,32% 0,100% 0,100% 83%,78% 83%,78% 48%,56% 39%,46% 60%,56% 100%,26% 100%,24% 39%,0 26%)"},
+    {bounds:[1502/2172,357/724,1577/2172,389/724], amount:1.24},
+  ];
+  window.photoSurface = Object.freeze({ register, refract, lounge });
 })();

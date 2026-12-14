@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 610" width="960" height="610" fill="none" stroke="#342f28" stroke-width="1.65">
+  <!-- Study of the photographed room. The open cuts at left and below end the drawing at the threshold. -->
+  <defs>
+    <pattern id="stone" width="132" height="66" patternUnits="userSpaceOnUse" x="94" y="31">
+      <path d="M132 0H0V66" stroke="#a19581" stroke-width="1.25"/>
+    </pattern>
+    <pattern id="deck" width="7" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(2)">
+      <path d="M0 0V10" stroke="#aa9d8b" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="weave" width="5" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 3H5M2 0V3" stroke="#998975" stroke-width=".6"/>
+    </pattern>
+    <pattern id="grain" width="24" height="48" patternUnits="userSpaceOnUse">
+      <path d="M3 0V48M9 0Q12 18 9 48M14 0Q16 33 14 48M20 0V48" stroke="#6d5c47" stroke-width=".64"/>
+    </pattern>
+    <path id="floor" d="M34 434H113V196Q477 31 894 155V533H482V590H352V533H34Z"/>
+    <clipPath id="interior"><use xlink:href="#floor"/></clipPath>
+    <path id="terrace" d="M63 127Q475 -62 911 79L894 155Q477 31 113 196Z"/>
+    <g id="sprig" fill="#eae6da" stroke-width="1.05">
+      <path d="M0 1Q-9 -7 -8 -24Q-2 -19 -3 -9L4 -37Q8 -32 3 -16Q8 -22 16 -23Q14 -17 5 -13L2 -6Q10 -14 12 -12Q9 -6 0 1Z"/>
+      <path d="M-3 -6Q-11 -9 -14 -16Q-8 -15 -3 -6ZM-7 -23Q-11 -32 -9 -37Q-4 -32 -7 -23Z"/>
+    </g>
+    <g id="pot">
+      <circle cx="-5" cy="6" r="24" fill="#312415" fill-opacity=".14" stroke="none"/>
+      <circle r="24" fill="#fffdf7"/><circle r="20.5" fill="#dfd7c9" stroke-width=".9"/>
+      <use xlink:href="#sprig" transform="rotate(-8)"/>
+      <use xlink:href="#sprig" transform="rotate(43) scale(1.08)"/>
+      <use xlink:href="#sprig" transform="rotate(95) scale(.82)"/>
+      <use xlink:href="#sprig" transform="rotate(137)"/>
+      <use xlink:href="#sprig" transform="rotate(179) scale(.76)"/>
+      <use xlink:href="#sprig" transform="rotate(228) scale(1.09)"/>
+      <use xlink:href="#sprig" transform="rotate(282) scale(.94)"/>
+      <use xlink:href="#sprig" transform="rotate(316) scale(.66)"/>
+    </g>
+    <g id="chair" fill="#fffef9">
+      <path d="M12 -20H-15Q-23 -19 -23 -11V11Q-23 20 -15 20H12Z"/>
+      <path d="M-23 -22Q-36 0 -23 22L-19 20Q-29 0 -19 -20Z" fill="#948270"/>
+      <path d="M-23 -15H-15V-13H-23ZM-23 15H-15V13H-23Z" stroke-width="1"/>
+    </g>
+    <g id="cushion">
+      <path d="M0 0Q13 5 31 0Q26 14 31 29Q11 26 0 29Q4 16 0 0Z" fill="#fffcf4"/>
+      <path d="M3 4L9 10M25 4L22 8M27 25L20 20" stroke-width=".9"/>
+    </g>
+    <g id="joint" stroke-width="1.1">
+      <path d="M-4 -5H4V6H-4Z" fill="#39362f"/><path d="M-3 -7H3V-5H-3Z" fill="white"/>
+    </g>
+    <linearGradient id="shade" x1="1" y1="0" x2=".65" y2="1">
+      <stop stop-color="#433929" stop-opacity=".19"/><stop offset="1" stop-color="#433929" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- The two radii of the rail and glazing are carried across the sheet. -->
+  <g stroke-width=".9" stroke-opacity=".48">
+    <path d="M18 149Q444 -73 949 92M25 241Q450 7 943 170M112 117V573M897 33V579M26 545H942"/>
+    <path d="M48 97L131 216M921 28L880 217M410 20V142M26 422H145" stroke-dasharray="9 5 2 6"/>
+    <path d="M104 417L121 427M105 539L121 550M889 539L906 550M888 63L906 73M404 48L419 59M404 114L419 124"/>
+  </g>
+  <use xlink:href="#terrace" fill="#f9f6ef"/>
+  <use xlink:href="#terrace" fill="url(#deck)"/>
+  <path d="M63 127Q475 -62 911 79L909 86Q475 -55 67 133Z" fill="#fffcf5" stroke-width="2"/>
+  <path d="M70 138Q476 -49 907 91M156 89L160 98M253 57L256 66M352 35L353 44M451 24V33M552 21V30M647 26L646 35M743 39L741 48M837 58L834 68"/>
+  <path d="M83 117L128 186M90 113L135 182M890 72L874 146M885 70L867 144" stroke-width="1.25"/>
+  <use xlink:href="#pot" transform="translate(609 64) scale(.84)"/>
+  <use xlink:href="#pot" transform="translate(654 78) rotate(-22) scale(.55)"/>
+  <use xlink:href="#pot" transform="translate(799 98) rotate(24) scale(.74)"/>
+  <use xlink:href="#floor" fill="#fffdf7" stroke="none"/>
+  <use xlink:href="#floor" fill="url(#stone)" opacity=".62" stroke="none"/>
+  <g clip-path="url(#interior)" fill="url(#shade)" stroke="none">
+    <path d="M68 230L85 188L-42 512H-64ZM178 161H202L40 499H20ZM262 121H272L99 492H80ZM349 100H357L183 511H170ZM439 95H446L276 504H262ZM527 89H534L360 504H348ZM618 93H625L448 508H436ZM707 92H714L537 515H523ZM797 110H804L632 522H619ZM879 120H901L735 549H700Z"/>
+  </g>
+  <path d="M109 193Q477 26 896 150L894 159Q478 36 114 201Z" fill="#fffef9" stroke-width="2.3"/>
+  <path d="M113 197Q478 31 894 155" stroke-width="1"/>
+  <use xlink:href="#joint" transform="translate(184 167) rotate(-19)"/>
+  <use xlink:href="#joint" transform="translate(265 143) rotate(-14)"/>
+  <use xlink:href="#joint" transform="translate(350 124) rotate(-9)"/>
+  <use xlink:href="#joint" transform="translate(439 112) rotate(-5)"/>
+  <use xlink:href="#joint" transform="translate(529 108)"/>
+  <use xlink:href="#joint" transform="translate(619 111) rotate(4)"/>
+  <use xlink:href="#joint" transform="translate(709 119) rotate(8)"/>
+  <use xlink:href="#joint" transform="translate(800 134) rotate(12)"/>
+  <!-- Cut walls, walnut bookmatch and recessed panels at the foyer. -->
+  <g fill="#292824" stroke="none">
+    <path d="M34 416H95V190L138 171L146 190L115 205V434H34ZM34 529H357V589H339V549H34Z"/>
+    <path d="M868 138L912 150V549H484V589H466V529H893V166L863 158Z"/>
+  </g>
+  <g stroke-width="1.25">
+    <path d="M115 232H121V402H115M121 257H126V381H121M55 523H229V529M58 438H110M348 536V579M475 536V579M360 541H465" stroke-dasharray="18 3"/>
+    <path d="M25 407V451M25 512V561M325 598H365M456 598H500"/>
+  </g>
+
+  <!-- A deep sectional, a folded throw, stone side table and leather lounge chair. -->
+  <g stroke-width="1.4">
+    <path d="M188 195H475V449H188Z" fill="#eee7da"/>
+    <path d="M188 195H475V449H188Z" fill="url(#weave)"/>
+    <path d="M193 200H470V444H193Z" stroke-width=".8"/>
+  </g>
+  <path d="M133 234H246V404H279V462H133Z" stroke="none" fill="#342417" opacity=".16"/>
+  <g fill="#fffdf8">
+    <rect x="141" y="226" width="116" height="229" rx="10" stroke-width="2.8"/>
+    <rect x="159" y="226" width="100" height="54" rx="8"/>
+    <rect x="159" y="280" width="77" height="55" rx="7"/>
+    <rect x="159" y="335" width="77" height="55" rx="7"/>
+    <rect x="159" y="390" width="129" height="65" rx="9"/>
+    <path d="M147 234V446M166 273H248M228 287V328M228 342V382M166 448H275" stroke-width="1" opacity=".65"/>
+    <use xlink:href="#cushion" transform="translate(178 245) rotate(-19)"/>
+    <use xlink:href="#cushion" transform="translate(169 268) rotate(9)"/>
+    <use xlink:href="#cushion" transform="translate(166 361) rotate(-8)"/>
+    <use xlink:href="#cushion" transform="translate(178 413) rotate(12)"/>
+    <path d="M206 398Q226 402 241 396L259 459Q240 467 225 462Z" fill="url(#weave)"/>
+    <path d="M214 404L232 460M232 400L250 461M225 463L227 469M232 464L234 471M239 464L241 470M246 463L248 469M253 462L255 467" stroke-width=".95"/>
+  </g>
+  <use xlink:href="#pot" transform="translate(176 201) rotate(12) scale(.92)"/>
+  <g transform="translate(292 263)">
+    <rect x="-8" y="7" width="79" height="124" stroke="none" fill="#342417" opacity=".22"/>
+    <rect width="79" height="124" fill="#d9cdb9" stroke-width="2.7"/>
+    <rect width="79" height="124" fill="url(#grain)"/>
+    <path d="M4 4H75V120H4Z" stroke-width="1"/>
+    <circle cx="49" cy="69" r="15" fill="#fffdf7"/>
+    <circle cx="49" cy="69" r="12" stroke-width="1"/>
+    <path d="M12 78H32V106H12Z" fill="#fdfaf5"/>
+    <path d="M15 76L34 78L31 103L12 101Z" fill="#fbf7eb"/>
+    <use xlink:href="#pot" transform="translate(34 35) scale(.47)"/>
+  </g>
+  <g transform="translate(504 343) rotate(29)">
+    <rect x="-43" y="-29" width="76" height="78" rx="18" fill="#342417" stroke="none" opacity=".18"/>
+    <rect x="-38" y="-38" width="76" height="78" rx="18" fill="#d5c6b0" stroke-width="2.6"/>
+    <path d="M-36 -23Q28 -30 26 -15V16Q25 27 -36 24M-30 -37V38M-16 -24V24M-5 -24V24M6 -24V24" stroke-width="1"/>
+    <path d="M16 -31Q33 -31 33 -19V20Q33 34 16 33Z" fill="#f9f3e6"/>
+    <circle cx="49" cy="49" r="19" fill="#fffcf4"/>
+    <circle cx="49" cy="49" r="15" stroke-width=".9"/>
+  </g>
+
+  <!-- Dining table, six chairs, vase, island and joinery. -->
+  <g transform="translate(609 215)">
+    <use xlink:href="#chair" transform="translate(-9 35) rotate(4)"/>
+    <use xlink:href="#chair" transform="translate(-14 91) rotate(-7)"/>
+    <use xlink:href="#chair" transform="translate(-8 147)"/>
+    <use xlink:href="#chair" transform="translate(98 35) rotate(180)"/>
+    <use xlink:href="#chair" transform="translate(94 91) rotate(180)"/>
+    <use xlink:href="#chair" transform="translate(101 147) rotate(176)"/>
+    <rect x="-9" y="9" width="85" height="184" fill="#342417" opacity=".19" stroke="none"/>
+    <rect width="85" height="184" fill="#fffdf8" stroke-width="2.6"/>
+    <path d="M7 0V184M78 0V184M12 6H74M12 178H74" stroke-width="1"/>
+    <use xlink:href="#pot" transform="translate(42 85) rotate(16) scale(.64)"/>
+  </g>
+  <g transform="translate(-16 0)">
+  <path d="M768 434V230H817V434Z" fill="#342417" opacity=".16" stroke="none"/>
+  <path d="M777 425V222H825V425Z" stroke-width="2.4" fill="#f6f0e6"/>
+  <path d="M781 222V425M819 222V425" stroke-width="1.2"/>
+  <path d="M785 285H813V327H785ZM788 289H810V323H788ZM816 305H801V308H816Z" fill="#fffefb" stroke-width="1.3"/>
+  <circle cx="799" cy="315" r="2"/>
+  </g>
+  <path d="M854 167L893 179V436H854Z" stroke-width="2.4" fill="#f6f0e6"/>
+  <path d="M854 208H893M854 242H893M854 275H893M854 310H893M854 345H893M854 380H893M854 409H893M858 167V436" stroke-width="1.1"/>
+  <g stroke-width="1.15"><circle cx="871" cy="286" r="8"/><circle cx="883" cy="302" r="5"/><circle cx="866" cy="304" r="4"/></g>
+</svg>

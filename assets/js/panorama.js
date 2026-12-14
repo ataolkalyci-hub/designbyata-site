@@ -357,17 +357,6 @@
     previous?.remove();
     dissolve=previous=null;
   }
-  // The visible water is split at the window mullions and cut around the
-  // island, the balcony planters and the reflection under the sun. Bounds
-  // are measured in the original 2172 × 724 panorama.
-  const bay = [
-    {bounds:[1096/2172,365/724,1194/2172,404/724], amount:1.45},
-    {bounds:[1204/2172,356/724,1334/2172,411/724], amount:1.04,
-      clip:"polygon(0 18%,21% 18%,21% 99%,24% 99%,24% 18%,50% 18%,50% 0,59% 0,59% 47%,62% 44%,62% 0,100% 0,100% 32%,72% 34%,49% 60%,44% 100%,0 95%)"},
-    {bounds:[1346/2172,356/724,1490/2172,422/724], amount:1.64, sun:104/144,
-      clip:"polygon(0 4%,32% 4%,32% 0,100% 0,100% 83%,78% 83%,78% 48%,56% 39%,46% 60%,56% 100%,26% 100%,24% 39%,0 26%)"},
-    {bounds:[1502/2172,357/724,1577/2172,389/724], amount:1.24},
-  ];
   // Cut around the wheel, handrails, pool edges and jetty so they never
   // sway with their own reflections.
   const water = {
@@ -493,7 +482,7 @@
       strip.append(detail);
     }
     const details = strip.querySelectorAll(".local-light");
-    const patches = tower && scene.id === "lounge" ? bay : water[scene.id];
+    const patches = tower && scene.id === "lounge" ? window.photoSurface?.lounge : water[scene.id];
     if (patches) {
       for (const patch of [patches].flat()) {
         const draw = window.photoSurface?.refract(copy, details[0], () => patch, details[1]);
@@ -517,12 +506,12 @@
     }
   }
   const sizeObserver=new ResizeObserver(resize);
-  async function visit(to, entrance=false) {
+  async function visit(to, entrance=false, heading) {
     const key=++intent;
     const room=places.scenes[to];
     if(to===index){
       places.pending(null);
-      go(room.angle);
+      go(heading ?? room.angle);
       return;
     }
     const img=to?new Image():photo;
@@ -540,7 +529,7 @@
     track.append(img);
     dress(track,img,room);
     previous.after(track);
-    index=to;angle=room.angle;
+    index=to;angle=heading ?? room.angle;
     finish();
     resize();
     sizeObserver.observe(track);
@@ -646,6 +635,19 @@
     expand.hidden=!modal.showModal;
     if(again)again.hidden=!door?.naturalWidth;
     ready=true;
+    // A plan selection also works after a visit to another room. Supersede
+    // in-flight decodes and apply the chosen heading before the dissolve.
+    const resume = document.querySelector("#sightlines .to-tour");
+    if (tower && resume && places) {
+      resume.hidden = false;
+      resume.onclick = () => {
+        const target = Number(document.querySelector('input[name="bearing"]:checked').value);
+        if (flight < 1 || returning) finish();
+        visit(0, false, target);
+        look.focus({preventScroll:true});
+        host.scrollIntoView({behavior:still ? "instant" : "smooth"});
+      };
+    }
     resize();sizeObserver.observe(track);
     if (tower) sizeObserver.observe(suite);
     if(door?.naturalWidth&&!still)move(0);
