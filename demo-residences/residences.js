@@ -5,8 +5,7 @@
   // The foreground palm uses the very same responsive crop as the coast.
   const palms = $(".coast img");
   function registerPalm() {
-    if (palms.naturalWidth)
-      $(".coast").style.setProperty("--palms", 'url("' + palms.currentSrc + '")');
+    if (palms.naturalWidth) $(".coast").style.setProperty("--palms", 'url("' + palms.currentSrc + '")');
   }
   palms.addEventListener("load", registerPalm);
   registerPalm();
@@ -97,6 +96,46 @@
     };
     return view[h.level];
   }
+  // One movable patch of light. The parent matches the source photograph,
+  // independently of how much of the two wings can fit on a narrow display.
+  const light = $(".sunroom");
+  const study = $("#study");
+  function lightHome(h) {
+    const button = $('.floor [aria-pressed="true"]');
+    const center = parseFloat(button.parentElement.style.getPropertyValue("--line"));
+    light.style.setProperty("--level", (center / 12.9 - 0.5) * 100 + "%");
+    light.style.setProperty("--east", h.plan === "b" ? "135.3%" : h.plan === "a" ? "18.2%" : "27%");
+    light.style.setProperty("--span", h.plan === "ph" ? 2.02 : 1);
+    study.style.setProperty("--offset", h.plan === "a" ? "12px" : "-12px");
+    study.dataset.layout = h.plan;
+  }
+
+  function arrows(keys, elevation = false) {
+    keys.forEach((button, i) => {
+      button.onkeydown = (event) => {
+        const { key } = event;
+        if (!["Home", "End", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(key)) return;
+        event.preventDefault();
+        const step = key === "ArrowUp" || key === "ArrowLeft" ? -1 : 1;
+        let next = keys[i + step];
+        if (key === "Home") next = keys[0];
+        else if (key === "End") next = keys.at(-1);
+        else if (elevation) {
+          // Stay in the same wing when moving between floors. PH spans both.
+          if (key === "ArrowUp" || key === "ArrowDown") {
+            const floors = all(".floor");
+            const row = button.closest(".floor");
+            const floor = floors[floors.indexOf(row) + step];
+            next = floor?.children[[...row.children].indexOf(button)] || floor?.firstElementChild;
+          } else if (next?.parentElement !== button.parentElement) return;
+        }
+        if (!next || next === button) return;
+        next.focus();
+        next.click();
+      };
+    });
+  }
+
   function render() {
     const h = record(active);
     for (const b of all("[data-home]")) {
@@ -109,6 +148,7 @@
     }
     for (const b of all("[data-scale]"))
       b.setAttribute("aria-pressed", String(metric === (b.dataset.scale === "m")));
+    lightHome(h);
     $("#wing").textContent = level(h.level) + (active === "PH" ? " · PH" : "");
     $("#home-title").textContent = homeName(active);
     $("#aspect").textContent = describe(active);
@@ -130,11 +170,17 @@
     if (changed) {
       if (!receipt.hidden) edit(false);
       render();
-      if (!reduced.matches)
-        $("#sheet").animate([{ opacity: 0.54 }, { opacity: 1 }], {
-          duration: 370,
-          easing: "cubic-bezier(.22,1,.36,1)",
-        });
+      if (!reduced.matches) {
+        const copy = $("#home-title");
+        copy.getAnimations().forEach((a) => a.cancel());
+        copy.animate(
+          [
+            { opacity: 0.36, transform: "translateY(6px)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 520, easing: "cubic-bezier(.22,1,.36,1)" },
+        );
+      }
     }
   }
   for (const b of all("[data-scale]"))
@@ -144,10 +190,166 @@
       render();
     };
   for (const b of all("[data-home]")) b.onclick = () => setHome(b.dataset.home);
+  arrows(all("[data-home]"), true);
+  $("#study").onclick = () => $("#plan").click();
   select.onchange = () => setHome(select.value);
   function list(field, selected, exclude) {
     field.replaceChildren(...ids.filter((id) => id !== exclude).map((id) => new Option(homeName(id), id)));
     field.value = selected;
+  }
+  // Each original plan uses the same (35,42) inset. The shapes follow the
+  // partitions in the drawings, leaving bathrooms out of the bedroom key.
+  const plates = {
+    a: [
+      544,
+      534,
+      [
+        "M178 112H474V362H178Z",
+        "M178 0H474V112H178Z",
+        "M0 362H474V432Q474 444 462 444H12Q0 444 0 432Z",
+        "M106 188H178V362H0V254H106Z",
+        "M0 0H178V122H48V188H0Z",
+      ],
+    ],
+    b: [
+      650,
+      548,
+      [
+        "M155 95H398V374H0V166H155Z",
+        "M242 0H398V95H242Z",
+        "M0 374H580V446Q580 458 568 458H12Q0 458 0 446Z",
+        "M398 187H474V255H580V374H398Z",
+        "M398 0H580V123H398Z",
+        "M0 0H155V166H0Z",
+      ],
+    ],
+    ph: [
+      888,
+      604,
+      [
+        "M192 112H626V402H192Z",
+        "M192 0H626V112H192Z",
+        "M0 402H818V502Q818 514 806 514H12Q0 514 0 502Z",
+        "M109 200H192V402H0V274H109Z",
+        "M626 200H711V274H818V402H626Z",
+        "M0 0H192V200H109V132H0Z",
+        "M626 0H818V132H711V200H626Z",
+      ],
+    ],
+  };
+  const paper = $(".paper"),
+    outlines = $(".rooms"),
+    key = $("#legend");
+  const walk = $("#walk-room");
+  let selectedRoom = 0;
+  function markRoom(i) {
+    selectedRoom = i;
+    [...outlines.children].forEach((path, n) => path.classList.toggle("lit", n === i));
+    all("#legend button").forEach((b, n) => b.setAttribute("aria-pressed", n === i));
+    const name = key.children[i].textContent;
+    // Only 4B has a panorama. Never relabel the sample tour
+    // as another unit, or imply that there are scans of the extra bedrooms.
+    walk.firstElementChild.textContent =
+      i < 4
+        ? pick("Model 4B", "Örnek 4B", "Piloto 4B") + " · " + name
+        : pick("Tour model home 4B", "Örnek daire 4B’yi gezin", "Visitar piso piloto 4B");
+  }
+  function lightRooms(items, layout) {
+    const [w, h, paths] = plates[layout];
+    if (outlines.dataset.plan !== layout) {
+      outlines.dataset.plan = layout;
+      paper.style.setProperty("--ratio", w / h);
+      outlines.setAttribute("viewBox", "-35 -42 " + w + " " + h);
+      outlines.replaceChildren(
+        ...paths.map((shape, i) => {
+          const path = document.createElementNS(outlines.namespaceURI, "path");
+          path.setAttribute("d", shape);
+          path.setAttribute("pathLength", "1");
+          path.onclick = () => markRoom(i);
+          return path;
+        }),
+      );
+      selectedRoom = 0;
+    }
+    if (key.children.length !== items.length) {
+      key.replaceChildren(
+        ...items.map((name, i) => {
+          const item = document.createElement("li");
+          const b = document.createElement("button");
+          b.type = "button";
+          b.onclick = () => markRoom(i);
+          item.append(b);
+          return item;
+        }),
+      );
+      arrows(all("#legend button"));
+    }
+    items.forEach((name, i) => (key.children[i].firstChild.textContent = name));
+    markRoom(selectedRoom);
+  }
+
+  // Keep the dialog in the top layer until the last edge of the plan
+  // clears. WebKit does not yet support discrete overlay transitions.
+  async function foldPlan(after) {
+    if (!studio.open || studio.hasAttribute("data-fold")) return;
+    studio.setAttribute("data-fold", "");
+    const edge = studio.getAnimations().find((a) => a.transitionProperty === "clip-path");
+    if (edge) await edge.finished.catch(() => {});
+    studio.close();
+    studio.removeAttribute("data-fold");
+    after?.();
+  }
+  $("#studio .close").onclick = () => foldPlan();
+  studio.addEventListener("cancel", (e) => {
+    e.preventDefault();
+    foldPlan();
+  });
+  studio.addEventListener("click", (e) => {
+    if (e.target === studio) foldPlan();
+  });
+
+  // The shared 360 viewer loads near the viewport. Reuse its native room
+  // controls so a plan entry keeps the existing zoom, touch and fallback paths.
+  let waiting;
+  walk.onclick = () => foldPlan(enterRoom);
+  function enterRoom() {
+    const target = ["lounge", "lounge", "loggia", "bedroom"][selectedRoom] || "lounge";
+    const kitchen = selectedRoom === 1;
+    const suite = $(".suite");
+    $("#walkthrough").focus({ preventScroll: true });
+    $("#walkthrough").scrollIntoView({ behavior: reduced.matches ? "instant" : "smooth", block: "center" });
+    waiting?.();
+    const observer = new MutationObserver(arrive);
+    const timer = setTimeout(cancel, 12000);
+    function cancel() {
+      observer.disconnect();
+      waiting = null;
+      clearTimeout(timer);
+      suite.removeEventListener("pointerdown", cancel);
+      suite.removeEventListener("keydown", cancel);
+    }
+    let requested = false;
+    function arrive() {
+      const choice = suite.querySelector('[data-place="' + target + '"]');
+      if (!choice) return;
+      if (!requested) {
+        requested = true;
+        choice.click();
+      }
+      if (suite.dataset.scene !== target) return;
+      cancel();
+      if (kitchen) $(".room-guide [data-angle='0.84']").click();
+    }
+    waiting = cancel;
+    suite.addEventListener("pointerdown", cancel);
+    suite.addEventListener("keydown", cancel);
+    observer.observe(suite, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["data-scene"],
+    });
+    arrive();
   }
   function planView() {
     const h = record(active);
@@ -165,13 +367,7 @@
     ];
     for (let i = 2; i <= h.rooms; i++)
       items.push(pick("Bedroom " + i, i + ". yatak odası", "Dormitorio " + i));
-    $("#legend").replaceChildren(
-      ...items.map((word) => {
-        const li = document.createElement("li");
-        li.textContent = word;
-        return li;
-      }),
-    );
+    lightRooms(items, h.plan);
     $("#plan-summary").textContent = [
       level(h.level),
       area(h.inside) + " + " + area(h.outside),
@@ -203,16 +399,20 @@
       row.append(head);
       for (const id of [a, b]) row.insertCell().textContent = format(record(id));
     }
-    $(".delta").textContent =
-      pick("Price difference", "Fiyat farkı", "Diferencia de precio") +
-      "  ·  " +
-      price(Math.abs(record(a).price - record(b).price));
+    const difference = document.createElement("strong");
+    difference.textContent = price(Math.abs(record(a).price - record(b).price));
+    $(".delta").replaceChildren(pick("Price difference", "Fiyat farkı", "Diferencia de precio"), difference);
     $(".choices").replaceChildren(
       ...[a, b].map((id) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "under";
-        btn.textContent = pick("View " + id + " plan", id + " planını aç", "Ver plano " + id);
+        const img = new Image();
+        img.alt = "";
+        img.src = "images/plan-" + homes[id].plan + ".svg";
+        const action = document.createElement("span");
+        action.className = "under";
+        action.textContent = pick("View " + id + " plan", id + " planını aç", "Ver plano " + id);
+        btn.append(img, action);
         btn.onclick = () => {
           setHome(id);
           openModal(false);
@@ -254,12 +454,12 @@
     openModal(true);
   };
   $("#back-pair").onclick = () => openModal(true);
-  $("#select-home").onclick = () => {
-    studio.close();
-    edit(false);
-    document.getElementById("visit").scrollIntoView({ block: "start" });
-    select.focus({ preventScroll: true });
-  };
+  $("#select-home").onclick = () =>
+    foldPlan(() => {
+      edit(false);
+      document.getElementById("visit").scrollIntoView({ block: "start" });
+      select.focus({ preventScroll: true });
+    });
   $("#print").onclick = () => window.print();
   toggle.onclick = () => {
     menu.showModal();
@@ -273,62 +473,201 @@
   const moments = all(".moment"),
     labels = all("[data-moment]"),
     stories = all(".storyline p");
-  edition.prepare($(".places"), () => {
-    for (const img of all(".moment img")) img.loading = "eager";
-  });
-  let hourRequest = 0;
-  for (const button of labels)
-    button.onclick = () => {
-      const idx = Number(button.dataset.moment);
-      if (!moments[idx].hidden) return;
-      const before = moments.find(el => !el.hidden).querySelector("img");
-      const incoming = moments[idx].querySelector("img");
-      const request = ++hourRequest;
-      const previous = $(".previous-hour");
-      // An interrupted blend must never discard the last decoded photograph.
-      for (const blend of previous?.getAnimations() || []) {
-        blend.onfinish = null;
-        blend.cancel();
+  const gallery = $(".places");
+  const photos = moments.map((pane) => pane.querySelector("img"));
+  let hour = 0,
+    intent = 0;
+  function revealHour(to) {
+    hour = to;
+    labels.forEach((label, i) => {
+      label.setAttribute("aria-pressed", to === i);
+      moments[i].dataset.side = i > to ? "right" : "left";
+      moments[i].setAttribute("aria-hidden", to !== i);
+      stories[i].setAttribute("aria-hidden", to !== i);
+    });
+  }
+  revealHour(0);
+  edition.prepare(gallery, () => photos.forEach((img) => (img.loading = "eager")));
+
+  async function changeHour(to) {
+    const id = ++intent;
+    gallery.removeAttribute("aria-busy");
+    $(".hour-error").textContent = "";
+    if (to === hour) return;
+    const picture = photos[to];
+    gallery.setAttribute("aria-busy", "true");
+    picture.loading = "eager";
+    try {
+      await picture.decode();
+    } catch {
+      if (id !== intent) return;
+      if (!picture.naturalWidth && picture.srcset) {
+        const backup = picture.srcset
+          .split(",")
+          .map((s) => s.trim().split(" ")[0])
+          .find((src) => !picture.currentSrc.endsWith(src));
+        if (backup) {
+          picture.removeAttribute("srcset");
+          picture.src = backup;
+          await picture.decode().catch(() => {});
+        }
       }
-      if (!previous && !reduced.matches && before.naturalWidth) {
-        const layer = new Image();
-        layer.src = before.currentSrc;
-        layer.alt = "";
-        layer.className = "previous-hour";
-        layer.style.transform = getComputedStyle(before.closest(".float-photo") || before).transform;
-        $(".places").append(layer);
-        layer.setAttribute("aria-hidden","true");
-      }
-      labels.forEach((el, n) => {
-        el.setAttribute("aria-pressed", String(idx === n));
-        moments[n].hidden = stories[n].hidden = idx !== n;
-      });
-      // Leave the current frame in place until the incoming hour decodes.
-      const still = $(".previous-hour");
-      if (still) {
-        const arrive = () => {
-          if (request !== hourRequest || !still.isConnected || moments[idx].hidden) return;
-          if (reduced.matches) return still.remove();
-          const fade = still.animate([{ opacity: 1 }, { opacity: 0 }], {
-            duration: 1050, easing: "cubic-bezier(.22,1,.36,1)",
-          });
-          fade.onfinish = () => still.remove();
-        };
-        incoming.decode().catch(() => {
-          if (request !== hourRequest || incoming.naturalWidth || !incoming.srcset) return;
-          const backup = incoming.srcset.split(",").map(item => item.trim().split(" ")[0])
-            .find(src => !incoming.currentSrc.endsWith(src));
-          if (!backup) return;
-          incoming.removeAttribute("srcset");
-          incoming.src = backup;
-          return incoming.decode();
-        }).then(arrive, arrive);
-      }
-      if (!reduced.matches)
-        stories[idx].animate([{ opacity: 0.15, transform:"translateY(8px)" }, { opacity: 1, transform:"none" }], {
-          duration: 600, easing: "cubic-bezier(.22,1,.36,1)",
-        });
+    }
+    if (id !== intent) return;
+    gallery.removeAttribute("aria-busy");
+    if (!picture.naturalWidth) {
+      const fault = $(".hour-error");
+      fault.textContent = pick(
+        "Please try this view again.",
+        "Bu görünümü yeniden deneyin.",
+        "Vuelve a intentar abrir esta vista.",
+      );
+      picture.src = picture.src;
+      return;
+    }
+    revealHour(to);
+    if (!reduced.matches) {
+      stories[to].getAnimations().forEach((a) => a.cancel());
+      stories[to].animate(
+        [
+          { opacity: 0, transform: "translateY(8px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 760, easing: "cubic-bezier(.22,1,.36,1)" },
+      );
+    }
+  }
+  labels.forEach((label, i) => (label.onclick = () => changeHour(i)));
+  arrows(labels);
+  let origin;
+  gallery.ontouchstart = (e) => (origin = e.touches.length === 1 ? e.touches[0] : null);
+  gallery.ontouchcancel = () => (origin = null);
+  gallery.ontouchend = (e) => {
+    if (!origin) return;
+    const x = e.changedTouches[0].clientX - origin.clientX,
+      y = e.changedTouches[0].clientY - origin.clientY;
+    origin = null;
+    if (Math.abs(x) > Math.max(36, Math.abs(y) * 1.5)) changeHour((hour + (x < 0 ? 1 : 2)) % 3);
+  };
+  moments.forEach((moment, i) => (moment.onclick = () => changeHour(i)));
+
+  // One sailing boat already in the terrace photograph. The small patch
+  // stays behind the glass rail. The original sail and its wake drift between
+  // the two islands while the rest of the bay keeps its independent ripples.
+  function sail(picture, frame) {
+    const pane = document.createElement("canvas");
+    pane.width = 492;
+    pane.height = 44;
+    pane.setAttribute("aria-hidden", "true");
+    const ctx = pane.getContext("2d");
+    if (!ctx) return;
+    frame.append(pane);
+    const ox = 405,
+      oy = 680;
+    window.photoSurface.register(picture, (fit) =>
+      fit(pane, ox / 1122, oy / 1402, (ox + 492) / 1122, (oy + 44) / 1402),
+    );
+    const hull = new Path2D("M-10 -4L-7 -5L-6 -10L-2 -26L1 -27L8 -5L10 -3L7 1L-5 1Z");
+    return (t) => {
+      if (!picture.complete || !picture.naturalWidth) return;
+      ctx.clearRect(0, 0, 492, 44);
+      // Borrow the adjoining unbroken water to close up the original berth.
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(353, 0, 23, 37);
+      ctx.clip();
+      ctx.drawImage(picture, -ox + 27, -oy, 1122, 1402);
+      ctx.restore();
+      const x = 465 - ((100 + 4.4 * t) % 438),
+        y = 27 + Math.sin(t * 1.54) * 0.52;
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, (x - 27) / 30, (465 - x) / 30);
+      ctx.translate(x, y);
+      const trail = ctx.createLinearGradient(0, 0, 73, 0);
+      trail.addColorStop(0, "#fff8dcbb");
+      trail.addColorStop(1, "#fff8dc00");
+      ctx.strokeStyle = trail;
+      ctx.beginPath();
+      ctx.moveTo(6, 0);
+      ctx.quadraticCurveTo(37, Math.sin(t * 2), 73, 3);
+      ctx.moveTo(6, 0);
+      ctx.lineTo(72, -2);
+      ctx.stroke();
+      ctx.clip(hull);
+      ctx.drawImage(picture, -770, -707, 1122, 1402);
+      ctx.restore();
     };
+  }
+  function daylight() {
+    if (!window.photoSurface) return;
+    const masks = [
+      [
+        {
+          bounds: [0.736, 0.448, 0.901, 0.513],
+          amount: 0.46,
+          clip: "polygon(0 0,100% 0,100% 100%,44% 100%,31% 61%,0 39%)",
+        },
+      ],
+      [
+        {
+          bounds: [0.16, 0.49, 0.926, 0.548],
+          amount: 0.55,
+          clip: "polygon(0 10%,100% 10%,100% 100%,66% 100%,63% 70%,40% 62%,0 44%)",
+        },
+      ],
+      [
+        {
+          bounds: [0.264, 0.597, 1, 1],
+          amount: 1.82,
+          sun: 0.232,
+          clip: "polygon(30% 0,47% 1%,100% 67%,100% 100%,0 100%)",
+        },
+        {
+          bounds: [0.752, 0.563, 0.897, 0.633],
+          amount: 0.69,
+          clip: "polygon(5% 0,99% 0,94% 100%,64% 100%,0 43%)",
+        },
+      ],
+    ];
+    const strokes = photos.map((picture, i) => {
+      const frame = picture.parentElement;
+      const paints = masks[i].map((mask) => window.photoSurface.refract(picture, frame, () => mask));
+      if (i === 1) paints.push(sail(picture, frame));
+      const sun = document.createElement("i");
+      sun.className = "sunlight";
+      frame.append(sun);
+      window.photoSurface.register(picture, (fit) => fit(sun));
+      return paints;
+    });
+    let visible = false,
+      raf = 0,
+      previous = 0,
+      t = 0;
+    function tick(now) {
+      if (!previous || now - previous >= 32) {
+        if (previous) t += Math.min(0.08, (now - previous) / 1000);
+        previous = now;
+        for (const paint of strokes[hour]) paint?.(t);
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    function resume() {
+      cancelAnimationFrame(raf);
+      previous = 0;
+      if (visible && !document.hidden && !reduced.matches && !$("dialog[open]"))
+        raf = requestAnimationFrame(tick);
+    }
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      resume();
+    }).observe(gallery);
+    const overlay = new MutationObserver(resume);
+    for (const dialog of all("dialog"))
+      overlay.observe(dialog, { attributes: true, attributeFilter: ["open"] });
+    document.addEventListener("visibilitychange", resume);
+    reduced.addEventListener("change", resume);
+  }
+  edition.prepare(gallery, daylight);
   let preview;
   function showSummary() {
     const details = [

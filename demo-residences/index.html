@@ -44,7 +44,7 @@
       imagesizes="100vw"
     />
     <link rel="stylesheet" href="../assets/css/editions.css" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=cove1" />
     <link rel="stylesheet" href="../assets/css/places.css" />
     <script defer src="../assets/js/demos.js"></script>
     <script defer src="../assets/js/editions.js"></script>
@@ -53,7 +53,7 @@
     <script defer src="../assets/js/tide.js"></script>
     <script defer src="../assets/js/places.js"></script>
     <script defer src="../assets/js/panorama.js"></script>
-    <script defer src="residences.js"></script>
+    <script defer src="residences.js?v=cove1"></script>
   </head>
   <body>
     <svg aria-hidden="true" class="offscreen" width="0" height="0" focusable="false">
@@ -251,7 +251,9 @@
         <div class="chooser">
           <div class="building">
             <div
-              class="facade" data-live data-surface="garden"
+              class="facade"
+              data-live
+              data-surface="garden"
               role="group"
               data-attr="aria-label"
               aria-label="Select a residence on the building"
@@ -266,31 +268,33 @@
                 decoding="async"
                 src="images/garden-1536.webp"
                 srcset="images/garden-828.webp 828w, images/garden-1536.webp 1536w"
-                sizes="(max-width:900px) max(530px, 100vw), 53vw"
+                sizes="(max-width:860px) max(518px, 100vw), 55vw"
                 alt="Nácar’s four residential floors above the pool deck."
                 data-tr="Havuzun üstünde Nácar’ın dört konut katı."
                 data-es="Los cuatro pisos residenciales de Nácar sobre la piscina."
               />
               <canvas data-water width="680" height="40" aria-hidden="true"></canvas>
-              <div class="floor ph" style="--line: 20.6%">
+              <div class="elevation" aria-hidden="true">
+                <div class="sunroom"></div>
+              </div>
+              <div class="floor ph" style="--line: 21%">
                 <button data-home="PH"><span>PH</span></button>
               </div>
-              <div class="floor" style="--line: 35.5%">
+              <div class="floor" style="--line: 36%">
                 <button data-home="4A"><span>4A</span></button
                 ><button data-home="4B"><span>4B</span></button>
               </div>
-              <div class="floor" style="--line: 50.1%">
+              <div class="floor" style="--line: 50.5%">
                 <button data-home="3A"><span>3A</span></button
                 ><button data-home="3B"><span>3B</span></button>
               </div>
-              <div class="floor" style="--line: 64.1%">
+              <div class="floor" style="--line: 64.2%">
                 <button data-home="2A"><span>2A</span></button
                 ><button data-home="2B"><span>2B</span></button>
               </div>
             </div>
             <p class="hint">
-              <svg aria-hidden="true" focusable="false" width="17" height="17"><use href="#plus" /></svg
-              ><span
+              <span
                 data-tr="Plan ve fiyat için bina üzerindeki numaralara dokunun."
                 data-es="Toca un número en la fachada para ver el plano y el precio."
                 >Pick a number on the building to see the layout and price.</span
@@ -302,6 +306,11 @@
               <p class="label" id="wing"></p>
               <h3 id="home-title"></h3>
               <p id="aspect"></p>
+              <button id="study" type="button" aria-haspopup="dialog" aria-labelledby="home-title plan">
+                <img src="images/plan-a.svg#study" alt="" width="544" height="534" loading="lazy" />
+                <img src="images/plan-b.svg#study" alt="" width="650" height="548" loading="lazy" />
+                <img src="images/plan-ph.svg#study" alt="" width="888" height="604" loading="lazy" />
+              </button>
               <dl class="facts">
                 <div>
                   <dt><span data-tr="Yatak odası" data-es="Dormitorios">Bedrooms</span></dt>
@@ -326,13 +335,13 @@
               </div>
             </div>
             <div class="actions">
-              <button class="primary" id="plan">
+              <button class="primary ivory" id="plan" aria-haspopup="dialog">
                 <span data-tr="Kat planı" data-es="Ver plano">Floor plan</span
                 ><svg aria-hidden="true" focusable="false" width="19" height="19">
                   <use href="#expand" />
                 </svg>
               </button>
-              <button class="under" id="compare">
+              <button class="under" id="compare" aria-haspopup="dialog">
                 <span data-tr="Karşılaştır" data-es="Comparar">Compare</span
                 ><svg aria-hidden="true" focusable="false" width="19" height="19"><use href="#plus" /></svg>
               </button>
@@ -390,7 +399,7 @@
             />
           </div>
           <h2 id="room-title">
-            <span data-tr="4B’yi gezin" data-es="Interior de 4B">Inside 4B</span><small>360°</small>
+            <span data-tr="Örnek daire 4B" data-es="Piso piloto 4B">Model home 4B</span><small>360°</small>
           </h2>
           <div class="pan-tools">
             <button
@@ -434,72 +443,86 @@
 
       <section id="spaces" class="spaces wrap" tabindex="-1" aria-labelledby="spaces-title">
         <div class="places">
-          <div id="image-suite" class="moment" data-live>
-            <img
-              class="float-photo"
-              width="1536"
-              height="1024"
-              loading="lazy"
-              decoding="async"
-              src="images/suite-1536.webp"
-              srcset="images/suite-760.webp 760w, images/suite-1536.webp 1536w"
-              sizes="(max-width:720px) 139vw, 74vw"
-              alt="Sunlight across a linen bed and the bay beyond the open doors."
-              data-tr="Güneş ışığıyla aydınlanan yatak ve açık kapıların ardındaki körfez."
-              data-es="La cama de lino y la bahía más allá de las puertas abiertas."
-            />
+          <div id="image-suite" class="moment" data-live aria-hidden="false">
+            <span class="float-photo sea-detail">
+              <img
+                width="1536"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+                src="images/suite-1536.webp"
+                srcset="images/suite-760.webp 760w, images/suite-1536.webp 1536w"
+                sizes="(max-width:720px) 142vw, 76vw"
+                alt="Sunlight across a linen bed and the bay beyond the open doors."
+                data-tr="Güneş ışığıyla aydınlanan yatak ve açık kapıların ardındaki körfez."
+                data-es="La cama de lino y la bahía más allá de las puertas abiertas."
+              />
+            </span>
           </div>
-          <div id="image-terrace" class="moment" data-live hidden>
-            <span class="float-photo sea-detail" data-surface="terrace"><img
-              width="1122"
-              height="1402"
-              loading="lazy"
-              decoding="async"
-              src="images/terrace-1122.webp"
-              srcset="images/terrace-720.webp 720w, images/terrace-1122.webp 1122w"
-              sizes="(max-width:850px) 100vw, 48vw"
-              alt="The shaded penthouse terrace looking out over the palms."
-              data-tr="Palmiyelerin üstünde gölgelikli çatı katı terası."
-              data-es="Terraza cubierta del ático con vistas sobre las palmeras."
-            /></span>
+          <div id="image-terrace" class="moment" data-live aria-hidden="true" data-side="right">
+            <span class="float-photo sea-detail">
+              <img
+                width="1122"
+                height="1402"
+                loading="lazy"
+                decoding="async"
+                src="images/terrace-1122.webp"
+                srcset="images/terrace-720.webp 720w, images/terrace-1122.webp 1122w"
+                sizes="(max-width:720px) 100vw, 58vw"
+                alt="The shaded penthouse terrace looking out over the palms."
+                data-tr="Palmiyelerin üstünde gölgelikli çatı katı terası."
+                data-es="Terraza cubierta del ático con vistas sobre las palmeras."
+              />
+            </span>
           </div>
-          <div id="image-deck" class="moment" data-live hidden>
-            <span class="float-photo sea-detail" data-surface="deck"><img
-              width="1536"
-              height="1024"
-              loading="lazy"
-              decoding="async"
-              src="images/deck-1536.webp"
-              srcset="images/deck-760.webp 760w, images/deck-1536.webp 1536w"
-              sizes="(max-width:720px) 139vw, 74vw"
-              alt="Lights reflected in the waterfront pool at dusk."
-              data-tr="Akşam ışıklarının körfez kıyısındaki havuza yansıması."
-              data-es="Luces reflejadas en la piscina al atardecer."
-            /></span>
+          <div id="image-deck" class="moment" data-live aria-hidden="true" data-side="right">
+            <span class="float-photo sea-detail">
+              <img
+                width="1536"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+                src="images/deck-1536.webp"
+                srcset="images/deck-760.webp 760w, images/deck-1536.webp 1536w"
+                sizes="(max-width:720px) 142vw, 76vw"
+                alt="Lights reflected in the waterfront pool at dusk."
+                data-tr="Akşam ışıklarının körfez kıyısındaki havuza yansıması."
+                data-es="Luces reflejadas en la piscina al atardecer."
+              />
+            </span>
           </div>
         </div>
         <div class="daily">
           <div data-reveal>
             <p class="label" data-tr="Yaşam" data-es="Vida diaria">Daily life</p>
-            <h2 id="spaces-title" data-tr="Nácar’da bir gün." data-es="Un día en Nácar.">
-              A day at Nácar.
-            </h2>
+            <h2 id="spaces-title" data-tr="Nácar’da bir gün." data-es="Un día en Nácar.">A day at Nácar.</h2>
           </div>
           <div
-            class="times" data-live
+            class="times"
+            data-live
             role="group"
             data-attr="aria-label"
             aria-label="Change time of day"
             data-tr="Günün saatini değiştir"
             data-es="Cambiar la hora del día"
           >
-            <svg viewBox="0 0 420 76" class="solar" aria-hidden="true" focusable="false" fill="none" stroke="currentColor">
-              <path d="M27 73 A341.67 341.67 0 0 1 393 73" opacity=".38"/>
-              <path d="M70 51v5m140-36v6m140 25v5"/>
+            <svg
+              viewBox="0 0 420 76"
+              class="solar"
+              aria-hidden="true"
+              focusable="false"
+              fill="none"
+              stroke="currentColor"
+            >
+              <path d="M27 73 A341.67 341.67 0 0 1 393 73" opacity=".38" />
+              <path d="M70 51v5m140-36v6m140 25v5" />
               <g class="sun-hand">
-                <circle cx="210" cy="20" fill="var(--paper)" stroke="none" r="20"/>
+                <circle cx="210" cy="20" fill="var(--paper)" stroke="none" r="20" />
                 <circle cx="210" cy="20" r="8" />
-                <path class="corona" d="M210 3v5m0 24v5m-17-17h5m24 0h5m-29-12 3.5 3.5m17 17L222 32m-24 0 3.5-3.5m17-17L222 8"/>
+                <path
+                  class="corona"
+                  d="M210 3v5m0 24v5m-17-17h5m24 0h5m-29-12 3.5 3.5m17 17L222 32m-24 0 3.5-3.5m17-17L222 8"
+                />
               </g>
             </svg>
             <button data-moment="0" aria-pressed="true" data-tr="Sabah" data-es="Mañana">Morning</button
@@ -509,18 +532,20 @@
               Dusk
             </button>
           </div>
-          <div class="storyline" aria-live="polite">
+          <div class="hour-error" role="status"></div>
+          <div class="storyline" aria-live="polite" aria-atomic="true">
             <p
               class="description"
+              aria-hidden="false"
               data-tr="Sabah ışığı yatağa ulaşmadan önce meşe duvarın üzerinden geçer. Sürgülü camlar yatak odasını özel terasa açar."
               data-es="La luz recorre la pared de roble antes de llegar a la cama. Los ventanales abren la habitación a una terraza privada."
             >
-              Light crosses the oak wall before it reaches the bed. Sliding glass opens the suite to a
-              private terrace.
+              Light crosses the oak wall before it reaches the bed. Sliding glass opens the suite to a private
+              terrace.
             </p>
             <p
               class="description"
-              hidden
+              aria-hidden="true"
               data-tr="Çatı katı terasında ahşap gölgeliğin çizgileri taşa düşer. Manzara palmiyelerin üzerinden körfeze uzanır."
               data-es="En la terraza del ático, una pérgola de madera proyecta rayas de sombra sobre la piedra. La vista se abre por encima de las palmeras."
             >
@@ -529,12 +554,12 @@
             </p>
             <p
               class="description"
-              hidden
+              aria-hidden="true"
               data-tr="Ortak havuz kıyı duvarı boyunca uzanır. Günün son kulacı körfeze karşı atılır."
               data-es="La piscina compartida se extiende junto al malecón. El último largo del día termina frente a la bahía."
             >
-              A shared pool runs along the seawall. As the light fades, the last swim ends with a view
-              across the bay.
+              A shared pool runs along the seawall. As the light fades, the last swim ends with a view across
+              the bay.
             </p>
           </div>
         </div>
@@ -632,14 +657,13 @@
         ><svg aria-hidden="true" focusable="false" width="17" height="17"><use href="#down" /></svg
       ></a>
     </footer>
-    <dialog id="studio" data-dismiss aria-labelledby="modal-title">
+    <dialog id="studio" aria-labelledby="modal-title">
       <div class="modal-in">
         <header>
           <p class="label">Nácar <span>·</span> Miami</p>
           <button
             type="button"
             class="close"
-            data-close
             data-attr="aria-label"
             aria-label="Close"
             data-tr="Kapat"
@@ -664,11 +688,19 @@
         </div>
         <div id="floor-plan">
           <figure>
-            <img id="drawing" alt="" src="images/plan-a.svg" width="544" height="534" loading="lazy" />
+            <div class="paper">
+              <img id="drawing" alt="" src="images/plan-a.svg" width="544" height="534" loading="lazy" />
+              <svg class="rooms" fill="none" aria-hidden="true" focusable="false"></svg>
+            </div>
           </figure>
           <div>
             <p class="stamp" id="plan-summary"></p>
             <ol id="legend"></ol>
+            <button class="under" id="walk-room" type="button">
+              <span data-tr="Örnek daire 4B’yi gezin" data-es="Visitar piso piloto 4B">Tour model home 4B</span>
+              <span>360°</span>
+              <svg width="20" height="16" aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
           </div>
         </div>
         <div id="comparison" hidden>
@@ -682,6 +714,7 @@
               ><select id="right-home" required></select
             ></label>
           </div>
+          <div class="choices"></div>
           <table>
             <caption class="offscreen">
               <span data-tr="Seçili daireler" data-es="Residencias seleccionadas">Selected residences</span>
@@ -696,7 +729,6 @@
             <tbody></tbody>
           </table>
           <p class="delta" role="status"></p>
-          <div class="choices"></div>
         </div>
         <p
           class="fine"

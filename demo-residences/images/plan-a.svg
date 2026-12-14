@@ -1,4 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 544 534">
+<svg id="study" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 544 534">
+<style>
+  /* The #study fragment is the ink model on the green selector. The original
+     numbered sheet is still the source for the full-size drawing and print. */
+  :target [fill]:not([fill="none"]) { fill:#18352b }
+  :target [stroke]:not([stroke="none"]) { stroke:#eee5cc; stroke-width:2 }
+  :target [stroke="#393b34"] { stroke-width:6 }
+  :target [fill="#e0e6d8"] { fill:#355044 }
+  :target text, :target circle[fill="#193d33"] { display:none }
+</style>
 <defs>
 <g id="door">
 <path d="M0 0V-32M32 0A32 32 0 0 0 0 -32" fill="none" stroke="#685f51" stroke-width="1.4" />
