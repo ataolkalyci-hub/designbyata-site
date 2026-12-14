@@ -154,6 +154,7 @@
       tourTop: rect.top < innerHeight && rect.bottom > 0 ? rect.top : undefined,
       tour: tour?.pose(),
       place: main.querySelector('[data-place][aria-pressed=true]')?.dataset.place,
+      sheet: main.querySelector('[data-sheet][aria-pressed=true]')?.dataset.sheet,
       stage: main.querySelector('[data-at][aria-pressed=true]')?.dataset.at,
     };
   }
@@ -294,7 +295,10 @@
     current = key;
     if (switchPage) dissolve(next, restore);
     else {
-      if (switchLang) localize();
+      if (switchLang) {
+        localize();
+        controller.book?.localizePages();
+      }
       if (restore?.y != null) {
         controller.restore(restore);
         restoreScroll(restore);
@@ -379,6 +383,7 @@
     const figure = page.querySelector('.panorama');
     if (!figure) return;
     const find = (s) => Array.from(page.querySelectorAll(s));
+    const bearing = page.querySelector('.bearing');
     const buttons = find('[data-place]'),
       views = find('.vista'),
       details = find('.detail');
@@ -391,6 +396,7 @@
     // share a single crop, so landmarks stay registered through a resize.
     let frame = 0,
       visible = false,
+      elapsed = 0,
       previous = 0;
     const tides = new Map();
     function tick(now) {
@@ -399,10 +405,11 @@
       const view = views[active],
         img = view.querySelector('img');
       if (now - previous >= 33 && img.complete && img.naturalWidth) {
+        if (previous) elapsed += Math.min(0.09, (now - previous) / 1000);
         previous = now;
         const source = img.currentSrc;
         if (tides.get(view)?.source !== source) {
-          view.querySelector('canvas')?.remove();
+          view.querySelectorAll('canvas').forEach((pane) => pane.remove());
           try {
             const draw = window.AstraClimate.tide(
               view.firstElementChild,
@@ -414,11 +421,12 @@
             tides.set(view, { source });
           }
         }
-        tides.get(view).draw?.(now / 1000);
+        tides.get(view).draw?.(elapsed);
       }
       frame = requestAnimationFrame(tick);
     }
     function resume() {
+      previous = 0;
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(tick);
     }
@@ -453,7 +461,10 @@
           if (request === serial && !signal.aborted) {
             desired = active;
             figure.removeAttribute('aria-busy');
-            message('Image unavailable. Please try again.', 'Görüntü yüklenemedi. Yeniden deneyin.');
+            message(
+              'Image unavailable. Please try again.',
+              'Görüntü yüklenemedi. Yeniden deneyin.',
+            );
             img.src = img.src;
           }
           return;
@@ -461,22 +472,22 @@
       }
       if (request !== serial || signal.aborted) return;
       figure.removeAttribute('aria-busy');
+      // Keep all four photographs in register. The browser can reverse
+      // their opacity transitions mid-flight without removing a layer.
       views.forEach((v, i) => {
-        v.getAnimations().forEach((a) => a.cancel());
-        v.hidden = i !== index && i !== active;
-        v.style.zIndex = i === index ? '1' : '0';
+        v.setAttribute('aria-hidden', i !== index);
         buttons[i].setAttribute('aria-pressed', i === index);
-        details[i].hidden = i !== index;
+        details[i].setAttribute('aria-hidden', i !== index);
       });
-      const prior = views[active];
+      const point = buttons[index].style;
+      bearing.style.transform = `translate(${point.getPropertyValue('--x')},${point.getPropertyValue('--y')})`;
       active = index;
       if (!instant) save();
-      if (instant || motion.matches) prior.hidden = true;
-      else {
-        const fade = view.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 650, easing: ease });
-        fade.onfinish = () => {
-          if (prior !== views[active]) prior.hidden = true;
-        };
+      if (instant) {
+        for (const layer of [...views, bearing])
+          layer.getAnimations().forEach((animation) => animation.finish());
+      } else if (!motion.matches) {
+        details[index].getAnimations().forEach((animation) => animation.cancel());
         details[index].animate(
           [
             { opacity: 0, transform: 'translateY(8px)' },
@@ -502,7 +513,8 @@
       ([entry]) => {
         if (!entry.isIntersecting) return;
         nearby.disconnect();
-        if (!navigator.connection?.saveData) for (const img of find('.vista img')) img.loading = 'eager';
+        if (!navigator.connection?.saveData)
+          for (const img of find('.vista img')) img.loading = 'eager';
       },
       { rootMargin: '160px' },
     );
@@ -512,6 +524,169 @@
       const i = buttons.findIndex((el) => el.dataset.place === name);
       if (i >= 0) select(i, true);
     };
+  }
+
+  // Each proof is a direct rendering of the corresponding brochure page.
+  // Selecting a leaf changes both the preview and the PDF page it opens.
+  function folio(page, signal) {
+    const book = page.querySelector('.folio');
+    if (!book) return;
+    const buttons = [...book.querySelectorAll('[data-sheet]')];
+    const preview = book.querySelector('.proof');
+    let current = 0,
+      language,
+      request = 0;
+    function localizePages() {
+      const lang = html.lang;
+      if (language === lang) return;
+      language = lang;
+      ++request;
+      buttons.forEach((button, index) => {
+        const image = new Image(1200, 750);
+        image.alt = '';
+        image.decoding = 'async';
+        image.loading = 'lazy';
+        image.src = base + 'contact/folio/' + lang + '-' + (index + 1) + '.webp';
+        button.replaceChildren(image);
+      });
+      place(current, true);
+    }
+    function place(index, instant) {
+      const old = preview.querySelector('img');
+      const next = buttons[index].querySelector('img').cloneNode();
+      const reverse = index < current;
+      const animate = old && index !== current && !instant && !motion.matches;
+      preview.href = page.querySelector('[data-brochure]').href + '#page=' + (index + 1);
+      preview.setAttribute('aria-label', buttons[index].getAttribute('aria-label') + ' · PDF');
+      preview.replaceChildren(next);
+      if (animate) {
+        const leaf = document.createElement('div');
+        leaf.className = reverse ? 'turn reverse' : 'turn';
+        leaf.setAttribute('aria-hidden', 'true');
+        const turning = document.createElement('div');
+        turning.className = 'turning';
+        if (reverse) turning.append(old);
+        leaf.append(reverse ? next.cloneNode() : old);
+        turning.append(leaf);
+        preview.append(turning);
+        const finish = (event) => {
+          if (event.animationName === 'leaf-out') turning.remove();
+        };
+        leaf.addEventListener('animationend', finish);
+        leaf.addEventListener('animationcancel', finish);
+      }
+      current = index;
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
+    }
+    async function select(index, instant = false) {
+      const id = ++request;
+      if (index === current) return;
+      const img = buttons[index].querySelector('img');
+      img.loading = 'eager';
+      try {
+        await img.decode();
+      } catch {
+        if (!img.naturalWidth) {
+          if (id === request && !signal.aborted)
+            message(
+              'Image unavailable. Please try again.',
+              'Görüntü yüklenemedi. Yeniden deneyin.',
+            );
+          return;
+        }
+      }
+      if (signal.aborted || id !== request) return;
+      place(index, instant);
+      if (!instant) save();
+    }
+    localizePages();
+    book.hidden = false;
+    controls(buttons, select);
+    return {
+      localizePages,
+      restore(sheet) {
+        const index = buttons.findIndex((b) => b.dataset.sheet === sheet);
+        if (index >= 0) select(index, true);
+      },
+    };
+  }
+
+  // The same registered surfaces used by the opening camera, here cropped
+  // to each photograph. Keep one clock for the visible spreads on this page.
+  function chapters(page, signal) {
+    const entries = new Map();
+    let raf = 0,
+      last = 0,
+      elapsed = 0;
+    function update(now) {
+      raf = 0;
+      if (signal.aborted || document.hidden || motion.matches || menu.open) return;
+      const dt = last ? Math.min(90, now - last) : 0;
+      last = now;
+      elapsed += dt / 1000;
+      let playing = false;
+      for (const entry of entries.values()) {
+        if (entry.visible) playing = true;
+        if (!entry.visible || !entry.img.naturalWidth) continue;
+        const { img, lens } = entry;
+        if (entry.source !== img.currentSrc && img.complete) {
+          lens.querySelector('.air')?.remove();
+          entry.source = img.currentSrc;
+          const air = document.createElement('div');
+          air.className = 'air';
+          lens.append(air);
+          try {
+            entry.tick = window.AstraClimate(air, entry.id, img);
+          } catch {
+            entry.tick = null;
+            air.remove();
+          }
+        }
+        entry.tick?.(elapsed, 18, false, false);
+      }
+      if (playing) raf = requestAnimationFrame(update);
+    }
+    function sync() {
+      cancelAnimationFrame(raf);
+      last = 0;
+      if (
+        !signal.aborted &&
+        !motion.matches &&
+        !menu.open &&
+        !document.hidden &&
+        [...entries.values()].some((e) => e.visible)
+      )
+        raf = requestAnimationFrame(update);
+    }
+    const size = new ResizeObserver((changes) => {
+      for (const { target, contentRect } of changes) {
+        const { lens, img } = entries.get(target);
+        const ratio = Number(img.getAttribute('width')) / Number(img.getAttribute('height'));
+        const width = Math.max(contentRect.width, contentRect.height * ratio);
+        lens.style.width = width + 'px';
+        lens.style.height = width / ratio + 'px';
+      }
+    });
+    const visible = new IntersectionObserver((changes) => {
+      for (const { target, isIntersecting } of changes)
+        entries.get(target).visible = isIntersecting;
+      sync();
+    });
+    for (const figure of page.querySelectorAll('figure[data-light]')) {
+      const lens = figure.firstElementChild;
+      const img = lens.querySelector('img');
+      const id = { pool: 1, room: 2, loggia: 4, suite: 5 }[figure.dataset.light];
+      entries.set(figure, { id, lens, img, visible: false });
+      size.observe(figure);
+      visible.observe(figure);
+    }
+    signal.addEventListener('abort', () => {
+      cancelAnimationFrame(raf);
+      size.disconnect();
+      visible.disconnect();
+      entries.clear();
+    });
+    return sync;
   }
 
   function mount(page, state) {
@@ -525,6 +700,7 @@
       windowFrame = $('.window');
     const assembly = $('.building'),
       isHome = !!assembly;
+    const refreshStories = page.querySelector('[data-light]') ? chapters(page, signal) : null;
     const variant = scene.dataset.scene;
     const camera = ['coast', 'pool', 'room', 'roof', 'loggia'].indexOf(variant);
 
@@ -636,6 +812,7 @@
       if (signal.aborted) return;
       scene.classList.toggle('sleeping', !inView || document.hidden || menu.open);
       refreshLayers?.();
+      refreshStories?.();
       if (motion.matches) {
         complete();
         windowFrame.getAnimations().forEach((a) => a.cancel());
@@ -662,7 +839,7 @@
         complete();
       }
       if (signal.aborted) return;
-      if (camera < 4 && poster.naturalWidth) {
+      if (camera <= 4 && poster.naturalWidth) {
         const air = document.createElement('div');
         air.className = 'air';
         scene.append(air);
@@ -837,11 +1014,16 @@
     const sizing = new ResizeObserver(measure);
     sizing.observe(windowFrame);
     measure();
-    const visible = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      if (!inView && scrollY > windowFrame.clientHeight * 0.95) complete();
-      sync();
-    });
+    // Once the last strip sits behind the opaque masthead, its water and
+    // lighting no longer need to draw while the reader is in the next room.
+    const visible = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        if (!inView && scrollY > windowFrame.clientHeight * 0.95) complete();
+        sync();
+      },
+      { rootMargin: '-64px 0px 0px' },
+    );
     visible.observe(windowFrame);
     const reveal = new IntersectionObserver(
       (entries) => {
@@ -871,15 +1053,18 @@
     all('.prose,.photograph,.studio>div,#structure').forEach((el) => reveal.observe(el));
 
     setup();
-    const setStage = layers(),
+    const book = folio(page, signal),
+      setStage = layers(),
       setPlace = bayTour(page, signal);
     function restore(saved) {
       if (saved?.place) setPlace?.(saved.place);
+      if (saved?.sheet) book?.restore(saved.sheet);
       if (saved?.stage) setStage?.(saved.stage);
     }
     restore(state);
     return {
       sync,
+      book,
       restore,
       destroy() {
         lifetime.abort();
