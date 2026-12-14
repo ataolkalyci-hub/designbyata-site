@@ -2234,7 +2234,8 @@ header .picker summary svg {width:16px}
 }
 .hero .scene:after {
   width:100%;
-  background:linear-gradient(to bottom, #130f0b99, transparent 23%,transparent 68%, #100d0a86),
+  background:radial-gradient(ellipse 44% 16% at 95% 0, #110e0a77, transparent),
+             linear-gradient(to bottom, #130f0b99, transparent 23%,transparent 68%, #100d0a86),
              linear-gradient(to right,#16120ede,#13100c72 40%, transparent 69%);
 }
 .hero .plate {
@@ -2328,7 +2329,7 @@ header .picker summary svg {width:16px}
   body:has(.hero.home) header:not(.past-cover):before {
     transition: opacity .36s cubic-bezier(.37,0,.63,1);
   }
-  .to-salon body:has(.hero) header.past-cover { transition: color 0s .53s; }
+  .to-salon body:has(.hero) header.past-cover { transition: color 0s .54s; }
   .to-salon body:has(.hero) header.past-cover:before {
     transition: opacity .36s .42s cubic-bezier(.37,0,.63,1);
   }
