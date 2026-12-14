@@ -928,11 +928,25 @@ dialog[open] nav button {
     font-size: 11px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  #screen .poster {
-    --gate: 100;
-    transform: translate(-49.9%, -50%);
+/* Keep the title in the layout while its lettering is prepared. A stalled
+   module must still leave a readable heading. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .cinema:has(#screen #lens:not(.live)) h1 {
+    animation: await-letters .35s 2s var(--ease) backwards;
   }
+  @keyframes await-letters { from { opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* The still exterior is also the interactive surface. Never exchange
+     the first photograph for the nonlinear construction projection. */
+  #screen .poster {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: var(--still-view, none);
+  }
+  #screen #lens.still-front { opacity: 0; }
   *,
   *::before,
   *::after {

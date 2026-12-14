@@ -406,6 +406,15 @@ function renderPlane(t) {
 }
 function paint() {
   if (!image || !draw || waiting || !W || !H) return;
+  const stillFront = motion.matches && active === hero && current === 0;
+  if (stillFront !== lens.classList.contains('still-front'))
+    lens.classList.toggle('still-front', stillFront);
+  if (stillFront) {
+    const [x, y, zoom] = camera;
+    const shift = zoom === 1 ? 'none' : `scale(${zoom}) translate(${(0.5 - x) * 100}%, ${(0.5 - y) * 100}%)`;
+    hero.style.setProperty('--still-view', shift);
+    return;
+  }
   const [a, b, m, opening, pier] = travel ? paths() : [camera, camera, 0];
   const first = stage < 1 && film ? film.paint(stage) : image;
   if (stage < 1 || lens.dataset.phase !== '100')

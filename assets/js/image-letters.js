@@ -103,13 +103,33 @@ export function mosaic(canvas, node, photo, type) {
   const src = makeCanvas();
   src.width = Math.ceil(w);
   src.height = Math.ceil(h);
-  const sourceWidth = photo.naturalWidth || photo.width;
-  const sourceHeight = photo.naturalHeight || photo.height;
-  const sx = sourceWidth / media.width,
-    sy = sourceHeight / media.height;
-  src
-    .getContext('2d')
-    .drawImage(photo, (left - media.left) * sx, (top - media.top) * sy, w * sx, h * sy, 0, 0, w, h);
+  // Match the cover crop, including a second photograph if the reader
+  // stopped at the image before scrolling its title into view.
+  const strip = src.getContext('2d');
+  function sample(image, box) {
+    const sw = image.naturalWidth || image.width;
+    const sh = image.naturalHeight || image.height;
+    let sx = sw / box.width, sy = sh / box.height;
+    let ox = 0, oy = 0;
+    if (type === 'card') {
+      const [x, y] = getComputedStyle(image).objectPosition.split(' ').map(parseFloat);
+      sx = sy = Math.min(sx, sy);
+      ox = (sw - box.width * sx) * x / 100;
+      oy = (sh - box.height * sy) * y / 100;
+    }
+    strip.drawImage(image, ox + (left - box.left) * sx, oy + (top - box.top) * sy, w * sx, h * sy, 0, 0, w, h);
+  }
+  sample(photo, media);
+  const cut = type === 'card' && photo.closest('.frame')?.querySelector('.cut');
+  if (cut) {
+    const edge = cut.getBoundingClientRect();
+    if (edge.right > left && edge.left < left + w) {
+      const detail = cut.querySelector('img');
+      strip.rect(edge.left - left, 0, edge.width, h);
+      strip.clip();
+      sample(detail, detail.getBoundingClientRect());
+    }
+  }
   const x0 = Math.max(0, Math.floor(Math.min(left, rect.left) - w * 0.04 - 10));
   const y0 = Math.floor(Math.min(top, rect.top) - h * 0.15 - 10);
   const width =

@@ -1,12 +1,25 @@
 (() => {
-  // Historic demo pages manage their own navigation and do not opt into
-  // cross-document transitions. A cancelled transition still navigates.
-  window.addEventListener("pageswap", (event) => {
+  // Navigation stays native. Name just the clicked photograph, never a
+  // matching link elsewhere on the page (Kaya also appears in the header).
+  let choice;
+  document.addEventListener("click", event => {
+    choice = event.target.closest("a.card, a.latest");
+  });
+  window.addEventListener("pageswap", event => {
     const transition = event.viewTransition;
     if (!transition) return;
     transition.ready.catch(() => {});
-    if (event.activation?.entry?.url && new URL(event.activation.entry.url).pathname.startsWith("/demo-"))
+    const url = event.activation?.entry?.url;
+    if (!url || !new URL(url).pathname.startsWith("/demo-")) return;
+    const frame = choice?.href === url && choice.querySelector(".frame, .proof");
+    const box = frame && frame.getBoundingClientRect();
+    if (!box || box.top >= innerHeight || box.bottom <= 0 || !frame.querySelector("img").naturalWidth) {
       transition.skipTransition();
+      return;
+    }
+    frame.style.viewTransitionName = "studio-print";
+    const release = () => frame.style.removeProperty("view-transition-name");
+    transition.finished.then(release, release);
   });
   // Match the two architectural openings only on the journey into the form.
   // A link in the header must not pull the far end of a long page into view.
@@ -37,14 +50,20 @@
       if (error.name === "InvalidStateError" && /viewport/i.test(error.message)) return;
       throw error;
     });
+    const from = window.navigation?.activation?.from?.url;
+    const previous = from && new URL(from).pathname;
+    // Returning restores the visitor's filter and scroll position directly.
+    if (previous?.startsWith("/demo-")) {
+      event.viewTransition?.skipTransition();
+      return;
+    }
     const print = document.querySelector(".studio-letter .passage");
     if (!event.viewTransition || !print || still.matches) return;
     // A new page inherits the open door. A direct visit plays the entrance.
     print.classList.add("arrived");
     print.querySelector(".pocket-door").getAnimations().forEach(a => a.finish());
     // Language changes stay on the same form. The drawing is already in place.
-    const from = window.navigation?.activation?.from?.url;
-    if (!from || !new URL(from).pathname.endsWith("/enquiry/")) transfer(event.viewTransition, print);
+    if (!previous?.endsWith("/enquiry/")) transfer(event.viewTransition, print);
   });
 
   const year = document.querySelector("[data-year]");
@@ -84,32 +103,50 @@
   if (filters) {
     const cards = [...document.querySelectorAll(".card[data-category]")];
     const options = [...filters.querySelectorAll("[data-filter]")];
-    const arrivals = new Map();
+    let turn;
     function choose(button, remember = true) {
       if (button.getAttribute("aria-pressed") === "true") return;
       const key = button.dataset.filter;
-      for (const entrance of arrivals.values()) entrance.cancel();
-      arrivals.clear();
+      const visible = cards.filter(card => key === "all" || key === card.dataset.category);
+      const single = visible.length % 2 ? visible.at(-1) : null;
       for (const option of options) option.setAttribute("aria-pressed", option === button);
-      let visible = 0;
-      for (const card of cards) {
-        card.hidden = key !== "all" && key !== card.dataset.category;
-        if (card.hidden) continue;
-        if (remember && !still.matches && !card.querySelector(".frame.waiting")) {
-          arrivals.set(card, card.animate(
-            [{ opacity: 0.25, translate: "0 12px" }, { opacity: 1, translate: "0 0" }],
-            { duration: 950, delay: Math.min(visible, 3) * 60, fill: "backwards", easing: "cubic-bezier(.22,1,.36,1)" },
-          ));
+      document.querySelector("#found").textContent = visible.length + " / " + cards.length;
+      function show() {
+        // A later selection may have superseded this snapshot.
+        if (button.getAttribute("aria-pressed") !== "true") return;
+        for (const card of cards) {
+          card.hidden = !visible.includes(card);
+          card.classList.toggle("spread", card === single);
         }
-        visible++;
       }
-      document.querySelector("#found").textContent = visible + " / " + cards.length;
-      if (!remember) return;
+      if (!remember) return show();
       const current = new URL(location.href);
       if (key === "all") current.searchParams.delete("work");
       else current.searchParams.set("work", key);
       current.hash = "selected";
-      history.replaceState(history.state, "", current);
+      try {
+        history.replaceState(history.state, "", current);
+      } catch (error) {
+        // WebKit rate-limits URL changes. Keep the collection usable.
+        if (error.name !== "SecurityError") throw error;
+      }
+      turn?.skipTransition();
+      if (still.matches || !document.startViewTransition) return show();
+      const page = document.documentElement;
+      page.classList.add("turning", "lifting");
+      const next = turn = document.startViewTransition(() => {
+        if (turn !== next) return;
+        page.classList.remove("lifting");
+        show();
+      });
+      next.ready.catch(() => {});
+      next.finished.then(() => {
+        if (turn !== next) return;
+        turn = null;
+        page.classList.remove("turning", "lifting");
+        // A media-query change event can be missed during a native snapshot.
+        window.studioMotion?.syncPreference?.();
+      });
     }
     const initial = new URL(location.href).searchParams.get("work");
     choose(options.find((option) => option.dataset.filter === initial) || options[0], false);

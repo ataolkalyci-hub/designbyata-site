@@ -34,7 +34,7 @@
       viewport.observe(target);
     };
   }
-  window.studioMotion = Object.freeze({ reduced, wave, watchVisible });
+  window.studioMotion = Object.freeze({ reduced, wave, watchVisible, syncPreference });
   const groups = new Map();
   const disabled = () => document.hidden || noMotion;
   const menu = document.querySelector("header .menu");
@@ -195,46 +195,59 @@
     g.layers.push({ animation: voyage });
     layer(g, boat, 2.36, (v) => ({ translate: "0 " + (v * 1.52 - 0.76) + "px" }));
   }
-  // A quiet second exposure. A failed or slow download leaves the cover intact.
-  // Pairs have different lengths and offset holds, so the two cuts never cue together.
+  // The moving edge and the photograph travel in opposite directions.
+  // The scene stays in register while a second print opens beside it.
   function detail(g, frame, index) {
     const tpl = frame.querySelector("template");
     if (!tpl || navigator.connection?.saveData) return;
-    function prepare() {
-      if (noMotion) return;
-      reduced.removeEventListener("change", prepare);
-      const image = document.importNode(tpl.content.firstElementChild, true);
-      image.onload = async () => {
-        image.onload = null;
-        try {
-          await image.decode();
-        } catch {
-          return;
-        }
-        const beat = 22 + ((index * 3) % 7);
-        const start = index % 2 ? 5.6 : 9.4;
-        const dissolve = image.animate(
-          [
-            { offset: 0, opacity: 0 },
-            { offset: start / beat, opacity: 0, easing: wave },
-            { offset: (start + 1.65) / beat, opacity: 1 },
-            { offset: (start + 7.6) / beat, opacity: 1, easing: wave },
-            { offset: (start + 9.25) / beat, opacity: 0 },
-            { offset: 1, opacity: 0 },
-          ],
-          { duration: beat * 1000, iterations: Infinity },
-        );
-        g.layers.push({ animation: dissolve });
-        layer(g, image, 17.5, (v) => ({
-          transform: "translate3d(" + -1.12 * v + "%,0,0) scale(" + (1 + 0.038 * v) + ")",
-        }), 0.48);
-        sync(g);
+    const image = document.importNode(tpl.content.firstElementChild, true);
+    image.onload = async () => {
+      image.onload = null;
+      try {
+        await image.decode();
+      } catch {
+        return; // A slow or missing detail never displaces the cover.
+      }
+      const left = frame.matches(".miralba,.astra,.aurelo,.fade,.seven");
+      const cut = decorative(frame, left ? "cut left" : "cut", "span");
+      const print = decorative(cut, "negative-print", "span");
+      print.append(image);
+      const beat = 19 + ((index * 3) % 6);
+      const start = index % 2 ? 6.8 : 3.5;
+      const reveal = (node, sign) => {
+        const closed = "translateX(" + sign * 100 + "%)";
+        const animation = node.animate([
+          { transform: closed, offset: 0 },
+          { transform: closed, offset: start / beat, easing: wave },
+          { transform: "translateX(0)", offset: (start + 1.65) / beat },
+          { transform: "translateX(0)", offset: (start + 7.2) / beat, easing: wave },
+          { transform: closed, offset: (start + 8.85) / beat },
+          { transform: closed, offset: 1 },
+        ], { duration: beat * 1000, iterations: Infinity });
+        g.layers.push({ animation });
       };
-      frame.append(image);
-    }
-    if (noMotion) reduced.addEventListener("change", prepare);
-    else prepare();
+      reveal(cut, left ? -1 : 1);
+      reveal(print, left ? 1 : -1);
+      layer(g, image, 17.5, (v) => ({
+        transform: "translate3d(" + -1.12 * v + "%,0,0) scale(" + (1 + .038 * v) + ")",
+      }), .48);
+      sync(g);
+    };
   }
+  // Masks follow the source photographs, independent of the card's crop.
+  // Keep the stepping stones dry and the seawall still.
+  const shorelines = {
+    kaya: {
+      bounds: [0,.64,.61,1], amount: 1.16,
+      clip: "polygon(0 0,70% 8%,47% 39%,65% 39%,84% 10%,98% 11%,63% 100%,0 100%)",
+    },
+    astra: {
+      bounds: [0,.53,1,1], amount: .98,
+      clip: "polygon(0 0,36% 0,32% 19%,32% 35%,48% 44%,48% 49%,62% 53%,63% 57%,80% 62%,100% 66%,100% 100%,0 100%)",
+    },
+    nacar: {bounds:[0,.764,1,1]},
+    nella: {bounds:[.59,.435,1,1], clip:"polygon(0 0,100% 0,100% 41%,7% 17%)"},
+  };
   // Hairline's lift at true floor spacing. Two counter-moving bodies and
   // two top-anchored cables replace per-frame redrawing of the SVG paths.
   const elevation = document.querySelector(".elevation");
@@ -335,13 +348,10 @@
             align(bounds);
             const crop = new ResizeObserver(([entry]) => align(entry.contentRect));
             crop.observe(frame);
-          } else if (card && frame.matches(".nacar,.nella")) {
-            world = decorative(frame, "card-coast", "span");
-            world.removeAttribute("aria-hidden");
-            world.append(img);
-            g.ripple = window.photoSurface?.refract(img, world, () => frame.matches(".nacar")
-              ? {bounds:[0,.764,1,1]}
-              : {bounds:[.59,.435,1,1], clip:"polygon(0 0,100% 0,100% 41%,7% 17%)"});
+          } else if (card) {
+            const water = shorelines[frame.dataset.shore];
+            world = frame.querySelector(".front-print");
+            if (water) g.ripple = window.photoSurface?.refract(img, world, () => water);
           } else world = img;
           const plane = major ? frame : world;
           const sign = i % 2 ? -1 : 1;
@@ -631,15 +641,17 @@
     groups.forEach(sync);
     run();
   });
-  reduced.addEventListener("change", (e) => {
-    noMotion = e.matches;
+  function syncPreference() {
+    if (noMotion === reduced.matches) return;
+    noMotion = reduced.matches;
     if (noMotion)
       document.getAnimations().forEach((a) => {
         if (a.effect.getTiming().iterations !== Infinity) a.finish();
       });
     groups.forEach(sync);
     run();
-  });
+  }
+  reduced.addEventListener("change", syncPreference);
   // Only temporary, absolutely positioned line copies animate their tracking. The real
   // heading stays laid out, selectable and in the accessibility tree throughout.
   function measure(title) {
@@ -757,6 +769,9 @@
         entries.unobserve(el);
         el.classList.remove("waiting");
         if (noMotion) return;
+        // The turning sheet already introduces these prints. Keep the
+        // image-to-letter flight, without a second fade beneath it.
+        if (el.matches(".turning .card :not(h3)")) return;
         if (photoTitles && el.matches(".card h3,.feature h2,[data-imprint]")) photoHeadline(el, metrics[i]);
         else if (metrics[i]) headline(el, metrics[i]);
         else if (el.matches(".kicker,.tag"))

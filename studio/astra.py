@@ -229,6 +229,7 @@ def document():
     media=prefix+'media/'+image+'.webp'
     brand=f'<a class="brand" href="{prefix}" data-page="home" data-shot="coast"><img src="{prefix}emblem.svg" width="46" height="46" alt="">ASTRA</a>'
     home=key=='home'
+    motion='<style>@media (prefers-reduced-motion: no-preference) { @view-transition {navigation:auto} }</style><link rel="stylesheet" href="/assets/css/portfolio-entry.css" />' if home else ''
     scripts=['construction','study','elements','tour','astra']
     versions={'construction':'terraces1','study':'terraces1','elements':'biscayne1','astra':'biscayne1'}
     js=''.join(f'<script defer src="{prefix}{script}.js?v={versions.get(script, "sections1")}"></script>' for script in scripts)
@@ -248,7 +249,7 @@ def document():
 <link rel="icon" href="{prefix}emblem.svg" type="image/svg+xml">
 {preload}<link rel="preload" as="image" href="{media}">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="{prefix}type/display.woff2">
-<link rel="stylesheet" href="{prefix}astra.css?v=biscayne1">
+{motion}<link rel="stylesheet" href="{prefix}astra.css?v=biscayne1">
 <script>
 const root=document.documentElement;
 if (new URLSearchParams(location.search).get('lang')==='en') root.lang='en';

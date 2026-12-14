@@ -191,14 +191,19 @@ def card(k):
     available = " / ".join(loc.upper() for loc in locales)
     detail, dw, dh, full, fw = studies[k]
     choice = f' srcset="{base}{detail}.webp {dw}w, {base}{full}.webp {fw}w"' if full else ""
-    sizes = "(max-width:760px) 100vw, (max-aspect-ratio:4/5) and (max-width:1050px) 100vw, 50vw"
-    # The 2:1 showroom photograph extends past both sides of the visible frame.
-    cover_sizes = "(max-width:760px) 115vw, (max-aspect-ratio:4/5) and (max-width:1050px) 115vw, 62vw" if width == height * 2 else sizes
+    # object-fit: cover on a tall phone crop needs the full width of the
+    # uncropped landscape photograph, including the small camera drift.
+    mobile = {"caliza": 145, "miralba": 155, "nella": 140, "nacar": 130, "aurelo": 130,
+              "astra": 112, "fade": 120}.get(k, 106)
+    def sizes(narrow, wide):
+        return f"(max-width:760px) {narrow}vw, (max-aspect-ratio:4/5) and (max-width:1050px) {narrow}vw, {wide}vw"
+    cover_sizes = sizes(mobile, 62 if k == "aurelo" else 53)
+    shore = f' data-shore="{k}"' if k in ("kaya", "astra", "nacar", "nella") else ""
     return f"""<a class="card" data-category="{category}" href="/demo-{slug}/{landing}">
-    <span data-drift="0.04" class="frame {k}"><img width="{width}" height="{height}" alt="{escape(c[k+'Alt'])}"
+    <span data-drift="0.04" class="frame {k}"{shore}><span class="front-print"><img width="{width}" height="{height}" alt="{escape(c[k+'Alt'])}"
     src="{base}{large}.webp" srcset="{base}{small}.webp {low}w, {base}{large}.webp {width}w"
-    sizes="{cover_sizes}" loading="lazy">
-    <template><img class="detail" alt="" width="{dw}" height="{dh}" src="{base}{detail}.webp"{choice} sizes="{sizes}" decoding="async" fetchpriority="low"></template></span>
+    sizes="{cover_sizes}" loading="lazy"></span>
+    <template><img class="detail" alt="" width="{dw}" height="{dh}" src="{base}{detail}.webp"{choice} sizes="{sizes(100, 50)}" decoding="async" fetchpriority="low"></template></span>
     <h3>{escape(name)}</h3><span class="tag"><span class="sr">{c['demo']}</span>{available}
     <svg aria-hidden="true" class="visit" width="21" height="21" viewBox="0 0 26 26" fill="none">
     <path d="M4 22 22 4M7 4h15v15" stroke="currentColor" stroke-width="1.4"/></svg></span>
