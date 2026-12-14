@@ -119,3 +119,10 @@ property|Real estate|Gayrimenkul|Immobilien|Vivienda|Immobilier|Imóveis
 leisure|Travel and dining|Seyahat ve restoran|Reisen und Gastronomie|Viajes y gastronomía|Voyages et gastronomie|Viagens e gastronomia
 retail|Retail|Mağazalar|Handel|Comercio|Commerce|Comércio
 grooming|Barbershops|Berberler|Barbershops|Barberías|Barbiers|Barbearias
+
+# Studio plates
+compareTerrace|Compare the drawing with the rendered view|Çizimle görseli karşılaştırın|Zeichnung und Visualisierung vergleichen|Comparar el dibujo con la imagen|Comparer le dessin et le rendu|Comparar o desenho e a imagem
+drawing|Drawing|Çizim|Zeichnung|Dibujo|Dessin|Desenho
+render|Render|Görsel|Ansicht|Imagen|Rendu|Imagem
+lounge|Living room|Salon|Wohnzimmer|Salón|Salon|Sala
+material|Detail|Ayrıntı|Detail|Detalle|Détail|Detalhe

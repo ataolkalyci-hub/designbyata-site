@@ -248,6 +248,30 @@
       drive(".cable-weight", (y) => "scaleY(" + (1 - y / 66.43) + ")");
     });
   }
+  // The prints in the studio book share the clock, crop and performance
+  // budget of the other photographs. Keep the refraction inside the glazing.
+  function interior(g, frame, img) {
+    const salon = frame.matches(".salon-strip");
+    const entry = frame.matches(".entry");
+    const surface = window.photoSurface;
+    if (surface && (salon || entry || frame.matches(".room"))) {
+      const panes = salon ? surface.lounge : entry ? [
+        {bounds: [.489, .523, .54, .574], clip: "polygon(0 0,100% 0,100% 100%,46% 100%,46% 66%,0 16%)"},
+        {bounds: [.547, .523, .613, .578]},
+        {bounds: [.62, .523, .669, .58]},
+      ] : [
+        {bounds: [.535, .45, .57, .53]},
+        {bounds: [.582, .45, .707, .537]},
+        {bounds: [.72, .45, .803, .55]},
+      ];
+      const draws = panes.map(pane => surface.refract(img, frame, () => pane));
+      g.ripple = (t, level) => draws.forEach(draw => draw(t, level));
+    }
+    layer(g, frame, salon ? 21 : 17, v => ({
+      transform: salon ? "translateX(" + (-16 * v) + "%)" : "scale(" + (1 + .037 * v) + ")",
+    }), .37);
+  }
+
   function picture(frame, i) {
     const img = frame.querySelector("img"),
       major = frame.classList.contains("base");
@@ -267,6 +291,7 @@
         const dy = major ? -3 * (1.4 / 1.06) : -3;
         layer(g, sweep, 9 + ((i * 3) % 5), move(dx, dy, 0.018, amount ? 0.079 : 0.029), phase);
         if (!amount) {
+          if (frame.closest("[data-bound]")) interior(g, frame, img);
           // The compact plan view pans one full-width contact print. Keep its
           // water on that moving plane, under the same mask as the 360° room.
           const print = frame.querySelector(".negative .print");
@@ -295,11 +320,12 @@
               const width = Math.max(w, h * aspect),
                 height = width / aspect;
               const ox = key === "sail" ? 0.74 : 0.5;
+              const oy = key === "terrace" ? .67 : frame.matches(".bay-print") ? .72 : .5;
               Object.assign(world.style, {
                 width: width + "px",
                 height: height + "px",
                 left: (w - width) * ox + "px",
-                top: (h - height) * (key === "terrace" ? 0.67 : 0.5) + "px",
+                top: (h - height) * oy + "px",
               });
             };
             // Set the object-fit crop before the first mask paint, including on
@@ -661,7 +687,7 @@
   }
   // A project's own photograph forms its title. The ordinary headline reveal
   // remains available if the photo or the optional module hasn't loaded.
-  const photoTitles = document.querySelector(".collection") && import("./image-letters.js")
+  const photoTitles = document.querySelector(".collection, [data-imprint]") && import("./image-letters.js")
     .then(({ titleFlights }) => {
       const flights = titleFlights(reduced);
       document.querySelector(".filters")?.addEventListener("click", () => flights.clear());
@@ -669,7 +695,10 @@
     }).catch(() => null);
   async function photoHeadline(el, metrics) {
     const feature = el.closest(".feature");
-    const photo = feature ? feature.querySelector(".sail img") : el.parentElement.querySelector(".frame img:not(.detail)");
+    const imprint = el.dataset.imprint;
+    const photo = imprint ? el.closest("section").querySelector(imprint + " img")
+      : feature ? feature.querySelector(".sail img") : el.parentElement.querySelector(".frame img:not(.detail)");
+    if (!photo) return headline(el, metrics);
     el.style.opacity = "0";
     const ready = await Promise.race([
       Promise.all([photoTitles, photo.decode()]).then(([renderer]) => renderer).catch(() => null),
@@ -677,7 +706,10 @@
     ]);
     el.style.opacity = "";
     if (noMotion || el.parentElement.hidden) return;
-    if (!ready?.fly(el, photo, feature ? "facade" : "card")) headline(el, metrics);
+    if (imprint && ready?.fly(el.querySelector("span"), photo, "bay")) {
+      animate(el.querySelector("em"), { opacity: 0, transform: "translateY(14px)" },
+        { opacity: 1, transform: "none" }, 1060, 510);
+    } else if (imprint || !ready?.fly(el, photo, feature ? "facade" : "card")) headline(el, metrics);
   }
   const targets =
     "main h1,main h2:not(.sr),main h3,.kicker,.card .tag,main p:not([role]),.frame,.band,.photo,.draft,.study-view,.facts dl>div,.formbox,footer .bottom,footer .legal";
@@ -693,7 +725,7 @@
         entries.unobserve(el);
         el.classList.remove("waiting");
         if (noMotion) return;
-        if (photoTitles && el.matches(".card h3,.feature h2")) photoHeadline(el, metrics[i]);
+        if (photoTitles && el.matches(".card h3,.feature h2,[data-imprint]")) photoHeadline(el, metrics[i]);
         else if (metrics[i]) headline(el, metrics[i]);
         else if (el.matches(".kicker,.tag"))
           animate(el, { opacity: 0, transform: "translateX(-18px)" }, { opacity: 1, transform: "none" }, 950);
@@ -717,7 +749,7 @@
     },
     { threshold: 0.18 },
   );
-  const targetsList = [...document.querySelectorAll(targets)].filter(el => !el.closest(".hero"));
+  const targetsList = [...document.querySelectorAll(targets)].filter(el => !el.closest(".hero, [data-bound]"));
   if (!noMotion) targetsList.forEach((el) => el.classList.add("waiting"));
   // Avoid hiding content when a deep link, keyboard navigation or a tall element
   // prevents an 18 percent intersection.
