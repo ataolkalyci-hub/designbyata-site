@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 320" preserveAspectRatio="none" fill="none" stroke="#433c33" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <g id="palm">
+      <path d="M0 0Q8 -57 -5 -111Q11 -62 5 0Z" fill="#70685b"/>
+      <g transform="translate(-5 -110)">
+        <path d="M0 0Q-22 -34 -46 -9Q-30 -18 0 0Q-33 -15 -55 22Q-20 -3 0 0Q-28 6 -27 41Q-19 17 0 0Q14 8 23 42Q26 15 0 0Q29 -1 55 26Q45 -8 0 0Q22 -13 45 -9Q26 -30 0 0Q5 -28 20 -32Q-2 -29 0 0Q-5 -31 -23 -29Z" fill="#c2b6a5"/>
+        <path d="M-3 0Q-13 -15 -37 -12M-6 0Q-34 2 -42 14M-5 6L-22 26M4 -1Q26 -5 46 15M9 6L19 27M0 -1L29 -16"/>
+      </g>
+    </g>
+    <pattern id="columns" width="11" height="16" patternUnits="userSpaceOnUse">
+      <path d="M1 0v16" stroke-width="2.8"/>
+    </pattern>
+    <path id="chop" d="M0 0h40m11 -2h48m24 0h20M88 6h90m-173 4h64m11 6h43m22 -5h36m-149 8h59m16 6h43"/>
+  </defs>
+  <!-- Distant causeway and piers. -->
+  <g opacity=".62" stroke-width="1.45">
+    <path d="M0 186H578M38 194h124m112 -1h162M2 178H237Q320 164 409 179H580"/>
+    <path d="M0 175h8v-21h12v21h9v-33h14v-9h7v33h8v-18h14v26h16v-15h11v-35h10v32h9v-20h18v34h17v-14h12v19h11v-45h25v37h14v-18h10v17h15v-20h12v26h13v-21h8v-17h19v36h7m56 4h16v-9h44v7h12v-19h32v21h26v-26h27v28" fill="url(#columns)"/>
+    <path d="M81 178v8m14 -8v9m62 -9v8m36 -8v8m48 -8v8m47 -13v13m68 -12v11m57 -7v7M21 189h222M319 189h288"/>
+  </g>
+  <path d="M506 180Q530 152 580 153H966L998 167V186H462L480 181Z" fill="#e2d9cb"/>
+  <path d="M560 161h194M580 154v18m22 -18v18m21 -18v18m15 -18v18M738 158v11M765 158v11M806 158v11M862 158v11M575 169h407M412 183h424m26 1h127"/>
+  <use xlink:href="#palm" transform="translate(656 164) scale(-.48 .48)"/>
+  <use xlink:href="#palm" transform="translate(696 163) scale(.69)"/>
+  <use xlink:href="#palm" transform="translate(741 162) scale(-.52 .52)"/>
+  <use xlink:href="#palm" transform="translate(901 152) scale(-.77 .77)"/>
+  <use xlink:href="#palm" transform="translate(967 166) scale(-1.08 1.08)"/>
+  <path d="M489 174h89m-25 5h76m41 -6h233m-91 5h72m12 -7h103M0 199h114m63 -1h38m65 0h312m11 1h95m91 -4h131m-173 15h129m-65 8h83m-223 13h123"/>
+  <g opacity=".53" stroke-width="1.4">
+    <use xlink:href="#chop" x="71" y="209"/>
+    <use xlink:href="#chop" x="460" y="212"/>
+    <use xlink:href="#chop" x="622" y="196"/>
+    <use xlink:href="#chop" x="810" y="196"/>
+    <use xlink:href="#chop" x="752" y="227"/>
+    <use xlink:href="#chop" x="671" y="245"/>
+    <path d="M22 262h114m-59 15h105m-1 -35h70m87 -14h61m-41 48h144m-81 10h130m53 -58h119m-157 14h108m-24 15h64m0 22h111m-16 10h106m-127 11h48m65 -30h79m-43 -10h83"/>
+  </g>
+</svg>

@@ -35,7 +35,9 @@
     // A new page inherits the open door. A direct visit plays the entrance.
     print.classList.add("arrived");
     print.querySelector(".pocket-door").getAnimations().forEach(a => a.finish());
-    transfer(event.viewTransition, print);
+    // Language changes stay on the same form. The drawing is already in place.
+    const from = window.navigation?.activation?.from?.url;
+    if (!from || !new URL(from).pathname.endsWith("/enquiry/")) transfer(event.viewTransition, print);
   });
 
   const year = document.querySelector("[data-year]");
@@ -58,15 +60,15 @@
       for (const menu of menus)
         if (menu.open) {
           menu.open = false;
-          menu.querySelector("summary").focus();
+          menu.querySelector("summary").focus({ preventScroll: true });
         }
   });
   // A dropdown must not cover links as keyboard focus moves on.
   document.addEventListener("focusin", (e) => {
     for (const menu of menus) if (!menu.contains(e.target)) menu.open = false;
   });
-  window.addEventListener("pageshow", () => {
-    for (const menu of menus) menu.open = false;
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) for (const menu of menus) menu.open = false;
   });
   window.addEventListener("resize", () => {
     for (const menu of menus) if (menu.open && !menu.getClientRects().length) menu.open = false;

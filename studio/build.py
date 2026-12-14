@@ -105,11 +105,11 @@ def brand():
     </svg>DesignByAta</a>"""
 
 
-def nav(pages):
+def nav(pages, directory=False):
     return "".join(
         f'<a href="{link(k)}"'
         + (' aria-current="page"' if page == k or page == "flag" and k == "projects" else "")
-        + f">{c[k]}</a>"
+        + (f"><span>{c[k]}</span></a>" if directory else f">{c[k]}</a>")
         for k in pages
     )
 
@@ -131,12 +131,15 @@ def header():
     return f"""<header><a class="skip" href="#main">{c['skip']}</a><div class="rail head">{brand()}
     <nav aria-label="{c['mainNav']}">{nav(["projects","services","about"])}</nav>
     <div class="tools">
-      <details class="picker"><summary aria-label="{lang.upper()} · {c['language']} · {languages[lang]}">
+      <details class="picker" name="masthead"><summary aria-label="{lang.upper()} · {c['language']} · {languages[lang]}">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>{lang.upper()}</summary>
       {langlist()}</details>
 {'      '+action('enquiry') if page!='enquiry' else ''}
-      <details class="menu"><summary aria-label="{c['menu']}"><span></span></summary>
-      <div class="panel"><nav aria-label="{c['menu']}">{nav(["home","projects","services","about","enquiry"])}</nav>{langlist()}</div></details>
+      <details class="menu" name="masthead"><summary><span class="sr">{c['menu']}</span><span class="dismiss">{c['close']}</span><i aria-hidden="true"></i></summary>
+      <div class="panel"><div class="directory">
+        <nav aria-label="{c['menu']}">{nav(["home","projects","services","about","enquiry"], directory=True)}</nav>
+        <span class="inlet" aria-hidden="true"><i class="sloop"></i></span>
+      </div>{langlist()}</div></details>
     </div></div></header>"""
 
 
@@ -595,6 +598,7 @@ def document(missing=False):
 {preload}
 <link rel="preload" href="/assets/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/regular.woff2" as="font" type="font/woff2" crossorigin>
+{'<link rel="preload" href="/assets/fonts/italic.woff2" as="font" type="font/woff2" crossorigin>' if workroom else ''}
 <link rel="stylesheet" href="/assets/css/system.css"><link rel="stylesheet" href="/assets/css/correspondence.css">{'<link rel="stylesheet" href="/assets/css/places.css">' if page in ("home","flag") and not missing else ''}{'<link rel="stylesheet" href="/assets/css/sightlines.css">' if page=="flag" else ''}
 {'<link rel="stylesheet" href="/assets/css/workroom.css">' if workroom else ''}{meta}
 <script defer src="/assets/js/site.js"></script>
