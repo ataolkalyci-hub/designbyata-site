@@ -36,12 +36,13 @@
     />
     <link as="image" fetchpriority="high" href="images/roma-bay.webp"
       media="(min-aspect-ratio: 5/4)" rel="preload" />
-    <link href="styles.css?v=collins-4" rel="stylesheet" />
+    <link href="styles.css?v=coachwork-1" rel="stylesheet" />
+    <link href="inventory.css?v=coachwork-1" rel="stylesheet" />
     <script defer="" src="showroom.js?v=roma"></script>
-    <script defer="" src="collection.js?v=roma"></script>
+    <script defer="" src="collection.js?v=coachwork-1"></script>
     <script defer src="../assets/js/surface.js"></script>
     <script defer="" src="film.js?v=collins-4"></script>
-    <script defer="" src="motion.js?v=collins-4"></script>
+    <script defer="" src="motion.js?v=coachwork-1"></script>
     <noscript
       ><style>
         .hero.film-track {
@@ -463,7 +464,7 @@
             data-type="SUV"
             id="feature-cull"
           >
-            <div class="car-image">
+            <button class="car-image" type="button" aria-haspopup="dialog" data-view="1">
               <img
                 alt="The polished grille and square headlights of a black Rolls-Royce Cullinan."
                 class="scene"
@@ -477,7 +478,7 @@
                 "
                 width="1200"
               />
-            </div>
+            </button>
             <div class="car-body">
               <p class="car-year">2022 <span>/</span> SUV</p>
               <h3><button class="vehicle-record" type="button" aria-haspopup="dialog">Rolls-Royce Cullinan<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button></h3>
@@ -517,7 +518,7 @@
             data-type="Coupe"
             id="feature-tec"
           >
-            <div class="car-image">
+            <button class="car-image" type="button" aria-haspopup="dialog" data-view="2">
               <img
                 alt="The sculpted blue sill and air intake on the Huracán Tecnica."
                 class="scene"
@@ -531,7 +532,7 @@
                 "
                 width="1200"
               />
-            </div>
+            </button>
             <div class="car-body">
               <p class="car-year">
                 2023 <span>/</span> Coupe<b class="stock-badge">New arrival</b>
@@ -575,7 +576,7 @@
             data-type="Coupe"
             id="feature-roma"
           >
-            <div class="car-image">
+            <button class="car-image" type="button" aria-haspopup="dialog" data-view="1">
               <img
                 alt="The red body-colour grille and narrow headlight of the Ferrari Roma."
                 class="scene"
@@ -589,7 +590,7 @@
                 "
                 width="1200"
               />
-            </div>
+            </button>
             <div class="car-body">
               <p class="car-year">
                 2022 <span>/</span> Coupe<b class="stock-badge">New arrival</b>
@@ -631,7 +632,7 @@
             data-type="Coupe"
             id="feature-gt"
           >
-            <div class="car-image">
+            <button class="car-image" type="button" aria-haspopup="dialog" data-view="2">
               <img
                 alt="Front wheel, wing vent and red calliper of a blue Continental GT Speed."
                 class="scene"
@@ -645,7 +646,7 @@
                 "
                 width="1200"
               />
-            </div>
+            </button>
             <div class="car-body">
               <p class="car-year">
                 2025 <span>/</span> Coupe<b class="stock-badge">Sale pending</b>
@@ -689,7 +690,7 @@
             data-type="Coupe"
             id="feature-720"
           >
-            <div class="car-image">
+            <button class="car-image" type="button" aria-haspopup="dialog" data-view="1">
               <img
                 alt="Recessed headlight and air duct of the silver McLaren 720S."
                 class="scene"
@@ -703,7 +704,7 @@
                 "
                 width="1200"
               />
-            </div>
+            </button>
             <div class="car-body">
               <p class="car-year">
                 2021 <span>/</span> Coupe<b class="stock-badge"
@@ -747,7 +748,7 @@
             data-type="Sedan"
             id="feature-may"
           >
-            <div class="car-image">
+            <button class="car-image" type="button" aria-haspopup="dialog" data-view="1">
               <img
                 alt="A silver Maybach S 680 viewed from above the grille."
                 class="scene"
@@ -761,7 +762,7 @@
                 "
                 width="1200"
               />
-            </div>
+            </button>
             <div class="car-body">
               <p class="car-year">2022 <span>/</span> Sedan</p>
               <h3><button class="vehicle-record" type="button" aria-haspopup="dialog">Mercedes-Maybach S 680<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button></h3>
@@ -895,12 +896,10 @@
       </section>
       <section class="section wrap" id="collection">
         <div class="section-heading">
-          <div>
-            <p class="label">Sample inventory · Miami Beach</p>
-            <h2>The collection.<span class="tone">Nine motorcars.</span></h2>
-          </div>
+          <h2>The collection. <span class="tone">Nine motorcars.</span></h2>
+          <p>Sample inventory · Miami Beach</p>
         </div>
-        <div aria-label="Filter the inventory" class="filters" role="group">
+        <div aria-label="Filter the inventory" class="filters" id="stock-filters" role="group">
           <button aria-pressed="true" data-filter="All" type="button">
             All</button
           ><button aria-pressed="false" data-filter="SUV" type="button">
@@ -933,7 +932,7 @@
                 <img
                   alt="Black Rolls-Royce Cullinan on stone paving in front of a glass building."
                   class="scene"
-                  height="800"
+                  height="900"
                   loading="lazy"
                   sizes="(max-width: 650px) 94vw, (max-width: 1000px) 48vw, 32vw"
                   src="images/stock-cull-1200.webp"
@@ -942,10 +941,9 @@
                     images/stock-cull-1200.webp 1200w
                   "
                   width="1200"
-                /></button
-              ><span aria-hidden="true" class="gallery-line"
-                ><i class="on"></i><i></i><i></i
-              ></span>
+                />
+              </button>
+              <div class="prints"></div>
               <div class="card-actions">
                 <button aria-pressed="false" data-save="cull" type="button">
                   Save</button
@@ -1032,7 +1030,10 @@
               </div>
               <div class="stock-tools">
                 <button data-open="cull">
-                  Viewing room <span aria-hidden="true">↗</span></button
+                  Viewing room
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13"></path>
+                  </svg></button
                 ><button aria-pressed="false" data-compare="cull">
                   Compare
                 </button>
@@ -1057,7 +1058,7 @@
                 <img
                   alt="Blue Lamborghini Huracán Tecnica parked on a paved lot."
                   class="scene"
-                  height="800"
+                  height="509"
                   loading="lazy"
                   sizes="(max-width: 650px) 94vw, (max-width: 1000px) 48vw, 32vw"
                   src="images/stock-tec-1200.webp"
@@ -1066,10 +1067,9 @@
                     images/stock-tec-1200.webp 1200w
                   "
                   width="1200"
-                /></button
-              ><span aria-hidden="true" class="gallery-line"
-                ><i class="on"></i><i></i><i></i
-              ></span>
+                />
+              </button>
+              <div class="prints"></div>
               <div class="card-actions">
                 <button aria-pressed="false" data-save="tec" type="button">
                   Save</button
@@ -1160,7 +1160,10 @@
               </div>
               <div class="stock-tools">
                 <button data-open="tec">
-                  Viewing room <span aria-hidden="true">↗</span></button
+                  Viewing room
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13"></path>
+                  </svg></button
                 ><button aria-pressed="false" data-compare="tec">
                   Compare
                 </button>
@@ -1185,7 +1188,7 @@
                 <img
                   alt="Burgundy Ferrari Roma with a fixed roof, viewed from the front quarter."
                   class="scene"
-                  height="800"
+                  height="725"
                   loading="lazy"
                   sizes="(max-width: 650px) 94vw, (max-width: 1000px) 48vw, 32vw"
                   src="images/stock-roma-1200.webp"
@@ -1194,10 +1197,9 @@
                     images/stock-roma-1200.webp 1200w
                   "
                   width="1200"
-                /></button
-              ><span aria-hidden="true" class="gallery-line"
-                ><i class="on"></i><i></i><i></i
-              ></span>
+                />
+              </button>
+              <div class="prints"></div>
               <div class="card-actions">
                 <button aria-pressed="false" data-save="roma" type="button">
                   Save</button
@@ -1286,7 +1288,10 @@
               </div>
               <div class="stock-tools">
                 <button data-open="roma">
-                  Viewing room <span aria-hidden="true">↗</span></button
+                  Viewing room
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13"></path>
+                  </svg></button
                 ><button aria-pressed="false" data-compare="roma">
                   Compare
                 </button>
@@ -1311,7 +1316,7 @@
                 <img
                   alt="Blue Continental GT on a paved forecourt."
                   class="scene"
-                  height="800"
+                  height="618"
                   loading="lazy"
                   sizes="(max-width: 650px) 94vw, (max-width: 1000px) 48vw, 32vw"
                   src="images/stock-gt-1200.webp"
@@ -1320,10 +1325,9 @@
                     images/stock-gt-1200.webp 1200w
                   "
                   width="1200"
-                /></button
-              ><span aria-hidden="true" class="gallery-line"
-                ><i class="on"></i><i></i><i></i
-              ></span>
+                />
+              </button>
+              <div class="prints"></div>
               <div class="card-actions">
                 <button aria-pressed="false" data-save="gt" type="button">
                   Save</button
@@ -1414,7 +1418,10 @@
               </div>
               <div class="stock-tools">
                 <button data-open="gt">
-                  Viewing room <span aria-hidden="true">↗</span></button
+                  Viewing room
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13"></path>
+                  </svg></button
                 ><button aria-pressed="false" data-compare="gt">Compare</button>
               </div>
             </div>
@@ -1437,7 +1444,7 @@
                 <img
                   alt="Silver McLaren 720S on stone paving in front of a glass facade."
                   class="scene"
-                  height="800"
+                  height="829"
                   loading="lazy"
                   sizes="(max-width: 650px) 94vw, (max-width: 1000px) 48vw, 32vw"
                   src="images/stock-720-1200.webp"
@@ -1446,10 +1453,9 @@
                     images/stock-720-1200.webp 1200w
                   "
                   width="1200"
-                /></button
-              ><span aria-hidden="true" class="gallery-line"
-                ><i class="on"></i><i></i><i></i
-              ></span>
+                />
+              </button>
+              <div class="prints"></div>
               <div class="card-actions">
                 <button aria-pressed="false" data-save="720" type="button">
                   Save</button
@@ -1545,7 +1551,10 @@
               </div>
               <div class="stock-tools">
                 <button data-open="720">
-                  Viewing room <span aria-hidden="true">↗</span></button
+                  Viewing room
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13"></path>
+                  </svg></button
                 ><button aria-pressed="false" data-compare="720">
                   Compare
                 </button>
@@ -1570,7 +1579,7 @@
                 <img
                   alt="Silver Maybach S 680 viewed from above on a Washington, DC street."
                   class="scene"
-                  height="800"
+                  height="960"
                   loading="lazy"
                   sizes="(max-width: 650px) 94vw, (max-width: 1000px) 48vw, 32vw"
                   src="images/stock-may-1200.webp"
@@ -1579,10 +1588,9 @@
                     images/stock-may-1200.webp 1200w
                   "
                   width="1200"
-                /></button
-              ><span aria-hidden="true" class="gallery-line"
-                ><i class="on"></i><i></i><i></i
-              ></span>
+                />
+              </button>
+              <div class="prints"></div>
               <div class="card-actions">
                 <button aria-pressed="false" data-save="may" type="button">
                   Save</button
@@ -1671,7 +1679,10 @@
               </div>
               <div class="stock-tools">
                 <button data-open="may">
-                  Viewing room <span aria-hidden="true">↗</span></button
+                  Viewing room
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13"></path>
+                  </svg></button
                 ><button aria-pressed="false" data-compare="may">
                   Compare
                 </button>
@@ -1696,7 +1707,7 @@
                 <img
                   alt="Grey Porsche 911 Turbo S on a pale display floor."
                   class="scene"
-                  height="800"
+                  height="581"
                   loading="lazy"
                   sizes="(max-width: 650px) 94vw, (max-width: 1000px) 48vw, 32vw"
                   src="images/stock-911-1200.webp"
@@ -1705,10 +1716,9 @@
                     images/stock-911-1200.webp 1200w
                   "
                   width="1200"
-                /></button
-              ><span aria-hidden="true" class="gallery-line"
-                ><i class="on"></i><i></i><i></i
-              ></span>
+                />
+              </button>
+              <div class="prints"></div>
               <div class="card-actions">
                 <button aria-pressed="false" data-save="911" type="button">
                   Save</button
@@ -1795,7 +1805,10 @@
               </div>
               <div class="stock-tools">
                 <button data-open="911">
-                  Viewing room <span aria-hidden="true">↗</span></button
+                  Viewing room
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13"></path>
+                  </svg></button
                 ><button aria-pressed="false" data-compare="911">
                   Compare
                 </button>
@@ -1820,7 +1833,7 @@
                 <img
                   alt="Black Range Rover on the road, photographed from the front quarter."
                   class="scene"
-                  height="800"
+                  height="652"
                   loading="lazy"
                   sizes="(max-width: 650px) 94vw, (max-width: 1000px) 48vw, 32vw"
                   src="images/stock-rover-1200.webp"
@@ -1829,10 +1842,9 @@
                     images/stock-rover-1200.webp 1200w
                   "
                   width="1200"
-                /></button
-              ><span aria-hidden="true" class="gallery-line"
-                ><i class="on"></i><i></i><i></i
-              ></span>
+                />
+              </button>
+              <div class="prints"></div>
               <div class="card-actions">
                 <button aria-pressed="false" data-save="rover" type="button">
                   Save</button
@@ -1921,7 +1933,10 @@
               </div>
               <div class="stock-tools">
                 <button data-open="rover">
-                  Viewing room <span aria-hidden="true">↗</span></button
+                  Viewing room
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13"></path>
+                  </svg></button
                 ><button aria-pressed="false" data-compare="rover">
                   Compare
                 </button>
@@ -1946,7 +1961,7 @@
                 <img
                   alt="Blue Huracán EVO Spyder parked in daylight with its roof open."
                   class="scene"
-                  height="800"
+                  height="900"
                   loading="lazy"
                   sizes="(max-width: 650px) 94vw, (max-width: 1000px) 48vw, 32vw"
                   src="images/stock-evo-1200.webp"
@@ -1955,10 +1970,9 @@
                     images/stock-evo-1200.webp 1200w
                   "
                   width="1200"
-                /></button
-              ><span aria-hidden="true" class="gallery-line"
-                ><i class="on"></i><i></i><i></i
-              ></span>
+                />
+              </button>
+              <div class="prints"></div>
               <div class="card-actions">
                 <button aria-pressed="false" data-save="evo" type="button">
                   Save</button
@@ -2047,7 +2061,10 @@
               </div>
               <div class="stock-tools">
                 <button data-open="evo">
-                  Viewing room <span aria-hidden="true">↗</span></button
+                  Viewing room
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13"></path>
+                  </svg></button
                 ><button aria-pressed="false" data-compare="evo">
                   Compare
                 </button>
@@ -2631,17 +2648,23 @@
     </footer>
     <aside aria-label="Vehicle comparison" class="compare-bar" hidden="">
       <span id="selected-count"></span><button id="compare-open">Compare</button
-      ><button aria-label="Clear comparison" id="clear-selection">×</button>
+      ><button aria-label="Clear comparison" id="clear-selection">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m5 5 14 14M19 5 5 19"></path>
+        </svg>
+      </button>
     </aside>
-    <dialog aria-labelledby="room-title" id="room">
+    <dialog aria-labelledby="room-title" id="room" autofocus="">
+      <div class="room-wash" aria-hidden="true"></div>
       <div class="room-shell">
         <header class="room-head">
-          <div>
-            <p class="room-kicker">Aurelo Motors / 2100 Collins</p>
-            <h2 id="room-title"></h2>
-          </div>
-          <button aria-label="Close viewing room" autofocus="" id="room-close">
-            Close <span aria-hidden="true">×</span>
+          <h2 id="room-title"></h2>
+          <p>Aurelo Motors / Sample inventory</p>
+          <button aria-label="Close viewing room" id="room-close">
+            Close
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+              <path d="m5 5 14 14M19 5 5 19"></path>
+            </svg>
           </button>
         </header>
         <div id="room-content"></div>

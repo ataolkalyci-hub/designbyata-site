@@ -1657,34 +1657,6 @@ body:has(.saved-link span:empty) .saved-link {
 .photo-open:focus-visible {
   outline-offset: -3px;
 }
-.photo-open .gallery-out {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  pointer-events: none;
-  padding: 4% 6%;
-  background: white;
-}
-.gallery-line {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  display: flex;
-  gap: 4px;
-  background: var(--ink);
-  padding: 6px;
-  pointer-events: none;
-}
-.gallery-line i {
-  width: 13px;
-  height: 2px;
-  background: var(--dim);
-}
-.gallery-line .on {
-  background: white;
-}
 .stock-tools {
   display: flex;
   justify-content: space-between;
@@ -1829,21 +1801,11 @@ html.room-open body {
 .room-head h2 {
   font-size: clamp(28px, 3.4vw, 64px);
 }
-.room-kicker {
-  font-size: 11px;
-  color: var(--dim);
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
 #room-close {
   color: inherit;
   border: 1px solid var(--dim);
   padding: 0 16px;
   flex: none;
-}
-#room-close span {
-  font-size: 18px;
 }
 #room :focus-visible,
 .compare-bar :focus-visible {
@@ -1859,34 +1821,6 @@ html.room-open body {
 }
 .room-gallery {
   min-width: 0;
-}
-.room-main {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3/2;
-  object-fit: contain;
-  background: var(--light);
-  touch-action: pan-y;
-}
-.thumbs {
-  display: flex;
-  gap: 8px;
-  margin-top: 8px;
-}
-.thumbs button {
-  width: clamp(64px, 8vw, 110px);
-  min-height: 48px;
-  padding: 3px;
-  border: 1px solid transparent;
-}
-.thumbs [aria-pressed="true"] {
-  border-color: var(--bone);
-}
-.thumbs img {
-  width: 100%;
-  aspect-ratio: 3/2;
-  object-fit: contain;
-  background: var(--light);
 }
 .room-grid h3 {
   font-size: 25px;
@@ -2058,18 +1992,6 @@ html.room-open body {
 .saved-link[data-empty] span {
   display: none;
 }
-.gallery-caption {
-  position: absolute;
-  bottom: 10px;
-  left: 10px;
-  background: var(--ink);
-  color: var(--bone);
-  padding: 4px 8px;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  pointer-events: none;
-}
 .card-actions {
   z-index: 4;
 }
@@ -2101,15 +2023,6 @@ html.room-open body {
     background: var(--ink);
     min-width: 84px;
   }
-  #room .compare-help {
-    display: block;
-    color: var(--dim);
-    font-size: 14px;
-    margin-top: 16px;
-  }
-}
-.compare-help {
-  display: none;
 }
 
 /* The opening reel shares one frame. Text stays above both exposures during a cut. */
@@ -2552,10 +2465,6 @@ html.room-open body {
     aspect-ratio: 3/2;
     height: auto;
   }
-  .car .gallery-caption, .car .gallery-line {
-    bottom: 59px;
-  }
-  .car .gallery-caption {max-width:calc(100% - 96px)}
 }
 @media (max-width: 800px) {
   .hero {
@@ -3180,20 +3089,17 @@ footer .wordmark span {
 }
 .car .photo-open,
 .car .photo-open img,
-.car-image > img.scene,
-.photo-open .gallery-out {
+.car-image > img.scene {
   padding: 0;
 }
 .car .car-image {
   background: var(--light);
 }
 .car .photo-open img,
-.car .photo-open .gallery-out,
 .car-image > img.scene {
   object-fit: contain;
   background: var(--light);
 }
-.room-main,
 .compare-scroll th img {
   display: block;
   width: 100%;
@@ -3449,14 +3355,6 @@ footer .wordmark span {
   }
 }
 
-.room-main {
-  aspect-ratio: var(--vehicle-aspect);
-  object-fit: cover;
-}
-.thumbs img {
-  object-fit: cover;
-}
-
 .service-pic img.scene {
   object-position: 50% 71%;
 }
@@ -3592,8 +3490,6 @@ footer .wordmark span {
    widest angle all bumpers must stay inside the native frame. */
 #showcase-count {font-variant-numeric:tabular-nums; white-space:nowrap}
 .service-thumb,.news-frame,.brand-frame { position:relative; }
-.room-plate { position:relative; overflow:hidden; }
-.room-plate .leaving {position:absolute; inset:0; pointer-events:none; width:100%; height:100%; object-fit:cover}
 @media (prefers-reduced-motion:no-preference) {
   .car-image .scene, .service-thumb img, .news-frame img, .sell .scene, .service-pic img {
     animation:approach var(--period,17s) cubic-bezier(.37,0,.63,1) var(--phase,-4s) infinite alternate paused;

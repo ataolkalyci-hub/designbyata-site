@@ -119,13 +119,13 @@
   rail.addEventListener("wheel", enableSnap, { once: true, passive: true });
   rail.addEventListener("pointerdown", (e) => {
     enableSnap();
+    blockedClick = false;
     if (
       e.pointerType === "mouse" &&
       e.button === 0 &&
-      !e.target.closest("a,button")
+      !e.target.closest("a,button:not(.car-image)")
     ) {
       drag = { x: e.clientX, left: rail.scrollLeft };
-      blockedClick = false;
     }
   });
   rail.addEventListener("pointermove", (e) => {
@@ -147,6 +147,9 @@
   window.addEventListener("pointerup", end);
   rail.addEventListener("pointercancel", end);
   rail.addEventListener("lostpointercapture", end);
+  rail.addEventListener("click", (e) => {
+    if (blockedClick && e.detail && e.target.closest(".car-image")) e.stopPropagation();
+  }, true);
   rail.addEventListener("dragstart", (e) => e.preventDefault());
   update();
 })();
