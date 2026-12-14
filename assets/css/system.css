@@ -1642,16 +1642,43 @@ main :is(h1, h2, h3) {
 .card .frame {
   aspect-ratio: var(--crop);
 }
-.card-coast {position:absolute; inset:0; display:block}
-.frame .detail {
+/* Two prints under one mount. The moving cut exposes the second image at
+   its own scale. The primary and its reflections stay registered. */
+.front-print, .cut, .negative-print {
   position: absolute;
   inset: 0;
-  opacity: 0;
 }
-.frame.nella .detail { object-position: 50% 52%; }
-.frame.caliza .detail { object-position: 35% 46%; }
-.frame.aurelo .detail { object-position: 73% 40%; }
-.frame.seven .detail { object-position: 65% center; }
+.front-print, .cut { overflow: hidden; }
+.frame { background: var(--linen); }
+.frame .cut {
+  width: var(--study,100%);
+  left: auto;
+  transform: translateX(100%);
+}
+.frame .cut.left { left: 0; right: auto; transform: translateX(-100%); }
+.frame .cut:after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--seam,0px);
+  background: #fff;
+}
+.frame .cut.left:after { right: 0; left: auto; }
+.frame:is(.kaya,.astra,.miralba,.nella,.aurelo,.olive) {
+  --study: 36%;
+  --seam: clamp(4px,.58vw,10px);
+}
+.frame.nella { --study: 45%; }
+.frame.miralba { --study: 40%; }
+.frame.aurelo { --study: 25%; }
+.frame.kaya .detail { object-position: 33% 54%; }
+.frame.astra .detail { object-position: 27% 55%; }
+.frame.nella .detail { object-position: 50% 55%; }
+.frame.caliza .detail { object-position: 34% 46%; }
+.frame.miralba .detail { object-position: 61% 47%; }
+.frame.aurelo .detail { object-position: 68% 48%; }
+.frame.seven .detail { object-position: 63% center; }
+.frame.olive .detail { object-position: 41% 57%; }
 .card:not([hidden]) {
   display:grid;
   grid-template-columns:minmax(0,1fr) auto;
@@ -1692,9 +1719,46 @@ main :is(h1, h2, h3) {
     margin-top: clamp(34px,3.5vw,64px);
   }
 }
+/* The last unpaired project becomes a full spread in a two-column
+   selection. Both photographs belong to the same link. */
+@media (min-width: 761px) and (min-aspect-ratio: 4/5), (min-width: 1051px) {
+  .collection .card.spread {
+    grid-column: 1/-1;
+    --crop: 2.62;
+  }
+  .spread .frame:has(.cut) .front-print { right: 39%; }
+  .spread .frame .cut {
+    width: 39%;
+    --seam: clamp(14px,1.6vw,28px);
+  }
+  .spread .cut, .spread .negative-print { transform: none !important; }
+  .spread .frame.caliza .front-print img { object-position: 62% 50%; }
+  .spread .frame { background: #fff; }
+  .spread h3 { font-size: clamp(39px,4.3vw,72px); }
+  .spread p { max-width: 68ch; }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) and (max-width: 1050px) {
+  .card { align-self: stretch; }
+  .card:has(.kaya) { --crop: 1.48; }
+  .card:has(.caliza) { --crop: 1.19; }
+  .card:has(.nella) { --crop: 1.26; }
+  .card:has(.astra) { --crop: 1.55; }
+  .card:has(.miralba) { --crop: 1.12; }
+  .card:has(.nacar) { --crop: 1.34; }
+  .card:has(.fade) { --crop: 1.22; }
+  .card:has(.aurelo) { --crop: 1.52; }
+  .card:has(.olive) { --crop: 1.38; }
+  .card:has(.seven) { --crop: 1.54; }
+  .card .frame.kaya { --study: 33%; }
+  .card .frame.miralba { --study: 36%; }
+  .card .frame.miralba .front-print img { object-position: 74% center; }
+  .card .frame.nella { --study: 51%; }
+  .card .frame.caliza .front-print img { object-position: 87% 50%; }
+  .card .frame.aurelo .front-print img { object-position: 82% 50%; }
+}
 @media (max-width: 760px) {
   .card h3 { font-size: clamp(30px,8.6vw,44px); }
-  .card .tag {font-size:11px; gap:10px}
+  .card .tag {font-size:12px; gap:10px}
   .card .visit {width:17px; height:17px}
   .card:not([hidden]) {column-gap:8px}
 }
@@ -2054,6 +2118,20 @@ html:has(#walkthrough dialog[open]) {
   margin-bottom: clamp(38px, 4vw, 76px);
   padding-block: 6px;
 }
+/* The filter row stays live. Only the outgoing photographs and their
+   titles are turned away, above the already interactive new selection. */
+:root.turning { view-transition-name: none; }
+:root.lifting .collection { view-transition-name: prints; background: #fff; }
+:root.turning::view-transition { pointer-events: none; }
+:root.turning::view-transition-old(prints) {
+  animation: turn-prints .56s var(--ease) both;
+  mix-blend-mode: normal;
+}
+@keyframes turn-prints {
+  from { clip-path: inset(0); }
+  to { clip-path: inset(0 100% 0 0); }
+}
+.card, .filters button, .latest { -webkit-tap-highlight-color: transparent; }
 .filters button {
   min-width: 48px;
   justify-content: center;
@@ -2073,11 +2151,11 @@ html:has(#walkthrough dialog[open]) {
   transform-origin: left;
   transition: transform .35s var(--ease);
 }
-.filters button[aria-pressed="true"]:after, .filters button:focus-visible:after {
+.filters button[aria-pressed="true"]:after {
   transform: scaleX(1);
 }
 @media (hover:hover) {
-  .filters button:hover:after { transform:scaleX(1) }
+  .filters button[aria-pressed="false"]:hover:after { transform:scaleX(.38) }
 }
 @media (max-width: 760px), (max-aspect-ratio: 4/5) and (max-width: 1050px) {
   .archive .row {align-items:stretch; gap:28px;}

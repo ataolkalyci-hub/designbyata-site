@@ -1,0 +1,30 @@
+/* The visitor looks through the selected print at the live destination.
+   Keep its type at the final scale as the browser expands the aperture. */
+@media (prefers-reduced-motion: no-preference) {
+  :root { view-transition-name: studio-print; }
+  ::view-transition { background: #fff; }
+  ::view-transition-old(root) {
+    mix-blend-mode: normal;
+    animation: release-page .35s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes release-page { to { opacity: 0; } }
+  ::view-transition-group(studio-print) {
+    z-index: 1;
+    animation-duration: .72s;
+    animation-timing-function: cubic-bezier(.22,1,.36,1);
+  }
+  ::view-transition-image-pair(studio-print) { overflow: clip; }
+  ::view-transition-old(studio-print), ::view-transition-new(studio-print) {
+    animation: none;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(studio-print) {
+    width: 100vw;
+    height: 100dvh;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+  }
+}
