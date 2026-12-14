@@ -26,6 +26,7 @@ body {
     sans-serif;
   background: var(--paper);
   color: var(--ink);
+  -webkit-tap-highlight-color: rgb(139 84 39 / 12%);
 }
 ::selection {
   background: #682e18;
@@ -48,21 +49,6 @@ h2 {
   text-transform: uppercase;
   letter-spacing: 0.14em;
   padding-left: 0.14em;
-}
-.eyebrow {
-  font-size: 11px;
-  line-height: 1.6;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.eyebrow i {
-  width: 38px;
-  height: 1px;
-  background: currentColor;
 }
 .mast,
 .hero,
@@ -99,8 +85,14 @@ footer {
 }
 /* Keep the cut and the bezel in photograph coordinates. The whole
    plate drifts as one, so no highlights slip onto a different surface. */
-.hero { overflow:clip; }
-.exposure {position:absolute; inset:0; z-index:-1;}
+.hero {
+  overflow: clip;
+}
+.exposure {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
 .still {
   --x: 50%;
   --y: 50%;
@@ -108,33 +100,33 @@ footer {
   display: block;
   min-height: 100%;
   min-width: 100%;
-  left:var(--x);
-  top:var(--y);
-  translate:calc(0% - var(--x)) calc(0% - var(--y));
+  left: var(--x);
+  top: var(--y);
+  translate: calc(0% - var(--x)) calc(0% - var(--y));
   pointer-events: none;
-  overflow:hidden;
+  overflow: hidden;
 }
 .hero .still {
-  --x:62%;
-  --y:43%;
-  z-index:-1;
-  aspect-ratio:1672/941;
-  --dx:-.5%;
-  --origin:68% 46%;
-  --duration:17.6s;
-  --delay:-6s;
+  --x: 62%;
+  --y: 43%;
+  z-index: -1;
+  aspect-ratio: 1672/941;
+  --dx: -0.5%;
+  --origin: 68% 46%;
+  --duration: 17.6s;
+  --delay: -6s;
 }
 .still img {
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .hero::after {
   position: absolute;
-  pointer-events:none;
-  z-index:-1;
+  pointer-events: none;
+  z-index: -1;
   inset: 0;
   content: "";
   background: linear-gradient(0deg, #fff4df2e, transparent 14%);
@@ -147,12 +139,12 @@ footer {
   display: flex;
   align-items: start;
   font-size: clamp(119px, 12vw, 312px);
-  letter-spacing: -0.067em;
-  margin: clamp(28px, 2.5vw, 64px) 0 8px -0.035em;
+  letter-spacing: -0.038em;
+  margin: 0 0 8px -0.035em;
   line-height: 0.9;
 }
 .invitation sup {
-  font-size: 0.28em;
+  font-size: 0.24em;
   letter-spacing: -0.035em;
   font-variant-numeric: lining-nums;
   line-height: 1.35;
@@ -209,10 +201,11 @@ footer {
 }
 .designer {
   display: grid;
-  grid-template-columns: minmax(0, 1.22fr) minmax(375px, 1fr);
   align-items: center;
-  gap: clamp(64px, 8vw, 220px);
-  padding: clamp(80px, 8vw, 200px) calc(var(--edge) + 4vw) clamp(80px, 8vw, 200px) var(--edge);
+  grid-template-columns: minmax(0, 1.23fr) minmax(395px, 1fr);
+  padding: clamp(48px, 5.5vw, 144px) calc(var(--edge) + 2vw);
+  gap: clamp(64px, 7vw, 220px);
+  min-height: 100svh;
 }
 .display {
   background: #e2cbb7;
@@ -223,10 +216,11 @@ footer {
   display: block;
   overflow: clip;
   width: 100%;
-  aspect-ratio: 4/5;
   position: relative;
   cursor: zoom-in;
-  min-height: min(60svh, 59vw);
+  height: clamp(575px, 50vw, 1060px);
+  max-height: 85svh;
+  min-height: 425px;
 }
 #explore:focus-visible {
   outline-offset: -6px;
@@ -238,37 +232,41 @@ footer {
   object-fit: cover;
   opacity: 0;
 }
-.piece.chosen, .piece.underlay {opacity:1}
-.piece.chosen {z-index:1}
+.piece.chosen,
+.piece.underlay {
+  opacity: 1;
+}
+.piece.chosen {
+  z-index: 1;
+}
 .display .still {
-  aspect-ratio:1122/1402;
-  --origin:48% 41%;
-  --dx:-.91%;
-  --duration:19s;
-  --delay:-3s;
+  aspect-ratio: 1122/1402;
+  --origin: 48% 41%;
+  --dx: -0.91%;
+  --duration: 19s;
+  --delay: -3s;
 }
 #craft .still {
-  aspect-ratio:3/2;
-  --origin:64% 30%;
-  --duration:14s;
-  --delay:-4.7s;
+  aspect-ratio: 3/2;
+  --origin: 64% 30%;
+  --duration: 14s;
+  --delay: -4.7s;
 }
 .inspect {
   position: absolute;
   bottom: 26px;
   right: 26px;
-  font-size: 13px;
+  font-size: 14px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   color: #241108;
   background: var(--paper);
-  padding: 8px 12px;
+  padding: 11px 15px;
 }
 .options {
   max-width: 674px;
 }
-.options h2,
 #craft h2 {
   margin: 16px 0 26px;
 }
@@ -277,7 +275,7 @@ fieldset {
   min-width: 0;
   margin: 0;
   border-top: 1px solid var(--line);
-  padding: 0 0 22px;
+  padding: 0 0 13px;
 }
 legend,
 .message,
@@ -290,7 +288,7 @@ legend,
 }
 legend {
   float: left;
-  padding: 20px 0 4px;
+  padding: 13px 0 4px;
   width: 100%;
 }
 .samples {
@@ -344,12 +342,6 @@ legend {
   background-size: 262% auto;
   clip-path: polygon(15% 0, 85% 0, 100% 18%, 100% 82%, 85% 100%, 15% 100%, 0 82%, 0 18%);
 }
-.swatch:after {
-  inset: -4px;
-  outline: 1px solid currentColor;
-  opacity: 0;
-  transition: opacity 0.32s var(--ease);
-}
 .samples :checked + .swatch:after {
   opacity: 1;
 }
@@ -367,17 +359,30 @@ legend {
 }
 .gold:before,
 .platinum:before {
-  clip-path: none;
-  background: linear-gradient(115deg, #b97726, #ffe0a3 39%, #edc273 56%, #93611d);
+  background-image: url(images/gold-emerald-600.webp);
+  background-size: 1120% auto;
+  background-position: 60.5% 67%;
 }
 .platinum:before {
-  background: linear-gradient(115deg, #888784, #f2f2f1 39%, #c3c2c0 56%, #787874);
+  background-image: url(images/platinum-emerald-600.webp);
+}
+.swatch:after {
+  opacity: 0;
+  inset: auto 0 -7px;
+  outline: 0;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition:
+    transform 0.35s var(--ease),
+    opacity 0.35s var(--ease);
 }
 .selection {
   border-top: 1px solid var(--line);
   display: grid;
   grid-template-columns: 1fr auto;
-  padding-top: 10px;
+  padding-top: 5px;
 }
 .selection select {
   grid-column: 1/-1;
@@ -390,7 +395,7 @@ legend {
   transform: scaleX(1);
 }
 .message {
-  margin-top: 24px;
+  margin-top: 18px;
   justify-content: space-between;
 }
 .message small,
@@ -419,7 +424,7 @@ input::placeholder {
   justify-content: space-between;
   gap: 12px;
   align-items: center;
-  margin: 26px 0 20px;
+  margin: 20px 0 16px;
   font-size: 13px;
   color: var(--text);
 }
@@ -526,65 +531,6 @@ dialog {
 .measure .action {
   margin-top: 22px;
 }
-#loupe {
-  width: 100%;
-  height: 100dvh;
-  max-height: none;
-  margin: 0;
-  background: #f8f1e8;
-}
-#loupe[open] {
-  display: grid;
-  grid-template-rows: auto 1fr auto auto;
-  justify-items: center;
-  padding: 0 var(--edge) max(16px, 1.75vw, env(safe-area-inset-bottom));
-}
-#loupe .head {
-  width: 100%;
-  padding-inline: 0;
-}
-#variant {
-  font-size: clamp(27px, 2.8vw, 62px);
-  line-height: 1.15;
-}
-.surface {
-  width: 100%;
-  min-height: 0;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  cursor: zoom-in;
-  touch-action: none;
-  user-select: none;
-}
-.surface.zoomed {
-  cursor: grab;
-}
-.surface.panning {
-  cursor: grabbing;
-}
-.surface img {
-  pointer-events: none;
-  flex: none;
-}
-.controls {
-  display: flex;
-  gap: clamp(4px, 2.2vw, 58px);
-  align-items: center;
-  margin-block: 8px;
-}
-.previous svg {
-  rotate: 180deg;
-}
-.controls button:disabled {
-  opacity: 0.4;
-}
-#fit {
-  font-size: 14px;
-  min-width: 58px;
-}
 #proof {
   max-width: 100%;
   width: auto;
@@ -607,10 +553,18 @@ dialog {
   width: min(100%, 330px);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .invitation > * { animation: enter 1.1s var(--ease) backwards; }
-  .invitation h1 {animation-delay:.09s}
-  .invitation .intro {animation-delay:.18s}
-  .invitation .action {animation-delay:.27s}
+  .invitation > * {
+    animation: enter 1.1s var(--ease) backwards;
+  }
+  .invitation h1 {
+    animation-delay: 0.09s;
+  }
+  .invitation .intro {
+    animation-delay: 0.18s;
+  }
+  .invitation .action {
+    animation-delay: 0.27s;
+  }
   dialog[open] {
     animation: enter 0.42s var(--ease);
   }
@@ -635,15 +589,18 @@ dialog {
   #save:hover svg {
     transform: translateY(3px);
   }
-  #explore:hover .inspect svg { transform:rotate(-7deg) }
+  #explore:hover .inspect svg {
+    transform: rotate(-7deg);
+  }
   .samples label:hover .swatch:after {
     opacity: 0.55;
   }
 }
 @media (max-width: 1180px) {
   .designer {
-    gap: 4.9vw;
+    gap: 4vw;
     padding-inline: var(--edge);
+    grid-template-columns: minmax(0, 1.12fr) minmax(355px, 1fr);
   }
   .samples {
     gap: 19px;
@@ -662,10 +619,6 @@ dialog {
   }
   .mast .under {
     font-size: 13px;
-  }
-  .designer {
-    grid-template-columns: 1fr 1fr;
-    gap: 4vw;
   }
   .mast .mark,
   footer .mark {
@@ -695,8 +648,8 @@ dialog {
   }
   .designer {
     grid-template-columns: 1fr;
-    gap: 32px;
-    padding-block: 60px 76px;
+    gap: 28px;
+    padding: 32px var(--edge) 60px;
   }
   .display,
   .options {
@@ -705,12 +658,17 @@ dialog {
     margin: auto;
   }
   #explore {
-    aspect-ratio: 1.18;
+    height: auto;
+    aspect-ratio: 1.1;
     min-height: 0;
+    max-height: none;
   }
   .inspect {
-    right: 18px;
-    bottom: 14px;
+    padding: 8px 10px;
+    gap: 8px;
+    font-size: 13px;
+    right: 12px;
+    bottom: 10px;
   }
   #craft {
     display: block;
@@ -756,20 +714,17 @@ dialog {
     justify-content: center;
   }
   .hero .still {
-    --x:50%;
-    --y:28%;
-    aspect-ratio:941/1672;
+    --x: 50%;
+    --y: 28%;
+    aspect-ratio: 941/1672;
     --origin: 50% 30%;
   }
   .invitation {
     padding: 0;
     width: 100%;
   }
-  .invitation .eyebrow,
   .invitation h1 {
     justify-content: center;
-  }
-  .invitation h1 {
     font-size: clamp(86px, min(19vw, 12svh), 145px);
     margin: 17px auto 6px;
   }
@@ -811,17 +766,10 @@ dialog {
   .hero {
     padding-bottom: max(8svh, 62px);
   }
-  .invitation .eyebrow {
-    gap: 12px;
-    font-size: 11px;
-    letter-spacing: 0.18em;
-  }
   .action {
     min-height: 54px;
   }
-  .designer {
-    padding-top: 48px;
-  }
+
   .head {
     padding: 10px 14px 12px 20px;
   }
@@ -860,9 +808,6 @@ dialog {
     width: 20px;
     height: 18px;
   }
-  .swatch:after {
-    inset: -3px;
-  }
   .samples {
     gap: 0 9px;
   }
@@ -884,17 +829,23 @@ dialog {
 }
 @media (max-height: 620px) and (min-width: 781px) {
   .designer {
-    align-items:start;
-    padding-block:clamp(24px, 6vh, 40px);
+    align-items: start;
+    padding-block: clamp(24px, 6vh, 40px);
   }
-  .options h2 {margin-block:9px 16px}
-  legend {padding-block:12px 0}
-  fieldset {padding-bottom:12px}
-  #explore {
-    aspect-ratio:1.08;
-    min-height:0;
+  .options h2 {
+    margin-block: 9px 16px;
   }
-  .display, .options {width:100%;max-width:620px}
+  legend {
+    padding-block: 12px 0;
+  }
+  fieldset {
+    padding-bottom: 12px;
+  }
+  .display,
+  .options {
+    width: 100%;
+    max-width: 620px;
+  }
 }
 @media (max-height: 600px) and (orientation: landscape) {
   .mast {
@@ -910,11 +861,6 @@ dialog {
   .intro {
     font-size: 22px;
   }
-  .invitation .eyebrow {
-    font-size: 11px;
-    letter-spacing: 0.13em;
-    gap: 12px;
-  }
   .invitation .action {
     margin-top: 18px;
     min-height: 48px;
@@ -922,42 +868,14 @@ dialog {
   .demo {
     bottom: 12px;
   }
-  #loupe[open] {
-    grid-template-columns: 1fr min(35vw, 308px);
-    grid-template-rows: 1fr auto 1fr;
-    align-items: center;
-    gap: 0 16px;
-    padding: 10px 20px;
-  }
-  .surface {
-    grid-row: 1/4;
-    grid-column: 1;
-    height: 100%;
-  }
-  #loupe .head {
-    padding-block: 0;
-    align-self: start;
-  }
-  #variant {
-    font-size: 23px;
-  }
-  .controls {
-    gap: 1px;
-  }
-  #keep {
-    gap: 9px;
-    padding: 6px 12px;
-    width: 100%;
-    min-height: 48px;
-  }
 }
 @media (min-aspect-ratio: 16/9) {
   .hero {
     min-height: max(100svh, 49vw);
   }
   .hero .still {
-    --x:61%;
-    --y:32%;
+    --x: 61%;
+    --y: 32%;
   }
 }
 @media (min-aspect-ratio: 63/100) and (max-aspect-ratio: 1/1) {
@@ -970,8 +888,8 @@ dialog {
     background: linear-gradient(0deg, #f7d5b699, transparent 54%);
   }
   .hero .still {
-    --x:50%;
-    --y:25%;
+    --x: 50%;
+    --y: 25%;
   }
 }
 @media (max-height: 620px) and (max-aspect-ratio: 63/100) {
@@ -1006,183 +924,703 @@ dialog {
     gap: 3vw;
   }
   .hero .still {
-    --x:62%;
-    --y:27%;
+    --x: 62%;
+    --y: 27%;
   }
 }
 
-.inspect svg {transition:transform .35s var(--ease)}
-@media (prefers-reduced-motion:no-preference) {
-  /* Two soft reflections on the long step facets. The narrower return
-     crosses the opposite edge later, as the virtual light source moves. */
-  .facet {
-    position:absolute;
-    z-index:2;
-    display:block;
-    left:54.8%;
-    top:14.1%;
-    width:27.52%;
-    height:26.87%;
-    clip-path:polygon(10% 15%,18% 4%,87% 0,98% 15%,95% 76%,85% 94%,12% 98%,2% 83%);
-    transform:rotate(6deg);
-    --spark:#b6ffea;
-  }
-  .facet::before, .facet::after, .still::after {
-    content:"";
-    position:absolute;
-    inset:0;
-    animation:reflection 7.8s var(--sine) alternate -3.8s infinite paused;
-  }
-  .facet::before {
-    clip-path:polygon(0 12%,100% 12%,100% 18%,0 18%,0 71%,100% 71%,100% 84%,0 84%);
-    background:linear-gradient(105deg, transparent 21%,var(--spark) 48%, transparent 71%);
-  }
-  .facet::after {
-    clip-path:polygon(0 24%,100% 77%,100% 88%,0 39%,0 85%,100% 11%,100% 15%,0 90%);
-    background:linear-gradient(111deg, transparent 25%,var(--spark) 56%, transparent 70%);
-    animation-delay:-9.7s;
-    animation-duration:9.6s;
-  }
-  .still::after {
-    z-index:2;
-    left:70.1%;
-    top:72.7%;
-    width:7.2%;
-    height:5.5%;
-    background:radial-gradient(closest-side, #fffef5 1%,#fff9cb9e 22%,transparent 100%);
-    animation:gold 6.8s var(--sine) alternate -1.8s infinite paused;
-  }
-  .display .facet {
-    left:28.3%;
-    top:26.75%;
-    width:42.3%;
-    height:20.8%;
-    transform:none;
-    clip-path:polygon(13% 0,86% 0,99% 17%,99% 82%,85% 99%,13% 99%,0 82%,0 17%);
-  }
-  .display .facet::before {animation-delay:-.85s}
-  .display .still::after {left:63%;top:47%;width:9%;height:7%}
-  .display:has([id$="-ruby"].chosen) .facet { --spark:#ffb1a3; }
-  .display:has([id$="-diamond"].chosen) .facet { --spark:#fff; }
-  .display:has([id^="platinum-"].chosen) .still::after {
-    background:radial-gradient(closest-side,#fff 4%,#f4f9ff8a 37%,transparent 100%);
-  }
-  #craft .facet {
-    left:46.8%;
-    top:28.6%;
-    width:18.2%;
-    height:15.8%;
-    transform:rotate(12deg);
-  }
-  #craft .still::after {left:61.7%;top:28.4%;width:6%;height:3%;rotate:-31deg}
-  html:not(.inactive):not(:has(dialog[open])) .active .facet::before,
-  html:not(.inactive):not(:has(dialog[open])) .active .facet::after,
-  html:not(.inactive):not(:has(dialog[open])) .active .still::after {animation-play-state:running}
+.inspect svg {
+  transition: transform 0.35s var(--ease);
 }
-@keyframes reflection {
-  from { opacity:.04; transform:translateX(-32%) }
-  48% {opacity:.22}
-  to { opacity:.085; transform:translateX(36%) }
-}
-@keyframes gold {
-  from {opacity:.08; transform:translateX(-14%) scale(.85)}
-  to {opacity:.83; transform:translateX(9%) scale(1.04)}
-}
-@media (max-aspect-ratio:1/1) {
-  .hero .facet {left:30.45%;top:14.78%;width:40%;height:12.1%}
-  .hero .still::after {left:54.15%;top:41.85%;width:9.7%;height:3.7%}
-}
-
 .still .mineral {
-  position:absolute;
-  z-index:3;
-  pointer-events:none;
-  mix-blend-mode:normal;
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  mix-blend-mode: normal;
 }
-@media (prefers-reduced-motion:reduce) { .still .mineral {display:none} }
+@media (prefers-reduced-motion: reduce) {
+  .still .mineral {
+    display: none;
+  }
+}
 
 /* The ring and its reflections have a common photographic coordinate system. */
 .campaign {
-  position:absolute;
-  inset:0;
-  overflow:hidden;
-  pointer-events:none;
-  opacity:0;
-  background:linear-gradient(154deg,#f3dfd0,#e3cab9);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(154deg, #f3dfd0, #e3cab9);
 }
-.campaign.ruby {background:linear-gradient(152deg,#efd0bd,#efccc0 61%,#e7b49a)}
+.campaign.ruby {
+  background: linear-gradient(152deg, #efd0bd, #efccc0 61%, #e7b49a);
+}
 .gem-photo {
-  position:absolute;
-  left:72%;
-  top:45%;
-  translate:-72% -45%;
-  min-width:100%;
-  min-height:100%;
-  aspect-ratio:1672/941;
-  --origin:72% 44%;
-  --duration:16.1s;
-  --dx:-.5%;
+  position: absolute;
+  left: 72%;
+  top: 45%;
+  translate: -72% -45%;
+  min-width: 100%;
+  min-height: 100%;
+  aspect-ratio: 1672/941;
+  --origin: 72% 44%;
+  --duration: 16.1s;
+  --dx: -0.5%;
 }
-.ruby .gem-photo {--duration:13.7s; --delay:-1.8s; --dx:.45%}
-.gem-photo img, .gem-photo i, .gem-photo b {
-  position:absolute;
-  display:block;
-  pointer-events:none;
+.ruby .gem-photo {
+  --duration: 13.7s;
+  --delay: -1.8s;
+  --dx: 0.45%;
 }
-.gem-photo img {inset:0; width:100%;height:100%}
-.ruby .gem-photo i {
-  left:54.9%;top:22.2%;width:22.6%;height:40.8%;
-  clip-path:polygon(2% 40%,16% 22%,76% 3%,91% 13%,96% 61%,83% 78%,19% 95%,7% 84%);
-  background:linear-gradient(107deg,transparent 30%,#ffae8130 41%,#fff9d972 50%,#f3533730 55%,transparent 68%) 80% 0 / 200% 100%;
-  animation:facet-fire 7s var(--sine) infinite alternate;
+.gem-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
-.ruby .gem-photo b {
-  left:50.6%;top:64.7%;width:20.4%;height:14.1%;
-  rotate:-12deg;
-  background:radial-gradient(closest-side,#ffba54bb,#ff430b80 36%,#ff321451 77%,transparent);
-  mix-blend-mode:screen;
-  animation:caustic-light 5.6s var(--sine) infinite alternate;
+.reflections {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
 }
-.diamond .gem-photo i {
-  left:61.8%;top:20.9%;width:23.8%;height:25.5%;
-  rotate:-16deg;
-  clip-path:polygon(1% 21%,13% 2%,88% 2%,99% 21%,98% 80%,85% 98%,11% 98%,1% 77%);
-  background:linear-gradient(53deg,transparent 26%,#ffe6bdd6 43%,white 47%,#ecfafdac 53%,transparent 64%);
-  animation:facet-fire 6.3s var(--sine) -4.5s infinite alternate;
-}
-.diamond .gem-photo b {
-  left:71%;top:58%;width:23%;height:29%;
-  background:radial-gradient(ellipse 15% 5% at 56% 56%,white,#fff5b9ad 46%,transparent),
-    radial-gradient(ellipse 26% 6% at 34% 44%,#fff,#ffdea7a8 60%,transparent),
-    radial-gradient(ellipse 14% 4% at 77% 42%,white,#faecd295 50%,transparent);
-  rotate:-25deg;
-  animation:caustic-light 6.2s var(--sine) -1.6s infinite alternate;
-}
-@keyframes facet-fire {
-  0% {opacity:.05;transform:translateX(-6%)}
-  43% {opacity:.66}
-  100% {opacity:.08;transform:translateX(5%)}
-}
-@keyframes caustic-light {
-  from {opacity:.22; transform:translateX(-5%) scale(.95)}
-  to {opacity:.95; transform:translateX(4%) scale(1.03)}
-}
-.hero:not(.active) .gem-photo :is(i,b),html:has(dialog[open]) .gem-photo :is(i,b) {animation-play-state:paused}
-@media (max-aspect-ratio:1/1) {
-  .gem-photo {
-    top:1%;
-    left:50%;
-    min-height:0;
-    min-width:0;
-    height:clamp(50%,118vw,64%);
-    translate:-73% 0;
-    mask-image:linear-gradient(transparent,black 16%,black 77%,transparent 100%);
+@media (prefers-reduced-motion: reduce) {
+  .reflections {
+    display: none;
   }
 }
-@media (prefers-reduced-motion:reduce) { .campaign {display:none} }
+@media (max-aspect-ratio: 1/1) {
+  .gem-photo {
+    top: 1%;
+    left: 50%;
+    min-height: 0;
+    min-width: 0;
+    height: clamp(50%, 118vw, 64%);
+    translate: -73% 0;
+    mask-image: linear-gradient(transparent, black 16%, black 77%, transparent 100%);
+  }
+}
+@media (min-aspect-ratio: 3/5) and (max-aspect-ratio: 1/1) {
+  .gem-photo {
+    mask-image:
+      linear-gradient(transparent, black 16%, black 77%, transparent 100%),
+      linear-gradient(90deg, black 89%, transparent 100%);
+    mask-composite: intersect;
+    translate: -71% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .campaign {
+    display: none;
+  }
+}
 
-.gem-photo canvas {
-  position:absolute; left:50.95%; top:0;
-  width:49.05%; height:74.82%; pointer-events:none;
-  mask-image:linear-gradient(transparent,#000 11% 86%,transparent);
+.gem-photo .specks {
+  position: absolute;
+  left: 50.95%;
+  top: 0;
+  width: 49.05%;
+  height: 74.82%;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, #000 11% 86%, transparent);
+}
+.maker {
+  text-align: center;
+  justify-self: center;
+}
+.maker .mark {
+  line-height: 1.1;
+}
+.origin {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.185em;
+  font-weight: 500;
+  gap: 10px;
+}
+.origin i {
+  width: 23px;
+  height: 1px;
+  background: currentColor;
+}
+#design,
+#craft {
+  scroll-margin-top: -16px;
+}
+.options h2 {
+  margin: 0 0 23px;
+  font-size: clamp(50px, 4.3vw, 104px);
+}
+.signature {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 400 clamp(19px, 1.65vw, 38px)/1 var(--title);
+  letter-spacing: -0.022em;
+  color: #351710;
+}
+.signature svg {
+  stroke-width: 2;
+}
+.lettering {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  top: 61.269615%;
+  left: 29.50089%;
+  width: 39.215686%;
+  height: 8.701855%;
+}
+.imprint {
+  width: 100%;
+  position: relative;
+  display: block;
+  margin-top: 18px;
+  overflow: clip;
+  background: #d1b397;
+  cursor: zoom-in;
+}
+.imprint canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 576 / 168;
+}
+.imprint svg {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  color: white;
+  filter: drop-shadow(0 1px 2px #28160580);
+}
+.samples label:has(:checked) {
+  font-weight: 500;
+}
+.samples :checked + .swatch:after {
+  transform: scaleX(1);
+}
+@media (hover: hover) {
+  .samples label:hover .swatch:after {
+    transform: scaleX(1);
+  }
+}
+select#size,
+select#diameter {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg width='16' height='10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m1 1 7 7 7-7' stroke='%23573b2d' fill='none'/%3E%3C/svg%3E")
+    no-repeat right 4px center;
+  padding-right: 26px;
+}
+#craft .fold {
+  color: #eac18c;
+  width: clamp(120px, 10vw, 230px);
+  height: auto;
+  margin-left: -0.5em;
+  margin-bottom: 27px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lip {
+    animation: fold 7s var(--sine) infinite alternate paused;
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+  #craft.active .lip {
+    animation-play-state: running;
+  }
+  html:has(dialog[open]) .lip {
+    animation-play-state: paused;
+  }
+  @keyframes fold {
+    from {
+      transform: scaleX(1.04);
+      opacity: 0.55;
+    }
+    to {
+      transform: scaleX(0.965);
+      opacity: 1;
+    }
+  }
+  .imprint:not([hidden]) {
+    animation: enter 0.52s var(--ease);
+  }
+}
+@media (max-width: 1180px) {
+  .signature {
+    top: 18px;
+    left: 18px;
+    gap: 9px;
+  }
+  .signature svg {
+    width: 31px;
+    height: 31px;
+  }
+}
+@media (min-width: 781px) and (max-width: 970px) and (orientation: portrait) {
+  #explore {
+    height: 54vw;
+    min-height: 0;
+    max-height: none;
+  }
+  .display {
+    align-self: start;
+  }
+}
+@media (max-width: 780px) {
+  .signature {
+    top: 10px;
+    left: 12px;
+    gap: 6px;
+    font-size: 17px;
+  }
+  .signature svg {
+    width: 26px;
+    height: 26px;
+  }
+  .options h2 {
+    font-size: clamp(44px, 8vw, 59px);
+    margin-bottom: 18px;
+  }
+  .maker {
+    text-align: left;
+  }
+  .origin {
+    letter-spacing: 0.04em;
+    gap: 6px;
+    margin-top: -5px;
+    justify-content: start;
+  }
+  .origin i {
+    width: 14px;
+  }
+  .mast .mark {
+    font-size: clamp(24px, 6.6vw, 34px);
+  }
+  .mast .langs {
+    align-self: start;
+  }
+  #craft .fold {
+    margin-bottom: 18px;
+  }
+}
+@media (max-width: 570px) {
+  .designer {
+    padding-top: 22px;
+  }
+  .mast {
+    padding-top: max(10px, env(safe-area-inset-top));
+  }
+  .origin {
+    font-size: 10px;
+  }
+}
+@media (max-width: 370px) {
+  .mast .mark {
+    font-size: 22px;
+  }
+  .origin {
+    font-size: 9px;
+    letter-spacing: 0.015em;
+    gap: 4px;
+  }
+  .origin i {
+    width: 9px;
+  }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  .maker {
+    text-align: left;
+  }
+  .origin {
+    display: none;
+  }
+  .mast {
+    padding-top: 6px;
+  }
+  #explore {
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 1.04;
+    max-height: none;
+  }
+  .designer {
+    min-height: 0;
+    align-items: start;
+  }
+  .display {
+    align-self: start;
+  }
+}
+.defocus {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2;
+}
+.gem-photo .specks {
+  z-index: 3;
+}
+@media (prefers-reduced-motion: reduce) {
+  .defocus {
+    display: none;
+  }
+}
+.mast .under {
+  min-width: 48px;
+}
+#engrave:focus-visible,
+#size:focus-visible,
+#diameter:focus-visible {
+  outline-offset: 0;
+  outline-width: 1px;
+  padding-left: 10px;
+}
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 1/1) {
+  .hero .still {
+    --y: 30%;
+  }
+}
+.diagram {
+  transition: transform 0.43s var(--ease);
+}
+#loupe {
+  --stone: #07563e;
+  --column: clamp(340px, 29vw, 620px);
+  width: 100%;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  background: #fbf7ef;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+#loupe[data-stone="ruby"] {
+  --stone: #8a1923;
+}
+#loupe[data-stone="diamond"] {
+  --stone: #71685e;
+}
+#loupe[open] {
+  display: grid;
+  grid-template-columns: min(55vw, 94dvh) auto;
+  grid-template-rows: 1fr auto auto auto 1fr;
+  align-items: center;
+  justify-items: center;
+}
+#loupe .head {
+  width: 100%;
+  padding: 0;
+  align-self: end;
+  text-align: center;
+  justify-content: center;
+}
+#loupe .close {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  right: clamp(18px, 2.9vw, 48px);
+  z-index: 2;
+}
+#variant {
+  font-size: clamp(30px, 2.66vw, 62px);
+  line-height: 1.13;
+  width: 95%;
+  letter-spacing: -0.031em;
+}
+.aperture {
+  grid-row: 1 / -1;
+  grid-column: 1;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+  background: #c7aa94;
+  container-type: size;
+}
+/* Fill the crop with the whole plate before zoom. The shared viewer
+   reserves 8% in width and 12% in height for an art print's margins. */
+.surface {
+  --plate: max(100cqw, 100cqh * 1122 / 1402);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: calc(var(--plate) / 0.92);
+  height: calc(var(--plate) * 1402 / 1122 / 0.88);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  touch-action: none;
+  user-select: none;
+  cursor: zoom-in;
+}
+.surface.zoomed {
+  cursor: grab;
+}
+.surface.panning {
+  cursor: grabbing;
+}
+.mount,
+.negative {
+  flex: none;
+  position: relative;
+  pointer-events: none;
+  aspect-ratio: 1122/1402;
+}
+.negative {
+  width: 100%;
+}
+.negative img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.study-area {
+  width: var(--column);
+  padding-block: clamp(28px, 5svh, 90px) clamp(12px, 2.8svh, 44px);
+  display: grid;
+  place-items: center;
+}
+.study {
+  width: 74%;
+  max-height: 25svh;
+  color: #785335;
+  stroke-width: 1.13;
+}
+.study g {
+  transition: opacity 0.48s var(--ease);
+}
+#loupe:is([data-view="stone"], [data-view="rim"], [data-view="band"]) .study g {
+  opacity: 0.35;
+}
+#loupe[data-view="stone"] .study .stone-line,
+#loupe[data-view="stone"] .study .stone-line g,
+#loupe[data-view="rim"] .study .frame-line,
+#loupe[data-view="band"] .study .band-line {
+  opacity: 1;
+  color: var(--stone);
+  stroke: currentColor;
+  stroke-width: 1.76;
+}
+.focus-list,
+.controls,
+#keep {
+  width: var(--column);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.focus-list {
+  border-bottom: 1px solid var(--line);
+  gap: 8px;
+}
+.focus-list button {
+  position: relative;
+  font: 400 clamp(18px, 1.46vw, 32px)/1.15 var(--title);
+  min-width: 48px;
+  min-height: 51px;
+  padding-inline: 4px;
+  letter-spacing: -0.025em;
+}
+.focus-list button::after {
+  position: absolute;
+  content: "";
+  inset: auto 0 -1px;
+  height: 1px;
+  background: var(--stone);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.41s var(--ease);
+}
+.focus-list [aria-pressed="true"] {
+  color: var(--stone);
+}
+.focus-list [aria-pressed="true"]::after,
+.focus-list button:focus-visible::after {
+  transform: scaleX(1);
+}
+.controls {
+  padding-block: clamp(14px, 2svh, 32px) clamp(17px, 3.2svh, 46px);
+}
+.controls button:disabled {
+  opacity: 0.4;
+}
+.previous svg {
+  rotate: 180deg;
+}
+#fit {
+  min-width: 62px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+#keep {
+  align-self: start;
+}
+@media (hover: hover) {
+  .focus-list button:hover::after {
+    transform: scaleX(1);
+  }
+  .controls svg {
+    transition: transform 0.35s var(--ease);
+  }
+  .controls :enabled:hover svg {
+    transform: scale(1.04);
+  }
+  .controls :is(.next, .previous):hover svg {
+    transform: translateX(4px);
+  }
+}
+@media (max-width: 1080px) and (min-width: 781px) {
+  #loupe {
+    --column: min(355px, 38vw);
+  }
+}
+@media (orientation: portrait), (max-width: 780px) and (min-height: 601px) {
+  #loupe {
+    --column: min(100% - 2 * var(--edge), 540px);
+  }
+  #loupe[open] {
+    grid-template-columns: 100%;
+    grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+    padding-block: max(8px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-bottom));
+  }
+  #loupe .head {
+    padding: 0 var(--edge) 10px;
+    justify-content: space-between;
+    text-align: left;
+    gap: 8px;
+  }
+  #loupe .close {
+    position: static;
+    margin-right: -10px;
+  }
+  #variant {
+    font-size: clamp(24px, 6.25vw, 39px);
+    width: auto;
+  }
+  .aperture {
+    grid-area: 2/1;
+    max-height: 169vw;
+  }
+  .study-area {
+    display: none;
+  }
+  .focus-list {
+    padding-top: 6px;
+  }
+  .controls {
+    padding-block: 7px 10px;
+  }
+}
+@media (max-height: 631px) and (orientation: landscape) {
+  #loupe {
+    --column: min(42vw, 380px);
+  }
+  #loupe[open] {
+    grid-template-columns: min(51%, 105dvh) 1fr;
+    grid-template-rows: 1fr auto auto auto 1fr;
+  }
+  #loupe .head {
+    width: var(--column);
+    justify-content: space-between;
+    text-align: left;
+    gap: 4px;
+  }
+  #loupe .close {
+    position: static;
+    margin-right: -10px;
+  }
+  #variant {
+    font-size: 23px;
+    width: auto;
+  }
+  .study-area {
+    padding: 2vh 0;
+  }
+  .study {
+    height: min(24svh, 126px);
+  }
+  .focus-list {
+    gap: 0;
+  }
+  .focus-list button {
+    font-size: 16px;
+    padding-inline: 0;
+  }
+  .controls {
+    padding-block: 6px;
+  }
+  #keep {
+    min-height: 48px;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+}
+@media (max-height: 431px) and (orientation: landscape) {
+  .study-area {
+    display: none;
+  }
+  #loupe[open] {
+    grid-template-rows: 1fr auto auto 1fr;
+  }
+}
+@media (max-width: 639px) and (max-height: 600px) and (orientation: landscape) {
+  #loupe[open] {
+    grid-template-columns: calc(100% - 278px) 278px;
+  }
+  #loupe {
+    --column: 255px;
+  }
+  #variant {
+    font-size: 20px;
+  }
+  .focus-list button {
+    font-size: 16px;
+  }
+  #keep {
+    font-size: 13px;
+  }
+}
+
+/* Keep the stone visible throughout the change of magnification. */
+@media (prefers-reduced-motion: no-preference) {
+  #loupe[open] {
+    animation: none;
+  }
+  @keyframes mount-lens {
+    from {
+      transform: scale(1.035);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  #loupe[open] .negative {
+    animation: mount-lens 0.8s var(--ease);
+  }
+  #loupe[open] .study {
+    animation: enter 0.8s 0.1s var(--ease) backwards;
+  }
+  #loupe[open] .focus-list {
+    animation: enter 0.72s 0.14s var(--ease) backwards;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 360px) {
+  .hero {
+    padding-block: 66px 43px;
+  }
+  .invitation .intro {
+    font-size: 20px;
+  }
+  .invitation .action {
+    margin-top: 13px;
+  }
 }

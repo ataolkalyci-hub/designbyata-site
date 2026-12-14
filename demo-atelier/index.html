@@ -45,12 +45,19 @@
     <script defer src="../assets/js/demos.js"></script>
     <script defer src="../assets/js/editions.js"></script>
     <script defer src="../assets/js/inspection.js"></script>
+    <script defer src="facets.js"></script>
     <script defer src="miralba.js"></script>
     <script defer src="limestone.js"></script>
   </head>
   <body>
     <svg aria-hidden="true" class="offscreen" width="0" height="0" focusable="false">
       <defs>
+        <symbol id="stamp" viewBox="0 0 80 80">
+          <g stroke-width="2.1">
+            <path d="M12 24L25 11H55L68 24V56L55 69H25L12 56Z" />
+            <path d="M22 55V25L40 51L58 25V55M31 55L51 25M29 25L49 55" />
+          </g>
+        </symbol>
         <symbol id="close" viewBox="0 0 24 24"><path d="M4 4L20 20M4 20L20 4" /></symbol>
         <symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18" /></symbol>
         <symbol id="minus" viewBox="0 0 24 24"><path d="M3 12h18" /></symbol>
@@ -73,7 +80,12 @@
           <span data-tr="Ölçü rehberi" data-es="Guía de tallas">Size guide</span>
         </button>
       </nav>
-      <a class="mark" href="#home" aria-label="Miralba">Miralba</a>
+      <div class="maker">
+        <a class="mark" href="#home" aria-label="Miralba">Miralba</a>
+        <p class="origin">
+          <span data-tr="Mücevher atölyesi" data-es="Alta joyería">Fine jewelry</span> <i></i> Miami
+        </p>
+      </div>
       <div
         class="langs"
         role="group"
@@ -82,10 +94,8 @@
         data-tr="Dil"
         data-es="Idioma"
       >
-        <button type="button" lang="en" aria-pressed="true" aria-label="EN · English" data-lang="en">
-          EN</button
-        ><button type="button" lang="tr" aria-pressed="false" aria-label="TR · Türkçe" data-lang="tr">
-          TR</button
+        <button type="button" lang="en" aria-pressed="true" aria-label="EN · English" data-lang="en">EN</button
+        ><button type="button" lang="tr" aria-pressed="false" aria-label="TR · Türkçe" data-lang="tr">TR</button
         ><button type="button" lang="es" aria-pressed="false" aria-label="ES · Español" data-lang="es">
           ES
         </button>
@@ -94,32 +104,28 @@
     <main id="main">
       <section class="hero" id="home" data-live aria-labelledby="title">
         <div class="exposure">
-        <div class="still float-photo">
-          <picture
-          ><source
-            media="(max-aspect-ratio:1/1)"
-            srcset="images/cover-vertical-640.webp 640w, images/cover-vertical-941.webp 941w"
-            sizes="100vw"
-            width="941"
-            height="1672" />
-          <img
-            width="1672"
-            height="941"
-            src="images/cover-1672.webp"
-            srcset="images/cover-1280.webp 1280w, images/cover-1672.webp 1672w"
-            sizes="100vw"
-            fetchpriority="high"
-            alt="A deep green emerald in a sculpted gold signet rests on sunlit limestone."
-            data-tr="Güneşli kireç taşının üzerinde zümrütlü altın mühür yüzüğü."
-            data-es="Una sortija de oro con esmeralda verde sobre caliza al sol."
-        /></picture>
-          <i class="facet" aria-hidden="true"></i>
-        </div>
+          <div class="still float-photo">
+            <picture
+              ><source
+                media="(max-aspect-ratio:1/1)"
+                srcset="images/cover-vertical-640.webp 640w, images/cover-vertical-941.webp 941w"
+                sizes="100vw"
+                width="941"
+                height="1672" />
+              <img
+                width="1672"
+                height="941"
+                src="images/cover-1672.webp"
+                srcset="images/cover-1280.webp 1280w, images/cover-1672.webp 1672w"
+                sizes="100vw"
+                fetchpriority="high"
+                alt="A deep green emerald in a sculpted gold signet rests on sunlit limestone."
+                data-tr="Güneşli kireç taşının üzerinde zümrütlü altın mühür yüzüğü."
+                data-es="Una sortija de oro con esmeralda verde sobre caliza al sol."
+            /></picture>
+          </div>
         </div>
         <div class="invitation">
-          <p class="eyebrow">
-            <span data-tr="Mücevher atölyesi" data-es="Alta joyería">Fine jewelry</span> <i></i> Miami
-          </p>
           <h1 id="title">Cove <sup>№ 1</sup></h1>
           <p
             class="intro"
@@ -145,93 +151,95 @@
         <div class="display" data-live>
           <button type="button" aria-haspopup="dialog" id="explore">
             <span class="still float-photo">
-            <img
-              id="gold-emerald"
-              aria-hidden="true"
-              class="piece"
-              width="1122"
-              height="1402"
-              loading="lazy"
-              decoding="async"
-              src="images/gold-emerald-1122.webp"
-              srcset="images/gold-emerald-600.webp 600w, images/gold-emerald-1122.webp 1122w"
-              sizes="(max-width:780px) 100vw, 46vw"
-              alt="18k yellow gold · Emerald"
-              data-tr="18 ayar sarı altın · Zümrüt"
-              data-es="Oro amarillo de 18 kt · Esmeralda"
-            /><img
-              id="gold-ruby"
-              aria-hidden="true"
-              class="piece"
-              width="1122"
-              height="1402"
-              loading="lazy"
-              decoding="async"
-              src="images/gold-ruby-1122.webp"
-              srcset="images/gold-ruby-600.webp 600w, images/gold-ruby-1122.webp 1122w"
-              sizes="(max-width:780px) 100vw, 46vw"
-              alt="18k yellow gold · Ruby"
-              data-tr="18 ayar sarı altın · Yakut"
-              data-es="Oro amarillo de 18 kt · Rubí"
-            /><img
-              id="gold-diamond"
-              aria-hidden="true"
-              class="piece"
-              width="1122"
-              height="1402"
-              loading="lazy"
-              decoding="async"
-              src="images/gold-diamond-1122.webp"
-              srcset="images/gold-diamond-600.webp 600w, images/gold-diamond-1122.webp 1122w"
-              sizes="(max-width:780px) 100vw, 46vw"
-              alt="18k yellow gold · Diamond"
-              data-tr="18 ayar sarı altın · Pırlanta"
-              data-es="Oro amarillo de 18 kt · Diamante"
-            /><img
-              id="platinum-emerald"
-              aria-hidden="true"
-              class="piece"
-              width="1122"
-              height="1402"
-              loading="lazy"
-              decoding="async"
-              src="images/platinum-emerald-1122.webp"
-              srcset="images/platinum-emerald-600.webp 600w, images/platinum-emerald-1122.webp 1122w"
-              sizes="(max-width:780px) 100vw, 46vw"
-              alt="Platinum · Emerald"
-              data-tr="Platin · Zümrüt"
-              data-es="Platino · Esmeralda"
-            /><img
-              id="platinum-ruby"
-              aria-hidden="true"
-              class="piece"
-              width="1122"
-              height="1402"
-              loading="lazy"
-              decoding="async"
-              src="images/platinum-ruby-1122.webp"
-              srcset="images/platinum-ruby-600.webp 600w, images/platinum-ruby-1122.webp 1122w"
-              sizes="(max-width:780px) 100vw, 46vw"
-              alt="Platinum · Ruby"
-              data-tr="Platin · Yakut"
-              data-es="Platino · Rubí"
-            /><img
-              id="platinum-diamond"
-              aria-hidden="true"
-              class="piece"
-              width="1122"
-              height="1402"
-              loading="lazy"
-              decoding="async"
-              src="images/platinum-diamond-1122.webp"
-              srcset="images/platinum-diamond-600.webp 600w, images/platinum-diamond-1122.webp 1122w"
-              sizes="(max-width:780px) 100vw, 46vw"
-              alt="Platinum · Diamond"
-              data-tr="Platin · Pırlanta"
-              data-es="Platino · Diamante"
-            />
-              <i class="facet" aria-hidden="true"></i>
+              <img
+                id="gold-emerald"
+                aria-hidden="true"
+                class="piece"
+                width="1122"
+                height="1402"
+                loading="lazy"
+                decoding="async"
+                src="images/gold-emerald-1122.webp"
+                srcset="images/gold-emerald-600.webp 600w, images/gold-emerald-1122.webp 1122w"
+                sizes="(max-width:780px) 100vw, 46vw"
+                alt="18k yellow gold · Emerald"
+                data-tr="18 ayar sarı altın · Zümrüt"
+                data-es="Oro amarillo de 18 kt · Esmeralda"
+              /><img
+                id="gold-ruby"
+                aria-hidden="true"
+                class="piece"
+                width="1122"
+                height="1402"
+                loading="lazy"
+                decoding="async"
+                src="images/gold-ruby-1122.webp"
+                srcset="images/gold-ruby-600.webp 600w, images/gold-ruby-1122.webp 1122w"
+                sizes="(max-width:780px) 100vw, 46vw"
+                alt="18k yellow gold · Ruby"
+                data-tr="18 ayar sarı altın · Yakut"
+                data-es="Oro amarillo de 18 kt · Rubí"
+              /><img
+                id="gold-diamond"
+                aria-hidden="true"
+                class="piece"
+                width="1122"
+                height="1402"
+                loading="lazy"
+                decoding="async"
+                src="images/gold-diamond-1122.webp"
+                srcset="images/gold-diamond-600.webp 600w, images/gold-diamond-1122.webp 1122w"
+                sizes="(max-width:780px) 100vw, 46vw"
+                alt="18k yellow gold · Diamond"
+                data-tr="18 ayar sarı altın · Pırlanta"
+                data-es="Oro amarillo de 18 kt · Diamante"
+              /><img
+                id="platinum-emerald"
+                aria-hidden="true"
+                class="piece"
+                width="1122"
+                height="1402"
+                loading="lazy"
+                decoding="async"
+                src="images/platinum-emerald-1122.webp"
+                srcset="images/platinum-emerald-600.webp 600w, images/platinum-emerald-1122.webp 1122w"
+                sizes="(max-width:780px) 100vw, 46vw"
+                alt="Platinum · Emerald"
+                data-tr="Platin · Zümrüt"
+                data-es="Platino · Esmeralda"
+              /><img
+                id="platinum-ruby"
+                aria-hidden="true"
+                class="piece"
+                width="1122"
+                height="1402"
+                loading="lazy"
+                decoding="async"
+                src="images/platinum-ruby-1122.webp"
+                srcset="images/platinum-ruby-600.webp 600w, images/platinum-ruby-1122.webp 1122w"
+                sizes="(max-width:780px) 100vw, 46vw"
+                alt="Platinum · Ruby"
+                data-tr="Platin · Yakut"
+                data-es="Platino · Rubí"
+              /><img
+                id="platinum-diamond"
+                aria-hidden="true"
+                class="piece"
+                width="1122"
+                height="1402"
+                loading="lazy"
+                decoding="async"
+                src="images/platinum-diamond-1122.webp"
+                srcset="images/platinum-diamond-600.webp 600w, images/platinum-diamond-1122.webp 1122w"
+                sizes="(max-width:780px) 100vw, 46vw"
+                alt="Platinum · Diamond"
+                data-tr="Platin · Pırlanta"
+                data-es="Platino · Diamante"
+              />
             </span>
+            <span class="signature" aria-hidden="true"
+              ><svg width="36" height="36"><use href="#stamp" /></svg>Cove № 1</span
+            >
             <span class="inspect"
               ><span data-tr="İncele" data-es="Ver detalle">See detail</span
               ><svg aria-hidden="true" focusable="false" width="19" height="19"><use href="#expand" /></svg
@@ -240,7 +248,6 @@
         </div>
         <div class="options">
           <div data-reveal>
-            <p class="eyebrow">Cove № 1</p>
             <h2 id="design-title" data-tr="Seçiminiz" data-es="Tu diseño">Your setting</h2>
           </div>
           <form id="details" method="dialog">
@@ -314,6 +321,19 @@
               spellcheck="false"
               aria-describedby="count"
             />
+            <button
+              type="button"
+              class="imprint"
+              hidden
+              aria-haspopup="dialog"
+              data-attr="aria-label"
+              aria-label="Inspect engraving"
+              data-tr="Yazıyı yakından incele"
+              data-es="Ver grabado en detalle"
+            >
+              <canvas width="1152" height="336" aria-hidden="true"></canvas>
+              <svg aria-hidden="true" width="18" height="18"><use href="#expand" /></svg>
+            </button>
             <div class="estimate">
               <p><span data-tr="Örnek fiyat" data-es="Precio ilustrativo">Sample price</span> · USD</p>
               <output id="sum" for="size"></output>
@@ -336,30 +356,39 @@
       <section id="craft" data-live aria-labelledby="craft-title">
         <figure>
           <span class="still float-photo">
-          <img
-            width="1536"
-            height="1024"
-            loading="lazy"
-            decoding="async"
-            src="images/bench-1536.webp"
-            srcset="images/bench-790.webp 790w, images/bench-1536.webp 1536w"
-            sizes="(max-width:780px) 100vw, 56vw"
-            alt="A jeweler presses the rim of the gold setting against the emerald."
-            data-tr="Kuyumcu zümrüdün çevresindeki altın kenarı düzeltiyor."
-            data-es="La joyera ajusta el borde de oro alrededor de la esmeralda."
-          />
-          <i class="facet" aria-hidden="true"></i>
+            <img
+              width="1536"
+              height="1024"
+              loading="lazy"
+              decoding="async"
+              src="images/bench-1536.webp"
+              srcset="images/bench-790.webp 790w, images/bench-1536.webp 1536w"
+              sizes="(max-width:780px) 100vw, 56vw"
+              alt="A jeweler presses the rim of the gold setting against the emerald."
+              data-tr="Kuyumcu zümrüdün çevresindeki altın kenarı düzeltiyor."
+              data-es="La joyera ajusta el borde de oro alrededor de la esmeralda."
+            />
           </span>
         </figure>
         <div class="words" data-reveal>
-          <p class="eyebrow" data-tr="Atölye" data-es="El taller">The atelier</p>
+          <svg class="fold" width="170" height="66" aria-hidden="true" viewBox="0 0 170 66">
+            <g stroke-width=".8">
+              <path d="M2 32H168M29 3V63M142 3V63" opacity=".48" stroke-dasharray="4 4" />
+              <path d="M35 31L58 18H112L135 31L85 57Z" />
+              <path
+                d="M35 31H135M58 18L52 31L85 57L118 31L112 18M62 31L72 18M108 31L98 18M45 25H125M47 37H123M65 47H105"
+                opacity=".75"
+              />
+            </g>
+            <path class="lip" stroke-width="1.6" d="M49 20L30 31L34 52M121 20L140 31L136 52" />
+          </svg>
           <h2 id="craft-title" data-tr="Altın çerçeve" data-es="Un borde de oro">A rim of gold</h2>
           <p
             data-tr="Zümrüdün sekiz kenarını ince bir altın şerit sarıyor. Usta bu şeridi elle taşa doğru katlıyor. Köşeler korunuyor ve yüzüğün üzerinde giysilere takılacak bir tırnak kalmıyor."
             data-es="La esmeralda tiene ocho lados. Una fina franja de oro se pliega a mano sobre cada uno. Así quedan protegidas las esquinas y el anillo no tiene garras que se enganchen en la manga."
           >
-            An emerald has eight edges. Each one sits against a narrow fold of gold, pressed into place by
-            hand. The corners stay protected, and the band has no prongs to catch on a sleeve.
+            An emerald has eight edges. Each one sits against a narrow fold of gold, pressed into place by hand.
+            The corners stay protected, and the band has no prongs to catch on a sleeve.
           </p>
           <a href="#design" class="under"
             ><span data-tr="Yüzüğünüze dönün" data-es="Vuelve a tu anillo">Return to your ring</span
@@ -382,10 +411,7 @@
     <dialog id="sizing" aria-labelledby="sizing-title" data-dismiss>
       <div class="head">
         <svg class="sign" aria-hidden="true" width="55" height="55" viewBox="0 0 80 80">
-          <g stroke-width="2">
-            <path d="M12 24L25 11H55L68 24V56L55 69H25L12 56Z" />
-            <path d="M22 55V25L40 51L58 25V55M31 55L51 25M29 25L49 55" />
-          </g></svg
+          <use href="#stamp" /></svg
         ><button
           type="button"
           class="close"
@@ -404,8 +430,8 @@
           data-tr="Elinize olan bir yüzüğü cetvelin üzerine koyun. Halkanın en geniş noktasında iki iç kenar arasındaki mesafeyi ölçün."
           data-es="Coloca sobre una regla un anillo que te quede bien. Mide la parte más ancha de la abertura, de borde interior a borde interior."
         >
-          Lay a ring that fits on a ruler. Measure straight across the widest part of the opening, from
-          inner edge to inner edge.
+          Lay a ring that fits on a ruler. Measure straight across the widest part of the opening, from inner
+          edge to inner edge.
         </p>
         <svg class="diagram" width="200" height="138" viewBox="0 0 200 138" aria-hidden="true">
           <circle cx="100" cy="69" r="58" />
@@ -445,7 +471,76 @@
           <svg aria-hidden="true" focusable="false" width="24" height="24"><use href="#close" /></svg>
         </button>
       </div>
-      <div class="surface"></div>
+      <div class="aperture"><div class="surface"></div></div>
+      <div class="study-area">
+        <svg
+          class="study"
+          viewBox="0 0 332 202"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <g stroke-width=".66" opacity=".65">
+            <path
+              d="M166 1V27M166 172V201M7 99H55M277 99H325M60 4V106M272 4V106M83 16H250M41 121H83M249 121H291"
+              stroke-dasharray="6 3 1 3"
+            />
+            <path
+              d="M33 95v8m266-8v8M93 2v17M239 2v17M90 7h152M91 10l5-6m140 6 5-6M36 191H296M57 187v8m218-8v8"
+            />
+          </g>
+          <g class="mounting">
+            <path d="M93 39Q57 83 57 121C57 172 101 188 166 188S275 172 275 121Q275 83 239 39" />
+            <path
+              d="M93 48Q92 84 78 98Q64 111 60 134M239 48Q240 84 254 98Q268 111 272 134M96 96Q67 108 64 145M236 96Q265 108 268 145"
+            />
+            <path d="M74 145C53 92 279 92 258 145C239 196 93 196 74 145Z" />
+            <path d="M74 145Q76 165 106 174M258 145Q256 165 226 174" />
+          </g>
+          <g class="frame-line">
+            <path
+              d="M113 16H219Q223 16 227 20L237 30Q240 33 240 39V87Q240 93 236 96L226 106Q223 109 217 109H115Q109 109 106 106L96 96Q92 93 92 87V39Q92 33 95 30L105 20Q109 16 113 16Z"
+            />
+            <path d="M94 83Q94 91 98 94L109 104H223L236 91V38" />
+          </g>
+          <g class="band-line">
+            <path
+              d="M81 130C116 154 216 154 251 130M78 134C115 158 217 158 254 134M82 155C113 189 219 189 250 155"
+            />
+            <path stroke-width=".85" d="M160 170v-12l6 10 6-10v12m-10 0 4-8 4 8m-7-3h6" />
+          </g>
+          <g class="stone-line">
+            <path d="M112 21H220L234 35V88L220 102H112L98 88V35Z" />
+            <g stroke-width=".8">
+              <path
+                d="M115 26H217L229 38V85L217 97H115L103 85V38ZM117 32H215L223 40V83L215 91H117L109 83V40ZM121 39H211L216 44V79L211 84H121L116 79V44Z"
+              />
+              <path
+                d="M112 21L121 39M220 21L211 39M234 35L216 44M234 88L216 79M220 102L211 84M112 102L121 84M98 88L116 79M98 35L116 44"
+              />
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div
+        class="focus-list"
+        role="group"
+        data-attr="aria-label"
+        aria-label="Focus"
+        data-tr="Odak"
+        data-es="Enfoque"
+      >
+        <button type="button" data-view="ring" aria-pressed="true" data-tr="Yüzük" data-es="Anillo">
+          Ring
+        </button>
+        <button type="button" data-view="stone" aria-pressed="false" data-tr="Taş" data-es="Gema">Stone</button>
+        <button type="button" data-view="rim" aria-pressed="false" data-tr="Çerçeve" data-es="Borde">
+          Rim
+        </button>
+        <button type="button" data-view="band" aria-pressed="false" data-tr="İç yüzey" data-es="Interior">
+          Inside
+        </button>
+      </div>
       <div class="controls">
         <button
           class="previous"
@@ -456,23 +551,11 @@
         >
           <svg aria-hidden="true" focusable="false" width="26" height="20"><use href="#arrow" /></svg>
         </button>
-        <button
-          id="less"
-          data-attr="aria-label"
-          aria-label="Zoom out"
-          data-tr="Uzaklaştır"
-          data-es="Alejar"
-        >
+        <button id="less" data-attr="aria-label" aria-label="Zoom out" data-tr="Uzaklaştır" data-es="Alejar">
           <svg aria-hidden="true" focusable="false" width="21" height="21"><use href="#minus" /></svg>
         </button>
         <button id="fit">100%</button>
-        <button
-          id="more"
-          data-attr="aria-label"
-          aria-label="Zoom in"
-          data-tr="Yakınlaştır"
-          data-es="Ampliar"
-        >
+        <button id="more" data-attr="aria-label" aria-label="Zoom in" data-tr="Yakınlaştır" data-es="Ampliar">
           <svg aria-hidden="true" focusable="false" width="21" height="21"><use href="#plus" /></svg>
         </button>
         <button
