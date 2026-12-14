@@ -458,6 +458,36 @@
       g.layers.push({animation:dissolve});
     });
   }
+  // The door slides behind the wall, independently of the view through it.
+  // Leave the doorway open on the static page and in reduced motion.
+  for (const passage of document.querySelectorAll(".passage")) {
+    passage.classList.add("tracked");
+    const track = group(passage, () => {
+      passage.classList.remove("tracked");
+      const door = passage.querySelector(".pocket-door");
+      if (!passage.classList.contains("arrived")) {
+        const first = door.animate(
+          [{transform:"translateX(13%)"}, {transform:"translateX(89%)"}],
+          {duration:2350, easing:ease}
+        );
+        track.layers.push({animation:first, once:true});
+      }
+      layer(track, passage.querySelector(".floor-light"), 11.5, move(22, 0, .14, .68));
+      sync(track);
+    });
+  }
+  const coast = document.querySelector(".waterfront");
+  if (coast) {
+    const harbour = group(coast, () => {
+      layer(harbour, coast.querySelector(".coastline"), 12, v => ({opacity:.56 + .24 * v}));
+      const launch = coast.querySelector(".launch").animate({
+        transform: ["translateX(0%)","translateX(1120%)"],
+        opacity: [0,.93,.93,0], offset:[0,.12,.82,1],
+      }, {duration:37000, delay:-4800, iterations:Infinity});
+      harbour.layers.push({ animation: launch });
+      sync(harbour);
+    });
+  }
   document.querySelectorAll("[data-drift]").forEach(picture);
   for (const node of document.querySelectorAll("main section:not(.hero):not(#walkthrough),footer")) {
     const g = group(node, () => {
@@ -712,7 +742,7 @@
     } else if (imprint || !ready?.fly(el, photo, feature ? "facade" : "card")) headline(el, metrics);
   }
   const targets =
-    "main h1,main h2:not(.sr),main h3,.kicker,.card .tag,main p:not([role]),.frame,.band,.photo,.draft,.study-view,.facts dl>div,.formbox,footer .bottom,footer .legal";
+    "main h1,main h2:not(.sr),main h3,.kicker,.card .tag,main p:not([role]),.frame,.band,.photo,.draft,.study-view,.facts dl>div,.formbox";
   const entries = new IntersectionObserver(
     (batch) => {
       const ready = batch.filter((e) => e.intersectionRatio >= 0.18);

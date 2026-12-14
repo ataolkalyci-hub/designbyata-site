@@ -71,7 +71,9 @@ def photo(name, alt=None, kind="photo", size="50vw", early=False):
         sizes = "(max-width:760px) 140vw, (max-width:1040px) 90vw, 76vw"
     elif kind == "bay-print":
         sizes = "(max-width:580px) 160vw, 100vw"
-    if hero and kind != "base":
+    if kind == "plate-view":
+        sizes = "(max-width: 760px) 96vw, 54vw" if hero else "(max-width: 760px) 65vw, 32vw"
+    elif hero and kind != "base":
         # A wide panorama fills a nearly square opening. Account for the image outside its crop.
         sizes = "(max-width: 760px) 228vw, (max-aspect-ratio: 4/5) and (max-width: 1050px) 228vw, 117vw"
     srcset = ", ".join(f"/assets/media/{name}-{i}.webp {i}w" for i in widths)
@@ -143,10 +145,17 @@ def contact():
     <a href="https://wa.me/17863651539">WhatsApp &nbsp;+1 786 365 1539</a></div>"""
 
 
+def waterfront():
+    # An ink line on the same datum as the footer rule.
+    return """<div class="waterfront" aria-hidden="true">
+      <span class="coastline"></span><span class="launch"></span>
+    </div>"""
+
+
 def footer():
     return f"""<footer><div class="rail">
-    <div class="bottom">{brand()}{contact()}<nav aria-label="{c['footerNav']}">{nav(["projects","services","about","enquiry"])}</nav></div>
-    <div class="legal"><small>© <span data-year>2026</span> DesignByAta</small><small>Miami, FL</small></div>
+    <div class="bottom">{brand()}{contact() if page != "enquiry" else ""}<nav aria-label="{c['footerNav']}">{nav(["projects","services","about","enquiry"])}</nav></div>
+    {waterfront()}<div class="legal"><small>© <span data-year>2026</span> DesignByAta</small><small>Miami, FL</small></div>
     </div></footer>"""
 
 
@@ -203,10 +212,40 @@ def split(name, tag, h, body, ident, more="", style=""):
     <h2>{c[h]}</h2><p>{c[body]}</p>{more}</div></div></section>"""
 
 
+# Keep option, photograph and form payload together for each language.
+subjects = {
+    "mainTitle": "room", "walk": "salon", "private": "entry", "dossier": "sail",
+    "intros": "hero", "list": "bay", "web": "pool", "media": "detail",
+}
+
+
+def passage(keys, early=False):
+    sheets = []
+    for index, key in enumerate(keys):
+        name = subjects[key]
+        if name == "salon":
+            image = '<span class="salon-strip" data-drift="0"><img src="/assets/media/salon.webp" width="2172" height="724" loading="lazy" alt=""></span>'
+        else:
+            image = photo(name, kind="plate-view", size="32vw", early=early and not index)
+        sheets.append(f'<span data-subject="{key}"{" hidden" if index else ""}>{image}</span>')
+    return f"""<div class="passage" aria-hidden="true" data-bound>
+      <div class="opening">{"".join(sheets)}<span class="pocket-door"></span></div>
+      <span class="floor-light"></span>
+    </div>"""
+
+
 def invitation(flag=False):
-    return f"""<section class="chapter invitation" id="{'details' if flag else 'brief'}"><div class="rail">
-    <h2>{c['dossier' if flag else 'brief']}</h2><p>{c['limits' if flag else 'contactText']}</p>
-    {action("package" if flag else "info")}</div></section>"""
+    subject = "dossier" if flag else "mainTitle"
+    headline = c["dossier" if flag else "brief"]
+    if not flag:
+        first, last = headline.rsplit(" ", 1)
+        headline = f"{first} <em>{last}</em>"
+    return f"""<section class="chapter invitation reply" id="{'details' if flag else 'brief'}">
+    <div class="rail">
+      {passage([subject])}
+      <div class="reply-copy"><h2>{headline}</h2><p>{c['limits' if flag else 'contactText']}</p>
+      {action("package" if flag else "info")}</div>
+    </div></section>"""
 
 
 def intro(label, h, body):
@@ -425,45 +464,59 @@ def about():
 
 def enquiry():
     fields = ""
-    for i, (key, field, kind) in enumerate(
-        [
-            ("first", "given-name", "text"),
-            ("last", "family-name", "text"),
-            ("email", "email", "email"),
-            ("tel", "tel", "tel"),
-            ("interest", "interest", "select"),
-            ("message", "message", "textarea"),
-            ("consent", "consent", "checkbox"),
-        ]
-    ):
-        req = i not in [3, 5]
-        attrs = f'id="{field}" name="{field}" aria-describedby="err{i}"' + (" required" if req else "")
+    for key, field, kind in [
+        ("interest", "interest", "select"),
+        ("first", "given-name", "text"),
+        ("last", "family-name", "text"),
+        ("email", "email", "email"),
+        ("tel", "tel", "tel"),
+        ("message", "message", "textarea"),
+        ("consent", "consent", "checkbox"),
+    ]:
+        req = field not in ("tel", "message")
+        attrs = f'id="{field}" name="{field}" aria-describedby="err-{field}"' + (" required" if req else "")
         if kind == "select":
-            values = ["mainTitle", "walk", "private", "dossier", "intros", "list", "web", "media"]
-            options = "".join(f'<option data-kind="{k}">{c[k]}</option>' for k in values)
+            options = "".join(f'<option data-kind="{k}">{c[k]}</option>' for k in subjects)
             elem = f"<select {attrs}>{options}</select>"
         elif kind == "textarea":
-            elem = f'<textarea rows="3" maxlength="4000" {attrs}></textarea>'
+            elem = f'<textarea rows="3" placeholder=" " maxlength="4000" {attrs}></textarea>'
         elif kind == "checkbox":
             elem = f'<input {attrs} type="checkbox">'
         else:
-            elem = f'<input {attrs} autocomplete="{field}" type="{kind}" maxlength="{254 if field=="email" else 40 if field=="tel" else 100}">'
+            elem = f'<input {attrs} autocomplete="{field}" placeholder=" " type="{kind}" maxlength="{254 if field=="email" else 40 if field=="tel" else 100}">'
         label = f'<span>{c[key]}{" *" if req else ""}</span>'
-        fields += f'<div class="field {"full" if i>=4 else ""}"><label for="{field}">{elem+label if i==6 else label+elem}</label><small id="err{i}"></small></div>'
+        wide = " full" if kind in ("textarea", "checkbox", "select") else ""
+        contents = elem + label if kind == "checkbox" else label + elem
+        fields += f'<div class="field{wide}"><label for="{field}">{contents}</label><small id="err-{field}"></small></div>'
     attrs = " ".join(
         f'data-{k}="{c[k]}"'
         for k in ["required", "invalid", "sent", "sending", "failed", "package", "notice"]
     )
-    return f"""<section class="chapter enquiry"><div class="rail grid"><div class="message">
-    <h1>{c['enquiry']}</h1><p class="guidance">{c['contactText']}</p>
-    <div class="study-desk">{contact()}{elevation}</div></div>
+    return f"""<section class="chapter enquiry studio-letter"><div class="rail grid"><div class="message">
+    <h1>{c['enquiry']}</h1>
+    <div class="instructions"><p class="guidance" aria-live="polite">{c['contactText']}</p>
+    <span aria-hidden="true">{title} — {c['notice']}</span></div>
+    {passage(subjects, early=True)}</div>
     <div class="formbox"><form action="https://formsubmit.co/ajax/hello@designbyata.com" method="post" {attrs}>
     <input type="hidden" name="_template" value="table"><input hidden name="_honey" tabindex="-1" autocomplete="off">
     <input type="hidden" name="locale" value="{lang}"><input type="hidden" name="source" value="{link(page)}">
     <input type="hidden" name="project" value="">
-    {fields}<small class="full">{c['privacy']}</small>
+    {fields}<small class="full processing">{c['privacy']}</small>
     <div class="send full"><button type="submit" class="btn">{c['info']}</button></div></form>
-    <p role="status" tabindex="-1" aria-atomic="true"></p></div></div></section>"""
+    <template id="envelope">
+      <svg aria-hidden="true" viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M3 40 60 3l57 37v56H3Z" fill="#f3eee7"/>
+        <g class="note"><path d="M14 74V22h92v52" fill="white"/>
+        <g transform="translate(43 28) scale(.54)" stroke="none" fill="currentColor">
+          <path d="M3 41h6L26 3h1l17 38h5v1H32v-1h6L24 10 11 41h6v1H3z"/>
+          <path fill-rule="evenodd" d="M20 36V12h18C64 12 64 37 39 37H16v-1zm4 0h14C57 36 57 13 38 13H24z"/>
+        </g></g>
+        <path d="M3 40 60 75 117 40V96H3Z" fill="#f3eee7"/>
+        <path d="M3 96 60 61 117 96Z" fill="white"/>
+      </svg>
+    </template>
+    <p role="status" tabindex="-1" aria-atomic="true"></p></div>
+    <div class="study-desk">{contact()}{elevation}</div></div></section>"""
 
 
 def document(missing=False):
@@ -537,15 +590,15 @@ def document(missing=False):
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="page-type" content="service"><meta name="site-kind" content="other">
 <title>{name}</title>
-<style>@view-transition {{navigation:auto}}</style>
+<style>@media (prefers-reduced-motion: no-preference) {{ @view-transition {{navigation:auto}} }}</style>
 <link rel="icon" href="/assets/mark.svg"><link rel="apple-touch-icon" href="/assets/touch.png">
 {preload}
 <link rel="preload" href="/assets/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/system.css">{'<link rel="stylesheet" href="/assets/css/places.css">' if page in ("home","flag") and not missing else ''}{'<link rel="stylesheet" href="/assets/css/sightlines.css">' if page=="flag" else ''}
+<link rel="stylesheet" href="/assets/css/system.css"><link rel="stylesheet" href="/assets/css/correspondence.css">{'<link rel="stylesheet" href="/assets/css/places.css">' if page in ("home","flag") and not missing else ''}{'<link rel="stylesheet" href="/assets/css/sightlines.css">' if page=="flag" else ''}
 {'<link rel="stylesheet" href="/assets/css/workroom.css">' if workroom else ''}{meta}
 <script defer src="/assets/js/site.js"></script>
-{'<script defer src="/assets/js/surface.js"></script>' if page in ("home","flag","projects","about","services") and not missing else ''}
+{'<script defer src="/assets/js/surface.js"></script>' if not missing else ''}
 <script defer src="/assets/js/sequence.js"></script>{'<script defer src="/assets/js/workroom.js"></script>' if workroom else ''}
 {'<script defer src="/assets/js/places.js"></script><script defer src="/assets/js/panorama.js"></script>' if page in ("home","flag") and not missing else ''}
 </head>
