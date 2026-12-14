@@ -553,7 +553,8 @@
       climate = null,
       time = 0,
       ended = !html.classList.contains('assemble');
-    let inView = true;
+    let inView = true,
+      refreshLayers;
     const tree = window.AstraSite;
     function measure() {
       width = windowFrame.clientWidth;
@@ -564,7 +565,11 @@
       const w = Math.max(width, height * ratio * fitHeight),
         h = w / ratio;
       const fx = isHome ? clamp(0.1 + (1.66 - width / height) * 0.62, 0.07, 0.41) : focus[0];
-      x = (width - w) * (portrait && isHome ? 0.662 : fx);
+      // In portrait leave a sliver of sky beside the first slab (x = 665).
+      x =
+        portrait && isHome
+          ? Math.max((width - w) * 0.604, width * 0.07 - (665 / W) * w)
+          : (width - w) * fx;
       y = (height - h) * (portrait && isHome ? 0 : focus[1]);
 
       scene.style.width = w + 'px';
@@ -586,24 +591,30 @@
       const still = motion.matches;
       const phase = still ? 0 : (1 - Math.cos(elapsed * 0.25)) * 0.5;
       const gain = slow ? 0.64 : 1;
-      let extra = 0;
-      if (!ended && painter) {
-        time = Math.min(tree.duration, time + dt * 1000);
+      let extra = 0,
+        sweep = 0,
+        exposure = ended ? 18 : 0;
+      if (!ended && tree) {
+        if (painter) time = Math.min(tree.duration, time + dt * 1000);
         const p = time / tree.duration;
         if (p >= 1 || still) complete();
         else {
           // Column groups advance at a constant rate before a gentler pool fill.
           const progress = p + 0.035 * Math.sin(Math.PI * p);
-          painter(progress * tree.end);
-          extra = 0.047 * (1 - p) ** 2;
+          exposure = progress * tree.end;
+          painter?.(exposure);
+          // The portrait camera follows the projecting terrace back to its
+          // bearings, keeping the curved nose inside the narrow crop.
+          const remaining = 0.5 + 0.5 * Math.cos(p * Math.PI);
+          sweep = portrait ? Math.min(54, height * 0.057) * remaining : 0;
+          extra = 0.022 * remaining;
         }
       }
       const zoom = still ? 1 : 1.016 + 0.031 * phase * gain + extra;
-      const u = still ? 0 : Math.sin(elapsed * 0.235) * 0.006 * width * gain;
+      const u = still ? 0 : sweep + Math.sin(elapsed * 0.235) * 0.006 * width * gain;
       const v = still ? 0 : Math.sin(elapsed * 0.19) * 0.005 * height * gain;
       lens.style.transform = 'translate3d(' + u + 'px,' + v + 'px,0) scale(' + zoom + ')';
-      if (climate && !still)
-        climate(elapsed, ended ? 18 : (time / tree.duration) * tree.end, slow, portrait);
+      if (climate && !still) climate(elapsed, ended ? 18 : exposure, slow, portrait);
     }
     function animate(now) {
       raf = 0;
@@ -623,6 +634,8 @@
     }
     function sync() {
       if (signal.aborted) return;
+      scene.classList.toggle('sleeping', !inView || document.hidden || menu.open);
+      refreshLayers?.();
       if (motion.matches) {
         complete();
         windowFrame.getAnimations().forEach((a) => a.cancel());
@@ -662,21 +675,108 @@
       sync();
     }
 
-    // On Architecture, inspect exact structural layers without replaying the introduction.
+    // Foundation, columns, structure, screens and garden. A single playhead
+    // drives the cutaway, the photographic assembly and its lens.
     function layers() {
       const panel = $('#structure');
       if (!panel) return;
-      const canvas = panel.querySelector('canvas'),
-        buttons = all('[data-at]');
-      let preparation,
-        draw,
+      const mount = panel.querySelector('.study-lens'),
+        canvas = mount.querySelector('canvas'),
+        paper = panel.querySelector('.study'),
+        study = window.AstraStudy?.(paper),
+        buttons = all('[data-at]'),
+        stops = buttons.map((b) => Number(b.dataset.at)),
+        zooms = [1.42, 1.29, 1.018, 1.13, 1];
+      let preparation, draw, water, move;
+      let zoom = 1,
         position = tree.end,
-        target = position,
+        visible = false,
+        frame = 0,
+        last = 0,
+        clock = 0,
         requested = 0;
+
+      // Fit all the layers to the very same crop, even the small water patches.
+      const fit = new ResizeObserver((entries) => {
+        for (const {
+          target,
+          contentRect: { width, height },
+        } of entries) {
+          if (target === paper) {
+            // Match the ink strokes to physical pixels, especially on small screens.
+            paper.width = Math.min(1260, Math.round(width * devicePixelRatio));
+            paper.height = Math.min(918, Math.round(height * devicePixelRatio));
+            study?.(position);
+            continue;
+          }
+          const w = Math.max(width, (height * W) / H);
+          mount.style.width = w + 'px';
+          mount.style.height = (w * H) / W + 'px';
+        }
+      });
+      fit.observe(paper);
+      fit.observe(mount.parentElement);
+      function render(t) {
+        mount.style.setProperty('--magnify', zoom);
+        study?.(t);
+        canvas.hidden = t >= tree.end;
+        if (!canvas.hidden) draw(t);
+      }
+      function advance(now) {
+        frame = 0;
+        const dt = last ? Math.min(100, now - last) : 0;
+        last = now;
+        if (move) {
+          move.elapsed += dt;
+          const f = clamp(move.elapsed / move.duration);
+          const k = 0.5 - 0.5 * Math.cos(f * Math.PI);
+          position = move.from + (move.to - move.from) * k;
+          zoom = move.fromZoom + (move.toZoom - move.fromZoom) * k;
+          if (f === 1) {
+            position = move.to;
+            move = null;
+          }
+          render(position);
+        }
+        clock += dt / 1000;
+        water?.(clock, position, slow, false);
+        if (water || move) frame = requestAnimationFrame(advance);
+      }
+      refreshLayers = () => {
+        cancelAnimationFrame(frame);
+        last = 0;
+        if (motion.matches && move) {
+          position = move.to;
+          zoom = move.toZoom;
+          move = null;
+          render(position);
+        }
+        if (
+          !signal.aborted &&
+          visible &&
+          !motion.matches &&
+          !document.hidden &&
+          !menu.open &&
+          (water || move)
+        )
+          frame = requestAnimationFrame(advance);
+      };
       const ensure = () =>
         (preparation ??= (async () => {
           const [land, frame, coast] = await Promise.all(['land', 'frame', 'coast'].map(readImage));
-          if (!signal.aborted) draw = tree.painter(canvas, { land, frame, coast });
+          if (signal.aborted) return;
+          draw = tree.painter(canvas, { land, frame, coast });
+          if (window.AstraClimate) {
+            const air = document.createElement('div');
+            air.className = 'air';
+            mount.append(air);
+            try {
+              water = window.AstraClimate(air, 0, coast);
+            } catch {
+              air.remove();
+            }
+          }
+          refreshLayers();
         })().catch((err) => {
           preparation = null;
           throw err;
@@ -686,40 +786,48 @@
         try {
           await ensure();
         } catch {
-          if (!signal.aborted)
-            message('The layers could not load. Try again.', 'Katmanlar yüklenemedi. Yeniden deneyin.');
+          if (!signal.aborted && id === requested)
+            message(
+              'The layers could not load. Try again.',
+              'Katmanlar yüklenemedi. Yeniden deneyin.',
+            );
           return;
         }
         if (id !== requested || signal.aborted) return;
         buttons.forEach((btn, i) => btn.setAttribute('aria-pressed', index === i));
         all('.captions p').forEach((p, i) => (p.hidden = i !== index));
         if (!instant) save();
-        target = +buttons[index].dataset.at;
-        const start = position,
-          from = performance.now();
-        const length = clamp(Math.abs(target - start) * 100, 600, 1320);
-        function step(now) {
-          if (id !== requested || signal.aborted) return;
-          const p = instant || motion.matches ? 1 : clamp((now - from) / length);
-          position = start + (target - start) * (0.5 - 0.5 * Math.cos(p * Math.PI));
-          draw(position);
-          canvas.hidden = position >= tree.end;
-          if (p < 1) requestAnimationFrame(step);
+        const to = stops[index];
+        if (instant || motion.matches || to === position) {
+          move = null;
+          zoom = zooms[index];
+          position = to;
+          render(to);
+        } else {
+          // Reversing direction starts at the last drawn exposure.
+          move = {
+            from: position,
+            to,
+            fromZoom: zoom,
+            toZoom: zooms[index],
+            elapsed: 0,
+            duration: clamp(Math.abs(to - position) * 108, 680, 1560),
+          };
         }
-        requestAnimationFrame(step);
+        refreshLayers();
       };
       controls(buttons, select);
-      const load = new IntersectionObserver(
-        (entries) => {
-          if (entries[0].isIntersecting) {
-            load.disconnect();
-            ensure().catch(() => {});
-          }
-        },
-        { rootMargin: '300px' },
-      );
-      load.observe(panel);
-      signal.addEventListener('abort', () => load.disconnect());
+      const watch = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) ensure().catch(() => {});
+        refreshLayers();
+      });
+      watch.observe(panel);
+      signal.addEventListener('abort', () => {
+        fit.disconnect();
+        watch.disconnect();
+        cancelAnimationFrame(frame);
+      });
       return (stage) => {
         const i = buttons.findIndex((btn) => btn.dataset.at === stage);
         if (i >= 0) select(i, true);

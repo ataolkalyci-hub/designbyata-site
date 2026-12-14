@@ -79,11 +79,11 @@ def nav(dest, preview=False):
     image=f'<img src="{prefix}media/{pages[dest][1]}-760.webp" alt="" loading="lazy" width="80" height="54">' if preview else ''
     return f'<a href="{path(dest)}" data-page="{dest}" data-shot="{pages[dest][1]}" {current}>{image}{txt(pages[dest][0])}</a>'
 
-def photo(name,hero=False):
+def photo(name,hero=False,full=False):
     w,h=(1536,1024) if name in ('suite','loggia') else ((1671,941) if name=='roof' else (1672,941))
     url=prefix+'media/'+name
     loading='fetchpriority="high"' if hero else 'loading="lazy" decoding="async"'
-    sizes='' if hero else f'srcset="{url}-760.webp 760w, {url}.webp {w}w" sizes="(max-width: 800px) 95vw, 51vw"'
+    sizes='' if hero or full else f'srcset="{url}-760.webp 760w, {url}.webp {w}w" sizes="(max-width: 800px) 95vw, 51vw"'
     return f'<img class="plate" width="{w}" height="{h}" src="{url}.webp" {sizes} {loading} alt="{esc(photos[name][0])}" data-alt="{esc(photos[name][1])}">'
 
 def story(s,i):
@@ -131,7 +131,8 @@ def stages_section():
     captions=''.join(txt(pair,'p','hidden' if t!=17.2 else '') for t,_,pair in stages)
     return f"""<section id="structure">
     {txt(('Yapının katmanları','Layers of the villa'),'h2')}
-    <div class="section-image">{photo("coast")}<canvas hidden width="1672" height="941" aria-hidden="true"></canvas></div>
+    <canvas class="study" width="1260" height="918" aria-hidden="true"></canvas>
+    <div class="section-image"><div class="study-lens">{photo("coast", full=True)}<canvas hidden width="1672" height="941" aria-hidden="true"></canvas></div></div>
     <div class="stages" role="group" aria-label="Villa Astra">{buttons}</div>
     <div class="captions" aria-live="polite">{captions}</div>
     {link('interiors', ('İç mekânları keşfet','Explore the interiors'))}</section>"""
@@ -211,8 +212,9 @@ def document():
     media=prefix+'media/'+image+'.webp'
     brand=f'<a class="brand" href="{prefix}" data-page="home" data-shot="coast"><img src="{prefix}emblem.svg" width="46" height="46" alt="">ASTRA</a>'
     home=key=='home'
-    scripts=['construction','elements','tour','astra']
-    js=''.join(f'<script defer src="{prefix}{script}.js?v=sections1"></script>' for script in scripts)
+    scripts=['construction','study','elements','tour','astra']
+    versions={'construction':'terraces1','study':'terraces1','astra':'terraces1'}
+    js=''.join(f'<script defer src="{prefix}{script}.js?v={versions.get(script, "sections1")}"></script>' for script in scripts)
     preload=f'<link rel="preload" as="image" href="{prefix}media/land.webp" fetchpriority="high">' if home else ''
     return f"""<!doctype html>
 <html lang="tr" data-base="{prefix}" data-current="{key}">
@@ -229,7 +231,7 @@ def document():
 <link rel="icon" href="{prefix}emblem.svg" type="image/svg+xml">
 {preload}<link rel="preload" as="image" href="{media}">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="{prefix}type/display.woff2">
-<link rel="stylesheet" href="{prefix}astra.css?v=sections1">
+<link rel="stylesheet" href="{prefix}astra.css?v=terraces1">
 <script>
 const root=document.documentElement;
 if (new URLSearchParams(location.search).get('lang')==='en') root.lang='en';
