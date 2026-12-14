@@ -17,7 +17,7 @@
   const salon = Number(stops[1].dataset.angle);
   const tower = host.dataset.tour === "tower";
   const entranceAngle = (progress) => salon - .052 * (1 - ease(progress ** 1.18));
-  let dolly = 1, pitch = 0, returning = null;
+  let dolly = 1, pitch = 0, returning = null, fromCover = false;
   let halfView, halfOpening, offset;
   const wave = window.studioMotion?.wave ?? "cubic-bezier(.37,0,.63,1)";
   let still = reduced.matches, index=0, intent=0;
@@ -185,7 +185,7 @@
       if (returning) angle += back * returning.offset;
     }
     if (door.hidden) reveal();
-    if (flight === 1 && !returning) drift();
+    if (flight === 1 && !returning) { fromCover = false; drift(); }
   }
   function takeControl() {
     if (returning) {
@@ -242,6 +242,7 @@
     } else last=0;
   }
   function finish(){
+    fromCover = false;
     flight=zoom=dolly=1;
     pitch=tower && !index ? -3.4 : 0;
     returning=null;
@@ -655,6 +656,84 @@
     breathe();
     watch(suite);
   }
+  // At the current camera position, find the sunlit window in the
+  // 2116 × 743 coast photograph. Keep the link native until the room loads.
+  const entry = document.querySelector(".hero.home .enter-view");
+  // Hand over the entire shot, including the last metres inside the
+  // doorway. An ordinary scroll into the tour still gets its own entrance.
+  function handOver() {
+    if (!fromCover) return;
+    finish();
+    drift();
+  }
+  if (entry) for (const type of ["wheel","pointerdown","keydown","popstate"])
+    window.addEventListener(type, handOver, { passive:true, capture:true });
+  if (entry) window.addEventListener("popstate", () => {
+    if (location.hash === entry.hash) {
+      if (ready && document.activeElement === entry) look.focus({preventScroll:true});
+    } else if ((!location.hash || location.hash === "#start") && host.contains(document.activeElement)) {
+      entry.focus({preventScroll:true});
+    }
+  });
+  entry?.addEventListener("click", event => {
+    if (!ready || event.defaultPrevented || event.button || event.altKey || event.metaKey ||
+        event.ctrlKey || event.shiftKey) return;
+    if (index) visit(0);
+    const home = entry.closest(".home");
+    const coast = home.querySelector(".scene");
+    const bounds = coast.getBoundingClientRect();
+    const plate = home.querySelector(".base").getBoundingClientRect();
+    const x = plate.left + plate.width * (1662 / 2116);
+    const y = plate.top + plate.height * (323 / 743);
+    const page = document.documentElement;
+    if (!door?.naturalWidth || x < 0 || x > innerWidth || y < document.querySelector("header").offsetHeight ||
+        y > innerHeight || page.classList.contains("to-salon")) return;
+
+    event.preventDefault();
+    // One history step. Setting location.hash here would make WebKit scroll
+    // a second time and take keyboard focus back from the panorama.
+    if (location.hash !== entry.hash) history.pushState(null, "", entry.hash);
+    const start = scrollY;
+    page.classList.add("to-salon");
+    host.scrollIntoView({behavior:"instant"});
+    look.focus({preventScroll:true});
+    if (reduced.matches) {
+      page.classList.remove("to-salon");
+      return;
+    }
+    fromCover = flight < 1 && !index;
+    home.style.setProperty("--bay-offset", scrollY - start + "px");
+    const room = host.getBoundingClientRect();
+    const dx = x - (room.left + room.width / 2);
+    const dy = y - (room.top + room.height / 2);
+    // The jamb grows vertically first. Both planes share the same clock
+    // until the room fills the screen and its own camera carries on.
+    const timing = { duration: 1100, easing: wave };
+    const origin = `${x - bounds.left}px ${y - bounds.top}px`;
+    const approach = coast.animate([
+      { transformOrigin: origin, transform: "scale(1)", opacity: 1 },
+      { transformOrigin: origin, transform: "scale(1.19)", opacity: .62 },
+    ], timing);
+    const opening = host.animate([
+      { transform: `translate(${dx}px,${dy}px) scale(.55)`, clipPath: "inset(50% 50%)" },
+      { transform: `translate(${dx * .62}px,${dy * .62}px) scale(.8)`, clipPath: "inset(16% 33%)" },
+      { transform: "none", clipPath: "inset(0% 0%)" },
+    ], timing);
+    const controller = new AbortController();
+    const stop = () => opening.cancel();
+    const options = { signal:controller.signal, passive:true, capture:true };
+    for (const type of ["pointerdown","wheel","keydown","resize","pagehide","popstate"])
+      window.addEventListener(type, stop, options);
+    reduced.addEventListener("change", stop, options);
+    const release = () => {
+      controller.abort();
+      approach.cancel();
+      page.classList.remove("to-salon");
+      home.style.removeProperty("--bay-offset");
+    };
+    opening.finished.then(release,release);
+  });
+
   const nearby=new IntersectionObserver(([entry])=>{
     if(!entry.isIntersecting)return;
     nearby.disconnect();
