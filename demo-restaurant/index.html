@@ -21,12 +21,13 @@
     <link rel="canonical" href="https://designbyata.com/demo-restaurant/" />
     <link rel="icon" href="mark.svg" />
     <link rel="preload" href="fonts/instrumentserif-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="preload" href="fonts/instrumentserif-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=hearth1" />
     <link rel="stylesheet" href="/assets/css/shops.css" />
     <script defer src="/assets/js/booking.js"></script>
-    <script defer src="script.js"></script>
+    <script defer src="script.js?v=hearth1"></script>
     <script defer src="/assets/js/demos.js"></script>
-    <script defer src="heat.js"></script>
+    <script defer src="heat.js?v=hearth1"></script>
   </head>
   <body id="top">
     <svg class="icon-library" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -60,7 +61,8 @@
     </header>
     <main id="main" tabindex="-1">
       <section class="garden-hero">
-        <div class="hero-image" data-study="grove">
+        <button class="photo hero-image" type="button" data-study="grove" data-photo data-dish="branzino"
+                aria-label="View whole branzino and add it to your menu">
           <img
             src="images/hero.webp"
             alt="Whole grilled branzino, lemon, and bread on a sunlit dinner table"
@@ -70,14 +72,10 @@
             srcset="images/hero-small.webp 736w, images/hero.webp 1440w"
             sizes="(max-width: 740px) 100vw, (min-width: 1500px) 720px, 52vw"
           />
-
-        </div>
+          <span class="enlarge" aria-hidden="true">Whole branzino <svg class="icon"><use href="#i-out"/></svg></span>
+        </button>
         <div class="hero-card">
-          <p class="label">Restaurant demo · Coconut Grove</p>
-          <h1>
-            A table<br />
-            <em>in the Grove.</em>
-          </h1>
+          <h1><span>A table</span> <em>in the Grove.</em></h1>
           <p>
             Wood-fired fish, warm bread, and something bright from the garden.
             Dinner is better passed around.
@@ -86,20 +84,28 @@
             <a class="btn" href="#booking">Reserve a table</a
             ><a href="#menu" class="line-link">View menu <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-down"></use></svg></a>
           </div>
+          <p class="demo-line">Restaurant demo · Coconut Grove, Miami</p>
         </div>
       </section>
       <section class="section wrap menu" id="menu">
         <div class="menu-title">
-          <p class="label">From the kitchen</p>
           <h2>The dinner <em>menu.</em></h2>
           <p>
-            Dinner from 5 pm, Tuesday to Sunday.<br />Select dishes to plan a meal in US dollars.
+            Dinner from 5 pm, Tuesday to Sunday.<br />Tap a dish to circle its price. All prices in USD.
           </p>
         </div>
         <div class="menu-grid">
           <section class="menu-group">
-            <h3>To share</h3>
-            <div class="dish">
+            <h3>To share<svg class="engraving" viewBox="0 0 100 54" aria-hidden="true">
+                <path d="M5 48C29 41 40 21 84 14M24 39Q34 30 32 16M41 29Q54 30 72 25M58 22Q66 13 68 7"/>
+                <path d="M24 38Q11 31 22 8Q33 25 24 38ZM23 35Q20 26 22 15M34 32C24 12 47 8 49 4Q47 24 34 32ZM34 30Q36 19 45 10M45 26Q47 11 63 3Q63 22 45 26ZM49 22L60 8M68 17Q79 2 94 11Q85 19 68 17ZM76 15L87 12"/>
+                <path d="M20 41Q35 53 54 44Q41 36 20 41ZM27 42L48 45M53 29Q66 39 88 22Q69 20 53 29ZM61 29L81 24"/>
+                <ellipse cx="14" cy="30" rx="5.4" ry="8" transform="rotate(-24 14 30)"/>
+                <ellipse cx="43" cy="34" rx="8" ry="5" transform="rotate(-13 43 34)"/>
+                <path d="M12 26Q10 30 15 35M39 35Q41 37 47 35M58 21Q70 24 72 17Q66 14 58 21Z"/>
+              </svg>
+            </h3>
+            <div class="dish" id="feta">
               <div>
                 <h4>Whipped feta</h4>
                 <p>Sheep’s milk feta, thyme honey, warm flatbread</p>
@@ -122,8 +128,14 @@
             </div>
           </section>
           <section class="menu-group">
-            <h3>From the fire</h3>
-            <div class="dish">
+            <h3>From the fire<svg class="engraving" viewBox="0 0 100 54" aria-hidden="true">
+                <path d="M3 30Q12 20 28 16Q49 11 76 27Q87 15 96 16Q92 24 90 29Q93 36 96 42Q86 41 77 32C51 45 24 50 5 34L11 32Z"/>
+                <path d="M24 18Q34 29 23 40M22 24Q26 33 19 36M29 30Q49 26 75 29M29 32Q38 38 47 32L30 30M26 16Q30 10 39 7L62 18L59 20M32 16L37 10M38 15L40 10M44 16L45 12M49 17L50 14M31 42L39 48L44 42M52 41L64 45L61 39M79 28L92 20M80 30L89 27M80 31L93 39"/>
+                <circle cx="16" cy="27" r="3"/><circle cx="16" cy="27" r=".9" fill="currentColor"/>
+                <path d="M29 18Q50 18 69 26M30 20Q43 20 61 25M33 23L35 25L33 27M38 23L40 25L38 27M43 23L45 25L43 27M48 24L50 26M30 36L34 41M35 37L39 41M40 37L44 41M45 36L49 40M50 35L54 39M55 34L59 38M60 34L63 36M65 33L67 34"/>
+              </svg>
+            </h3>
+            <div class="dish" id="branzino">
               <div>
                 <h4>Whole branzino</h4>
                 <p>Charcoal-grilled, with capers and grilled lemon</p>
@@ -146,8 +158,13 @@
             </div>
           </section>
           <section class="menu-group">
-            <h3>Something sweet</h3>
-            <div class="dish">
+            <h3>Something sweet<svg class="engraving" viewBox="0 0 100 54" aria-hidden="true">
+                <path d="M13 30A20 20 0 0 0 52 35M13 30Q11 11 32 10Q43 9 49 20M30 12Q38 4 46 3M36 7Q23 -1 10 7Q22 13 36 7ZM17 6L34 7M39 7Q54 -1 71 11Q56 16 39 7ZM42 7L64 10"/>
+                <path d="M43 22Q52 57 84 38Q92 31 92 22Q73 16 43 22ZM43 22Q50 64 82 44Q90 39 92 22ZM48 23Q65 18 87 23Q80 41 62 37Q51 35 48 23Z"/>
+                <path d="M49 24L67 22L86 24M52 30L67 22L57 35M65 37L67 22L74 36M82 31L67 22M16 27Q17 40 29 45M20 34L23 38M20 20L21 19M27 17L28 16M32 19L33 18M23 25L24 24M40 23L39 27M41 31L38 36M44 36L41 42M47 41L44 45"/>
+              </svg>
+            </h3>
+            <div class="dish" id="cake">
               <div>
                 <h4>Olive oil cake</h4>
                 <p>Pistachio, citrus, and thick yogurt cream</p>
@@ -162,8 +179,11 @@
               <strong>$13</strong>
             </div>
           </section>
+          <a href="#meal" id="tally" hidden>
+            <span></span> Review selection <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+          </a>
         </div>
-        <div id="meal" hidden>
+        <div id="meal" hidden tabindex="-1">
           <div><p class="label">Your selection</p><p id="meal-total" role="status"></p></div>
           <button type="button" id="reset-meal" class="text-action">Clear selection</button>
           <a class="btn" href="#booking">Choose a table</a>
@@ -174,14 +194,13 @@
           <img
             src="images/room.webp"
             alt="Arched doorway and wooden chairs in the terracotta dining room"
-            width="640"
-            height="640"
+            width="621"
+            height="621"
             loading="lazy"
             decoding="async"
           />
         </div>
         <div class="story-copy">
-          <p class="label">Our story</p>
           <h2>It starts<br /><em>with an ember.</em></h2>
           <p>
             Before the first table is set, the kitchen lights the wood oven.
@@ -198,7 +217,6 @@
       <section class="section wrap" id="gallery">
         <div class="section-head">
           <div>
-            <p class="label">Gallery</p>
             <h2>Around <em>the table.</em></h2>
           </div>
         </div>
@@ -212,39 +230,39 @@
             <img
                 src="images/oven.webp"
               alt="Flatbread being prepared beside the wood oven"
-              width="640"
-              height="640"
+              width="621"
+              height="621"
               loading="lazy"
               decoding="async"
-            /><span class="enlarge" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></span></button
+            /><span class="enlarge" aria-hidden="true">The wood oven <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></span></button
           ><button
             type="button"
-            class="photo" data-study="olive"
+            class="photo" data-study="olive" data-dish="feta"
             data-photo
             aria-label="Enlarge photo: Whipped feta with olive oil and grilled flatbread"
           >
             <img
                 src="images/feta.webp"
               alt="Whipped feta with olive oil and grilled flatbread"
-              width="640"
-              height="640"
+              width="621"
+              height="621"
               loading="lazy"
               decoding="async"
-            /><span class="enlarge" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></span></button
+            /><span class="enlarge" aria-hidden="true">Whipped feta <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></span></button
           ><button
             type="button"
-            class="photo" data-study="pistachio"
+            class="photo" data-study="pistachio" data-dish="cake"
             data-photo
             aria-label="Enlarge photo: Pistachio olive oil cake with citrus and yogurt cream"
           >
             <img
                 src="images/cake.webp"
               alt="Pistachio olive oil cake with citrus and yogurt cream"
-              width="640"
-              height="640"
+              width="621"
+              height="621"
               loading="lazy"
               decoding="async"
-            /><span class="enlarge" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></span>
+            /><span class="enlarge" aria-hidden="true">Olive oil cake <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></span>
           </button>
         </div>
         <div class="reviews" aria-label="Sample guest reviews">
@@ -266,9 +284,26 @@
       </section>
       <section class="booking" id="booking">
         <div class="wrap section split">
-          <div>
-            <p class="label">Reservations</p>
+          <div class="invitation">
             <h2>Save <em>a seat.</em></h2>
+            <svg class="setting" viewBox="-129 -74 258 148" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <defs>
+                <g id="place">
+                  <path d="M-17 21q17 4 34 0l-1 7q-16 3-32 0Z"/>
+                  <circle r="14.5"/><circle r="11"/>
+                  <path d="M-17 10V-2c-4 0-3-5-3-9m3 8v-8m0 9c4 0 3-6 3-9M18 10v-22q-5 3-3 12h3"/>
+                  <circle r="4" cx="13" cy="-17"/>
+                </g>
+              </defs>
+              <rect x="-92" y="-57" width="184" height="114" rx="50"/>
+              <ellipse rx="14" ry="8" transform="rotate(-18)"/>
+              <path d="M-8 3L8-4M-6 2l2-4M0 0l6 1M-25-3l-5 6m6-5-4 6"/>
+              <circle cx="27" cy="1" r="5"/><circle cx="33" cy="-8" r="3"/>
+              <g class="seats">
+                <use href="#place"/><use href="#place"/><use href="#place"/>
+                <use href="#place"/><use href="#place"/><use href="#place"/>
+              </g>
+            </svg>
             <p class="intro">
               Choose a table for one to six. Dinner lasts 90 minutes. Your menu selections will appear in the preview.
             </p>
@@ -320,7 +355,6 @@
       </section>
       <section id="visit" class="section wrap visit">
         <div>
-          <p class="label">Come by</p>
           <h2>In <em>Coconut Grove.</em></h2>
           <address>
             Commodore Plaza at Grand Avenue<br />Coconut Grove, Miami, FL 33133
@@ -369,13 +403,28 @@
         <a class="line-link" href="#top">Back to top <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-up"></use></svg></a>
       </div>
 
-</footer>
+    </footer>
+    <template id="pencil">
+      <svg class="stroke" viewBox="0 0 72 46" fill="none" aria-hidden="true">
+        <path pathLength="1" d="M52 6C37 0 4 11 3 25C2 42 37 46 59 33C81 19 58 -1 25 9C19 11 11 16 9 19"/>
+      </svg>
+    </template>
     <dialog id="lightbox" aria-label="Gallery viewer">
       <div class="viewer-tools">
         <span id="position" aria-live="polite"></span
         ><button type="button" data-close>Close <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-close"></use></svg></button>
       </div>
-      <img id="full-photo" draggable="false" alt="" />
+      <div class="plate-frame">
+        <img id="full-photo" src="images/hero-small.webp" loading="lazy" draggable="false" alt="" />
+      </div>
+      <div class="plate-notes">
+        <div class="recipe" aria-live="polite" aria-atomic="true">
+          <h2></h2>
+          <p></p>
+        </div>
+        <button type="button" id="mark-dish" class="btn" hidden></button>
+        <a class="line-link" href="#menu">Dinner menu <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
+      </div>
       <div class="viewer-tools">
         <button type="button" id="prev"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-left"></use></svg> Previous</button
         ><button type="button" id="next">Next <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-right"></use></svg></button>
