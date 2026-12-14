@@ -109,8 +109,12 @@ footer a.under {
 .open {
   display: none;
 }
-.tools {margin-right:-8px}
-.tools .langs {margin-right:0}
+.tools {
+  margin-right: -8px;
+}
+.tools .langs {
+  margin-right: 0;
+}
 #menu {
   background: var(--paper);
   width: 100%;
@@ -273,119 +277,136 @@ small {
 .aerial img {
   object-position: center 3%;
 }
-.aerial canvas {
+.aerial .flow {
   position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 34%;
-  height: 36%;
-  mask-image: radial-gradient(ellipse at 80% 45%, black, transparent 78%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
-.aerial .breakers {
-  left:0;
-  right:auto;
-  width:32.62%;
-  height:29.24%;
-  mask-image:none;
-  pointer-events:none;
+.aerial.underway .froth {
+  display: none;
+}
+#current [aria-hidden="true"] .float-photo {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow,
+  .sea-effect,
+  .froth {
+    display: none;
+  }
 }
 /* Keep the moving water registered to the original 4:5 photograph,
    including in frames wider or taller than the photograph. */
 @supports (aspect-ratio: 1) {
   .aerial {
-    inset:3% auto auto 50%;
-    translate:-50% -3%;
-    min-width:100%;
-    min-height:100%;
-    aspect-ratio:1122/1402;
+    inset: 3% auto auto 50%;
+    translate: -50% -3%;
+    min-width: 100%;
+    min-height: 100%;
+    aspect-ratio: 1122/1402;
   }
-  .aerial img {position:absolute; inset:0}
+  .aerial img {
+    position: absolute;
+    inset: 0;
+  }
 }
-@media screen and (prefers-reduced-motion:no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   .aerial::after {
-    content:"";
-    position:absolute;
-    inset:5% 13% 33% 30%;
-    clip-path:polygon(41% 0, 84% 70%, 4% 92%);
-    background:linear-gradient(116deg, transparent 38%, #fff9e4 53%, transparent 65%);
-    animation:windward 9.8s var(--sine) alternate -4.5s infinite paused;
+    content: "";
+    position: absolute;
+    /* The sunlight changes intensity inside the main. Its outline must
+       never drift across the gap between the two sails. */
+    inset: 0;
+    pointer-events: none;
+    clip-path: polygon(53.3% 10%, 56.4% 39%, 58.2% 55.4%, 32.9% 62.5%);
+    background: radial-gradient(ellipse 16% 26% at 49% 42%, #fff8da, transparent);
+    animation: windward 9.8s var(--sine) alternate -4.5s infinite paused;
   }
-  @supports (aspect-ratio:1) {
+  @supports (aspect-ratio: 1) {
     /* Animate only the two photographed crests behind the stern. */
     .froth {
-      pointer-events:none;
-      position:absolute;
-      inset:auto auto 0 0;
-      width:30%;
-      height:29%;
-      mask-image:linear-gradient(140deg,transparent 7%, black 38% 58%,transparent 86%),
-        radial-gradient(ellipse 96% 89% at 10% 78%,black 50%,transparent 94%);
-      mask-composite:intersect;
+      pointer-events: none;
+      position: absolute;
+      inset: auto auto 0 0;
+      width: 30%;
+      height: 29%;
+      mask-image:
+        linear-gradient(140deg, transparent 7%, black 38% 58%, transparent 86%),
+        radial-gradient(ellipse 96% 89% at 10% 78%, black 50%, transparent 94%);
+      mask-composite: intersect;
     }
-    .froth::before,.froth::after {
-      content:"";
-      position:absolute;
-      inset:0;
-      background:var(--photo) left bottom / 333.334% 344.828% no-repeat;
-      animation:astern 7s var(--sine) infinite -1.7s paused;
+    .froth::before,
+    .froth::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--photo) left bottom / 333.334% 344.828% no-repeat;
+      animation: astern 7s var(--sine) infinite -1.7s paused;
     }
-    .froth::after {animation-delay:-5.2s}
+    .froth::after {
+      animation-delay: -5.2s;
+    }
     html:not(.inactive):not(:has(dialog[open])) .active .froth::before,
-    html:not(.inactive):not(:has(dialog[open])) .active .froth::after { animation-play-state:running; }
+    html:not(.inactive):not(:has(dialog[open])) .active .froth::after {
+      animation-play-state: running;
+    }
   }
-  .vessel .sails {
-    transform-origin:0 13px;
-    animation:heel 3.85s var(--sine) alternate -2.6s infinite paused;
+  .label[data-live] svg {
+    overflow: hidden;
   }
-  .label[data-live] svg { overflow:hidden; }
-  .label[data-live] path { animation:wave-mark 10s var(--sine) alternate -3.5s infinite paused; }
-  [data-live] figure::after {
-    content:"";
-    position:absolute;
-    inset:62% -5% -3%;
-    background:url(../assets/media/swell.webp) center/cover;
-    mask-image:linear-gradient(transparent, black 43%);
-    animation:chop 6.3s var(--sine) alternate -1.8s infinite paused;
+  .label[data-live] path {
+    animation: wave-mark 10s var(--sine) alternate -3.5s infinite paused;
   }
-  #skyline figure::after {
-    inset:56% 69% 23% 5%;
-    mask-image:radial-gradient(closest-side, black 15%,transparent);
-  }
-  #stilts figure::after { inset:65% -5% -3%;animation-delay:-5.3s; }
   .receipt .seal svg path:first-child {
-    transform-origin:20px 11px;
-    animation:pennant 4.45s var(--sine) alternate -1.3s infinite paused;
+    transform-origin: 20px 11px;
+    animation: pennant 4.45s var(--sine) alternate -1.3s infinite paused;
   }
-  html:not(.inactive):not(:has(dialog[open])) :is(.active .sails,.active .seal path,.label.active path),
-  html:not(.inactive):not(:has(dialog[open])) :is(.active .aerial,#current .active figure)::after {
-    animation-play-state:running;
+  html:not(.inactive):not(:has(dialog[open])) :is(.active .seal path, .label.active path),
+  html:not(.inactive):not(:has(dialog[open])) .active .aerial::after {
+    animation-play-state: running;
   }
 }
 @keyframes astern {
-  0% { opacity:0; transform:translate3d(0,0,0) }
-  20% { opacity:.89 }
-  55% { opacity:.65 }
-  100% { opacity:0; transform:translate3d(-33%,26%,0) }
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    opacity: 0.89;
+  }
+  55% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-33%, 26%, 0);
+  }
 }
 @keyframes windward {
-  from { opacity:.035; transform:translateX(-12%) }
-  to { opacity:.19; transform:translateX(10%) }
-}
-@keyframes chop {
-  from { opacity:.1; transform:translate(-2.5%,1.6%) }
-  to { opacity:.48; transform:translate(2.5%,-1.6%) }
-}
-@keyframes heel {
-  from {transform:rotate(-3deg)}
-  to {transform:rotate(7deg)}
+  from {
+    opacity: 0.025;
+  }
+  to {
+    opacity: 0.18;
+  }
 }
 @keyframes pennant {
-  from {transform:skewY(-4deg) scaleX(.93)}
-  to {transform:skewY(3deg)}
+  from {
+    transform: skewY(-4deg) scaleX(0.93);
+  }
+  to {
+    transform: skewY(3deg);
+  }
 }
 @keyframes wave-mark {
-  from {transform:translateX(0)}
-  to {transform:translateX(22px)}
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(22px);
+  }
 }
 .section,
 .ship {
@@ -398,175 +419,671 @@ small {
 .ship h2 {
   margin-top: 18px;
 }
+/* A chart table and a view from deck share one horizon. */
+#sails {
+  scroll-margin-top: -16px;
+  padding-block: clamp(32px, 5.25svh, 96px) clamp(44px, 6svh, 112px);
+  -webkit-tap-highlight-color: rgb(171 69 44 / 0.16);
+}
+#sails header {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: clamp(23px, 3.8svh, 60px);
+}
+#sails h2 {
+  font-size: clamp(50px, 4.75vw, 104px);
+  margin: 0;
+}
 .optn {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(26px, 3.3vw, 82px);
-  margin-bottom: clamp(38px, 4.8vw, 110px);
+  gap: clamp(18px, 3vw, 78px);
+  margin-bottom: clamp(20px, 3.5svh, 60px);
 }
 .optn button {
   position: relative;
-  text-align: left;
-  gap: 1.5vw;
+  gap: 1vw;
   min-width: 0;
+  text-align: left;
   border-block: 1px solid var(--line);
-  padding: 23px 0;
+  padding: clamp(14px, 2.1svh, 32px) 0;
 }
-.optn button:after {
+.optn button::after {
   content: "";
   position: absolute;
-  bottom: -1px;
-  left: 0;
-  right: 0;
+  inset: auto 0 -1px;
   height: 2px;
   background: var(--accent);
   transform: scaleX(0);
-  transition: transform 0.38s var(--ease);
   transform-origin: left;
+  transition: transform 0.4s var(--ease);
 }
-.optn svg {
-  margin-left: auto;
-  opacity: 0;
-  transform: translateX(-8px);
-  transition:
-    transform 0.38s var(--ease),
-    opacity 0.38s var(--ease);
-}
-.optn button[aria-pressed="true"] svg {
-  opacity: 1;
+.optn button[aria-pressed="true"]::after {
   transform: none;
 }
-.optn button[aria-pressed="true"]:after {
-  transform: scaleX(1);
-}
 .index {
+  font: italic 400 clamp(20px, 1.54vw, 40px)/1 var(--serif);
   color: var(--accent);
-  font-size: 13px;
-  align-self: start;
-  margin-top: 0.55em;
+  font-variant-numeric: lining-nums;
 }
 .short {
-  font: 400 clamp(27px, 2.45vw, 58px)/1.1 var(--serif);
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font: 400 clamp(22px, 1.85vw, 54px)/1.12 var(--serif);
   letter-spacing: -0.025em;
 }
 .short small {
-  display: block;
-  letter-spacing: 0;
+  flex: none;
   font:
-    400 14px/1.4 Inter,
+    400 clamp(12px, 0.92vw, 19px)/1.5 Inter,
     sans-serif;
-  margin-top: 10px;
+  letter-spacing: 0;
+  white-space: nowrap;
 }
 .short b {
-  margin-inline: 6px;
+  font-weight: 400;
+  margin-inline: 1px;
+}
+.optn svg {
+  display: none;
 }
 .split {
   display: grid;
-  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
-  gap: clamp(50px, 8vw, 225px);
-  align-items: center;
+  grid-template-columns: minmax(0, 1.34fr) minmax(0, 1fr);
+  gap: clamp(30px, 4.05vw, 112px);
 }
 .plot {
   position: relative;
+  aspect-ratio: 900/636;
+  isolation: isolate;
+  background: #10494e;
+}
+.plot .coast,
+.chart,
+.logbook svg,
+.logbook img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 .chart {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 700/608;
-  stroke-linejoin: round;
+  stroke: none;
+  fill: none;
+  overflow: hidden;
 }
 .place {
   font:
-    500 20px Inter,
+    400 21px/1 Inter,
     sans-serif;
-  letter-spacing: -0.02em;
+  stroke-width: 6;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  text-anchor: middle;
 }
 .place .city {
-  font:
-    400 40px EB,
-    serif;
+  font: 400 54px/1 var(--serif);
+  letter-spacing: -0.035em;
 }
 .place .sea {
-  font:
-    italic 400 36px EB,
-    serif;
-  fill: #375962;
+  font: italic 400 29px/1 var(--serif);
+  opacity: 0.83;
+  letter-spacing: 0.016em;
+}
+.tracks {
+  stroke: #bed9cd;
+  stroke-width: 1.8;
+  stroke-dasharray: 3 8;
+  stroke-linecap: round;
 }
 [data-course] {
-  opacity: 0;
-  transition: opacity 0.36s var(--ease);
+  opacity: 0.54;
+  transition: opacity 0.42s var(--ease);
 }
-.plot[data-active="skyline"] [data-course="skyline"],
-.plot[data-active="cape"] [data-course="cape"],
-.plot[data-active="stilts"] [data-course="stilts"] {
+.tracks [aria-current="true"] {
   opacity: 1;
+  stroke: #ffdd9d;
+  stroke-width: 3;
+  stroke-dasharray: 9 7;
+}
+.voyage {
+  pointer-events: none;
 }
 .target {
+  position: absolute;
   display: grid;
   place-items: center;
-  position: absolute;
-  width: clamp(48px, 3vw, 76px);
-  aspect-ratio: 1;
   translate: -50% -50%;
+  width: clamp(48px, 7.2%, 110px);
+  aspect-ratio: 1;
 }
 .target.skyline {
-  left: 49.14%;
-  top: 16.28%;
+  left: 59.7%;
+  top: 19.2%;
 }
 .target.cape {
-  left: 67.57%;
-  top: 75.33%;
+  left: 67.3%;
+  top: 87.55%;
 }
 .target.stilts {
-  left: 45.57%;
-  top: 85.19%;
+  left: 42.45%;
+  top: 91.3%;
 }
 .target span {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 72%;
+  width: 67%;
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--paper);
-  border: 1px solid var(--accent);
-  color: var(--accent);
-  font-size: clamp(12px, 0.85vw, 20px);
-  font-weight: 500;
+  color: var(--ink);
+  font:
+    500 clamp(12px, 1vw, 20px)/1 Inter,
+    sans-serif;
+  isolation: isolate;
+  transition: color 0.38s var(--ease);
+}
+.target span::before,
+.target span::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  z-index: -1;
+  transition:
+    transform 0.48s var(--ease),
+    opacity 0.48s var(--ease);
+}
+.target span::before {
+  inset: 1px;
+  background: var(--accent);
+  opacity: 0;
+}
+.target span::after {
+  inset: -5px;
+  border: 1px solid #f7f0d9;
+  opacity: 0;
 }
 .target[aria-pressed="true"] span {
-  color: #fff;
-  background: var(--accent);
-  box-shadow: 0 0 0 3px var(--paper);
+  color: white;
 }
-.vessel {
-  pointer-events: none;
+.target[aria-pressed="true"] span::before {
+  opacity: 1;
+}
+.target[aria-pressed="true"] span::after,
+.target:focus-visible span::after {
+  opacity: 1;
+}
+.target:focus-visible {
+  outline: none;
+}
+.target:focus-visible span::after {
+  border: 2px solid var(--paper);
+  outline: 1px solid var(--ink);
+  outline-offset: 1px;
 }
 .annotation {
-  align-items: start;
-  gap: 15px;
+  gap: 12px;
   font-size: 12px;
-  margin-top: 17px;
+  line-height: 1.45;
+  margin-top: 14px;
 }
 .annotation svg {
-  max-width: 29px;
+  width: 29px;
+  flex: none;
 }
 .passage {
-  padding-right: 1vw;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  position: relative;
+}
+#current {
+  touch-action: pan-y pinch-zoom;
+  display: grid;
+  width: 100%;
+  isolation: isolate;
+}
+#current article {
+  grid-area: 1/1;
+  min-width: 0;
+}
+#current article[aria-hidden="true"] {
+  pointer-events: none;
 }
 .passage figure {
-  aspect-ratio: 1.64;
+  aspect-ratio: 1.74;
   position: relative;
   overflow: hidden;
-  margin-bottom: clamp(26px, 2.7vw, 82px);
+  margin-bottom: clamp(20px, 2.65svh, 48px);
+  background: #114c52;
+}
+.passage img {
+  position: absolute;
+  inset: 0;
+}
+#cape img {
+  object-position: 50% 8%;
+}
+#skyline img {
+  object-position: 50% 57%;
+}
+#stilts img {
+  object-position: 50% 44%;
+}
+#current article[aria-hidden="true"] figure {
+  visibility: hidden;
+}
+#current article.departing figure {
+  visibility: visible;
+  z-index: 1;
+}
+#current article[aria-hidden="false"] figure {
+  z-index: 2;
+}
+#current article[aria-hidden="true"] :is(h3, p) {
+  visibility: hidden;
+}
+#current h3 {
+  font: italic 400 clamp(36px, 3.3vw, 86px)/1 var(--serif);
+  letter-spacing: -0.034em;
 }
 .passage .body {
-  margin: 16px 0 18px;
-  min-height: calc(1.75em * 4);
+  font-size: clamp(15px, 1.1vw, 24px);
+  line-height: 1.58;
+  max-width: 55ch;
+  margin: 14px 0 10px;
 }
 .passage .under {
   gap: 22px;
   font-size: 16px;
+  min-height: 48px;
+  margin-top: auto;
 }
+.retry:not(:empty) {
+  font-size: 14px;
+  color: var(--accent);
+  margin-top: 10px;
+}
+.logbook,
+.log-note {
+  display: none;
+}
+.receipt:has(.follow:not([hidden])) .logbook,
+.receipt:has(.follow:not([hidden])) .log-note {
+  display: block;
+}
+.logbook {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 900/636;
+  margin-top: 20px;
+  width: 100%;
+}
+.logbook svg {
+  stroke: #ffdd9d;
+  stroke-width: 6;
+  stroke-dasharray: 12 7;
+}
+.logbook circle {
+  stroke-dasharray: none;
+}
+.receipt .log-note {
+  margin: 8px 0 0;
+}
+@media print {
+  .receipt .logbook,
+  .receipt .log-note {
+    display: block;
+  }
+  .receipt .logbook {
+    width: 100%;
+  }
+  .receipt #dest {
+    margin-top: 14px;
+  }
+}
+@media (min-width: 1700px) {
+  .passage figure {
+    aspect-ratio: 1.62;
+  }
+  .passage .body {
+    margin-block: 24px;
+  }
+}
+@media (max-width: 1200px) {
+  .short {
+    display: grid;
+    gap: 4px;
+  }
+  .short small {
+    font-size: 13px;
+  }
+  .optn button {
+    gap: 14px;
+    padding-block: 14px;
+  }
+  .optn .index {
+    align-self: flex-start;
+    padding-top: 0.12em;
+  }
+  .short > span {
+    font-size: clamp(22px, 2.39vw, 29px);
+  }
+  .split {
+    gap: 3.4vw;
+    grid-template-columns: minmax(0, 1.23fr) minmax(0, 1fr);
+  }
+  .passage figure {
+    aspect-ratio: 1.94;
+    margin-bottom: 20px;
+  }
+  .passage .body {
+    margin: 10px 0 4px;
+    line-height: 1.53;
+  }
+  #sails header .label {
+    font-size: 10px;
+  }
+}
+@media (max-width: 940px) {
+  #sails header .label svg {
+    display: none;
+  }
+  #sails h2 {
+    font-size: 4.9vw;
+  }
+  .place {
+    font-size: 24px;
+  }
+  .split {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 26px;
+  }
+  .passage figure {
+    aspect-ratio: 2.15;
+    margin-bottom: 15px;
+  }
+  .optn button {
+    gap: 10px;
+  }
+  .passage .body {
+    font-size: 14px;
+  }
+  .annotation {
+    font-size: 11px;
+  }
+  #current h3 {
+    font-size: 33px;
+  }
+  .short > span {
+    font-size: 21px;
+  }
+  .target span {
+    width: 56%;
+  }
+  .target {
+    width: 48px;
+  }
+}
+@media (max-width: 760px) {
+  #sails {
+    padding-block: clamp(23px, 4.1svh, 48px) 40px;
+  }
+  #sails header {
+    display: block;
+    margin-bottom: 18px;
+  }
+  #sails header .label {
+    font-size: 10px;
+    gap: 11px;
+  }
+  #sails header .label svg {
+    display: block;
+  }
+  #sails h2 {
+    margin-top: 7px;
+    font-size: clamp(34px, 10vw, 53px);
+  }
+  .optn {
+    gap: 0;
+    margin-bottom: 16px;
+  }
+  .optn button {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    gap: 4px;
+    padding: 9px 0 11px;
+  }
+  .optn .index {
+    font-size: 16px;
+    align-self: center;
+    padding: 0;
+  }
+  .short {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    justify-content: space-between;
+  }
+  .short > span {
+    font:
+      500 clamp(12px, 3.35vw, 16px)/1.2 Inter,
+      sans-serif;
+    letter-spacing: -0.025em;
+    margin-block: auto;
+  }
+  .short small {
+    font-size: clamp(11px, 2.96vw, 14px);
+    line-height: 1.2;
+  }
+  .short b {
+    margin: 0;
+  }
+  .split {
+    display: block;
+  }
+  .plot {
+    margin-inline: calc(-1 * var(--edge));
+  }
+  .mapping {
+    margin-bottom: 14px;
+  }
+  .annotation {
+    gap: 9px;
+    margin: 9px 0 0;
+    font-size: 11px;
+  }
+  .annotation svg {
+    width: 21px;
+  }
+  .place {
+    font-size: 26px;
+  }
+  .place .sea {
+    font-size: 29px;
+  }
+  .tracks {
+    stroke-width: 2.3;
+  }
+  .tracks [data-course] {
+    vector-effect: non-scaling-stroke;
+  }
+  .tracks [data-course] {
+    stroke-width: 0.9px;
+    stroke-dasharray: 1 4;
+  }
+  .tracks [aria-current="true"] {
+    stroke-width: 1.7px;
+    stroke-dasharray: 4 3;
+  }
+  .target span {
+    width: clamp(21px, 6.1vw, 31px);
+    font-size: 11px;
+  }
+  .target span::after {
+    inset: -3px;
+  }
+  .passage figure {
+    margin-inline: calc(-1 * var(--edge));
+    aspect-ratio: 2.28;
+    margin-bottom: 17px;
+  }
+  #current h3 {
+    font-size: clamp(33px, 8.8vw, 43px);
+  }
+  .passage .body {
+    font-size: clamp(14px, 3.7vw, 16px);
+    line-height: 1.52;
+    margin: 8px 0 4px;
+  }
+  .passage .under {
+    font-size: 15px;
+  }
+}
+@media (min-width: 501px) and (max-width: 760px) {
+  .plot,
+  .passage figure {
+    margin-inline: 0;
+  }
+  #sails header {
+    display: flex;
+  }
+  #sails header .label {
+    display: none;
+  }
+  .passage figure {
+    aspect-ratio: 2.12;
+  }
+}
+@media (max-width: 375px) {
+  .short b {
+    margin-inline: -1px;
+  }
+  .short > span {
+    font-size: 12px;
+  }
+  .short small {
+    font-size: 10.75px;
+  }
+  .annotation {
+    font-size: 10.5px;
+  }
+  .optn .index {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .foam {
+    display: none;
+  }
+}
+/* On small screens, pair the action with the title instead of making
+   readers go past the description to reach the planner. */
+@supports (grid-template-columns: subgrid) {
+  @media (max-width: 500px) {
+    #sails {
+      padding-block: clamp(20px, 3svh, 32px) 28px;
+    }
+    #sails header {
+      margin-bottom: 12px;
+    }
+    .optn {
+      margin-bottom: 12px;
+    }
+    .mapping {
+      margin-bottom: 10px;
+    }
+    .annotation {
+      margin-top: 8px;
+    }
+    .passage {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-rows: auto auto auto auto;
+      column-gap: 12px;
+    }
+    #current,
+    #current article {
+      grid-area: 1/1/4/3;
+      grid-template-columns: subgrid;
+      grid-template-rows: subgrid;
+      display: grid;
+    }
+    #current figure {
+      grid-area: 1/1/2/3;
+      margin-bottom: 8px;
+      aspect-ratio: 2.24;
+    }
+    #current h3 {
+      grid-area: 2/1;
+      align-self: center;
+      font-size: clamp(23px, 7.12vw, 35px);
+      line-height: 1.05;
+    }
+    #current p {
+      grid-area: 3/1/4/3;
+      margin-top: 3px;
+    }
+    .passage .under {
+      grid-area: 2/2;
+      gap: 9px;
+      font-size: 13px;
+      margin-top: 0;
+      align-self: center;
+    }
+    .passage .retry {
+      grid-area: 4/1/5/3;
+    }
+    .passage .under svg {
+      width: 20px;
+    }
+  }
+}
+/* A band of sky inside the original exposure, masked before the rigging,
+   treetops and roof. */
+.cloud {
+  background-size: 100% 100%;
+  mask-image: radial-gradient(ellipse 55% 28% at 42% 7%, black 42%, transparent 98%);
+}
+#stilts .cloud {
+  mask-image: radial-gradient(ellipse 39% 45% at 21% 4%, black 48%, transparent 95%);
+}
+#skyline .cloud {
+  mask-image: radial-gradient(ellipse 42% 32% at 56% 3%, black 45%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cloud {
+    animation: trade 17s var(--sine) alternate -4s infinite paused;
+  }
+  #stilts .cloud {
+    animation-delay: -14s;
+    animation-duration: 21s;
+  }
+  #skyline .cloud {
+    animation-direction: alternate-reverse;
+  }
+  html:not(.inactive):not(:has(dialog[open])) #current .active[aria-hidden="false"] .cloud {
+    animation-play-state: running;
+  }
+  @keyframes trade {
+    from {
+      transform: none;
+    }
+    to {
+      transform: translateX(-5%);
+    }
+  }
+}
+
 .passage .under:after,
 #revise:after {
   transform: scaleX(1);
@@ -796,24 +1313,42 @@ footer > a:last-child svg {
   .optn button:hover:after {
     transform: scaleX(1);
   }
-  .target:hover span {
-    box-shadow: 0 0 0 3px var(--paper);
+  .target:hover span::after {
+    opacity: 1;
   }
   .stepper button:enabled:hover {
     border-color: var(--ink);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .intro .label, .intro h1 > *, .intro .lead, .intro .action {
+  .intro .label,
+  .intro h1 > *,
+  .intro .lead,
+  .intro .action {
     animation: arrive 1.06s var(--ease) backwards;
   }
-  .intro h1 > span { display: block; animation-delay: 70ms; }
-  .intro h1 em { animation-delay: 160ms; }
-  .intro .lead { animation-delay: 220ms; }
-  .intro .action { animation-delay: 270ms; }
-  #menu[open] nav a { animation: arrive .55s var(--ease) .06s backwards; }
-  #menu[open] nav a:nth-child(2) { animation-delay:.12s; }
-  #menu[open] nav a:nth-child(3) { animation-delay:.18s; }
+  .intro h1 > span {
+    display: block;
+    animation-delay: 70ms;
+  }
+  .intro h1 em {
+    animation-delay: 160ms;
+  }
+  .intro .lead {
+    animation-delay: 220ms;
+  }
+  .intro .action {
+    animation-delay: 270ms;
+  }
+  #menu[open] nav a {
+    animation: arrive 0.55s var(--ease) 0.06s backwards;
+  }
+  #menu[open] nav a:nth-child(2) {
+    animation-delay: 0.12s;
+  }
+  #menu[open] nav a:nth-child(3) {
+    animation-delay: 0.18s;
+  }
   #menu[open] {
     animation: arrive 0.42s var(--ease);
   }
@@ -839,28 +1374,6 @@ footer > a:last-child svg {
   h1 {
     font-size: 7.55vw;
   }
-  .optn {
-    gap: 2.5vw;
-  }
-  .optn button {
-    gap: 12px;
-  }
-  .index {
-    margin-top: 5px;
-  }
-  .split {
-    gap: 5vw;
-    grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
-  }
-  .passage {
-    padding: 0;
-  }
-  .passage .body {
-    min-height: 8.75em;
-  }
-  .passage figure {
-    aspect-ratio: 2.1;
-  }
   .itinerary {
     gap: 4.5vw;
   }
@@ -873,7 +1386,7 @@ footer > a:last-child svg {
     display: none;
   }
   .tools {
-    margin-right:-10px;
+    margin-right: -10px;
     gap: 12px;
   }
   .open {
@@ -887,21 +1400,6 @@ footer > a:last-child svg {
   }
   .canvas {
     min-height: clamp(52vw, 79svh, 72vw);
-  }
-  .optn button {
-    gap: 8px;
-  }
-  .optn svg {
-    display: none;
-  }
-  .short {
-    font-size: 25px;
-  }
-  .short small {
-    font-size: 13px;
-  }
-  .passage .body {
-    min-height: 10.5em;
   }
   .itinerary {
     grid-template-columns: 1fr 1fr;
@@ -931,7 +1429,6 @@ footer > a:last-child svg {
     --mast: 76px;
   }
   .hero,
-  .split,
   .ship,
   .itinerary {
     grid-template-columns: 1fr;
@@ -984,56 +1481,6 @@ footer > a:last-child svg {
   .label svg {
     width: 36px;
   }
-  .optn {
-    gap: 0;
-    margin-bottom: 25px;
-  }
-  .optn button {
-    padding: 16px 8px 17px;
-    align-items: stretch;
-    flex-direction: column;
-    text-align: center;
-    gap: 8px;
-  }
-  .index {
-    align-self: center;
-    margin: 0;
-    font-size: 12px;
-  }
-  .short {
-    font-family: Inter, sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    line-height: 1.3;
-  }
-  .short small {
-    margin-top: 8px;
-    font-size: 12px;
-  }
-  .short b {
-    margin: 0;
-  }
-  .split {
-    gap: 32px;
-  }
-  .plot {
-    margin-inline: calc((var(--edge) - var(--gutter)) * -1);
-  }
-  .place {
-    font-size: 21px;
-  }
-  .passage figure {
-    aspect-ratio: 1.93;
-  }
-  .passage .body {
-    min-height: 0;
-    margin-bottom: 10px;
-  }
   .ship {
     padding-block: 60px;
     gap: 25px;
@@ -1085,36 +1532,6 @@ footer > a:last-child svg {
   .tools {
     gap: 8px;
   }
-  .optn button {
-    padding-inline: 4px;
-  }
-  .short {
-    font-size: 13px;
-  }
-  .short small {
-    font-size: 11px;
-  }
-  .optn .index {
-    font-size: 11px;
-  }
-  .place {
-    font-size: 23px;
-  }
-  .short b {
-    display: none;
-  }
-  .short small span:last-child {
-    display: block;
-    font-size: 13px;
-    margin-top: 2px;
-  }
-  .optn .short small {
-    font-size: 12px;
-  }
-  .target span {
-    width: 63%;
-    font-size: 11px;
-  }
   .credit {
     font-size: 11px;
     gap: 6px;
@@ -1145,8 +1562,7 @@ footer > a:last-child svg {
     font-size: 14px;
   }
   .itinerary,
-  .ship,
-  .split {
+  .ship {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -1174,50 +1590,109 @@ footer > a:last-child svg {
   .intro {
     padding-top: 25px;
   }
-  .short {
-    font-size: 12px;
-  }
-  .optn button {
-    padding-inline: 1px;
-  }
 }
 /* Keep the whole yacht, including the stern, inside the first view on wide screens. */
-@media (min-width:761px) and (min-aspect-ratio:3/2) {
+@media (min-width: 761px) and (min-aspect-ratio: 3/2) {
   .hero {
-    --sea-height:clamp(32vw, 100svh - var(--mast) - var(--gutter), 70vw);
-    grid-template-columns:minmax(0,1fr) min(55%, var(--sea-height) * .93);
+    --sea-height: clamp(32vw, 100svh - var(--mast) - var(--gutter), 70vw);
+    grid-template-columns: minmax(0, 1fr) min(55%, var(--sea-height) * 0.93);
   }
-  .canvas {min-height:var(--sea-height)}
-  .foreword {padding-top:3vw}
-  .intro {padding-bottom:3vw}
+  .canvas {
+    min-height: var(--sea-height);
+  }
+  .foreword {
+    padding-top: 3vw;
+  }
+  .intro {
+    padding-bottom: 3vw;
+  }
 }
-@media (min-width:501px) and (max-width:760px) {
-  .hero {grid-template-columns:minmax(0,1fr) 49%;gap:4vw}
-  .canvas {grid-area:1/2; min-height:64vw; aspect-ratio:auto}
-  .foreword {grid-area:1/1}
-  .intro {margin-block:auto; padding-block:16px 24px}
-  .intro h1 {font-size:7.6vw}
-  .foreword .credit {flex-wrap:wrap; gap:4px; font-size:11px}
+@media (min-width: 501px) and (max-width: 760px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 49%;
+    gap: 4vw;
+  }
+  .canvas {
+    grid-area: 1/2;
+    min-height: 64vw;
+    aspect-ratio: auto;
+  }
+  .foreword {
+    grid-area: 1/1;
+  }
+  .intro {
+    margin-block: auto;
+    padding-block: 16px 24px;
+  }
+  .intro h1 {
+    font-size: 7.6vw;
+  }
+  .foreword .credit {
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 11px;
+  }
 }
-@media (min-width:501px) and (max-height:570px) {
-  :root {--mast:64px}
-  .hero {grid-template-columns:minmax(0,1fr) min(48%, max(34vw, 91svh - 84px))}
-  .canvas {min-height:max(36vw, 100svh - var(--mast) - var(--gutter))}
-  .foreword, .intro {padding-block:0}
-  .intro h1 {font-size:clamp(40px, 12svh, 70px)}
-  .intro .label {margin-bottom:10px}
-  .intro .lead {margin:12px 0 16px;line-height:1.45; font-size:15px}
-  .intro .action {min-height:48px; padding-block:10px}
-  .foreword .credit {margin-top:12px}
+@media (min-width: 501px) and (max-height: 570px) {
+  :root {
+    --mast: 64px;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr) min(48%, max(34vw, 91svh - 84px));
+  }
+  .canvas {
+    min-height: max(36vw, 100svh - var(--mast) - var(--gutter));
+  }
+  .foreword,
+  .intro {
+    padding-block: 0;
+  }
+  .intro h1 {
+    font-size: clamp(40px, 12svh, 70px);
+  }
+  .intro .label {
+    margin-bottom: 10px;
+  }
+  .intro .lead {
+    margin: 12px 0 16px;
+    line-height: 1.45;
+    font-size: 15px;
+  }
+  .intro .action {
+    min-height: 48px;
+    padding-block: 10px;
+  }
+  .foreword .credit {
+    margin-top: 12px;
+  }
 }
-@media (max-width:500px) and (max-height:735px) {
-  .hero .canvas {width:clamp(252px, 90svh - 246px, 100%); justify-self:center}
-  .intro {padding-block:16px}
-  .intro .label {margin-bottom:12px}
-  .intro h1 {font-size:10vw}
-  .intro h1 > span, .intro h1 > em {display:inline}
-  .intro .lead {margin:12px 0 16px; line-height:1.42; font-size:15px}
-  .intro .action {min-height:48px; padding-block:10px}
+@media (max-width: 500px) and (max-height: 735px) {
+  .hero .canvas {
+    width: clamp(252px, 90svh - 246px, 100%);
+    justify-self: center;
+  }
+  .intro {
+    padding-block: 16px;
+  }
+  .intro .label {
+    margin-bottom: 12px;
+  }
+  .intro h1 {
+    font-size: 10vw;
+  }
+  .intro h1 > span,
+  .intro h1 > em {
+    display: inline;
+  }
+  .intro .lead {
+    margin: 12px 0 16px;
+    line-height: 1.42;
+    font-size: 15px;
+  }
+  .intro .action {
+    min-height: 48px;
+    padding-block: 10px;
+  }
 }
 
 @media print {
@@ -1252,4 +1727,7 @@ footer > a:last-child svg {
     padding: 12mm;
   }
 }
-.annotation p, .receipt .fine { text-wrap: pretty; }
+.annotation p,
+.receipt .fine {
+  text-wrap: pretty;
+}

@@ -34,16 +34,16 @@
       fetchpriority="high"
     />
     <link rel="stylesheet" href="../assets/css/editions.css" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=sloop1" />
     <link rel="stylesheet" href="../assets/css/places.css" />
     <script defer src="../assets/js/demos.js"></script>
     <script defer src="../assets/js/editions.js"></script>
     <script defer src="../assets/js/visits.js"></script>
     <script defer src="../assets/js/surface.js"></script>
-    <script defer src="../assets/js/tide.js"></script>
     <script defer src="../assets/js/places.js"></script>
     <script defer src="../assets/js/panorama.js"></script>
-    <script defer src="nella.js"></script>
+    <script defer src="nella.js?v=sloop1"></script>
+    <script defer src="sea.js?v=sloop1"></script>
   </head>
   <body>
     <svg aria-hidden="true" class="offscreen" width="0" height="0" focusable="false">
@@ -137,7 +137,7 @@
     <main id="main">
       <section id="home" class="hero" aria-labelledby="hero-title">
         <div class="canvas" data-live>
-          <div class="aerial float-photo" data-surface="wind">
+          <div class="aerial float-photo">
             <img
               src="images/wind-1122.webp"
               srcset="images/wind-650.webp 650w, images/wind-830.webp 830w, images/wind-1122.webp 1122w"
@@ -150,8 +150,6 @@
               data-es="Un velero azul marino surca las aguas turquesas con las velas blancas desplegadas."
             />
             <i class="froth" aria-hidden="true"></i>
-            <canvas data-water width="410" height="460" aria-hidden="true"></canvas>
-            <canvas class="breakers" data-water="wake" width="366" height="410" aria-hidden="true"></canvas>
           </div>
         </div>
         <div class="foreword">
@@ -183,7 +181,7 @@
           </p>
         </div>
       </section>
-      <section id="sails" class="section" aria-labelledby="sails-title">
+      <section id="sails" tabindex="-1" class="section" aria-labelledby="sails-title">
         <header data-reveal>
           <p class="label" data-live>
             <svg aria-hidden="true" width="46" height="20" viewBox="0 0 46 20">
@@ -238,149 +236,141 @@
         <div class="split">
           <div class="mapping">
             <div class="plot" data-live data-active="cape">
-              <svg
-                class="chart"
-                viewBox="0 0 700 608"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
+              <img
+                class="coast"
+                src="images/biscayne.svg"
+                width="900"
+                height="636"
+                decoding="async"
+                loading="lazy"
+                alt=""
+              />
+              <svg class="chart" viewBox="0 0 900 636" aria-hidden="true" fill="none" stroke="none">
                 <defs>
-                  <pattern id="paper" width="94" height="94" patternUnits="userSpaceOnUse">
-                    <path d="M94 0H0V94" stroke="#a3c3bd" stroke-width="1.3" opacity=".7" />
+                  <pattern id="marks" width="45" height="12" patternUnits="userSpaceOnUse">
+                    <path d="M0 0v11m9-11v4m9-4v4m9-4v4m9-4v4" stroke="currentColor" stroke-width="2" />
                   </pattern>
-                  <pattern
-                    id="hatch"
-                    width="12"
-                    height="12"
-                    patternUnits="userSpaceOnUse"
-                    patternTransform="rotate(32)"
-                  >
-                    <path d="M0 0V12" stroke="#e2dfca" stroke-width="2" />
-                  </pattern>
-                  <pattern id="shore" width="7" height="7" patternUnits="userSpaceOnUse">
-                    <circle cx="2" cy="2" r="1.05" fill="#81aaa9" />
-                  </pattern>
-                  <pattern id="tics" width="47" height="12" patternUnits="userSpaceOnUse">
-                    <path d="M0 0v10m9-10v5m10-5v5m9-5v5m10-5v5" stroke="#426b69" />
-                  </pattern>
-                  <path
-                    id="inlet"
-                    d="M-20-20H355L349 29L334 32L336 51L323 54L322 78L304 98L287 107L262 110L252 124L240 121L237 138L217 141L212 152L193 161L189 179L171 183L172 196L161 198L161 207L141 217L150 234L132 249L122 276L118 302L111 317L120 335L105 376L91 384L87 418L61 439L55 479L11 517L9 564L-20 596Z"
-                  />
-                  <path
-                    id="virginia"
-                    d="M409 172L414 151L435 151L460 137L483 121L525 104L569 101Q588 90 601 94Q588 119 570 131L548 143L527 173L509 179L489 200L473 182L445 172L430 176Z"
-                  />
-                  <path
-                    id="key"
-                    d="M497 225L531 198L545 194Q545 242 530 277L522 313L515 350L512 372Q507 403 490 429L475 435L468 426L471 407L462 399L460 389L457 382L468 347L481 343L481 334L471 331L473 310L493 314L496 302L481 283L495 273L485 253Z"
-                  />
-                  <path
-                    id="coast"
-                    d="M646-20L609 67L632 65L650 28L700 2L720 2V-20Z M373-20L372 23L385 25L393 37L457 27L481 4L531 2L545-20Z M414 43L441 52L502 36L511 21Z M551 32L537 47L557 54L589 34L586 19Z M221 168L245 166L249 179L239 187L226 186Z M174 219L191 207L199 224L183 237L168 231Z"
-                  />
-                  <g id="land">
-                    <use href="#inlet" />
-                    <use href="#virginia" />
-                    <use href="#key" />
-                    <use href="#coast" />
+                  <g id="rim"><path fill="url(#marks)" d="M0 0H900V12H0Z" /></g>
+                  <g id="needle">
+                    <path fill="#f5edd9" d="M0-73 9-10 0 0-9-10Z" />
+                    <path fill="#135056" d="M0-64V-2L7-10Z" />
                   </g>
-                  <g id="wake">
-                    <path d="M0 0q7-6 14 0t14 0t14 0t14 0M8 8q7-6 14 0t14 0t14 0" stroke="#75a7a6" />
+                  <g id="quarter">
+                    <use href="#needle" />
+                    <use href="#needle" transform="rotate(45) scale(.54)" />
+                  </g>
+                  <g id="turn">
+                    <path d="M-14-8Q-12-20 0-37Q12-20 14-8L10 28Q0 32-10 28Z" fill="#063139" />
+                    <path
+                      d="M0-35Q-12-18-12 0L-9 25Q0 29 9 25L12 0Q12-18 0-35Z"
+                      fill="#f7f1dd"
+                      stroke="#102f33"
+                      stroke-width="1.8"
+                    />
+                    <path d="M0-27Q8-13 8 1L6 22H-6L-8 1Q-8-15 0-27" fill="#ce965e" />
+                    <path d="M-6-4H6V11H-6Z" fill="#fff7dd" />
+                    <path d="M-5 5H5V9H-5ZM-4 16H4V21H-4Z" fill="#17434a" />
+                    <path d="M1-31Q14-20 16-6L1-7Z" fill="#f0e6cf" stroke="#143b40" />
+                    <path d="M0-6Q-12-4-19 20L0 14Z" fill="#fff9ea" stroke="#143b40" />
+                    <path d="M0-7V25" stroke="#4f5a51" stroke-width="1.1" />
+                    <path d="M-2 23L-10 33L-1 31Z" fill="#d4502b" />
                   </g>
                 </defs>
-                <path fill="#d9e9e4" stroke="none" d="M0 0h700v608H0z" />
-                <path d="M0 0h700v608H0z" fill="url(#paper)" stroke="none" />
-                <use href="#land" fill="none" stroke="#bcdbd3" stroke-width="50" />
-                <use href="#land" fill="none" stroke="#cde4de" stroke-width="33" />
-                <use href="#land" fill="#faf8ed" stroke="#527d79" stroke-width="1.2" />
-                <use href="#land" fill="url(#hatch)" stroke="none" />
-                <path
-                  d="M310 83L408 159L443 160L481 180L513 225"
-                  fill="none"
-                  stroke="#6f8e85"
-                  stroke-width="4"
-                />
-                <path
-                  d="M310 83L408 159L443 160L481 180L513 225"
-                  fill="none"
-                  stroke="#faf8ed"
-                  stroke-width="2"
-                />
-                <path
-                  d="M355 440Q372 434 405 442T449 468Q455 487 407 501Q350 525 310 503T355 440M240 253Q250 227 290 224T344 257Q310 264 298 304T227 348T240 253"
-                  fill="url(#shore)"
-                  stroke="none"
-                  opacity=".8"
-                />
-                <path
-                  d="M122 422Q177 357 179 312T222 237M252 575Q280 529 356 528T491 483Q609 396 581 264M610 248Q621 324 580 402T498 515Q457 534 398 552"
-                  stroke="#76a9a2"
-                  stroke-width="1"
-                  stroke-dasharray="2.6 6.4"
-                />
-                <use href="#wake" x="584" y="298" />
-                <use href="#wake" x="478" y="550" />
-                <use href="#wake" x="100" y="466" />
-                <g class="place" stroke="none" fill="#174045" text-anchor="middle">
-                  <text x="202" y="62" class="city">Miami</text>
-                  <text x="114" y="159">Coconut</text>
-                  <text x="114" y="183">Grove</text>
-                  <text x="555" y="203">Virginia Key</text>
-                  <text x="586" y="331">Key</text>
-                  <text x="586" y="357">Biscayne</text>
-                  <text class="sea" x="240" y="383" transform="rotate(-24 240 383)">Biscayne Bay</text>
-                  <text x="424" y="83">Brickell</text>
-                  <text x="593" y="467">Cape Florida</text>
-                  <text x="316" y="573">Stiltsville</text>
-                </g>
-                <g transform="translate(112 77)" stroke="#173a3d">
-                  <circle r="31" stroke-width="1" />
-                  <circle r="26" stroke-width="1.1" stroke-dasharray="1 5" />
-                  <path d="M0-42L5-5L38 0L5 5L0 40L-5 5L-38 0L-5-5Z" stroke-width=".9" fill="#faf8ee" />
-                  <path
-                    d="M0 0L0-42L5-5L0 0L38 0L5 5L0 0V40L-5 5L0 0H-38L-5-5Z"
-                    stroke="none"
-                    fill="#163b46"
+                <g id="engravings" fill="none" stroke="none" stroke-dasharray="none" stroke-width="1">
+                  <use href="#rim" opacity=".56" />
+                  <use
+                    href="#rim"
+                    transform="translate(900 636) rotate(180)"
+                    style="color: #e9e0c7"
+                    opacity=".48"
                   />
-                  <text y="-48" text-anchor="middle" font-size="15" fill="#082a35" stroke="none">N</text>
-                </g>
-                <g stroke="#164244" stroke-width="2">
-                  <path
-                    d="M479 425L484 384H492L497 425ZM482 384V373L488 368L494 373V384ZM477 384H499M481 405H493"
-                    fill="#fffaf1"
-                  />
-                  <path
-                    d="M376 479V464L390 455L404 464V479ZM376 479v10m28-10v10m-14-10v10"
-                    fill="#fffaf1"
-                  />
-                  <path
-                    d="M269 56V23H279V44H285V32H295V56M298 56V16H308V34H317V56M263 56H322"
-                    fill="#fffaf1"
-                  />
-                </g>
-                <g fill="none" stroke="#b13621" stroke-width="3" stroke-dasharray="9 7">
-                  <path
-                    data-course="skyline"
-                    d="M184 204C247 234 297 191 328 170S397 144 344 99C310 132 280 145 258 176S220 217 184 204Z"
-                  />
-                  <path
-                    data-course="cape"
-                    d="M184 204C260 209 385 243 417 345S431 432 473 458C405 465 381 364 325 332S256 246 184 204Z"
-                  />
-                  <path
-                    data-course="stilts"
-                    d="M184 204C305 211 418 272 417 366S503 428 461 460S369 523 319 518C208 504 231 287 184 204Z"
-                  />
-                </g>
-                <circle cx="184" cy="204" fill="#124044" stroke="#fffdf9" stroke-width="4" r="11" />
-                <g class="vessel">
-                  <g class="sails" fill="#fffdf4" stroke="#143c42" stroke-width="2">
-                  <path d="M0 -25L19 7H-2V-25ZM-7-14L-19 7H-7Z" />
-                  <path d="M-20 12H20L14 19H-14Z" fill="#163841" />
+                  <g class="rose" transform="translate(769 126)" stroke="#f5edd9">
+                    <circle r="56" stroke-width="1.4" />
+                    <circle r="50.14" stroke-dasharray="1.5 7.25" stroke-width="5" />
+                    <circle r="36" stroke-width=".8" opacity=".72" />
+                    <g stroke="none">
+                      <use href="#quarter" />
+                      <use href="#quarter" transform="rotate(90)" />
+                      <use href="#quarter" transform="rotate(180)" />
+                      <use href="#quarter" transform="rotate(270)" />
+                      <circle r="4.5" fill="#bf5035" />
+                      <text fill="#fff4dc" y="-80" text-anchor="middle" font-family="EB" font-size="27">
+                        N
+                      </text>
+                    </g>
+                  </g>
+                  <g class="place" fill="#fff8e7">
+                    <g fill="#103c41" stroke="#ede8d6">
+                      <text x="278" y="102" class="city">Miami</text>
+                      <text x="345" y="158">Brickell</text>
+                      <text x="193" y="211">Coconut Grove</text>
+                    </g>
+                    <text x="734" y="252">Virginia Key</text>
+                    <text x="714" y="375">Key Biscayne</text>
+                    <text x="733" y="566">Cape Florida</text>
+                    <text x="262" y="596">Stiltsville</text>
+                    <text class="sea" transform="translate(272 426) rotate(-13)">
+                      <tspan x="0">Biscayne</tspan>
+                      <tspan x="0" dy="29">Bay</tspan>
+                    </text>
+                  </g>
+                  <g
+                    fill="none"
+                    stroke="#143e42"
+                    stroke-width="2.3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <g transform="translate(77 92)">
+                      <path
+                        d="M0 5H110M5 0H104M9 0V-18H21V-38H35V-15H43V-54H59V-27H71Q85-31 86-46V-18H96V0"
+                        fill="#f6efd9"
+                      />
+                      <path
+                        d="M47-48V-2M53-48V-22M51-61V-54M26-33V-12M33 0V-8H65V0M67-24V-6M77-24V-3M90-12V-2M21-16V0"
+                      />
+                    </g>
+                    <g transform="translate(726 510)" stroke="#f9f3e1">
+                      <path
+                        d="M-44 4H40M-28 10H29M-17 0H17L10-68H-10ZM-16-69V-76H16V-69ZM-9-76V-88H9V-76M-14-89L0-97L14-89M0-102V-98"
+                      />
+                      <path d="M-10-64L-16-1H-1V-64Z" stroke="none" fill="#f3e9ce" />
+                      <path d="M1-52V-47M1-31V-26M1-8V-1M-5-84H5M45 0L64 0M-50 0H-65" />
+                    </g>
+                    <g transform="translate(268 547)" stroke="#f9f3e1">
+                      <path
+                        d="M-47 7h94m-72 6h36M-44-13H42L41-3H-43ZM-37-13V-32H34V-13M-47-33L-27-49H17L43-33ZM7-33L17-49M-35 4V-3M-5 4V-3M26 4V-3M38 4V-3M-28-26H-20V-19H-28ZM19-26H25V-19H19ZM-4-13V-26H5V-13M10-3L3 8M16-3L10 8"
+                      />
+                    </g>
                   </g>
                 </g>
-                <path d="M0 0H700V12H0ZM0 596H700V608H0Z" fill="url(#tics)" stroke="none" />
+                <g class="tracks" stroke-linejoin="round">
+                  <path
+                    id="course-skyline"
+                    data-course="skyline"
+                    d="M252 326C291 314 372 342 439 245C462 213 480 186 486 148C490 121 465 119 463 154C460 191 448 220 406 245S326 266 286 295C254 318 233 332 252 326Z"
+                  />
+                  <path
+                    id="course-cape"
+                    data-course="cape"
+                    d="M252 326C306 299 385 285 429 354S474 467 531 522C571 560 521 577 475 527S391 386 327 359C285 341 215 345 252 326Z"
+                  />
+                  <path
+                    id="course-stilts"
+                    data-course="stilts"
+                    d="M252 326C327 280 399 299 450 397S516 483 527 533C543 603 448 604 406 532S342 396 276 369C249 357 231 339 252 326Z"
+                  />
+                </g>
+                <path d="M189 228L237 326H252" stroke="#123b41" stroke-width="2" />
+                <circle cx="252" cy="326" fill="#b74425" stroke="#fff8e8" stroke-width="4" r="9" />
+                <g class="voyage">
+                  <g class="foam" stroke="#fffbe9" stroke-linecap="round">
+                    <path opacity=".25" stroke-width="4" />
+                    <path opacity=".63" stroke-width="2.1" />
+                    <path opacity=".63" stroke-width="2.1" />
+                  </g>
+                  <g class="vessel"><use href="#turn" /></g>
+                </g>
               </svg>
               <button
                 class="target skyline"
@@ -427,20 +417,21 @@
             </div>
           </div>
           <div class="passage">
-            <div id="current" aria-live="polite">
-              <article data-live id="skyline" data-hours="2" data-cost="640" hidden>
+            <div id="current" aria-live="polite" aria-atomic="true">
+              <article data-live id="skyline" data-hours="2" data-cost="640" aria-hidden="true" inert>
                 <figure>
-                  <span class="float-photo sea-detail" data-surface="skyline"><img
-                    width="960"
-                    height="640"
-                    loading="lazy"
-                    decoding="async"
-                    src="images/skyline-960.webp"
-                    srcset="images/skyline-540.webp 540w, images/skyline-960.webp 960w"
-                    sizes="(max-width:760px) 100vw, 32vw"
-                    alt="The Brickell skyline lights up beyond the causeway."
-                    data-tr="Köprünün ötesinde Brickell’in ışıkları yanıyor."
-                    data-es="Se encienden las luces de Brickell al otro lado del puente."
+                  <span class="float-photo sea-detail" data-bay="skyline"
+                    ><img
+                      width="960"
+                      height="640"
+                      loading="lazy"
+                      decoding="async"
+                      src="images/skyline-960.webp"
+                      srcset="images/skyline-540.webp 540w, images/skyline-960.webp 960w"
+                      sizes="(max-width:760px) 100vw, 42vw"
+                      alt="The Brickell skyline lights up beyond the causeway."
+                      data-tr="Köprünün ötesinde Brickell’in ışıkları yanıyor."
+                      data-es="Se encienden las luces de Brickell al otro lado del puente."
                   /></span>
                 </figure>
                 <h3><span data-tr="Akşamüstü Miami" data-es="Miami al atardecer">Miami at dusk</span></h3>
@@ -453,19 +444,20 @@
                   >
                 </p>
               </article>
-              <article data-live id="cape" data-hours="4" data-cost="1080">
+              <article data-live id="cape" data-hours="4" data-cost="1080" aria-hidden="false">
                 <figure>
-                  <span class="float-photo sea-detail" data-surface="cape"><img
-                    width="960"
-                    height="640"
-                    loading="lazy"
-                    decoding="async"
-                    src="images/cape-960.webp"
-                    srcset="images/cape-540.webp 540w, images/cape-960.webp 960w"
-                    sizes="(max-width:760px) 100vw, 32vw"
-                    alt="The white lighthouse rises above the palms."
-                    data-tr="Beyaz deniz feneri palmiyelerin üzerinde yükseliyor."
-                    data-es="El faro blanco se alza sobre las palmeras."
+                  <span class="float-photo sea-detail" data-bay="cape"
+                    ><img
+                      width="960"
+                      height="640"
+                      loading="lazy"
+                      decoding="async"
+                      src="images/cape-960.webp"
+                      srcset="images/cape-540.webp 540w, images/cape-960.webp 960w"
+                      sizes="(max-width:760px) 100vw, 42vw"
+                      alt="The white lighthouse rises above the palms."
+                      data-tr="Beyaz deniz feneri palmiyelerin üzerinde yükseliyor."
+                      data-es="El faro blanco se alza sobre las palmeras."
                   /></span>
                 </figure>
                 <h3><span data-tr="Cape Florida" data-es="Cape Florida">Cape Florida</span></h3>
@@ -478,19 +470,20 @@
                   >
                 </p>
               </article>
-              <article data-live id="stilts" data-hours="6" data-cost="1480" hidden>
+              <article data-live id="stilts" data-hours="6" data-cost="1480" aria-hidden="true" inert>
                 <figure>
-                  <span class="float-photo sea-detail" data-surface="stilts"><img
-                    width="960"
-                    height="640"
-                    loading="lazy"
-                    decoding="async"
-                    src="images/stilts-960.webp"
-                    srcset="images/stilts-540.webp 540w, images/stilts-960.webp 960w"
-                    sizes="(max-width:760px) 100vw, 32vw"
-                    alt="A yellow wooden house stands on pilings above the water."
-                    data-tr="Ahşap ayaklar üzerinde sarı bir ev."
-                    data-es="Una casa amarilla sobre pilotes en medio del agua."
+                  <span class="float-photo sea-detail" data-bay="stilts"
+                    ><img
+                      width="960"
+                      height="640"
+                      loading="lazy"
+                      decoding="async"
+                      src="images/stilts-960.webp"
+                      srcset="images/stilts-540.webp 540w, images/stilts-960.webp 960w"
+                      sizes="(max-width:760px) 100vw, 42vw"
+                      alt="A yellow wooden house stands on pilings above the water."
+                      data-tr="Ahşap ayaklar üzerinde sarı bir ev."
+                      data-es="Una casa amarilla sobre pilotes en medio del agua."
                   /></span>
                 </figure>
                 <h3><span data-tr="Stiltsville" data-es="Stiltsville">Stiltsville</span></h3>
@@ -504,6 +497,7 @@
                 </p>
               </article>
             </div>
+            <p class="retry" role="status"></p>
             <a href="#plan" class="under"
               ><span data-tr="Bu turu planla" data-es="Planificar este paseo">Plan this sail</span
               ><svg aria-hidden="true" focusable="false" width="24" height="19"><use href="#arrow" /></svg
@@ -591,7 +585,7 @@
           </div>
         </div>
       </section>
-      <section id="plan" class="section" aria-labelledby="plan-title">
+      <section id="plan" tabindex="-1" class="section" aria-labelledby="plan-title">
         <header data-reveal>
           <p class="label" data-live>
             <svg aria-hidden="true" width="46" height="20" viewBox="0 0 46 20">
@@ -694,6 +688,21 @@
               </div>
               <p class="label"><span data-tr="Örnek plan" data-es="Plan de ejemplo">Sample plan</span></p>
             </div>
+            <div class="logbook" aria-hidden="true">
+              <img src="images/biscayne.svg" width="900" height="636" alt="" loading="lazy" />
+              <svg viewBox="0 0 900 636" fill="none">
+                <use class="plotted" href="#course-cape" />
+                <use href="#engravings" />
+                <circle cx="252" cy="326" r="12" stroke="#fff9e6" stroke-width="5" fill="#b74425" />
+              </svg>
+            </div>
+            <p
+              class="log-note fine"
+              data-tr="Bu çizim seyir için kullanılamaz."
+              data-es="Ilustración no apta para la navegación."
+            >
+              Illustration only. Not for navigation.
+            </p>
             <div id="receipt-info" aria-live="polite" aria-atomic="true">
               <h3 id="dest" tabindex="-1"></h3>
               <p id="on"></p>
