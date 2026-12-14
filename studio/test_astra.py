@@ -55,9 +55,43 @@ def check_tour(browser):
     page.close()
 
 
+def check_bay_and_brochure(browser):
+    page = browser.new_page(viewport={'width': 390, 'height': 844}, has_touch=True,
+                            is_mobile=True, reduced_motion='reduce')
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.goto(BASE + 'location/?lang=en#story')
+    for stop in ['pier', 'cape', 'grove', 'bay']:
+        button = page.locator(f'[data-place={stop}]')
+        button.tap()
+        expect(button).to_have_attribute('aria-pressed', 'true')
+        expect(page.locator('.detail:visible .map')).to_have_count(1)
+        expect(page.locator('.vista[aria-hidden=false] img')).to_have_js_property(
+            'src', BASE + 'media/' + stop + '.webp')
+    page.locator('[data-place=bay]').press('ArrowRight')
+    expect(page.locator('[data-place=pier]')).to_have_attribute('aria-pressed', 'true')
+    page.locator('.bay-tour [data-page=contact]').tap()
+    expect(page.locator('main')).to_have_attribute('data-view', 'contact')
+    sheet = page.locator('[data-sheet="4"]')
+    sheet.tap()
+    expect(sheet).to_have_attribute('aria-pressed', 'true')
+    expect(page.locator('.proof')).to_have_attribute('href', BASE + 'contact/villa-astra-en.pdf#page=4')
+    page.locator('.lang').tap()
+    expect(page.locator('.proof')).to_have_attribute('href', BASE + 'contact/villa-astra-tr.pdf#page=4')
+    expect(page.locator('.proof img')).to_have_js_property('naturalWidth', 1200)
+    expect(page.locator('.turn')).to_have_count(0)
+    page.go_back()
+    expect(page.locator('[data-place=pier]')).to_have_attribute('aria-pressed', 'true')
+    page.go_forward()
+    expect(sheet).to_have_attribute('aria-pressed', 'true')
+    assert not errors, errors
+    page.close()
+
+
 if __name__ == '__main__':
     with sync_playwright() as playwright:
         chromium = playwright.chromium.launch(executable_path=shutil.which('chromium'))
         check_tour(chromium)
+        check_bay_and_brochure(chromium)
         chromium.close()
         print('Villa Astra navigation OK')

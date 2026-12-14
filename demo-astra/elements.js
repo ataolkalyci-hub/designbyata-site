@@ -52,9 +52,68 @@ window.AstraClimate = (() => {
       [590, 214, 283, 145, 0.94, 'M600 266L851 220 864 350 686 320 596 346Z', 'crown'],
     ],
     [
-      [406, 454, 1115, 208, 1.08, 'M420 470H1490L1513 532 1432 613 1405 639 931 607 577 581 417 568Z'],
+      [
+        406,
+        454,
+        1115,
+        208,
+        1.08,
+        'M420 470H1490L1513 532 1432 613 1405 639 931 607 577 581 417 568Z',
+      ],
       [592, 684, 96, 82, 1.8, 'M604 684H680V760H604Z', 'stove'],
-      [0, 0, 1284, 347, 1.9, 'M0 0H1233L1279 277 685 337 495 303 332 319 124 237 0 213Z', 'hanging'],
+      [
+        0,
+        0,
+        1284,
+        347,
+        1.9,
+        'M0 0H1233L1279 277 685 337 495 303 332 319 124 237 0 213Z',
+        'hanging',
+      ],
+    ],
+    // Cedar gallery and upper room. Coordinates use a normalized frame
+    // so the same stencil works for a 760w image or its full resolution source.
+    [
+      [
+        806,
+        350,
+        309,
+        184,
+        1.92,
+        'M810 406L922 377L990 356L1097 401V437L1009 426L1079 482L946 431L909 503L887 436L815 475Z',
+        'crown',
+      ],
+      [
+        1300,
+        485,
+        372,
+        183,
+        1.6,
+        'M1340 504H1431V568L1355 560Z M1440 497H1643V649L1580 649L1532 615L1452 594Z',
+      ],
+      [295, 576, 1086, 365, 4.1, 'M301 934L776 584L883 602L1042 644L1196 725L1371 929Z', 'shade'],
+    ],
+    [
+      [838, 404, 523, 90, 1.75, 'M907 410H1354L1333 486Q1142 465 1008 463L978 436Z'],
+      [
+        819,
+        190,
+        262,
+        193,
+        2.36,
+        'M836 221L952 201L1043 190L1066 265L982 228L984 303L921 259L893 361L858 336L869 271L840 309Z',
+        'crown',
+      ],
+      [
+        1274,
+        1,
+        398,
+        709,
+        9.4,
+        'M1445 3H1672V704L1521 688L1420 685L1294 656Q1392 452 1445 3Z',
+        'linen',
+      ],
+      [0, 175, 570, 210, 2.3, 'M0 196L543 176L560 376H0Z', 'shade'],
     ],
   ];
   const mix = (a, b, f) =>
@@ -109,12 +168,15 @@ window.AstraClimate = (() => {
     }
     // The smaller bay photographs use responsive source sets. Sample the full
     // intrinsic image independently of its density-corrected display width.
-    if (width === W && height === H) read.drawImage(base, 0, 0, w, h);
-    else read.drawImage(base, l, t, width, height, 0, 0, w, h);
+    read.drawImage(base, (-l * w) / width, (-t * h) / height, (W * w) / width, (H * h) / height);
     const source = new Uint32Array(read.getImageData(0, 0, w, h).data.buffer);
     const chamber = kind === 'stove',
       branch = kind === 'crown' || kind === 'hanging',
-      reflection = kind === 'reflected';
+      reflection = kind === 'reflected',
+      cloth = kind === 'linen',
+      shadow = kind === 'shade',
+      moored = kind === 'moored',
+      swash = kind === 'swash';
     return function draw(time, gain) {
       pane.style.opacity = String(gain);
       if (!gain) return;
@@ -136,7 +198,38 @@ window.AstraClimate = (() => {
             const k = sin(u * 0.47 + py * 2.91 + flow * 1.6 + 0.77 * n);
             let sx = size * (1.18 * m + n + k * 0.4),
               sy = size * (tide + m * 0.64 - n * 0.66 + k * 0.38);
-            if (branch) {
+            if (cloth) {
+              // Keep the hem and the outer contour still. The folds move
+              // inside the cloth without pulling the rail behind it.
+              const free = min(
+                1,
+                depth * 1.7,
+                max(0, (0.92 - depth) * 9),
+                (x - start) / 38,
+                (end - x) / 44,
+              );
+              const gust =
+                sin(time * 0.89 - depth * 2.1) + 0.4 * sin(time * 1.55 + depth * 3.5 - u * 0.24);
+              sx = power * free * (gust + 0.22 * cos(u * 0.9 - depth * 4 + time * 0.84));
+              sy = power * free * (0.16 + 0.16 * gust);
+            } else if (shadow) {
+              const edge = min(1, depth * 8, (1 - depth) * 10, (x - start) / 28, (end - x) / 28);
+              const sun = sin(time * 0.47 + depth * 0.6) + 0.25 * sin(time * 1.06 + u * 0.16);
+              sx = power * edge * sun;
+              sy = -0.39 * sx;
+            } else if (moored) {
+              // The mast follows a small roll about the waterline. Blend back
+              // into the fixed horizon at the sides of this patch.
+              const roll = sin(time * 1.04) * 0.0038 + 0.0018 * cos(time * 1.6);
+              const edge = min(1, (x - start) / 16, (end - x) / 16, (1 - depth) * 18);
+              sx = edge * (h * 0.92 - y) * roll;
+              sy = edge * ((x - w * 0.5) * roll + scale * 1.54 * sin(time * 1.38));
+            } else if (swash) {
+              const front = sin(tide * 0.22 + time * 1.03 - depth * 5 + u * 0.11);
+              const edge = min(1, (x - start) / 12, (end - x) / 12, (1 - depth) * 11, depth * 10);
+              sx = power * edge * (front + 0.21 * m);
+              sy = power * edge * (-0.58 * front + 0.16 * n);
+            } else if (branch) {
               // The tips move with the wind. The trunk and frame remain registered.
               const anchor = kind === 'crown' ? 1 - depth : depth;
               const wind =
@@ -160,11 +253,21 @@ window.AstraClimate = (() => {
                 ty = min(h - 1.01, max(0, y + dy));
               const i = (ty | 0) * w + (tx | 0),
                 f = (tx * 256) & 255;
-              dst[y * w + j] = mix(
+              const color = mix(
                 mix(source[i], source[i + 1], f),
                 mix(source[i + w], source[i + w + 1], f),
                 (ty * 256) & 255,
               );
+              if (cloth) {
+                const weight = min(
+                  1,
+                  (j - start) / 13,
+                  (end - j) / 13,
+                  depth * 11,
+                  max(0, (0.925 - depth) * 13),
+                );
+                dst[y * w + j] = (color & 0xffffff) | ((255 * weight) << 24);
+              } else dst[y * w + j] = color;
             }
           }
         }
@@ -229,7 +332,8 @@ window.AstraClimate = (() => {
     for (let i = 0; i < 5; i++) {
       const r = (a - i * 0.32) / 15;
       const x = scene === 0 ? (portrait ? 381 : 40) + r * 695 : r * 1566;
-      const y = (scene === 0 ? 215 : 399) - r * 121 + sin(i * 3.75) * 24 + sin(a * 0.52 + i) * 9 + i * 4;
+      const y =
+        (scene === 0 ? 215 : 399) - r * 121 + sin(i * 3.75) * 24 + sin(a * 0.52 + i) * 9 + i * 4;
       if (scene === 0 && x > 816) continue;
       gull(c, x, y, t, 0.49 + 0.09 * cos(i * 7.3) + r * 0.15, i * 7.74);
     }
@@ -266,6 +370,7 @@ window.AstraClimate = (() => {
         if (id === 0 && p > 0) gain = min(1, max(0, build - 16.1));
         const type = regions[id][p][5];
         if (low && (type === 'crown' || type === 'hanging' || type === 'reflected')) gain = 0;
+        if (type === 'shade') gain *= 0.64;
         patches[p](t, gain);
       }
       c.clearRect(0, 0, W, H);
@@ -318,6 +423,46 @@ window.AstraClimate = (() => {
           );
         }
         glow(c, 732, 487, 133, 92, '#ffe4ae', 0.21 + 0.1 * sin(t * 0.81));
+      } else if (id === 4) {
+        // Light spilling between the slats, softened by the palm outside.
+        const sun = sin(t * 0.58);
+        glow(c, 1484, 530, 267, 156, '#ffebba', 0.15 + 0.065 * sun);
+        for (let j = 0; j < 18; j++) {
+          const x = 26 + j * 54 - 0.92 * j * j;
+          const y = 312 + 132 * cos(j * 0.37 + t * 0.52) + 76 * cos(j * 1.31);
+          glow(c, x, y, 25 - j * 0.94, 109, '#ffd392', 0.105 + 0.073 * sin(t * 1.21 + j * 0.41));
+        }
+        c.save();
+        c.translate(768, 804);
+        c.rotate(-0.3);
+        for (let j = -2; j <= 2; j++)
+          glow(
+            c,
+            j * 19,
+            j * 36 + 2.4 * sun,
+            348,
+            15,
+            '#ffdba3',
+            0.07 + 0.05 * cos(t * 0.72 + j * 0.71),
+          );
+        c.restore();
+      } else if (id === 5) {
+        const breath = sin(t * 0.87 - 0.6);
+        glow(c, 1387, 302, 206, 176, '#ffda86', 0.19 + 0.103 * breath);
+        glow(c, 1461 + breath * 12, 560, 44, 270, '#fff8cb', 0.09 + 0.07 * breath);
+        glow(c, 495, 486, 67, 56, '#ffd387', 0.085 + 0.028 * cos(t * 0.94));
+        sparkle(c, 1294, 410, 63, 67, t, 74, 0.98);
+        // Fold highlights cast by linen on the stone strip beside the rug.
+        for (let j = 0; j < 4; j++)
+          glow(
+            c,
+            1387 + j * 39 + 7 * breath,
+            805,
+            11,
+            161,
+            '#fbcc83',
+            0.095 + 0.061 * cos(t * 0.92 + j),
+          );
       } else {
         const room = id === 2,
           x = room ? 177 : 638,
@@ -380,14 +525,45 @@ window.AstraClimate = (() => {
       1.58,
       'M0 357L459 348L780 304H1469L1183 476L1063 555L1136 620L946 707L940 729L1118 815L1237 941H0Z M626 501L735 490L696 533L628 536Z',
     ],
-    pier: [2.1, 'M0 553L556 677L930 941H0Z M1252 287H1672V941H1096L1109 764L844 650Q1200 533 1252 287Z'],
+    pier: [
+      2.1,
+      'M0 553L556 677L930 941H0Z M1252 287H1672V941H1096L1109 764L844 650Q1200 533 1252 287Z',
+    ],
     cape: [2.68, 'M0 660H107L84 683L500 702L806 732L1672 763V941H0Z'],
     grove: [2.18, 'M166 638L823 623L934 584H993L1010 639H1045L1040 588L1672 540V941H236L190 750Z'],
+  };
+  // The boat's wake, advancing surf, wind in the palms and a moored
+  // sailboat have independent motion, tied to the four bay exposures.
+  const shoreDetail = {
+    bay: [14, 349, 648, 224, 2.5, 'M15 354Q221 560 648 508L632 550Q227 588 24 462Z', 'swash'],
+    pier: [
+      914,
+      262,
+      383,
+      331,
+      4.9,
+      'M920 566Q1148 511 1086 431Q1062 333 1239 265L1283 279Q1085 360 1151 452Q1211 539 938 589Z',
+      'swash',
+    ],
+    cape: [
+      561,
+      300,
+      356,
+      206,
+      3.8,
+      'M580 429L677 342L731 337L745 388L783 319L863 312L904 373L869 412L793 387L769 463L630 481Z',
+      'crown',
+    ],
+    grove: [178, 0, 833, 711, 1, 'M199 0H904L938 414L987 511L929 677L253 696L205 555Z', 'moored'],
   };
   climate.tide = (node, id, img) => {
     const [power, contour] = shorelines[id];
     const draw = surface(node, img, [0, 0, W, H, power, contour]);
-    return (time) => draw(time, 0.54);
+    const detail = surface(node, img, shoreDetail[id]);
+    return (time) => {
+      draw(time, 0.54);
+      detail(time, id === 'grove' ? 1 : 0.79);
+    };
   };
   return climate;
 })();

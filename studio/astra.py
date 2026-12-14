@@ -83,13 +83,14 @@ def photo(name,hero=False,full=False):
     w,h=(1536,1024) if name in ('suite','loggia') else ((1671,941) if name=='roof' else (1672,941))
     url=prefix+'media/'+name
     loading='fetchpriority="high"' if hero else 'loading="lazy" decoding="async"'
-    sizes='' if hero or full else f'srcset="{url}-760.webp 760w, {url}.webp {w}w" sizes="(max-width: 800px) 95vw, 51vw"'
+    display='(max-width: 920px) 100vw, 78vw' if name in ('bay','pier','cape','grove') else '(max-width: 870px) 105vw, 61vw'
+    sizes='' if hero or full else f'srcset="{url}-760.webp 760w, {url}.webp {w}w" sizes="{display}"'
     return f'<img class="plate" width="{w}" height="{h}" src="{url}.webp" {sizes} {loading} alt="{esc(photos[name][0])}" data-alt="{esc(photos[name][1])}">'
 
 def story(s,i):
     name,label,title,copy,dest,cta=s
     return f"""<section class="story" id="{'salon' if i else 'story'}">
-    <figure class="photograph {name}">{photo(name)}</figure>
+    <figure class="photograph {name}" data-light="{name}"><div class="exposure">{photo(name)}</div></figure>
     <div class="prose">{txt(label,'p','class="rubric"')}{txt(title,'h2')}{txt(copy,'p')}{link(dest,cta)}</div>
     </section>"""
 
@@ -111,16 +112,25 @@ places = [
 
 def bay_section():
     pins = ['Venetian Islands, Miami Beach', 'South Pointe Pier, Miami Beach', 'Cape Florida Lighthouse, Key Biscayne', 'Dinner Key Marina, Coconut Grove']
+    # Public points, projected to the same 520 × 400 bay drawing as biscayne.svg.
+    marks = [(304,72), (362,130), (311,349), (152,211)]
     buttons, pics, details = [], [], []
     for i, (name, label, title, copy) in enumerate(places):
-        buttons.append(f'<button data-place="{name}" aria-pressed="{str(not i).lower()}" aria-controls="viewpoint">{label}</button>')
-        pics.append(f'<div class="vista" {"" if not i else "hidden"}><div class="tide">{photo(name)}</div></div>')
+        x,y=marks[i]
+        buttons.append(f'<button data-place="{name}" style="--x:{x/520:.3%};--y:{y/400:.3%}" aria-pressed="{str(not i).lower()}" aria-controls="viewpoint"><span>{label}</span><i aria-hidden="true"></i></button>')
+        pics.append(f'<div class="vista" aria-hidden="{str(bool(i)).lower()}"><div class="tide">{photo(name)}</div></div>')
         href="https://www.google.com/maps/search/?api=1&amp;query="+quote(pins[i])
         maps=txt(("Haritada aç", "View on map"))
-        details.append(f'<div class="detail" {"" if not i else "hidden"}>{txt(title,"h2")}{txt(copy,"p")}<a class="map link" target="_blank" rel="noopener noreferrer" href="{href}">{maps}{arrow}</a></div>')
+        details.append(f'<div class="detail" aria-hidden="{str(bool(i)).lower()}">{txt(title,"h2")}{txt(copy,"p")}<a class="map link" target="_blank" rel="noopener noreferrer" href="{href}">{maps}{arrow}</a></div>')
     return f"""<section id="story" class="bay-tour">
-    <div class="shoreline">{txt(('Körfez boyunca','Along the bay'),'p','class="rubric"')}
-    <div class="places" role="group" aria-label="Biscayne Körfezi" data-label="Biscayne Bay">{''.join(buttons)}</div></div>
+    <div class="shoreline">
+      <div class="places" role="group" aria-label="Biscayne Körfezi" data-label="Biscayne Bay">
+        <img loading="lazy" src="{prefix}biscayne.svg" width="520" height="400" alt="">
+        {''.join(buttons)}
+        <div class="bearing" aria-hidden="true"></div>
+      </div>
+      {txt(('Körfez boyunca','Along the bay'),'p','class="chart-title"')}
+    </div>
     <figure class="panorama photograph">{''.join(pics)}</figure>
     <div class="prose"><div id="viewpoint" aria-live="polite" aria-atomic="true">{''.join(details)}</div>
     {link('contact', stories['location'][0][-1])}</div>
@@ -138,7 +148,14 @@ def stages_section():
     {link('interiors', ('İç mekânları keşfet','Explore the interiors'))}</section>"""
 
 def contact():
+    titles=[('Villa Astra','Villa Astra'),stories['home'][0][2],stories['architecture'][0][2],
+            stories['interiors'][0][2],stories['interiors'][1][2],('DesignByAta','DesignByAta')]
+    previews=''.join(f'<button data-sheet="{i}" aria-label="{esc(tr)}" data-label="{esc(en)}" aria-controls="proof" aria-pressed="{str(i==1).lower()}"></button>' for i,(tr,en) in enumerate(titles,1))
     return f"""<section id="studio" class="studio">
+    <figure class="folio" hidden>
+      <a class="proof" id="proof" target="_blank" rel="noopener" href="{prefix}contact/villa-astra-tr.pdf" aria-label="Villa Astra · PDF"></a>
+      <div class="sheets" role="group" aria-label="Proje dosyası" data-label="Project brochure">{previews}</div>
+    </figure>
     <div>{txt(('Proje dosyası','Project brochure'),'h2')}
     {txt(('Villa Astra’nın mimarisini, odalarını ve körfez manzarasını tek dosyada inceleyin.', 'Explore the architecture, rooms and bay views of Villa Astra in one document.'),'p')}
     <a href="{prefix}contact/villa-astra-tr.pdf" data-brochure download class="link">{txt(('Dosyayı indir (PDF)','Download brochure (PDF)'))}{arrow}</a></div>
@@ -213,7 +230,7 @@ def document():
     brand=f'<a class="brand" href="{prefix}" data-page="home" data-shot="coast"><img src="{prefix}emblem.svg" width="46" height="46" alt="">ASTRA</a>'
     home=key=='home'
     scripts=['construction','study','elements','tour','astra']
-    versions={'construction':'terraces1','study':'terraces1','astra':'terraces1'}
+    versions={'construction':'terraces1','study':'terraces1','elements':'biscayne1','astra':'biscayne1'}
     js=''.join(f'<script defer src="{prefix}{script}.js?v={versions.get(script, "sections1")}"></script>' for script in scripts)
     preload=f'<link rel="preload" as="image" href="{prefix}media/land.webp" fetchpriority="high">' if home else ''
     return f"""<!doctype html>
@@ -231,7 +248,7 @@ def document():
 <link rel="icon" href="{prefix}emblem.svg" type="image/svg+xml">
 {preload}<link rel="preload" as="image" href="{media}">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="{prefix}type/display.woff2">
-<link rel="stylesheet" href="{prefix}astra.css?v=terraces1">
+<link rel="stylesheet" href="{prefix}astra.css?v=biscayne1">
 <script>
 const root=document.documentElement;
 if (new URLSearchParams(location.search).get('lang')==='en') root.lang='en';

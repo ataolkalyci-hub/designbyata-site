@@ -16,9 +16,22 @@ Her adres doğrudan bir HTML belgesi sunar. Varsayılan dil Türkçedir. `?lang=
 
 ## Geçişler ve gezinme
 
-Her belgede diğer dört sayfanın içeriği etkisiz HTML şablonları olarak bulunur. Bağlantılar doğrudan açılabilir. Normal gezinmede görüntü çözüldükten sonra önceki sahne yenisinin üzerinde saydamlaşır. Görüntü yüklenemezse mevcut sayfa ekranda kalır. Geçmiş kaydında seçili durak, yapı aşaması ve kaydırma konumu tutulur. Üstteki Bölümler düğmesi beş sayfayı ve o sayfanın 3D incelemesini tek menüde sunar. Dil değişimi ve sayfa içi bağlantılar geçmişe yeni bir adım eklemez.
+Her belgede diğer dört sayfanın içeriği etkisiz HTML şablonları olarak bulunur. Bağlantılar doğrudan açılabilir. Normal gezinmede görüntü çözüldükten sonra önceki sahne yenisinin üzerinde saydamlaşır. Görüntü yüklenemezse mevcut sayfa ekranda kalır. Geçmiş kaydında seçili durak, kitapçık sayfası, yapı aşaması ve kaydırma konumu tutulur. Üstteki Bölümler düğmesi beş sayfayı ve o sayfanın 3D incelemesini tek menüde sunar. Dil değişimi ve sayfa içi bağlantılar geçmişe yeni bir adım eklemez.
 
 Konum sayfasındaki `#story` bölümünde dört durak düğmeyle, yatay kaydırmayla veya klavyeyle seçilebilir. Harita bağlantıları halka açık yerlere gider. Kurgusal konutun konumu işaretlenmez. `elements.js` içindeki kıyı çizgileri, iskele ve tekneleri su hareketinin dışında tutar.
+
+Körfez şemasının kıyı çizgisi ve yolları, ABD Nüfus Sayım Bürosunun Miami-Dade için yayımladığı TIGER/Line 2024 [su alanları](https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_12086_areawater.zip) ve [yollar](https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_12086_roads.zip) verilerinden sadeleştirildi. `biscayne.svg` yerel bir çizimdir. 520 × 400 birimlik düzlemde merkez 25,7335° K ve 80,181° B noktasıdır. Bir enlem derecesi 2220 birime, bir boylam derecesi 2220 × cos(25,7335°) birime karşılık gelir. Duraklar `studio/astra.py` içinde aynı düzlemde tanımlanır.
+
+İletişim sayfasında altı küçük görselden birini seçmek büyük önizlemeyi değiştirir. Önizleme, seçilen sayfanın numarasını PDF bağlantısına ekler. Dosyanın nerede açılacağını tarayıcının PDF okuyucusu belirler. Hareketi azaltma açıkken sayfa doğrudan değişir. PDF güncellendiğinde önizlemeleri depo kökünde şu komutla yenileyin.
+
+```bash
+for lang in tr en; do
+  for n in 1 2 3 4 5 6; do
+    pdftoppm -f "$n" -singlefile -scale-to 1200 -png "demo-astra/contact/villa-astra-$lang.pdf" |
+      magick png:- -strip -quality 78 -define webp:method=6 "demo-astra/contact/folio/$lang-$n.webp"
+  done
+done
+```
 
 ## 3D inceleme
 
