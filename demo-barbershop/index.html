@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#173b32" />
+    <meta name="theme-color" content="#0f2b24" />
     <meta
       name="description"
       content="Cuts, fades, and hot towel shaves in Little Havana. Meet the barbers and try the appointment book."
@@ -21,10 +21,11 @@
     <link rel="canonical" href="https://designbyata.com/demo-barbershop/" />
     <link rel="icon" href="mark.svg" />
     <link rel="preload" href="fonts/barlowcondensed-600.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=chair1" />
     <link rel="stylesheet" href="/assets/css/shops.css" />
     <script defer src="/assets/js/booking.js"></script>
-    <script defer src="script.js"></script>
+    <script defer src="script.js?v=chair1"></script>
+    <script defer src="mirror.js?v=chair1"></script>
     <script defer src="/assets/js/demos.js"></script>
   </head>
   <body id="top">
@@ -45,7 +46,7 @@
     <header class="mast">
       <div class="wrap navrow">
         <a class="brand" href="#top"
-          ><span class="barber-mark" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-scissors"></use></svg></span>Fade &amp; Co.</a
+          ><span class="barber-mark" data-study="pole" aria-hidden="true"><span></span></span>Fade &amp; Co.</a
         >
         <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false" hidden><svg class="icon open-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-menu"></use></svg><svg class="icon close-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-close"></use></svg><span>Menu</span></button>
         <nav id="nav" aria-label="Main navigation">
@@ -60,8 +61,7 @@
     <main id="main" tabindex="-1">
       <section class="hero">
         <div class="hero-copy">
-          <p class="label">Barbershop demo · Little Havana</p>
-          <h1>GOOD CUTS.<br />CLOSE SHAVES.</h1>
+          <h1><span>GOOD CUTS.</span> <span>CLOSE SHAVES.</span></h1>
           <p>
             From a Friday skin fade to your usual scissor cut, there’s a chair
             for you on Calle Ocho.
@@ -71,36 +71,44 @@
               >Book a chair <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-right"></use></svg></a
             ><a href="#services" class="line-link">See services</a>
           </div>
+          <p class="demo">Barbershop demo · Little Havana, Miami</p>
         </div>
         <div class="hero-photo" data-study="window">
-          <img
-            src="images/hero.webp"
-            alt="Sunlight on a leather barber chair and green tile in the shop"
-            width="1440"
-            height="960"
-            fetchpriority="high"
-            srcset="images/hero-small.webp 736w, images/hero.webp 1440w"
-            sizes="(max-width: 740px) 100vw, 54vw"
-          />
-          <span class="reflection" aria-hidden="true">
-            <span class="mirror">
+          <div class="room">
+            <img
+              src="images/hero.webp"
+              alt="Sunlight on a leather barber chair and green tile in the shop"
+              width="1440"
+              height="960"
+              fetchpriority="high"
+              srcset="images/hero-small.webp 736w, images/hero.webp 1440w"
+              sizes="(max-width: 740px) 135vw, 90vw"
+            />
+            <span class="mirror" aria-hidden="true">
               <svg viewBox="0 0 276 185">
                 <defs>
                   <linearGradient id="ceiling" x1="0" y1="0" x2="0" y2="1">
-                    <stop stop-color="#89643d"/><stop offset="1" stop-color="#815b34"/>
+                    <stop stop-color="#946e43"/><stop offset=".52" stop-color="#805d33"/>
+                    <stop offset="1" stop-color="#825f34"/>
                   </linearGradient>
                   <linearGradient id="wall">
-                    <stop stop-color="#674623"/><stop offset="1" stop-color="#7b5830"/>
+                    <stop stop-color="#674821"/><stop offset=".35" stop-color="#7a582d"/>
+                    <stop offset=".75" stop-color="#805c30"/><stop offset="1" stop-color="#79562e"/>
                   </linearGradient>
                   <linearGradient id="timber" x2="0" y2="1">
                     <stop stop-color="#261509"/><stop offset="1" stop-color="#49311d"/>
                   </linearGradient>
+                  <filter id="soften" x="-15%" y="-30%" width="130%" height="160%">
+                    <feGaussianBlur stdDeviation="2.25"/>
+                  </filter>
                   <clipPath id="mirror-edge"><path d="M38 62 245 49 247 151 38 157Z"/></clipPath>
                   <path id="paddle" d="M10 -4H49L62 -15L144 -18Q155 0 144 18L62 15L49 4H10Z" fill="url(#timber)" stroke="#2b180b" stroke-width="2"/>
                 </defs>
                 <g clip-path="url(#mirror-edge)">
-                  <path fill="url(#ceiling)" d="M138 77Q176 54 213 93L210 103 187 103Z"/>
-                  <path fill="url(#wall)" d="M70 119 173 105 207 102 207 117 79 134 70 130Z"/>
+                  <g filter="url(#soften)">
+                    <path fill="url(#ceiling)" d="M132 77Q155 56 184 71L213 92L209 107 174 104Z"/>
+                    <path fill="url(#wall)" d="M63 115 167 103 207 101 207 117 76 138 64 133Z"/>
+                  </g>
                   <g transform="translate(221 103) rotate(-4) scale(1 .193)">
                     <g class="vanes">
                       <use href="#paddle"/><use href="#paddle" transform="rotate(90)"/>
@@ -112,7 +120,26 @@
                 </g>
               </svg>
             </span>
-          </span>
+            <svg class="brass" viewBox="0 0 1040 693" aria-hidden="true" fill="none">
+              <defs>
+                <radialGradient id="warm">
+                  <stop stop-color="#fff9c9"/>
+                  <stop offset=".19" stop-color="#ffe296" stop-opacity=".64"/>
+                  <stop offset="1" stop-color="#ffe296" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <g fill="url(#warm)">
+                <ellipse cx="563" cy="138" rx="46" ry="76"/>
+                <ellipse cx="916" cy="128" rx="45" ry="75"/>
+                <ellipse class="gleam" cx="676" cy="367" rx="24" ry="16"/>
+                <ellipse class="gleam" cx="574" cy="450" rx="12" ry="27"/>
+                <ellipse class="gleam" cx="632" cy="578" rx="24" ry="14"/>
+                <ellipse class="gleam" cx="784" cy="243" rx="9" ry="13"/>
+                <ellipse class="gleam" cx="754" cy="498" rx="22" ry="9"/>
+              </g>
+            </svg>
+            <span class="shutters" aria-hidden="true"></span>
+          </div>
         </div>
       </section>
       <div class="info-strip">
@@ -122,13 +149,31 @@
         </div>
       </div>
       <section class="wrap section split services" id="services">
-        <div>
-          <p class="label">The price list</p>
+        <div class="service-intro">
           <h2>In the chair.</h2>
           <p class="intro">
             Every cut starts with a conversation and ends with a neckline
             cleanup. Pick the service that fits.
           </p>
+          <svg class="engraving" data-study="scissors" viewBox="0 0 335 137" aria-hidden="true" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" fill="none">
+            <defs>
+              <g id="shear">
+                <path d="M116 69Q219 65 305 68Q253 51 124 61L91 65Q71 67 56 57C41 40 12 50 13 66C16 85 47 86 60 73Q92 67 116 69Z" fill="var(--paper)"/>
+                <ellipse cx="36" cy="65" rx="17" ry="11" transform="rotate(-5 36 65)"/>
+                <path d="M62 69Q83 66 99 67M145 63Q228 58 291 66M20 75Q36 86 55 74M94 65L99 69M100 64L105 69M106 64L111 69"/>
+              </g>
+            </defs>
+            <g transform="rotate(-5 161 63)">
+              <g class="half">
+                <use href="#shear"/>
+                <path d="M17 64C3 64 -2 49 1 48C5 47 7 59 18 59" fill="var(--paper)"/>
+              </g>
+              <g class="half"><use href="#shear" transform="translate(0 136) scale(1 -1)"/></g>
+              <circle cx="130" cy="68" r="8" fill="var(--paper)"/>
+              <circle cx="130" cy="68" r="5" fill="#e1bd7d"/>
+              <path d="M127 70L133 66"/>
+            </g>
+          </svg>
         </div>
         <div class="ledger">
           <article>
@@ -169,7 +214,6 @@
         <div class="wrap section" id="barbers">
           <div class="section-head">
             <div>
-              <p class="label">Your barbers</p>
               <h2>Behind the chair.</h2>
             </div>
             <p>
@@ -181,36 +225,50 @@
               <span class="print" data-study="barber"><img
                     src="images/mateo.webp"
                 alt="Mateo Reyes in the barbershop"
-                width="640"
-                height="640"
+                width="621"
+                height="621"
                 loading="lazy"
                 decoding="async"
               /></span>
               <div>
-                <p class="label">Scissor cuts & classic shaves</p>
                 <h3><a class="person-choice" href="#booking">Mateo Reyes <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a></h3>
+                <p class="specialty">Scissor cuts &amp; classic shaves</p>
                 <p>
                   Mateo favors a softer outline that grows in cleanly. Ask him
                   for a side part you can style without a blow-dryer.
                 </p>
+                <figure aria-label="Sample customer review">
+                  <blockquote>
+                    “Mateo asked how I wear my hair at work before he picked up the
+                    scissors. That made the difference.”
+                  </blockquote>
+                  <figcaption>Daniel P. · Classic haircut</figcaption>
+                </figure>
               </div>
             </article>
             <article>
               <span class="print" data-study="barber"><img
                     src="images/jules.webp"
                 alt="Jules Carter in the barbershop"
-                width="640"
-                height="640"
+                width="621"
+                height="621"
                 loading="lazy"
                 decoding="async"
               /></span>
               <div>
-                <p class="label">Skin fades & textured crops</p>
                 <h3><a class="person-choice" href="#booking">Jules Carter <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a></h3>
+                <p class="specialty">Skin fades &amp; textured crops</p>
                 <p>
                   Jules works with the grain of your hair, blending tight sides
                   into a top that keeps its natural shape.
                 </p>
+                <figure aria-label="Sample customer review">
+                  <blockquote>
+                    “Jules left enough length on top for my curls. Two weeks later the
+                    fade still looks clean.”
+                  </blockquote>
+                  <figcaption>Darius M. · Skin fade</figcaption>
+                </figure>
               </div>
             </article>
           </div>
@@ -219,9 +277,9 @@
       <section class="wrap section" id="gallery">
         <div class="section-head">
           <div>
-            <p class="label">Shop gallery</p>
             <h2>The finishing touches.</h2>
           </div>
+          <p>Open a photo for a closer look.</p>
         </div>
         <div class="bar-gallery">
           <button
@@ -231,13 +289,13 @@
             aria-label="Enlarge photo: Side profile of a freshly blended skin fade"
           >
             <img
-                src="images/fade.webp"
+              src="images/fade.webp"
               alt="Side profile of a freshly blended skin fade"
-              width="640"
-              height="640"
+              width="621"
+              height="621"
               loading="lazy"
               decoding="async"
-            /><span class="enlarge" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></span></button
+            /><span class="enlarge" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="13" cy="13" r="9"/><path d="M20 20L29 29M8 13H18M13 8V18"/></svg></span></button
           ><button
             type="button"
             class="photo" data-study="shears"
@@ -245,43 +303,95 @@
             aria-label="Enlarge photo: Steel shears, a tortoiseshell comb, and a shaving brush"
           >
             <img
-                src="images/tools.webp"
+              src="images/tools.webp"
               alt="Steel shears, a tortoiseshell comb, and a shaving brush"
-              width="640"
-              height="640"
+              width="621"
+              height="621"
               loading="lazy"
               decoding="async"
-            /><span class="enlarge" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></span>
+            /><span class="enlarge" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="13" cy="13" r="9"/><path d="M20 20L29 29M8 13H18M13 8V18"/></svg></span>
           </button>
-        </div>
-        <div class="reviews" aria-label="Sample customer reviews">
-          <figure>
-            <blockquote>
-              “Jules left enough length on top for my curls. Two weeks later the
-              fade still looks clean.”
-            </blockquote>
-            <figcaption>Darius M. · Skin fade</figcaption>
-          </figure>
-          <figure>
-            <blockquote>
-              “Mateo asked how I wear my hair at work before he picked up the
-              scissors. That made the difference.”
-            </blockquote>
-            <figcaption>Daniel P. · Classic haircut</figcaption>
-          </figure>
         </div>
       </section>
       <section class="booking" id="booking">
         <div class="wrap section split">
-          <div>
-            <p class="label">Appointments</p>
+          <div class="booking-intro">
             <h2>Pick your chair.</h2>
             <p class="intro">
               Choose a service, a barber, and a time. Walk-ins are welcome
               between appointments.
             </p>
+            <svg class="barber-chair" viewBox="0 0 324 266" fill="none" stroke="currentColor" stroke-width="1.55"
+              stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" data-study="chair">
+              <defs>
+                <pattern id="hatch" patternUnits="userSpaceOnUse" width="5" height="5">
+                  <path d="M-1 1L1 -1M0 5L5 0M4 6L6 4" stroke-width=".65"/>
+                </pattern>
+                <pattern id="flute" patternUnits="userSpaceOnUse" width="4" height="4">
+                  <path d="M1 0V4" stroke-width=".8"/>
+                </pattern>
+                <g id="joint">
+                  <circle r="6.5" fill="var(--shade)"/><circle r="3.5"/>
+                  <path d="M-2 2L2 -2"/>
+                </g>
+              </defs>
+              <path d="M17 254H294M24 259H86M274 259H303M66 249H91M227 249H269" opacity=".6"/>
+              <g fill="var(--shade)">
+                <path d="M138 170V211H167V170M142 185V204M145 185V203M162 185V204"/>
+                <path d="M130 205H175V209L172 212V231L182 237H123L133 231V212L130 209Z"/>
+                <path d="M134 211H171V230H134Z" fill="url(#flute)"/>
+                <path d="M95 250L101 244Q103 239 126 237L128 233H177L179 237Q202 239 204 244L210 250Z"/>
+                <path d="M95 250Q111 240 128 240H177Q194 240 210 250Z" fill="url(#hatch)"/>
+                <rect x="90" y="249" width="125" height="5" rx="2"/>
+                <path d="M170 214L207 228H222V232H206L170 220Z"/>
+                <rect x="209" y="225" width="21" height="5" rx="2"/>
+                <path d="M116 167L122 178H183L189 167Z"/>
+                <path d="M126 178V182H179V178M137 171H169"/>
+              </g>
+              <g class="leg-rest">
+                <path d="M94 151L107 161L84 225Q81 233 67 232L28 227V221L70 224Z" fill="var(--shade)"/>
+                <path d="M99 157L77 225L71 227L37 224M82 223L101 168" stroke-width="1"/>
+                <path d="M93 151L72 218L62 215Q57 214 61 200L75 157Q78 146 86 148Z" fill="#643833"/>
+                <path d="M86 153L67 211M89 154L70 213" stroke-width=".9"/>
+                <path d="M66 216L17 211L14 217L67 224Z" fill="url(#hatch)"/>
+                <path d="M19 210L67 215L66 217L18 213Z"/>
+                <use href="#joint" x="74" y="225"/>
+              </g>
+              <g class="chair-back">
+                <path d="M186 151L216 34L222 36L193 155Z" fill="url(#hatch)"/>
+                <g transform="rotate(15 192 150)">
+                  <rect x="179" y="8" width="32" height="31" rx="10" fill="#643833"/>
+                  <path d="M193 9Q188 9 188 18V32Q188 38 193 38M206 16V32M182 21V28"/>
+                  <path d="M203 39H198V52H203Z"/>
+                  <rect x="167" y="51" width="44" height="98" rx="11" fill="#643833"/>
+                  <path d="M200 52Q195 53 195 63V130Q195 143 188 147M201 54Q198 56 198 65V134M171 69V107"/>
+                  <path d="M178 53L179 124Q179 135 184 138Q190 135 190 124V53Z" fill="url(#flute)" stroke-width=".8"/>
+                  <path d="M202 142V56L211 59V143Z" fill="url(#hatch)"/>
+                  <path d="M208 67V108M209 87H214V131H209Z"/>
+                </g>
+              </g>
+              <rect x="78" y="133" width="120" height="28" rx="12" fill="#643833"/>
+              <rect x="89" y="136" width="101" height="22" rx="9" stroke-width=".8"/>
+              <path d="M93 149Q141 160 188 146L185 157H93Z" fill="url(#hatch)" stroke="none"/>
+              <path d="M88 146H94M112 140H152M157 140H164M176 140H178"/>
+              <path d="M89 159H203V168H89Z" fill="var(--shade)"/>
+              <path d="M112 162H182M112 165H182M103 168Q105 177 120 177M203 168Q201 176 186 176"/>
+              <path d="M87 94V106L95 113L94 146L99 161H194L205 148L212 103V96H201L194 141L187 154H105L102 141L104 108L98 94Z" fill="var(--shade)"/>
+              <path d="M92 102L99 112L98 146L102 154M191 152L198 141L206 98M205 139L209 117"/>
+              <rect x="83" y="86" width="132" height="16" rx="6" fill="#643833"/>
+              <path d="M104 90H159M166 90H182M107 98H192M91 87Q88 88 88 94V101M208 87V101"/>
+              <path d="M85 102V94Q85 88 91 88H104V102Z" fill="url(#hatch)"/>
+              <use href="#joint" x="99" y="158"/>
+              <use href="#joint" x="192" y="153"/>
+              <circle cx="207" cy="110" r="2"/>
+              <circle cx="97" cy="110" r="2"/>
+            </svg>
           </div>
           <div class="booking-card">
+            <div class="stub" aria-hidden="true">
+              <span class="signature">Fade &amp; Co.</span>
+              <span>Little Havana</span>
+            </div>
             <form method="dialog"
               aria-label="Appointment preview"
               id="demo-form"
@@ -292,8 +402,8 @@
                   >Service<select id="service" required>
                     <option value="45">Classic haircut · $45</option>
                     <option value="50">Skin fade · $55</option>
-                    <option value="30">Hot towel shave · $35</option>
-                    <option value="75">Cut &amp; beard · $75</option>
+                    <option value="30" data-recline="shave">Hot towel shave · $35</option>
+                    <option value="75" data-recline="beard">Cut &amp; beard · $75</option>
                   </select></label
                 ><label
                   >Barber<select id="preference">
@@ -308,6 +418,7 @@
                   </select></label
                 >
               </div>
+              <p id="duration" aria-live="polite"></p>
               <p class="availability" id="availability" aria-live="polite"></p>
               <button type="button" id="next-date" class="text-action" hidden>Find the next open day</button>
               <button type="submit" class="btn" disabled>
@@ -320,7 +431,17 @@
             </form>
             <div id="success" hidden tabindex="-1">
               <h3>Your appointment preview</h3>
-              <p id="summary"></p>
+              <p id="summary" hidden></p>
+              <div class="receipt">
+                <div class="print-hour"><span id="times"></span> <span>Miami time</span></div>
+                <span id="day"></span>
+                <dl>
+                  <dt>Service</dt><dd id="cut"></dd>
+                  <dt>Barber</dt><dd id="artist"></dd>
+                  <dt>Duration</dt><dd id="length"></dd>
+                  <dt>Price</dt><dd id="fee"></dd>
+                </dl>
+              </div>
               <p>This was a demo. No appointment is reserved.</p>
               <button id="restart" class="btn" type="button">
                 Choose another time
@@ -331,7 +452,6 @@
       </section>
       <section id="visit" class="wrap section visit">
         <div>
-          <p class="label">Visit the shop</p>
           <h2>Find us on<br />Calle Ocho.</h2>
           <address>
             SW 8th Street at SW 15th Avenue<br />Little Havana, Miami, FL 33135
@@ -365,7 +485,7 @@
       <div class="wrap footer-inner">
         <div>
           <a class="brand" href="#top"
-            ><span class="barber-mark" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-scissors"></use></svg></span>Fade &amp;
+            ><span class="barber-mark" data-study="pole" aria-hidden="true"><span></span></span>Fade &amp;
             Co.</a
           >
           <p>Little Havana · Miami, Florida</p>
@@ -379,16 +499,28 @@
         <a class="line-link" href="#top">Back to top <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-up"></use></svg></a>
       </div>
 
-</footer>
-    <dialog id="lightbox" aria-label="Gallery viewer">
+    </footer>
+    <dialog id="lightbox" aria-label="Shop gallery">
       <div class="viewer-tools">
-        <span id="position" aria-live="polite"></span
-        ><button type="button" data-close>Close <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-close"></use></svg></button>
+        <h3 id="subject" aria-live="polite">Skin fade</h3>
+        <button type="button" data-close>Close <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
       </div>
-      <img id="full-photo" draggable="false" alt="" />
+      <div class="glass">
+        <img id="full-photo" src="images/fade.webp" loading="lazy" draggable="false" alt="" />
+        <div id="lens" hidden aria-hidden="true">
+          <img src="images/fade.webp" loading="lazy" draggable="false" alt="" />
+        </div>
+      </div>
+      <div class="details" role="group" aria-label="Magnify a detail">
+        <button type="button" aria-pressed="true">Full view</button>
+        <button type="button" aria-pressed="false">Temple</button>
+        <button type="button" aria-pressed="false">Blend</button>
+        <button type="button" aria-pressed="false">Comb</button>
+      </div>
       <div class="viewer-tools">
         <button type="button" id="prev"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-left"></use></svg> Previous</button
-        ><button type="button" id="next">Next <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-right"></use></svg></button>
+        ><span id="position" aria-live="polite"></span>
+        <button type="button" id="next">Next <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-right"></use></svg></button>
       </div>
     </dialog>
 
