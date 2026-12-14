@@ -67,6 +67,10 @@ def photo(name, alt=None, kind="photo", size="50vw", early=False):
     widths = [1280, 1920, 2116] if hero else [768, 1280, 1920]
     w, h = (2116, 743) if hero else (1280, 853 if name == "detail" else (640 if name == "bay" else 720))
     sizes = "(max-width:760px) 100vw, " + size if kind != "base" else "max(100vw, 260svh)"
+    if kind == "terrace-view":
+        sizes = "(max-width:760px) 140vw, (max-width:1040px) 90vw, 76vw"
+    elif kind == "bay-print":
+        sizes = "(max-width:580px) 160vw, 100vw"
     if hero and kind != "base":
         # A wide panorama fills a nearly square opening. Account for the image outside its crop.
         sizes = "(max-width: 760px) 228vw, (max-aspect-ratio: 4/5) and (max-width: 1050px) 228vw, 117vw"
@@ -84,10 +88,11 @@ def action(kind="info", ghost=False):
     return f'<a class="btn{" ghost" if ghost else ""}" href="{link("enquiry")}{suffix}">{c[kind]}</a>'
 
 
-def heading(key):
+def heading(key, imprint=None):
     first, second = c[key].split("/")
     tag = "span" if key == "headline" else "em"
-    return f"<h1><span>{first}</span> <{tag}>{second}</{tag}></h1>"
+    source = f' data-imprint="{imprint}"' if imprint else ""
+    return f"<h1{source}><span>{first}</span> <{tag}>{second}</{tag}></h1>"
 
 
 def brand():
@@ -353,28 +358,69 @@ def flag():
 
 
 def services():
-    rows = "".join(
-        f'<div class="service" id="{i}"><h3>{c[h]}</h3><p>{c[t]}</p></div>'
-        for i, h, t in [
-            ("tour", "walk", "tourText"),
-            ("additional", "web", "webText"),
-            ("audience", "intros", "introText"),
-        ]
-    )
-    return intro("services", "serviceTitle", "serviceLead") + f"""<section class="wide" id="model">
-    <div class="rail">{photo("hero",kind="band",size="100vw",early=True)}</div></section>
-    <section class="chapter"><div class="rail grid specs">
-    <div><h2>{c['model']}</h2><p>{c['modelText']}</p>{photo("detail",size="42vw")}</div><div>{rows}</div></div></section>""" + invitation()
+    # The original anchors still identify the individual services.
+    items = [
+        ("first", "model", "modelText", photo("detail"), ("plan", link("flag")+"#sightlines")),
+        ("tour", "walk", "tourText", f'<span class="salon-strip" data-drift="0"><img src="/assets/media/salon.webp" width="2172" height="724" loading="lazy" alt="{c["room"]}"></span>',
+         ("explore", link("flag")+"#walkthrough")),
+        ("additional", "web", "webText", photo("sail"), ("selected", link("projects")+"#selected")),
+        ("audience", "intros", "introText", photo("entry"), None),
+    ]
+    leaves = []
+    for key, label, body, plate, target in items:
+        example = f'<a class="textlink" href="{target[1]}">{c[target[0]]}</a>' if target else ""
+        leaves.append(f"""<article class="leaf" id="{key}">
+        <h3>{c[label]}</h3><div class="proof-view">{plate}</div>
+        <div class="leaf-copy"><p>{c[body]}</p>{example}</div></article>""")
+    return f"""<section class="comparison" id="model">
+    <div class="rail">
+      <div class="commission">{heading("serviceTitle")}<p>{c['serviceLead']}</p>
+        <a class="textlink" href="#services">{c["services"]}<span aria-hidden="true"></span></a>
+      </div>
+      <figure class="registration">
+        <div class="drawing-board">
+          {photo("hero", kind="terrace-view", size="68vw", early=True)}
+          <img class="vellum" alt="" width="1280" height="720" src="/assets/media/terrace-study.svg" fetchpriority="high">
+          <input type="range" min="0" max="100" value="78" aria-label="{c['compareTerrace']}" hidden>
+          <span class="needle" aria-hidden="true" hidden></span>
+          <span class="ruler" aria-hidden="true" hidden><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor"><path d="M16 19l-5 5 5 5m16-10 5 5-5 5M11 24h26"/></svg></span>
+        </div>
+        <figcaption><span>{c["illustration"]}</span>
+          <div class="proof-controls" role="group" aria-label="{c['compareTerrace']}" hidden>
+            <button type="button" data-stop="0">{c["drawing"]}</button>
+            <button type="button" data-stop="100">{c["render"]}</button>
+          </div>
+        </figcaption>
+      </figure>
+    </div></section>
+    <section class="chapter service-index" id="services" aria-labelledby="index-heading">
+      <div class="rail book" data-bound>
+        <h2 id="index-heading" class="sr">{c["services"]}</h2>
+        {"".join(leaves)}
+      </div>
+    </section>""" + invitation()
 
 
 def about():
-    return (
-        intro("about", "aboutTitle", "aboutLead")
-        + f"""<section class="wide"><div class="rail">{photo("bay",kind="band",size="100vw",early=True)}</div></section>"""
-        + split("entry", "studio", "sample", "approach", "approach",
-                f'<a class="textlink" href="{link("flag")}#walkthrough">{c["explore"]}</a>', style="reverse")
-        + invitation()
+    plates = "".join(
+        f'<figure>{photo(name, size="64vw")}<figcaption>{c[label]}</figcaption></figure>'
+        for name, label in [("entry", "entrance"), ("room", "lounge"), ("detail", "material")]
     )
+    return f"""<section class="shoreline">
+      {photo("bay",kind="bay-print",size="100vw",early=True)}
+      <div class="rail">{heading("aboutTitle", ".bay-print")}<p>{c['aboutLead']}</p></div>
+    </section>
+    <section class="chapter threshold" id="approach">
+      <div class="rail">
+        <div class="decision">
+          <h2>{c["sample"]}</h2>
+          <div><p>{c["approach"]}</p>
+          <a class="textlink" href="{link("flag")}#walkthrough">{c["explore"]}</a></div>
+        </div>
+        <div class="interiors" data-bound role="group" aria-label="{c["studio"]}">{plates}</div>
+        <div class="print-key"><span>{c["illustration"]}</span></div>
+      </div>
+    </section>""" + invitation()
 
 
 def enquiry():
@@ -479,6 +525,12 @@ def document(missing=False):
         picture = "shore" if page == "home" else "sail"
         sources = ", ".join(f"/assets/media/{picture}-{w}.webp {w}w" for w in [1280, 1920, 2116])
         preload = f'<link rel="preload" as="image" imagesrcset="{sources}" imagesizes="max(100vw, 260svh)" fetchpriority="high">'
+    workroom = page in ("services", "about") and not missing
+    if workroom:
+        source = "hero" if page == "services" else "bay"
+        files = ", ".join(f"/assets/media/{source}-{w}.webp {w}w" for w in (768, 1280, 1920))
+        size = "(max-width:760px) 140vw, (max-width:1040px) 90vw, 76vw" if page == "services" else "(max-width:580px) 160vw, 100vw"
+        preload = f'<link rel="preload" as="image" imagesrcset="{files}" imagesizes="{size}" fetchpriority="high">'
     return f"""<!doctype html>
 <html lang="{lang}" data-type="service">
 <head>
@@ -491,10 +543,10 @@ def document(missing=False):
 <link rel="preload" href="/assets/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/system.css">{'<link rel="stylesheet" href="/assets/css/places.css">' if page in ("home","flag") and not missing else ''}{'<link rel="stylesheet" href="/assets/css/sightlines.css">' if page=="flag" else ''}
-{meta}
+{'<link rel="stylesheet" href="/assets/css/workroom.css">' if workroom else ''}{meta}
 <script defer src="/assets/js/site.js"></script>
 {'<script defer src="/assets/js/surface.js"></script>' if page in ("home","flag","projects","about","services") and not missing else ''}
-<script defer src="/assets/js/sequence.js"></script>
+<script defer src="/assets/js/sequence.js"></script>{'<script defer src="/assets/js/workroom.js"></script>' if workroom else ''}
 {'<script defer src="/assets/js/places.js"></script><script defer src="/assets/js/panorama.js"></script>' if page in ("home","flag") and not missing else ''}
 </head>
 <body><div class="reading" aria-hidden="true"></div>{header()}<main id="main">{content}</main>{footer()}</body>

@@ -6,11 +6,11 @@
 <title>About · Architectural presentations | DesignByAta</title>
 <style>@view-transition {navigation:auto}</style>
 <link rel="icon" href="/assets/mark.svg"><link rel="apple-touch-icon" href="/assets/touch.png">
-
+<link rel="preload" as="image" imagesrcset="/assets/media/bay-768.webp 768w, /assets/media/bay-1280.webp 1280w, /assets/media/bay-1920.webp 1920w" imagesizes="(max-width:580px) 160vw, 100vw" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/system.css">
-<link rel="canonical" href="https://designbyata.com/about/"><link rel="alternate" hreflang="en" href="https://designbyata.com/about/"><link rel="alternate" hreflang="tr" href="https://designbyata.com/tr/about/"><link rel="alternate" hreflang="de" href="https://designbyata.com/de/about/"><link rel="alternate" hreflang="es" href="https://designbyata.com/es/about/"><link rel="alternate" hreflang="fr" href="https://designbyata.com/fr/about/"><link rel="alternate" hreflang="pt" href="https://designbyata.com/pt/about/"><link rel="alternate" hreflang="x-default" href="https://designbyata.com/about/"><meta name="description" content="DesignByAta builds browser-based presentations for residential projects in Miami and beyond."><meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/css/workroom.css"><link rel="canonical" href="https://designbyata.com/about/"><link rel="alternate" hreflang="en" href="https://designbyata.com/about/"><link rel="alternate" hreflang="tr" href="https://designbyata.com/tr/about/"><link rel="alternate" hreflang="de" href="https://designbyata.com/de/about/"><link rel="alternate" hreflang="es" href="https://designbyata.com/es/about/"><link rel="alternate" hreflang="fr" href="https://designbyata.com/fr/about/"><link rel="alternate" hreflang="pt" href="https://designbyata.com/pt/about/"><link rel="alternate" hreflang="x-default" href="https://designbyata.com/about/"><meta name="description" content="DesignByAta builds browser-based presentations for residential projects in Miami and beyond."><meta property="og:type" content="website">
     <meta property="og:url" content="https://designbyata.com/about/"><meta property="og:title" content="About · Architectural presentations | DesignByAta">
     <meta property="og:description" content="DesignByAta builds browser-based presentations for residential projects in Miami and beyond."><meta property="og:image" content="https://designbyata.com/assets/media/shore-2116.webp"><meta property="og:image:alt" content="Curved glass balconies and palm trees on the bay at sunset">
     <meta property="og:site_name" content="DesignByAta">
@@ -20,7 +20,7 @@
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "name": "About · Architectural presentations | DesignByAta", "inLanguage": "en", "url": "https://designbyata.com/about/", "description": "DesignByAta builds browser-based presentations for residential projects in Miami and beyond.", "publisher": {"@type": "Organization", "name": "DesignByAta", "url": "https://designbyata.com/", "email": "hello@designbyata.com", "telephone": "+17863651539"}}</script>
 <script defer src="/assets/js/site.js"></script>
 <script defer src="/assets/js/surface.js"></script>
-<script defer src="/assets/js/sequence.js"></script>
+<script defer src="/assets/js/sequence.js"></script><script defer src="/assets/js/workroom.js"></script>
 
 </head>
 <body><div class="reading" aria-hidden="true"></div><header><a class="skip" href="#main">Skip to content</a><div class="rail head"><a class="brand" href="/" aria-label="DesignByAta · Home">
@@ -36,10 +36,21 @@
       <a class="btn" href="/enquiry/">Enquire</a>
       <details class="menu"><summary aria-label="Menu"><span></span></summary>
       <div class="panel"><nav aria-label="Menu"><a href="/">Home</a><a href="/projects/">Projects</a><a href="/services/">Services</a><a href="/about/" aria-current="page">About</a><a href="/enquiry/">Enquire</a></nav><div class="locales"><a href="/about/" lang="en" hreflang="en" aria-current="true">English</a><a href="/tr/about/" lang="tr" hreflang="tr">Türkçe</a><a href="/de/about/" lang="de" hreflang="de">Deutsch</a><a href="/es/about/" lang="es" hreflang="es">Español</a><a href="/fr/about/" lang="fr" hreflang="fr">Français</a><a href="/pt/about/" lang="pt" hreflang="pt">Português</a></div></div></details>
-    </div></div></header><main id="main"><section class="intro"><div class="rail grid"><div><p class="kicker">About</p>
-    <h1><span>DesignByAta</span> <em>in Miami</em></h1></div><p>DesignByAta builds browser-based presentations for residential projects in Miami and beyond.</p></div></section><section class="wide"><div class="rail"><span data-drift="0.05" data-parallax="0.02" data-shimmer="bay" class="band bay"><img src="/assets/media/bay-1280.webp" width="1280" height="640" srcset="/assets/media/bay-768.webp 768w, /assets/media/bay-1280.webp 1280w, /assets/media/bay-1920.webp 1920w" sizes="(max-width:760px) 100vw, 100vw" alt="A boat crossing the bay between bridges and islands" ></span></div></section><section class="chapter split reverse" id="approach"><div class="rail grid">
-    <span data-drift="0" class="photo entry"><img src="/assets/media/entry.webp" width="1672" height="941" loading="lazy" alt="Sunlight on the walnut entrance to the bay lounge"></span><div class="copy"><p class="kicker">The studio</p>
-    <h2>The first view</h2><p>In the Miami study, the walnut doorway frames the bay. We placed the sofa to one side so the water stays in view as you enter.</p><a class="textlink" href="/projects/aston-martin-residences/#walkthrough">Explore the living room in 360°</a></div></div></section><section class="chapter invitation" id="brief"><div class="rail">
+    </div></div></header><main id="main"><section class="shoreline">
+      <span data-drift="0.05" data-parallax="0.02" data-shimmer="bay" class="bay-print bay"><img src="/assets/media/bay-1280.webp" width="1280" height="640" srcset="/assets/media/bay-768.webp 768w, /assets/media/bay-1280.webp 1280w, /assets/media/bay-1920.webp 1920w" sizes="(max-width:580px) 160vw, 100vw" alt="A boat crossing the bay between bridges and islands" ></span>
+      <div class="rail"><h1 data-imprint=".bay-print"><span>DesignByAta</span> <em>in Miami</em></h1><p>DesignByAta builds browser-based presentations for residential projects in Miami and beyond.</p></div>
+    </section>
+    <section class="chapter threshold" id="approach">
+      <div class="rail">
+        <div class="decision">
+          <h2>The first view</h2>
+          <div><p>In the Miami study, the walnut doorway frames the bay. We placed the sofa to one side so the water stays in view as you enter.</p>
+          <a class="textlink" href="/projects/aston-martin-residences/#walkthrough">Explore the living room in 360°</a></div>
+        </div>
+        <div class="interiors" data-bound role="group" aria-label="The studio"><figure><span data-drift="0" class="photo entry"><img src="/assets/media/entry.webp" width="1672" height="941" loading="lazy" alt="Sunlight on the walnut entrance to the bay lounge"></span><figcaption>Foyer</figcaption></figure><figure><span data-drift="0" data-parallax="0" class="photo room"><img src="/assets/media/room-1280.webp" width="1280" height="720" srcset="/assets/media/room-768.webp 768w, /assets/media/room-1280.webp 1280w, /assets/media/room-1920.webp 1920w" sizes="(max-width:760px) 100vw, 64vw" alt="Cream sofa facing a curved window over the bay" loading="lazy" fetchpriority="low"></span><figcaption>Living room</figcaption></figure><figure><span data-drift="0" data-parallax="0" class="photo detail"><img src="/assets/media/detail-1280.webp" width="1280" height="853" srcset="/assets/media/detail-768.webp 768w, /assets/media/detail-1280.webp 1280w, /assets/media/detail-1920.webp 1920w" sizes="(max-width:760px) 100vw, 64vw" alt="Ceramic vessel on a walnut table in the evening light" loading="lazy" fetchpriority="low"></span><figcaption>Detail</figcaption></figure></div>
+        <div class="print-key"><span>Independent concept</span></div>
+      </div>
+    </section><section class="chapter invitation" id="brief"><div class="rail">
     <h2>Which room first?</h2><p>Tell us where the project is and which space you would like to show first.</p>
     <a class="btn" href="/enquiry/">Request Information</a></div></section></main><footer><div class="rail">
     <div class="bottom"><a class="brand" href="/" aria-label="DesignByAta · Home">
