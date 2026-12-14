@@ -30,6 +30,13 @@
       transfer(event.viewTransition, document.querySelector(".reply .passage"));
   });
   window.addEventListener("pagereveal", (event) => {
+    // Rotating during a language change can invalidate the incoming snapshot.
+    // The browser already displays the new document in this case.
+    event.viewTransition?.ready.catch(error => {
+      if (error.name === "AbortError") return;
+      if (error.name === "InvalidStateError" && /viewport/i.test(error.message)) return;
+      throw error;
+    });
     const print = document.querySelector(".studio-letter .passage");
     if (!event.viewTransition || !print || still.matches) return;
     // A new page inherits the open door. A direct visit plays the entrance.
