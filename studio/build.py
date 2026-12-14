@@ -86,7 +86,8 @@ def action(kind="info", ghost=False):
 
 def heading(key):
     first, second = c[key].split("/")
-    return f"<h1><span>{first}</span> <em>{second}</em></h1>"
+    tag = "span" if key == "headline" else "em"
+    return f"<h1><span>{first}</span> <{tag}>{second}</{tag}></h1>"
 
 
 def brand():
@@ -145,22 +146,24 @@ def footer():
 
 
 def cinema(flag=False):
-    label = "Downtown Miami" if flag else c["tag"]
-    content = f"<h1><span>Aston Martin</span> <em>Residences Miami</em></h1>" if flag else heading("headline")
-    elements = '<i class="veil"></i><i class="sky-a"></i><i class="sky-b"></i><i class="glass"></i>'
-    elements += '<i class="tide"></i>'
+    content = "<h1><span>Aston Martin</span> <span>Residences Miami</span></h1>" if flag else heading("headline")
+    elements = '<i class="veil"></i><i class="sky-a"></i><i class="sky-b"></i><i class="glass"><i></i></i><i class="tide"></i>'
     marine = '<i class="yacht"></i><canvas class="flock" width="480" height="180"></canvas>'
-    cta = action("package", True) if flag else f'<a class="btn ghost" href="#walkthrough">{c["explore"]}</a>'
+    opening = "" if flag else '<div class="drawing" aria-hidden="true"><img class="paper" width="680" height="1230" alt="" src="/assets/media/shore-elevation.svg"></div>'
+    cta = action("package", True) if flag else f"""<a class="enter-view" href="#walkthrough">
+    <svg aria-hidden="true" viewBox="0 0 54 34" width="54" height="34" fill="none" stroke="currentColor" stroke-width="1.35">
+    <path d="M25 26C12 26 3 22 3 17S14 8 27 8s24 4 24 9c0 3-4 6-11 7.5"/>
+    <path class="turn-tip" d="m19 20 6 6-6 6"/><path class="sight" d="M27 3v14"/></svg>
+    <span>{c["explore"]}</span></a>"""
     return f"""<section class="hero {'flag' if flag else 'home'}" id="start">
     <div class="scene"><div class="camera"><div class="plate">
     {photo('sail' if flag else 'shore',kind='base')}
-    <div class="effects" aria-hidden="true">{elements}</div></div>
+    <div class="effects" aria-hidden="true">{elements}</div>{opening}</div>
     <div class="traffic" aria-hidden="true">{marine}</div></div></div>
-    <div class="rail"><div class="caption">
-    <p class="kicker">{label}</p>{content}
+    <div class="rail"><div class="caption">{content}
     <p class="lead">{c['notice' if flag else 'lead']}</p>
     {cta}
-    </div></div></section>"""
+    </div>{'' if flag else latest()}</div></section>"""
 
 
 def card(k):
@@ -168,7 +171,7 @@ def card(k):
     base = f"/demo-{slug}/media/" if k == "astra" else f"/demo-{slug}/images/"
     selected = lang if lang in locales else "en"
     landing = f"?lang={selected}" if selected != "en" or locales[0] != "en" else ""
-    available = " · ".join(loc.upper() for loc in locales)
+    available = " / ".join(loc.upper() for loc in locales)
     detail, dw, dh, full, fw = studies[k]
     choice = f' srcset="{base}{detail}.webp {dw}w, {base}{full}.webp {fw}w"' if full else ""
     sizes = "(max-width:760px) 100vw, (max-aspect-ratio:4/5) and (max-width:1050px) 100vw, 50vw"
@@ -179,9 +182,9 @@ def card(k):
     src="{base}{large}.webp" srcset="{base}{small}.webp {low}w, {base}{large}.webp {width}w"
     sizes="{cover_sizes}" loading="lazy">
     <template><img class="detail" alt="" width="{dw}" height="{dh}" src="{base}{detail}.webp"{choice} sizes="{sizes}" decoding="async" fetchpriority="low"></template></span>
-    <span class="tag">{c['demo']}<span class="available">{available}</span></span>
-    <h3>{escape(name)}</h3><svg aria-hidden="true" class="visit" width="26" height="26" viewBox="0 0 26 26" fill="none">
-    <path d="M3 23 23 3m-16 0h16v16" stroke="currentColor" stroke-width="1.25"/></svg>
+    <h3>{escape(name)}</h3><span class="tag"><span class="sr">{c['demo']}</span>{available}
+    <svg aria-hidden="true" class="visit" width="21" height="21" viewBox="0 0 26 26" fill="none">
+    <path d="M4 22 22 4M7 4h15v15" stroke="currentColor" stroke-width="1.4"/></svg></span>
     <p>{c[k]}</p></a>"""
 
 
@@ -208,44 +211,50 @@ def intro(label, h, body):
 
 def feature():
     return f"""<section class="chapter split feature" id="residences"><div class="rail grid">
-    <a class="feature-photo" href="{link('flag')}" aria-label="{title}">{photo('sail',early=page=='projects')}</a>
-    <div class="copy"><p class="kicker">{c['concept']}</p>
-    <h2>Aston Martin <em>Residences Miami</em></h2>
-    <p>{c['am']}</p><a class="textlink" href="{link('flag')}">{c['viewProject']}</a></div>
+    <a class="feature-photo" href="{link('flag')}" aria-label="{title}">{photo('sail')}</a>
+    <div class="copy"><h2>{title}</h2>
+    <p>{c['am']}</p><p class="independent">{c['notice']}</p><a class="textlink" href="{link('flag')}">{c['viewProject']}</a></div>
     </div></section>"""
 
 
 def websites(all_projects=False):
-    works = list(demo) if all_projects else ["kaya", "astra", "nacar", "nella", "miralba", "caliza"]
-    more = f'<a class="textlink" href="{link("projects")}#selected">{c["browse"]}</a>'
-    filters = ""
+    # Vary scale, time of day and material on facing pages of the portfolio.
+    works = ["kaya", "caliza", "nella", "astra", "miralba", "nacar"]
     if all_projects:
-        more = '<span class="tag" role="status" id="found" aria-atomic="true"></span>'
+        works.extend(["fade", "aurelo", "olive", "seven"])
+        assert set(works) == set(demo)
         options = "".join(f'<button type="button" data-filter="{key}" aria-pressed="false">{c[key]}</button>' for key in categories)
-        filters = f'<div class="filters" hidden role="group" aria-label="{c["portfolio"]}">{options}</div>'
+        heading_row = f"""<h2 class="sr">{c["selected"]}</h2>
+        <div class="filters" hidden role="group" aria-label="{c["portfolio"]}">{options}
+        <span role="status" id="found" aria-atomic="true"></span></div>"""
+    else:
+        heading_row = f"""<div class="row"><h2>{c["selected"]}</h2>
+        <a class="textlink" href="{link("projects")}#selected">{c["browse"]}</a></div>"""
     return f"""<section class="chapter" id="selected"><div class="rail">
-    <div class="row"><h2>{c["selected"]}</h2>{more}</div>
-    {filters}{collection(works)}</div></section>"""
+    {heading_row}{collection(works)}</div></section>"""
 
 
 def latest():
     language = "tr" if lang == "tr" else "en"
     return f"""<a class="latest" href="/demo-kaya/?lang={language}">
-    <span>{c['latest']}</span><img width="66" height="40" src="/demo-kaya/images/front-mini.webp" alt="">
-    <strong>Kaya Evi</strong><small>Gümüşlük, Bodrum</small>
-    <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none">
-    <path d="M3 17 17 3M5 3h12v12" stroke="currentColor" stroke-width="1.3"/></svg></a>"""
+    <span class="proof"><img width="360" height="225" src="/demo-kaya/images/front-mini.webp" alt="">
+    <img width="360" height="225" src="/demo-kaya/images/lounge-mini.webp" alt=""></span>
+    <span class="credit"><small>{c['latest']}</small><strong>Kaya Evi</strong></span>
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none">
+    <path d="M3 17 17 3M5 3h12v12" stroke="currentColor" stroke-width="1.2"/></svg></a>"""
 
 
 def home():
-    return latest() + cinema() + walkthrough() + feature() + websites() + invitation()
+    return cinema() + walkthrough() + feature() + websites() + invitation()
 
 
 def projects():
-    return latest() + f"""<section class="archive" id="start"><div class="rail">
-    <div class="row"><h1>{c["projects"]}</h1><div class="scope"><p>{c["workIntro"]}</p>
-    <a href="#selected" class="textlink">{c["browse"]}</a></div></div>
-    </div></section>""" + feature() + websites(True) + invitation()
+    study = f'<a href="{link("flag")}">{title}</a>'
+    intro = c["workIntro"].replace(title, study)
+    return f"""<section class="archive" id="start"><div class="rail">
+    <div class="row"><div><h1>{c["projects"]}</h1>
+    <p>{intro}</p></div>{latest()}</div>
+    </div></section>""" + websites(True) + feature() + invitation()
 
 
 def walkthrough():

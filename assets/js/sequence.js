@@ -71,7 +71,8 @@
     g.layers.push({ animation, pose });
   }
   function sync(g) {
-    for (const { animation } of g.layers) {
+    for (const { animation, once } of g.layers) {
+      if (once && animation.playState === "finished") continue;
       if (noMotion) animation.cancel();
       else if (canRun(g)) {
         if (animation.playState !== "running") animation.play();
@@ -121,7 +122,9 @@
     const [top, bottom, left, right, sun] = surfaces[key];
     g.ripple = window.photoSurface?.refract(el.querySelector("img"), el, () => ({
       bounds: [left,top,right,bottom], clip: limits[key], amount: key === "sail" ? .72 : 1.06,
+      sun: key === "shore" ? sun : null,
     }));
+    if (key === "shore" && g.ripple) return;
     // Draw two sparse fields once. The shorter, brighter crests catch the sun
     // first. Raking light passes over the longer crests a little later.
     for (let pass = 0; pass < 2; pass++) {
@@ -154,6 +157,26 @@
       }
       layer(g, pane, pass ? 3.77 : 2.68, pass ? move(-0.72, 1.1, 0.32, 0.04) : move(0.62, -2, 0.04, 0.48), g.phase + pass * 0.42);
     }
+  }
+  // A section of the ink drawing is exposed from the lobby up. Both
+  // sides of the mask use the same clock and opposite translations.
+  function traceFacade(g, paper) {
+    if (!paper || noMotion) return;
+    paper.decode().then(() => {
+      if (noMotion || g.time > 1.5) return;
+      const exposure = [
+        [0, 95, 0], [.09, 88, .8], [.56, 0, .75], [.68, 0, .62], [1, -100, 0],
+      ];
+      for (const surface of [paper.parentElement, paper]) {
+        const mask = surface !== paper;
+        const animation = surface.animate(exposure.map(([offset, y, opacity]) => ({
+          offset, transform: "translateY(" + (mask ? y : -y) + "%)", easing: wave,
+          ...(mask && { opacity }),
+        })), {duration: 4450});
+        g.layers.push({ animation, once: true });
+      }
+      sync(g);
+    }).catch(() => {}); // The photograph stands alone if the drawing is late.
   }
   function sail(g, boat, key, shift) {
     const heroBoat = boat === yacht;
@@ -357,11 +380,12 @@
           loop(".sky-a", 17, move(22, 3, 0.23, 0.68));
           loop(".sky-b", 19, move(25, -3, 0.52, 0.21));
           loop(".veil", 12, (v) => ({ opacity: 0.04 + 0.28 * v }));
-          loop(".glass", 14, move(24, 0, 0.1, 0.75));
-          loop(".tide", 8.6, move(1.4, 3.8, 0.09, 0.32));
+          traceFacade(g, find(".paper"));
+          loop(".glass i", 12, move(key === "shore" ? 94 : 31, 0, 0.15, 0.72));
+          loop(".tide", 8.6, move(1.4, 3.8, 0.07, key === "shore" ? 0.16 : 0.32));
           const tile = hero.querySelector(".flock"),
             draw = tile.getContext("2d", { willReadFrequently: true });
-          if (draw) g.detail = (t) => birds(t, tile, draw, false);
+          if (draw) g.detail = (t) => birds(t + 27, tile, draw, false);
           sail(g, yacht, key);
         }
         sync(g);
@@ -373,6 +397,26 @@
       };
       if (img.complete) prepare();
       else img.addEventListener("load", prepare, { once: true });
+    });
+  }
+  if (hero) {
+    const cover = hero.querySelector(".base img");
+    const extend = () => hero.style.setProperty("--sky", 'url("' + cover.currentSrc + '")');
+    cover.addEventListener("load", extend);
+    if (cover.complete) extend();
+  }
+  const proof = document.querySelector(".proof");
+  if (proof) {
+    group(proof, function () {
+      const g = groups.get(proof);
+      const [outside, inside] = proof.querySelectorAll("img");
+      layer(g, outside, 14, v => ({ transform: "scale(" + (1 + v*.05) + ")" }), 0.4);
+      layer(g, inside, 13, v => ({ transform: "scale(" + (1.05 - v*.05) + ")" }), 0.2);
+      const dissolve = inside.animate([
+        {opacity:0,offset:0}, {opacity:0,offset:.35,easing:wave},
+        {opacity:1,offset:.48}, {opacity:1,offset:.82,easing:wave}, {opacity:0,offset:1},
+      ], {duration:16800,iterations:Infinity});
+      g.layers.push({animation:dissolve});
     });
   }
   document.querySelectorAll("[data-drift]").forEach(picture);
@@ -546,7 +590,7 @@
             y: box.y,
             text: "",
             left: box.left - rect.left,
-            italic: node.parentElement.tagName === "EM",
+            italic: getComputedStyle(node.parentElement).fontStyle === "italic",
           };
           rows.push(row);
         }
@@ -602,27 +646,28 @@
       if (i === rows.length - 1) a.onfinish = a.oncancel = clear;
     });
   }
-  // A card's own photograph forms its title. The ordinary headline reveal
+  // A project's own photograph forms its title. The ordinary headline reveal
   // remains available if the photo or the optional module hasn't loaded.
-  const cardTitles = document.querySelector(".collection") && import("./image-letters.js")
+  const photoTitles = document.querySelector(".collection") && import("./image-letters.js")
     .then(({ titleFlights }) => {
       const flights = titleFlights(reduced);
       document.querySelector(".filters")?.addEventListener("click", () => flights.clear());
       return flights;
     }).catch(() => null);
-  async function cardHeadline(el, metrics) {
-    const photo = el.parentElement.querySelector(".frame img:not(.detail)");
+  async function photoHeadline(el, metrics) {
+    const feature = el.closest(".feature");
+    const photo = feature ? feature.querySelector(".sail img") : el.parentElement.querySelector(".frame img:not(.detail)");
     el.style.opacity = "0";
     const ready = await Promise.race([
-      Promise.all([cardTitles, photo.decode()]).then(([renderer]) => renderer).catch(() => null),
+      Promise.all([photoTitles, photo.decode()]).then(([renderer]) => renderer).catch(() => null),
       new Promise(resolve => setTimeout(resolve, 450)),
     ]);
     el.style.opacity = "";
     if (noMotion || el.parentElement.hidden) return;
-    if (!ready?.fly(el, photo, "card")) headline(el, metrics);
+    if (!ready?.fly(el, photo, feature ? "facade" : "card")) headline(el, metrics);
   }
   const targets =
-    "main h1,main h2,main h3,.kicker,.card .tag,.card .visit,main p:not([role]),.frame,.band,.photo,.facts dl>div,.formbox,footer .bottom,footer .legal";
+    "main h1,main h2:not(.sr),main h3,.kicker,.card .tag,main p:not([role]),.frame,.band,.photo,.facts dl>div,.formbox,footer .bottom,footer .legal";
   const entries = new IntersectionObserver(
     (batch) => {
       const ready = batch.filter((e) => e.intersectionRatio >= 0.18);
@@ -634,14 +679,9 @@
       ready.forEach(({ target: el }, i) => {
         entries.unobserve(el);
         el.classList.remove("waiting");
-        if (noMotion) {
-          animate(el, { opacity: 0.65 }, { opacity: 1 }, 350);
-          return;
-        }
-        if (cardTitles && el.matches(".card h3")) cardHeadline(el, metrics[i]);
+        if (noMotion) return;
+        if (photoTitles && el.matches(".card h3,.feature h2")) photoHeadline(el, metrics[i]);
         else if (metrics[i]) headline(el, metrics[i]);
-        else if (el.matches(".visit"))
-          animate(el, { opacity: 0 }, { opacity: 1 }, 950);
         else if (el.matches(".kicker,.tag"))
           animate(el, { opacity: 0, transform: "translateX(-18px)" }, { opacity: 1, transform: "none" }, 950);
         else if (el.matches(".facts dl>div")) {
@@ -661,7 +701,7 @@
     },
     { threshold: 0.18 },
   );
-  const targetsList = [...document.querySelectorAll(targets)];
+  const targetsList = [...document.querySelectorAll(targets)].filter(el => !el.closest(".hero"));
   if (!noMotion) targetsList.forEach((el) => el.classList.add("waiting"));
   // Avoid hiding content when a deep link, keyboard navigation or a tall element
   // prevents an 18 percent intersection.
@@ -695,6 +735,7 @@
     }),
   );
   const reading = document.querySelector(".reading");
+  const masthead = document.querySelector("header");
   let queued = false;
   function updateReading() {
     if (queued) return;
@@ -702,6 +743,7 @@
     requestAnimationFrame(() => {
       queued = false;
       const height = document.documentElement.scrollHeight - innerHeight;
+      if (hero) masthead.classList.toggle("on-paper", scrollY > 36);
       reading.style.transform = "scaleX(" + (height ? Math.max(0, Math.min(1, scrollY / height)) : 0) + ")";
     });
   }
