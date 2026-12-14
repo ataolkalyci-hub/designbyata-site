@@ -2323,12 +2323,12 @@ header .picker summary svg {width:16px}
   /* Switch ink at the lightness crossover. Blending both layers through
      grey together briefly erases the navigation in either direction. */
   body:has(.hero.home) header .btn { transition: none; }
-  body:has(.hero.home) header:not(.past-cover) { transition: color 0s .14s; }
-  body:has(.hero.home) header:not(.on-paper) { transition-delay: .22s; }
+  body:has(.hero.home) header:not(.past-cover) { transition: color 0s .11s; }
+  body:has(.hero.home) header:not(.on-paper) { transition-delay: .25s; }
   body:has(.hero.home) header:not(.past-cover):before {
     transition: opacity .36s cubic-bezier(.37,0,.63,1);
   }
-  .to-salon body:has(.hero) header.past-cover { transition: color 0s .56s; }
+  .to-salon body:has(.hero) header.past-cover { transition: color 0s .53s; }
   .to-salon body:has(.hero) header.past-cover:before {
     transition: opacity .36s .42s cubic-bezier(.37,0,.63,1);
   }
