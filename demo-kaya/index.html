@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Kaya Evi — Gümüşlük, Bodrum</title>
+    <meta name="theme-color" content="#272820" />
+    <meta name="robots" content="noindex,follow" />
+    <meta
+      name="description"
+      content="Gümüşlük’te iki katlı bir kıyı evi. Arsadan teras katına, Kaya Evi’nin yapımını ve altı mekânını keşfedin."
+    />
+    <meta property="og:title" content="Kaya Evi — Gümüşlük, Bodrum" />
+    <meta property="og:image" content="https://designbyata.com/demo-kaya/images/front.webp" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="preload" as="image" href="images/land.webp" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="../demo-astra/type/display.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="kaya.css" />
+    <script>
+      if (new URLSearchParams(location.search).get('lang') === 'en')
+        document.documentElement.lang = 'en';
+    </script>
+    <script type="module" src="kaya.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="sign" href="#kaya" aria-label="Kaya Evi"
+        ><svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M8 50h48M8 43l24-29h22L30 43zm10 0 23-29M28 43l13-15 14 15H41l-7-8" /></svg
+        ><span>Gümüşlük, Bodrum</span></a
+      >
+      <div class="right">
+        <a class="lang" href="?lang=en" lang="en">EN</a>
+        <button id="sections" aria-controls="directory" aria-haspopup="dialog" aria-expanded="false">
+          <span data-en="Sections">Bölümler</span><i></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="cinema" id="kaya" aria-label="Kaya Evi">
+        <div id="screen" class="stage">
+          <img
+            class="poster"
+            src="images/land.webp"
+            fetchpriority="high"
+            width="1585"
+            height="992"
+            alt=""
+          />
+          <canvas
+            id="lens"
+            tabindex="0"
+            aria-label="Kaya Evi, panoramik tur"
+            data-label="Kaya Evi, panoramic tour"
+          ></canvas>
+          <svg id="jet" aria-hidden="true" viewBox="0 0 350 40">
+            <defs>
+              <linearGradient id="trail">
+                <stop stop-color="white" stop-opacity="0" />
+                <stop offset="1" stop-color="white" stop-opacity=".68" />
+              </linearGradient>
+            </defs>
+            <path d="M0 21l327-3-327 9" fill="url(#trail)" />
+            <path
+              d="M316 14l2 1 4 3 7-1-5-9h2l9 9 7 .2q6 2 0 2.7l-7 .2-9 8h-2l5-8-9-.4z"
+              fill="currentColor"
+            />
+          </svg>
+        </div>
+        <div class="caption">
+          <h1>Kaya Evi</h1>
+          <p id="room" aria-hidden="true"></p>
+          <a href="#architecture" class="text-link"
+            ><span data-en="The architecture">Mimariyi keşfet</span
+            ><svg viewBox="0 0 18 30" aria-hidden="true"><path d="M9 1v27M1 20l8 8 8-8" /></svg
+          ></a>
+        </div>
+        <noscript
+          ><style>
+            #screen .poster,
+            #lens,
+            #sections,
+            .actions,
+            .flight,
+            .rooms,
+            .turn,
+            #jet,
+            .lang {
+              display: none;
+            }
+            #screen {
+              background: url(images/front.webp) center/cover;
+            }
+            #tour .stage {
+              background: url(images/lounge.webp) center/cover;
+            }
+          </style></noscript
+        >
+      </section>
+      <section id="architecture">
+        <canvas id="letters" aria-hidden="true"></canvas>
+        <div class="story">
+          <h2 id="line" data-en="Stone and light">Taş ve ışık</h2>
+          <p
+            data-en="The walk to the house begins on water. Slabs of travertine cross the pool, their pale edges leading straight to the hearth. Upstairs, the bedroom opens to the last light over the bay."
+          >
+            Eve giden yol suyun üzerinde başlıyor. Havuzu geçen traverten taşlar, salonun ocağına kadar
+            uzanan bir hat çiziyor. Üst kattaki yatak odası, koyun son ışığına açılıyor.
+          </p>
+        </div>
+      </section>
+      <section id="material" class="detail">
+        <figure>
+          <img
+            loading="lazy"
+            decoding="async"
+            src="images/stone.webp"
+            width="1122"
+            height="1402"
+            alt="Taş duvar ile ceviz kanatların üzerine düşen gölgeler"
+            data-alt="Dappled shadows on the stone pier and walnut fins"
+          />
+        </figure>
+        <div class="matter">
+          <svg id="section-drawing" aria-hidden="true" viewBox="0 0 430 140">
+            <g fill="none" stroke="currentColor" stroke-width=".8">
+              <path
+                d="M0 125H425M25 125V73H12v-6H30V18H18v-6h200v6H194v49h220v6h-9v52M30 18H194M30 67H194M25 73H405M47 18v49m42-49v49m11-49v49m27-49v49m37-49v49m-77 6v52m14-52v52m40-52v52m52-52v52m89-52v52m50-52v52m22-52v52"
+              />
+              <path
+                d="M142 102h113v12H142zm-17-21h128v44M29 55h156M288 100h60v25M25 90h48v35M102 114h23m-97-7h45m232-34v20m18-20v20m-21 0h24"
+              />
+              <path
+                d="M53 18v49m5-49v49m5-49v49m5-49v49m5-49v49m5-49v49m5-49v49M360 73v52m5-52v52m5-52v52m5-52v52m5-52v52m5-52v52m5-52v52m5-52v52"
+              />
+            </g>
+          </svg>
+          <h2 data-en="A room for the evening">Akşam serinliği</h2>
+          <p
+            data-en="A deep overhang shelters the lower floor. As the sun drops, strips of light slip between the walnut fins and trace the uneven face of the limestone."
+          >
+            Geniş saçak alt katı gölgede tutuyor. Gün batarken ceviz kanatların arasından süzülen ince
+            ışık çizgileri kireçtaşının pürüzlü yüzeyine düşüyor.
+          </p>
+          <a href="#tour" class="text-link"
+            ><span data-en="Explore in 360°">360° incele</span
+            ><svg viewBox="0 0 18 30" aria-hidden="true"><path d="M9 1v27M1 20l8 8 8-8" /></svg
+          ></a>
+        </div>
+      </section>
+      <section id="tour" aria-labelledby="tour-title">
+        <div class="tour-heading">
+          <h2 id="tour-title" data-en="Inside Kaya Evi">Evin içinde</h2>
+          <span>360°</span>
+        </div>
+        <div class="rooms" role="group" aria-labelledby="tour-title"></div>
+        <div class="stage" id="viewer">
+          <img
+            class="poster"
+            src="images/lounge-760.webp"
+            loading="lazy"
+            width="760"
+            height="380"
+            alt=""
+          />
+        </div>
+        <div class="actions">
+          <span class="turn" data-en="Drag to look around">Bakmak için sürükleyin</span>
+          <div>
+            <button data-magnify="-1" aria-label="Uzaklaştır" data-label="Zoom out">−</button>
+            <button data-magnify="1" aria-label="Yakınlaştır" data-label="Zoom in">+</button>
+            <button data-magnify="0" aria-label="İlk açı" data-label="Original view">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a8 8 0 1 1 .4 5M5 3v7h7" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div>
+        <span>Kaya Evi</span>
+        <p data-en="A fictional residential study by DesignByAta. All views are illustrative.">
+          DesignByAta’nın kurgusal konut çalışmasıdır. Görseller temsilidir.
+        </p>
+      </div>
+      <div>
+        <button class="flight" data-en="Return to the plot">Arsaya dön</button
+        ><a class="catalog" href="/tr/projects/#selected" data-en="DesignByAta projects"
+          >DesignByAta projeleri</a
+        >
+      </div>
+    </footer>
+    <dialog id="directory" aria-label="Bölümler" data-label="Sections">
+      <div class="topline">
+        <span data-en="Sections">Bölümler</span>
+        <button id="close" aria-label="Kapat" data-label="Close" autofocus>
+          <svg viewBox="0 0 24 24"><path d="M3 3l18 18M21 3L3 21" /></svg>
+        </button>
+      </div>
+      <nav class="destinations" aria-label="Mekânlar" data-label="Rooms"></nav>
+      <div class="shortcuts">
+        <a href="#architecture" data-en="Architecture">Mimari</a>
+        <a href="#tour" data-en="360° tour">360° inceleme</a>
+        <a class="catalog" href="/tr/projects/#selected" data-en="All projects">Tüm projeler</a>
+      </div>
+    </dialog>
+    <p id="notice" role="status" hidden></p>
+  </body>
+</html>

@@ -18,6 +18,7 @@ domain = "https://designbyata.com"
 title = "Aston Martin Residences Miami"
 # Name, route, collection, available languages, small image and width, large image and dimensions.
 demo = {
+    "kaya": ("Kaya Evi", "kaya", "property", ("tr", "en"), "front-760", 760, "front", 1586, 992),
     "astra": ("Villa Astra", "astra", "property", ("tr", "en"), "coast-760", 760, "coast", 1672, 941),
     "nacar": ("Nácar", "residences", "property", ("en", "tr", "es"), "bay-760", 760, "bay-1672", 1672, 941),
     "nella": ("Nella", "sailing", "leisure", ("en", "tr", "es"), "deck-860", 860, "deck-1672", 1672, 941),
@@ -30,6 +31,7 @@ demo = {
 }
 # The second exposure in each study is fetched only once the cover is on screen.
 studies = {
+    "kaya": ("lounge-760", 760, 380, "lounge", 1774),
     "astra": ("pool-760", 760, 428, "pool", 1672),
     "nacar": ("suite-760", 760, 507, "suite-1536", 1536),
     "nella": ("wind-650", 650, 812, "wind-830", 830),
