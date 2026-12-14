@@ -1,0 +1,351 @@
+/* The section and the print share the same opening on both sides of the link. */
+.passage {
+  --paper: var(--linen);
+  width: 100%;
+  position: relative;
+  aspect-ratio: 5 / 3;
+  isolation: isolate;
+  background: url(../media/foyer.svg) center / contain no-repeat;
+  pointer-events: none;
+}
+.opening {
+  position: absolute;
+  inset: 13.67% 18.8% 18.33% 19.2%;
+  overflow: hidden;
+  isolation: isolate;
+  background: #ded5c9;
+  outline: 1px solid #443c32;
+  container-type: size;
+}
+.opening [data-subject], .opening .plate-view, .opening .photo, .opening .salon-strip {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.opening .salon-strip { width: max(132%, 300cqh); }
+.opening .sail img { object-position: 74% 50%; }
+.opening .shot-hero img { object-position: 50% 67%; }
+.opening .window-light { opacity: 0; }
+.opening .entry, .opening .room { transform-origin: 50% 57%; }
+.opening .detail { transform-origin: 46% 62%; }
+.opening .detail .window-light { inset: -20% 0; }
+.pocket-door {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 54%;
+  transform: translateX(89%);
+  background: repeating-linear-gradient(90deg, #766959 0 1px, transparent 1px 7px) #e2d9cd;
+  border-left: 3px double #514a40;
+  box-shadow: -8px 0 14px #2b1a0e2b;
+  z-index: 2;
+}
+.pocket-door::before {
+  content: "";
+  position: absolute;
+  inset: 36% auto 35% 4%;
+  width: clamp(2px,.27vw,5px);
+  background: #61523d;
+  outline: 1px solid var(--paper);
+}
+.floor-light {
+  position: absolute;
+  inset: 81.67% 22% 2.8% 9%;
+  opacity: .26;
+  background: linear-gradient(163deg, transparent 22%, #fff 23% 40%, transparent 40.5% 44%, #fff 45% 56%, transparent 57%);
+  mask-image: linear-gradient(0deg,transparent,#000 68%);
+}
+.reply { text-align: left; padding-block: clamp(66px,7vw,136px); }
+.reply .rail {
+  display: grid;
+  grid-template-columns: minmax(0,1.24fr) minmax(0,1fr);
+  align-items: center;
+  gap: 7%;
+}
+.reply h2 { font-size: clamp(51px,5.3vw,108px); line-height: 1; }
+.reply h2 em { display: block; padding-left: .55em; }
+.reply p { max-width: 40ch; margin: clamp(16px,1.7vw,32px) 0; }
+.reply .btn, .studio-letter .btn {
+  margin: 0;
+  -webkit-tap-highlight-color: rgb(171 138 87 / 16%);
+  min-height: 54px;
+  height: auto;
+  padding: 12px 28px;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+/* Writing surface */
+.studio-letter {
+  padding-block: clamp(58px,6.7svh,108px);
+  background: linear-gradient(90deg, var(--linen) 48%, #fff 48%);
+  display: grid;
+  align-items: center;
+}
+.studio-letter .grid {
+  grid-template-columns: minmax(0,.91fr) minmax(0,1fr);
+  column-gap: 12%;
+  grid-template-rows: auto 1fr;
+  align-items: start;
+}
+.studio-letter .message, .studio-letter .formbox {
+  grid-column: auto;
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+}
+.studio-letter .formbox { grid-area: 1/2/3; }
+.studio-letter h1 { font-size: clamp(55px,5.46vw,108px); }
+/* Set the line measure using both messages. A subject change never pushes
+   the next field away from the finger, even in longer translations. */
+.instructions { display: grid; max-width: 39ch; margin-top: 18px; }
+.instructions > * { grid-area: 1/1; }
+.instructions [aria-hidden] { visibility: hidden; text-wrap: pretty; }
+.studio-letter .passage { margin-top: 18px; }
+.studio-letter .study-desk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: clamp(16px,2vw,40px);
+}
+.study-desk .elevation { width: clamp(60px,5.5vw,99px); height: auto; margin: 0; }
+.studio-letter .contact { margin: 0; max-width: 100%; }
+.studio-letter .contact a { width: fit-content; }
+.studio-letter .contact a:first-child { font: 300 clamp(24px,2.11vw,40px)/1.12 var(--serif); letter-spacing: -.025em; }
+.studio-letter form { gap: 12px clamp(24px,2.3vw,40px); }
+.studio-letter .field { min-width: 0; }
+.studio-letter [aria-busy=true] .field :disabled { opacity: 1; color: inherit; }
+.studio-letter .field label:not([for=consent]) { position: relative; }
+.studio-letter .field label > span { color: #403d38; line-height: 1.4; }
+.studio-letter :is(input, select, textarea) {
+  caret-color: #785327;
+  line-height: 1.45;
+  min-width: 0;
+  font-size: 16px;
+}
+.studio-letter :is(input:not([type=checkbox]), select, textarea) {
+  padding: 9px 2px 8px 0;
+  border-color: #8a837a;
+}
+/* Keep the native picker. Measure the display face against its own column. */
+.studio-letter .formbox { container-type: inline-size; }
+.studio-letter .formbox select {
+  font: 300 clamp(20px,6.65cqw,42px)/1.18 var(--serif);
+  letter-spacing: -.025em;
+  padding: 7px 31px 10px 0;
+  background-size: 18px auto;
+}
+.studio-letter option { font: 400 16px/1.5 var(--inter); letter-spacing: normal; }
+.studio-letter .field:first-child small:empty { display: none; }
+.studio-letter .field:has([for=consent]) small:empty { display: none; }
+.studio-letter textarea { min-height: 6em; }
+.studio-letter .field small {
+  margin: 0;
+  min-height: 21px;
+  padding-top: 3px;
+  line-height: 1.3;
+}
+.studio-letter .field :not([for=consent]):focus-within > span { transform: none; }
+@supports selector(label:has(input:placeholder-shown)) {
+  .studio-letter label:has(:placeholder-shown):not(:focus-within) > span {
+    transform: translateY(31px);
+    transform-origin: left;
+    color: #494743;
+    font-size: 14px;
+    pointer-events: none;
+  }
+}
+.studio-letter .field label:not([for=consent]):focus-within::after { height: 2px; }
+.studio-letter .field :is(input:not([type=checkbox]), select, textarea):focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: inset 0 -2px #826333;
+}
+.studio-letter .field input[type][aria-invalid=true]:focus-visible:not([type=checkbox]) {
+  box-shadow: inset 0 -2px #8c230d;
+}
+.studio-letter .field label:has([aria-invalid=true]) span { color: #8c230d; }
+.studio-letter label[for=consent] { gap: 14px; }
+.studio-letter input[type=checkbox] {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: #fff;
+}
+.studio-letter input[type=checkbox]::before {
+  content: "";
+  width: 10px;
+  height: 5px;
+  margin-top: -3px;
+  border: solid var(--ink);
+  border-width: 0 0 1.5px 1.5px;
+  transform: rotate(-45deg) scaleX(0);
+  transform-origin: left;
+  transition: transform .3s var(--ease);
+}
+.studio-letter input[type=checkbox]:checked::before { transform: rotate(-45deg) scaleX(1); }
+.studio-letter .processing { color: #57544f; line-height: 1.48; }
+.studio-letter .send { position: static; padding: 0; margin-top: 10px; background: none; }
+.studio-letter [role=status]:not(:empty) { margin-top: 20px; }
+.studio-letter [role=status] a { display: inline; text-decoration: underline; text-underline-offset: 4px; }
+.studio-letter .receipt {
+  display: grid;
+  align-content: center;
+  min-height: 380px;
+  font: 300 clamp(46px,4.5vw,78px)/1.04 var(--serif);
+  letter-spacing: -.03em;
+  color: var(--ink);
+  max-width: 14ch;
+}
+.receipt svg { width: 106px; display: block; margin-bottom: 36px; }
+
+/* The shore is a line in the colophon, never behind its links. */
+footer {
+  padding-top: clamp(58px,5.6vw,116px);
+  background-color: #10100f;
+}
+.bottom { align-items: start; }
+.bottom .brand { font-size: clamp(36px,3.3vw,68px); }
+.bottom .contact { font-size: clamp(15px,1.22vw,21px); }
+.bottom .contact a { white-space: nowrap; }
+.waterfront {
+  position: relative;
+  width: min(60%,880px);
+  aspect-ratio: 1080/162;
+  margin: clamp(28px,3.3vw,62px) auto 0;
+  isolation: isolate;
+}
+.coastline {
+  position: absolute;
+  inset: 0;
+  background: url(../media/miami-line.svg) center / contain no-repeat;
+  opacity: .68;
+}
+.launch {
+  position: absolute;
+  height: 13%;
+  width: 7%;
+  top: 78%;
+  left: 8%;
+  transform: translateX(30%);
+  background: url(../media/yacht.svg) center / contain no-repeat;
+  filter: grayscale(1);
+}
+.legal { margin-top: 0; padding-top: 19px; border-color: #ffffff38; }
+.legal small { font-size: 12px; }
+@media (max-width: 1100px) {
+  .studio-letter .grid { gap: 9%; }
+  .reply .rail { gap: 5%; grid-template-columns: 1fr 1fr; }
+  footer .bottom { display: grid; grid-template-columns: auto auto auto; gap: 18px; }
+  .bottom .brand { grid-column: auto; font-size: 29px; }
+  footer nav { gap: 0 18px; font-size: 14px; }
+}
+@media (max-width: 930px) {
+  .studio-letter h1 { font-size: 6.05vw; }
+  .studio-letter .contact { font-size: 15px; }
+  .study-desk .elevation { width: 54px; }
+  .reply .rail { gap: 4%; }
+  .reply h2 { font-size: 5.5vw; }
+  .reply .btn { padding-inline: 20px; }
+  footer .bottom { grid-template-columns: 1fr auto; }
+  .bottom .brand { grid-column: 1/-1; font-size: 36px; }
+  .waterfront { width: 82%; }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) and (max-width: 1050px) {
+  .reply { padding-block: 52px 64px; }
+  .reply .rail, .studio-letter .grid {
+    max-width: 570px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+  .reply h2 { font-size: clamp(45px,11.8vw,70px); }
+  .reply p { margin: 19px 0 25px; }
+  .reply .btn { width: 100%; }
+  .studio-letter { display: block; background: #fff; padding: 0 0 56px; overflow: clip; }
+  .studio-letter .grid { gap: 30px; }
+  .studio-letter .message {
+    width: 100%;
+    position: relative;
+    padding-top: 42px;
+    isolation: isolate;
+  }
+  .studio-letter .message::before {
+    position: absolute;
+    content: "";
+    inset: 0 -100vw -30px;
+    background: var(--linen);
+    z-index: -1;
+  }
+  .studio-letter h1 { font-size: clamp(48px,12.6vw,77px); }
+  .instructions { font-size: 16px; margin-top: 16px; max-width: 43ch; }
+  .studio-letter .passage { max-width: 480px; margin: 19px auto 0; }
+  .studio-letter .formbox { padding-top: 28px; }
+  .studio-letter .study-desk {
+    margin: 4px 0 0;
+    padding-top: 24px;
+    border-top: 1px solid #d7d2c9;
+    z-index: 1;
+  }
+  .study-desk .elevation { width: clamp(52px,16.3vw,74px); fill: white; }
+  .studio-letter form { display: grid; gap: 6px 23px; }
+  .studio-letter .field { scroll-margin-block: 32px; }
+  .studio-letter .processing { margin-bottom: 6px; }
+  .studio-letter .field:has(:is([type=email],[type=tel])) { grid-column: 1/-1; }
+  .studio-letter .receipt { min-height: 250px; }
+  .studio-letter .receipt svg { width: 72px; margin-bottom: 20px; }
+  .studio-letter .btn { padding-inline: 12px; }
+  .studio-letter .sunlight { display: none; }
+  footer { padding-top: 48px; }
+  footer .bottom { display: grid; grid-template-columns: minmax(0,1fr); gap: 18px; }
+  .bottom .brand { font-size: clamp(33px,9vw,48px); }
+  .bottom .contact { font-size: 16px; }
+  footer nav { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 0 12px; font-size: 15px; }
+  footer nav a { justify-self: start; max-width: 100%; overflow-wrap: anywhere; }
+  .waterfront { width: 100%; margin-top: 32px; }
+  .legal { padding-top: 16px; }
+  .legal small { font-size: 11px; }
+}
+@media (max-width: 360px) {
+  .studio-letter h1 { font-size: 13vw; }
+  .studio-letter .contact { font-size: 14px; }
+  .studio-letter .contact a:first-child { font-size: 22px; }
+  .studio-letter .formbox select { padding-right: 23px; background-position: right 2px center; }
+  .reply h2 { font-size: 12vw; }
+}
+@media (forced-colors: active) {
+  .studio-letter input[type=checkbox] { appearance: auto; }
+  .studio-letter input[type=checkbox]::before { content: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tracked:not(.arrived) .pocket-door { transform: translateX(13%); }
+  /* Keep the lettering on one plane, with paper behind the travelling drawing. */
+  :root:has(.studio-letter)::view-transition-old(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  :root:has(.studio-letter)::view-transition-new(root) {
+    animation: letter-arrival 420ms var(--ease) both;
+    mix-blend-mode: normal;
+  }
+  @keyframes letter-arrival { from { opacity: 0; } to { opacity: 1; } }
+  ::view-transition-new(letter-instructions) {
+    animation: letter-arrival 420ms var(--ease) both;
+  }
+  ::view-transition-group(foyer) {
+    background: var(--linen);
+    animation-duration: 930ms;
+    animation-timing-function: var(--ease);
+  }
+  ::view-transition-old(foyer), ::view-transition-new(foyer) {
+    animation-duration: 760ms;
+    animation-timing-function: var(--ease);
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) and (max-width: 1050px) {
+  /* In the stacked layout the drawing crosses the last line of text. */
+  ::view-transition-new(letter-instructions) { animation-delay: 480ms; }
+}

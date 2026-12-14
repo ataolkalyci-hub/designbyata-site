@@ -1137,12 +1137,6 @@ small {
   .message {
     margin-bottom: 32px;
   }
-  .send {
-    position: sticky;
-    bottom: var(--keyboard, 0px);
-    padding-block: 12px max(12px, env(safe-area-inset-bottom));
-    background: var(--linen);
-  }
   .enquiry {
     padding-bottom: 64px;
   }
@@ -1412,8 +1406,8 @@ main :is(h1, h2, h3) {
   }
 }
 @supports not selector(::view-transition-new(root)) {
-  main {
-    animation: arrive 0.4s var(--ease) both;
+  @media (prefers-reduced-motion: no-preference) {
+    main { animation: arrive 0.4s var(--ease) both; }
   }
 }
 @media (prefers-reduced-motion: reduce) {

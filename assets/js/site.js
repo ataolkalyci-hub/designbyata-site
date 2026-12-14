@@ -8,6 +8,36 @@
     if (event.activation?.entry?.url && new URL(event.activation.entry.url).pathname.startsWith("/demo-"))
       transition.skipTransition();
   });
+  // Match the two architectural openings only on the journey into the form.
+  // A link in the header must not pull the far end of a long page into view.
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  function transfer(transition, plate) {
+    if (!transition || !plate || still.matches) return;
+    const box = plate.getBoundingClientRect();
+    if (box.bottom <= 0 || box.top >= innerHeight) return;
+    plate.style.viewTransitionName = "foyer";
+    const note = plate.closest(".studio-letter")?.querySelector(".instructions");
+    if (note) note.style.viewTransitionName = "letter-instructions";
+    const release = () => {
+      plate.style.removeProperty("view-transition-name");
+      note?.style.removeProperty("view-transition-name");
+    };
+    transition.finished.then(release, release);
+  }
+  window.addEventListener("pageswap", (event) => {
+    const link = document.querySelector(".reply-copy a");
+    if (link && link.href === event.activation?.entry?.url)
+      transfer(event.viewTransition, document.querySelector(".reply .passage"));
+  });
+  window.addEventListener("pagereveal", (event) => {
+    const print = document.querySelector(".studio-letter .passage");
+    if (!event.viewTransition || !print || still.matches) return;
+    // A new page inherits the open door. A direct visit plays the entrance.
+    print.classList.add("arrived");
+    print.querySelector(".pocket-door").getAnimations().forEach(a => a.finish());
+    transfer(event.viewTransition, print);
+  });
+
   const year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
   const menus = [...document.querySelectorAll("header details")];
@@ -45,7 +75,6 @@
   if (filters) {
     const cards = [...document.querySelectorAll(".card[data-category]")];
     const options = [...filters.querySelectorAll("[data-filter]")];
-    const still = matchMedia("(prefers-reduced-motion: reduce)");
     const arrivals = new Map();
     function choose(button, remember = true) {
       if (button.getAttribute("aria-pressed") === "true") return;
@@ -95,12 +124,51 @@
   const initial = button.textContent;
   const guidance = document.querySelector(".guidance");
   const general = guidance.textContent;
+  const envelope = document.getElementById("envelope");
   const dossier = fields.interest.querySelector('[data-kind="dossier"]');
   if (pack) dossier.selected = true;
+  const prints = [...document.querySelectorAll(".studio-letter [data-subject]")];
+  const ease = "cubic-bezier(.22,1,.36,1)";
+  let current, version = 0;
+  async function changePrint(kind) {
+    const request = ++version;
+    const next = prints.find(print => print.dataset.subject === kind);
+    if (!next || next === current) return;
+    // The select and the legal text update immediately. Keep the old print
+    // underneath until the new photograph is actually decoded.
+    const image = next.querySelector("img");
+    image.loading = "eager";
+    if (current) {
+      try { await image.decode(); } catch { return; }
+      if (request !== version) return;
+    }
+    const old = current;
+    current = next;
+    for (const print of prints) {
+      print.getAnimations().forEach(a => a.cancel());
+      print.hidden = print !== next;
+      print.style.zIndex = "";
+    }
+    if (!old || still.matches || document.hidden) return;
+    old.hidden = false;
+    next.style.zIndex = "1";
+    const turn = next.animate([{clipPath:"inset(0 100% 0 0)"}, {clipPath:"inset(0)"}],
+      {duration:910, easing:ease});
+    turn.onfinish = () => {
+      if (current === next) old.hidden = true;
+    };
+  }
   function interest() {
+    changePrint(fields.interest.selectedOptions[0].dataset.kind);
     const selected = dossier.selected;
     fields.project.value = selected ? "Aston Martin Residences Miami" : "";
-    guidance.textContent = selected ? fields.project.value + " — " + copy.notice : general;
+    const notice = selected ? fields.project.value + " — " + copy.notice : general;
+    if (guidance.textContent !== notice) {
+      if (guidance.parentElement.classList.contains("instructions"))
+        guidance.nextElementSibling.textContent = guidance.textContent;
+      guidance.textContent = notice;
+      if (!still.matches) guidance.animate([{opacity:.4}, {opacity:1}], {duration:360, easing:ease});
+    }
     const current = new URL(location.href);
     if (selected) current.searchParams.set("package", "");
     else current.searchParams.delete("package");
@@ -129,7 +197,11 @@
     return !error;
   }
   const required = [...form.querySelectorAll("[required]")];
-  for (const el of required) el.oninput = () => validate(el);
+  for (const el of required) {
+    el.addEventListener("input", () => {
+      if (el.hasAttribute("aria-invalid")) validate(el);
+    });
+  }
   form.onsubmit = async (e) => {
     e.preventDefault();
     if (button.disabled || fields._honey.value || form.hidden) return;
@@ -140,6 +212,8 @@
       return;
     }
     const data = new FormData(form);
+    const controls = form.querySelectorAll(".field :is(input, select, textarea)");
+    for (const control of controls) control.disabled = true;
     button.disabled = true;
     form.setAttribute("aria-busy", "true");
     status.textContent = "";
@@ -147,6 +221,7 @@
     button.textContent = copy.sending;
     const abort = new AbortController(),
       timer = setTimeout(() => abort.abort(), 12000);
+    let delivered = false;
     try {
       const res = await fetch(form.action, {
         method: "POST",
@@ -155,26 +230,39 @@
         signal: abort.signal,
       });
       const result = await res.json();
-      if (!res.ok || String(result.success) !== "true") throw Error();
-      form.hidden = true;
-      status.textContent = copy.sent;
+      delivered = res.ok && String(result.success) === "true";
     } catch {
-      status.className = "error";
-      status.textContent = copy.failed;
+      // A timeout or unreadable response keeps the entered details available.
     } finally {
       clearTimeout(timer);
+      for (const control of controls) control.disabled = false;
       button.disabled = false;
       form.removeAttribute("aria-busy");
-      interest();
-      status.focus({ preventScroll: true });
-      status.scrollIntoView({ block: "center" });
     }
+    if (delivered) {
+      form.hidden = true;
+      status.className = "receipt";
+      status.textContent = copy.sent;
+      if (envelope) status.prepend(envelope.content.cloneNode(true));
+      if (envelope && !still.matches) {
+        status.querySelector(".note").animate(
+          [{transform:"translateY(22px)"}, {transform:"none"}], {duration:1050, easing:ease});
+      }
+    } else {
+      status.className = "error";
+      const mail = document.querySelector(".study-desk .contact a").cloneNode(true);
+      const [before, after] = copy.failed.split(mail.textContent);
+      status.replaceChildren(before, mail, after);
+    }
+    interest();
+    status.focus({ preventScroll: true });
+    if (delivered) {
+      // Keep the drawing and receipt together when the screen allows it.
+      const section = form.closest(".enquiry");
+      const bottom = status.getBoundingClientRect().bottom + document.querySelector("header").offsetHeight;
+      const anchor = [section, section.querySelector(".passage")].find(el =>
+        el && bottom - el.getBoundingClientRect().top <= innerHeight);
+      (anchor || status).scrollIntoView({ block: "start", behavior: "instant" });
+    } else status.scrollIntoView({ block: "nearest" });
   };
-  const vp = window.visualViewport;
-  if (vp) {
-    const keyboard = () =>
-      form.style.setProperty("--keyboard", Math.max(0, innerHeight - vp.height - vp.offsetTop) + "px");
-    vp.addEventListener("resize", keyboard);
-    vp.addEventListener("scroll", keyboard);
-  }
 })();

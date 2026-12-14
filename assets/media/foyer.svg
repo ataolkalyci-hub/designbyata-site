@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 600" fill="none" stroke="#403a32" stroke-width="1.6" stroke-linejoin="round">
+  <defs>
+    <pattern id="cut" width="6" height="6" patternTransform="rotate(39)" patternUnits="userSpaceOnUse">
+      <path d="M0 0V6" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="oak" width="20" height="200" patternUnits="userSpaceOnUse">
+      <path stroke-width="1" opacity=".5" d="M0 0V200M4 0V200M8 0V200M12 0V200M16 0V200"/>
+    </pattern>
+    <pattern id="grain" width="42" height="34" patternUnits="userSpaceOnUse">
+      <path stroke-width=".8" d="M3 5h3m7 1h2m-11 8h7m25 2h3m-1 9h4m-23-6h6m-11 5h.5m14 6h2m1-28h5"/>
+    </pattern>
+    <g id="leaf">
+      <path d="M0 0Q2-10 23-13Q18-2 0 0Z" fill="#ded7c9"/>
+      <path d="M0 0L19-11" stroke-width="1"/>
+    </g>
+    <g id="shoot">
+      <path d="M0 0Q12-32 55-57"/>
+      <use xlink:href="#leaf" transform="translate(9 -16) rotate(22) scale(.9)"/>
+      <use xlink:href="#leaf" transform="translate(12 -20) rotate(-60) scale(1.2)"/>
+      <use xlink:href="#leaf" transform="translate(25 -34) rotate(15)"/>
+      <use xlink:href="#leaf" transform="translate(39 -46) rotate(-48) scale(.85)"/>
+      <use xlink:href="#leaf" transform="translate(50 -54) rotate(-10)"/>
+    </g>
+    <path id="joint" d="M-5 5L5 -5" stroke-width="2.6"/>
+  </defs>
+  <!-- Datum lines set out the opening, jambs and wall faces. -->
+  <g stroke="#998a75" stroke-width="1.1">
+    <path d="M54 76H966M3 490H998M192 12V566M812 12V566M7 48H992M39 506H966"/>
+    <path d="M116 32H882M116 22V41M882 22V41M112 545H895M46 559H187M860 559H943"/>
+    <path stroke-dasharray="22 7 3 7" d="M5 295H190M815 295H991M505 3V80M505 490V598"/>
+    <path d="M27 14 191 84M969 14 812 84M175 39V556M829 39V556"/>
+    <use xlink:href="#joint" x="192" y="32"/><use xlink:href="#joint" x="812" y="32"/>
+    <use xlink:href="#joint" x="192" y="545"/><use xlink:href="#joint" x="812" y="545"/>
+  </g>
+  <!-- Stone flags, their seams aimed at a single vanishing point. -->
+  <g stroke="#7c705f" stroke-width="1.3">
+    <path d="M38 525H965M145 575H892M192 490 32 590M325 490 233 590M432 490 394 590M568 490 601 590M691 490 786 590M812 490 971 590"/>
+    <path d="M93 548H890M26 576H980M145 517H266M783 534H955M528 566H674M102 565H179" opacity=".56"/>
+    <path fill="url(#cut)" opacity=".5" stroke="none" d="M812 490 426 570H330L677 490ZM453 490 131 558H105L400 490Z"/>
+  </g>
+  <!-- Recessed track and a shadow just inside the cut. -->
+  <path d="M174 490V63H830V490H812V82H192V490Z" fill="#ede6da" stroke-width="2.5"/>
+  <path d="M174 490V63H830V490H812V82H192V490Z" fill="url(#cut)"/>
+  <path d="M183 490V72H821V490M191 82 174 63M812 82 830 63M175 487H192M812 487H830"/>
+  <path d="M192 82H812V490H192Z" stroke="#211d18" stroke-width="3"/>
+  <path d="M190 491H814M188 494H818M180 498H823M56 477H174M830 477H971"/>
+  <path d="M25 61H149V477M40 66H142V477M46 444V78M151 143H174M151 391H174" stroke-width="1.2"/>
+  <!-- Ribbed return and wall light. -->
+  <path d="M852 55H945V475H852Z" fill="url(#oak)"/>
+  <path d="M847 477V54M950 477V54M897 56V475M941 79H977M866 461H971"/>
+  <path d="M885 193H911V284H885Z" fill="url(#cut)"/>
+  <path d="M892 157H904V320H892Z" fill="#fffdf7" stroke-width="2"/>
+  <path d="M894 157V320M890 167H906M890 309H906M966 150V319M958 157H974M958 320H974" stroke-width="1"/>
+  <path d="M900 144V84M900 334V388" stroke="#9b7744" stroke-width="1.3"/>
+  <!-- Foyer console and a cutting from the terrace. -->
+  <path d="M12 379 48 356H159L147 379ZM12 379H147V394H12M147 379 159 356V368L147 394Z" fill="#f3eee7"/>
+  <path d="M12 379H147V394H12" fill="url(#grain)"/>
+  <path d="M20 394V490H52V394M52 490 70 478V393M120 394V490H129V394M129 490 141 480V394" fill="#f3eee7"/>
+  <path d="M52 490 70 478V394H52ZM129 490 141 480V394H129ZM147 379 159 356V368L147 394Z" fill="url(#cut)"/>
+  <path d="M20 394H52V490H20Z" fill="url(#grain)"/>
+  <path d="M32 369H140M81 371H126M25 375H88" stroke-width="1"/>
+  <g stroke-width="1.45">
+    <path d="M87 305Q80 264 95 218T117 167M85 271Q60 220 34 217M85 282Q96 260 132 250M96 215 76 193M107 188 140 172"/>
+    <use xlink:href="#shoot" transform="translate(90 235) scale(-1 .96)"/>
+    <use xlink:href="#shoot" transform="translate(88 256) rotate(12)"/>
+    <use xlink:href="#shoot" transform="translate(74 247) rotate(-11) scale(-.95 .93)"/>
+    <use xlink:href="#shoot" transform="translate(105 192) rotate(-17) scale(.89)"/>
+    <use xlink:href="#leaf" transform="translate(112 185) rotate(-65)"/>
+    <use xlink:href="#leaf" transform="translate(132 250) rotate(17)"/>
+    <use xlink:href="#leaf" transform="translate(80 195) rotate(-115) scale(1.25)"/>
+    <use xlink:href="#leaf" transform="translate(70 245) rotate(192)"/>
+    <path d="M68 301Q86 297 102 301L100 315C128 342 112 367 101 368H68C47 363 46 340 71 315Z" fill="#f3eee7" stroke-width="2"/>
+    <path d="M68 301Q84 306 102 301M100 315C128 342 112 367 101 368H78C109 362 114 333 100 315Z" fill="url(#cut)"/>
+    <path d="M61 354Q54 340 74 318M65 360l11 2M69 330l5-6" stroke-width="1"/>
+  </g>
+</svg>
