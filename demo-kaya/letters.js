@@ -19,6 +19,7 @@ export function letterFlight(lens, preference) {
   function reset() {
     last = -1;
     parts = [];
+    mask = src = null;
     canvas.hidden = true;
     line.style.opacity = '';
     done = false;
@@ -84,9 +85,12 @@ export function letterFlight(lens, preference) {
   function update() {
     H = hero.clientHeight;
     const p = clamp(scrollY / (H * 0.88 + section.offsetHeight * 0.13));
-    if (preference.matches || p === 0 || p === 1 || done) {
+    if (p === 0) {
+      if (done || parts.length) reset();
+      return;
+    }
+    if (preference.matches || p === 1 || done) {
       if (p === 1) done = true;
-      if (done && scrollY === 0) done = false;
       canvas.hidden = true;
       line.style.opacity = '';
       last = -1;

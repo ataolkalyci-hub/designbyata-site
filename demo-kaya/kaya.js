@@ -283,6 +283,11 @@ function select(i) {
     return;
   }
   if (travel) return;
+  // A pending decode may finish later, but only the latest destination can take the lens.
+  if (loading) {
+    seq++;
+    loading = false;
+  }
   route = itinerary(current, i);
   next();
 }
@@ -306,11 +311,7 @@ async function next() {
   try {
     const dest = await load(rooms[to][0]);
     if (id !== seq) return;
-    if (requested !== null && requested !== (route.at(-1) ?? to)) {
-      route = itinerary(current, requested);
-      return;
-    }
-    let target = homePose(to);
+    const target = homePose(to);
     if (motion.matches) {
       image = dest;
       current = to;
