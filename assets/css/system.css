@@ -313,90 +313,219 @@ footer nav {
 }
 .skip:not(:focus) { clip-path: inset(50%); pointer-events: none; }
 .skip:focus { transform: none; }
-.picker .locales {
-  max-height: calc(100dvh - var(--head) - 16px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  position: absolute;
-  top: calc(100% + 8px);
-  right: -24px;
-  background: white;
-  border: 1px solid #dedad3;
-  padding: 16px 24px;
+/* Both disclosures use the same language setting, even without scripting. */
+header a { -webkit-tap-highlight-color: rgb(177 141 79 / 14%); }
+header summary { -webkit-tap-highlight-color: transparent; }
+.head > nav a[aria-current="page"]::after { transform: scaleX(1); }
+.locales {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  align-items: center;
+  gap: 0 12px;
 }
 .locales a {
   display: flex;
-  font-size: 14px;
-  font-weight: 400;
-  letter-spacing: 0;
-  text-transform: none;
+  width: fit-content;
+  min-width: 48px;
+  max-width: 100%;
+  font-size: 15px;
+  color: #504c45;
+  overflow-wrap: anywhere;
 }
-.locales [aria-current]:after {
+.locales a:nth-child(3n+2) { justify-self: center; }
+.locales a:nth-child(3n) { justify-self: end; }
+.locales a[aria-current] { color: var(--ink); }
+.locales a[aria-current]::after { transform: scaleX(1); }
+.picker .locales, .panel {
+  position: absolute;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--linen);
+  scrollbar-color: #8d8272 var(--linen);
+  scrollbar-width: thin;
+}
+.picker .locales {
+  z-index: 1;
+  top: calc(50% + var(--head) / 2);
+  right: -32px;
+  width: 374px;
+  max-height: calc(100dvh - var(--head));
+  padding: 17px 28px;
+  border: 1px solid #ddd6cb;
+}
+.menu { display: none; }
+nav a, .bar button { min-width: 48px; }
+.menu summary { gap: 14px; min-width: 48px; justify-content: end; }
+.menu .dismiss, .menu[open] .sr { display: none; }
+.menu[open] .dismiss { display: inline; font-size: 14px; }
+.menu summary i { position: relative; width: 25px; height: 1px; }
+.menu summary i::before, .menu summary i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transition: transform .35s var(--ease);
+}
+.menu summary i::before { transform: translateY(-4px); }
+.menu summary i::after { transform: translateY(4px); }
+.menu[open] summary i::before { transform: rotate(45deg); }
+.menu[open] summary i::after { transform: rotate(-45deg); }
+.panel {
+  inset: 100% 0 auto;
+  height: calc(100vh - var(--head));
+  height: calc(100dvh - var(--head));
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 0 var(--gutter) max(22px, env(safe-area-inset-bottom));
+  border-top: 1px solid #362b1d30;
+  container-type: inline-size;
+}
+.panel .locales, .directory {
+  width: min(100%, 690px);
+  margin-inline: auto;
+}
+.panel .locales { padding-top: 14px; border-top: 1px solid #362b1d40; }
+
+/* The selected title sets the level on the elevation. The shore sits on
+   the same datum as the tower base, independent of the number of lines. */
+.directory {
+  align-self: center;
+  padding-block: 26px 14px;
+  container-type: inline-size;
+}
+.panel nav {
+  --rise: clamp(250px, min(119cqw,53svh,100svh - var(--head) - 176px - 17cqw), 600px);
+  --facade: min(33%,var(--rise) * .32);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  gap: 0;
+  min-height: var(--rise);
+  padding-bottom: min(6cqw,36px);
+  font: 300 clamp(28px, min(11.4cqw,6svh),67px)/1.07 var(--serif);
+  letter-spacing: -.035em;
+}
+.panel nav::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: var(--facade);
+  background: url(../media/index-elevation.svg) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.panel nav a { gap: 14px; padding-right: calc(var(--facade) * .46); }
+.panel nav a span { max-width: 76%; text-wrap: balance; overflow-wrap: anywhere; }
+.panel nav a[aria-current] span { font-style: italic; }
+.panel nav a::after {
+  position: static;
+  flex: 1;
+  transition-duration: .46s;
+}
+.panel nav a[aria-current]::after, .panel nav a:is(:focus-visible,:active)::after {
   transform: scaleX(1);
 }
-.menu {
-  display: none;
+.inlet {
+  display: block;
+  position: relative;
+  margin-top: -15.3%;
+  aspect-ratio: 1000/320;
+  pointer-events: none;
+  background: url(../media/index-inlet.svg) center / 100% 100% no-repeat;
+  overflow: clip;
 }
-details:not([open]) > :not(summary) {
-  display: none;
-}
-.panel {
+.sloop {
   position: absolute;
   left: 0;
-  top: 100%;
-  width: 100%;
-  height: calc(100dvh - var(--head));
-  display:flex;
-  flex-direction:column;
-  overflow: auto;
-  overscroll-behavior:contain;
-  padding: clamp(24px,6svh,68px) var(--gutter) max(36px, env(safe-area-inset-bottom));
-  background: white;
-  border-top: 1px solid #0002;
+  top: 43%;
+  width: 16%;
+  aspect-ratio: 180/126;
+  background: url(../media/index-sloop.svg) center / contain no-repeat;
+  transform: translateX(150%);
 }
-nav a,
-.bar button {
-  min-width: 48px;
+@media (max-width: 1000px), (max-aspect-ratio:4/5) and (max-width:1050px) {
+  html:has(header .menu[open]) { overflow: hidden; }
+  .head:has(.menu[open]) { grid-template-columns: 1fr auto; color: var(--ink); }
+  .head:has(.menu[open]) > nav, .head:has(.menu[open]) :is(.picker, .btn) { display: none; }
+  header:has(.menu[open]), body:has(.hero) header:has(.menu[open]) { background: var(--linen); }
+  body:has(.hero) header:has(.menu[open])::before { visibility: hidden; }
+  .tools .picker { position: static; }
+  .picker .locales {
+    inset: 100% 0 auto;
+    width: 100%;
+    border-inline: none;
+    padding: 12px max(var(--gutter),50% - 255px) 18px;
+  }
+  .picker[open] summary::after { transform: translateY(1px) rotate(225deg); }
+  .head .picker summary::after { transition: transform .32s var(--ease); }
 }
-.menu summary {
-  width: 48px;
-  justify-content: flex-end;
+@media (max-height: 710px) {
+  .panel { padding-bottom: max(10px,env(safe-area-inset-bottom)); }
+  .directory { padding-block: 14px 6px; }
+  .panel .locales { padding-top: 5px; }
+  .directory nav { --rise: clamp(240px,min(50svh,100svh - var(--head) - 136px - 17cqw),350px); }
 }
-.menu summary span {
-  position: relative;
-  width: 26px;
-  height: 1px;
+@media (min-width: 500px) and (max-height: 610px) {
+  .menu .panel {
+    grid-template: auto / minmax(0,1fr) minmax(176px,30%);
+    align-items: center;
+    gap: 6%;
+    padding-block: 6px max(6px,env(safe-area-inset-bottom));
+  }
+  .directory { padding: 0; }
+  .menu .panel nav { --rise: min(118cqw,61svh); font-size: clamp(26px,min(10.8cqw,8svh),40px); }
+  .menu .panel .locales {
+    grid-template-columns: 1fr 1fr;
+    border-top: 0;
+    border-left: 1px solid #362b1d30;
+    padding: 0 0 0 3vw;
+    gap: 10px;
+  }
+  .panel .locales a { font-size: 14px; justify-self: start; }
+  .panel .locales a:nth-child(even) { justify-self: end; }
 }
-.menu summary span::before,
-.menu summary span::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:currentColor;
-  transition:transform .35s var(--ease);
+@media (max-width: 499px) and (max-height: 535px) {
+  .directory { padding-block: 4px; }
+  .directory nav { padding-bottom: 0; }
+  .panel .locales { padding-top: 1px; }
 }
-.menu summary span::before { transform:translateY(-4px) }
-.menu summary span::after { transform:translateY(4px) }
-.menu[open] summary span::before { transform:rotate(45deg) }
-.menu[open] summary span::after { transform:rotate(-45deg) }
-.menu .panel nav {
-  align-items: start;
-  flex-direction: column;
-  gap:clamp(4px,1.6svh,18px);
-  padding-bottom:28px;
-  font: 300 clamp(32px, min(10.7vw, 6svh), 56px)/1.1 var(--serif);
-  letter-spacing: -0.03em;
-  text-transform: none;
+@media (max-height: 470px) {
+  .directory .inlet, .directory nav::before { display: none; }
+  .menu .panel nav { padding-bottom: 0; }
+  .menu .panel nav a { padding-right: 0; }
+  .menu .panel nav a span { max-width: 90%; }
 }
-.menu .panel nav a,.menu .locales a {width:fit-content}
-.menu .panel nav a:after {bottom:0}
-.menu .locales {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin-top:auto;
-  border-top: 1px solid #0002;
-  padding-top: 16px;
-  gap: 0 16px;
+
+/* Native details keep their keyboard and no-script behaviour. Browsers with
+   discrete transitions can let the paper recede before hiding its contents. */
+@media (prefers-reduced-motion: no-preference) {
+  header details::details-content { transition: content-visibility .32s allow-discrete; }
+  @supports not selector(details::details-content) {
+    header details:not([open]) > :not(summary) { display: none; }
+  }
+  header details :is(.panel, .picker > .locales) {
+    clip-path: inset(0 0 100%);
+    transition: clip-path .32s var(--ease);
+  }
+  header details[open] :is(.panel, .picker > .locales) {
+    clip-path: inset(0);
+    transition-duration: .52s;
+  }
+  header details:not([open]) :is(.panel, .locales) { pointer-events: none; }
+  .menu[open] nav::before { animation: elevation-rise .92s var(--ease) both; }
+  .menu[open] nav a[aria-current]::after { animation: level-line .75s .2s var(--ease) both; }
+  .menu[open] nav a span {
+    animation: index-type .52s var(--ease) backwards;
+    animation-delay: calc(50ms + var(--row,0) * 55ms);
+  }
+  .panel nav a:nth-child(2) { --row: 1; }
+  .panel nav a:nth-child(3) { --row: 2; }
+  .panel nav a:nth-child(4) { --row: 3; }
+  .panel nav a:nth-child(5) { --row: 4; }
+  @keyframes elevation-rise { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes level-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes index-type { from { opacity: .22; transform: translateY(9px); } to { opacity: 1; transform: none; } }
 }
 
 /* The panorama is registered to its native 2116 × 743 coordinate system. */
@@ -960,9 +1089,6 @@ small {
   .brand svg {
     width: 1.34em;
   }
-  .picker .locales {
-    right: -16px;
-  }
   .head > nav {font-size: 13px;}
   .picker summary {
     font-size: 11px;
@@ -975,9 +1101,6 @@ small {
     border-right: 1px solid;
     border-bottom: 1px solid;
     transform: translateY(-1px) rotate(45deg);
-  }
-  .menu summary span {
-    width: 24px;
   }
   h1,
   .intro h1,
@@ -1387,6 +1510,18 @@ main :is(h1, h2, h3) {
     transition: opacity 0.35s var(--ease);
   }
   .card:hover:before {opacity:.46;}
+}
+/* Capture the entire open directory, including its masthead, as one sheet.
+   A destination such as the enquiry drawing belongs underneath it. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:has(header .menu[open]) { view-transition-name: studio-directory; }
+  ::view-transition-group(studio-directory) { z-index: 1; }
+  :root::view-transition-new(root):only-child { animation: none; mix-blend-mode: normal; }
+  ::view-transition-old(studio-directory) { animation: close-directory .54s var(--ease) both; }
+  @keyframes close-directory {
+    from { clip-path: inset(0); }
+    to { clip-path: inset(0 0 100%); }
+  }
 }
 ::view-transition-old(root) {
   animation: leave 0.35s var(--ease) both;
@@ -1980,7 +2115,7 @@ html,body {overflow-x:clip}
 }
 body:has(.hero) header {
   margin-bottom:calc(-1 * var(--head));
-  transition:color .36s var(--ease);
+  transition: color .36s var(--ease);
   background:none;
   isolation:isolate;
 }
@@ -1992,8 +2127,8 @@ body:has(.hero) header:before {
   background:white;
   transition:opacity .36s var(--ease);
 }
-body:has(.hero) header:not(.on-paper):not(:has(.menu[open])) {color:var(--ivory)}
-body:has(.hero) header:not(.on-paper):not(:has(.menu[open])):before {opacity:0}
+body:has(.hero) header:not(.on-paper) {color:var(--ivory)}
+body:has(.hero) header:not(.on-paper):before {opacity:0}
 body:has(.hero) header.past-cover,body:has(.hero) header.past-cover:before {transition:none}
 header .locales,header .panel {color:var(--ink)}
 header .btn {
@@ -2149,7 +2284,7 @@ header .picker summary svg {width:16px}
     background:linear-gradient(to bottom,#171411ab, transparent 29%, transparent 52%, #18181575 65%, var(--salt) 100%);
   }
   .hero.home h1 {font-size:clamp(44px,min(13.5vw,7.7svh),92px);line-height:1.11}
-  .hero .lead {font-size:clamp(15px,3.8vw,18px);line-height:1.48;max-width:31em;margin:17px 0 11px}
+  .hero .lead {font-size:clamp(15px,4.1vw,18px);line-height:1.48;max-width:31em;margin:17px 0 11px}
   .enter-view {font-size:15px;gap:12px}
   .enter-view svg {width:40px}
   .home .latest,.archive .latest {
@@ -2175,7 +2310,7 @@ header .picker summary svg {width:16px}
   .hero.flag .rail {padding-top:39svh}
   .hero.home .plate {--shoreline:15%}
   .hero.home .plate:before {inset:-18% 0 99.8%}
-  .hero .lead {font-size:14px; margin:12px 0 6px;}
+  .hero .lead {font-size:15px; line-height:1.4; margin:12px 0 6px;}
   .home .latest {margin-top:14px; padding-top:12px}
   .latest .proof {width:74px}
   .hero.home h1 {font-size:clamp(39px,11.9vw,52px)}

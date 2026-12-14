@@ -37,7 +37,9 @@
   window.studioMotion = Object.freeze({ reduced, wave, watchVisible });
   const groups = new Map();
   const disabled = () => document.hidden || noMotion;
-  const canRun = (g) => !disabled() && !g.outside;
+  const menu = document.querySelector("header .menu");
+  const inlet = menu?.querySelector(".inlet");
+  const canRun = (g) => !disabled() && !g.outside && (menu?.open ? g.node === inlet : g.node !== inlet);
   let strength = 1,
     target = 1,
     startStrength = 1,
@@ -794,24 +796,21 @@
   document.addEventListener("focusin", (event) => {
     event.target.closest(".waiting")?.classList.remove("waiting");
   });
-  document.querySelectorAll("details").forEach((el) =>
-    el.addEventListener("toggle", () => {
-      if (el.open) {
-        const panel = el.querySelector(".panel, .locales");
-        if (panel && !noMotion)
-          animate(panel, { opacity: 0.4, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }, 350);
-        el.querySelectorAll("a").forEach((a, i) =>
-          animate(
-            a,
-            noMotion ? { opacity: 0 } : { opacity: 0, transform: "translateY(12px)" },
-            { opacity: 1, transform: "none" },
-            350,
-            noMotion ? 0 : i * 60,
-          ),
-        );
-      }
-    }),
-  );
+  // The menu replaces the page in the viewport. Sail only while the
+  // drawing is visible, and hold the underlying photographs in place.
+  if (inlet) {
+    const bay = group(inlet, () => {
+      const sail = inlet.querySelector(".sloop").animate(
+        {transform:["translateX(-100%)", "translateX(630%)"], opacity:[0,1,1,0], offset:[0,.14,.85,1]},
+        {duration:39000, delay:-11200, iterations:Infinity}
+      );
+      bay.layers.push({ animation: sail });
+    });
+    menu.addEventListener("toggle", () => {
+      groups.forEach(sync);
+      run();
+    });
+  }
   const reading = document.querySelector(".reading");
   const masthead = document.querySelector("header");
   let queued = false;
