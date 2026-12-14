@@ -21,13 +21,27 @@ def check(browser):
     page.goto(ROOT + '/demo-kaya/?lang=en')
     lens = page.locator('#lens')
     expect(lens).to_have_attribute('data-phase', '100')
+    # A tap while the default room is still downloading must take precedence.
+    pending = []
+    page.route('**/images/lounge.webp', lambda route: pending.append(route), times=1)
     page.locator('#sections').tap()
     page.locator('#directory a[href="#tour"]').tap()
     expect(page.locator('#viewer canvas')).to_have_count(1)
     for i, scene in enumerate(SCENES, 1):
         button = page.locator(f'.rooms [data-room="{i}"]')
+        if i == 1:
+            for _ in range(50):
+                if pending:
+                    break
+                page.wait_for_timeout(40)
+            assert pending, 'The default tour room was not requested'
         button.tap()
         expect(lens).to_have_attribute('data-scene', scene)
+        if i == 1:
+            pending[0].continue_()
+            page.wait_for_function("() => performance.getEntriesByType('resource').some(r => r.name.endsWith('/lounge.webp'))")
+            page.wait_for_timeout(150)
+            expect(lens).to_have_attribute('data-scene', scene)
         expect(button).to_have_attribute('aria-pressed', 'true')
     page.locator('.lang').tap()
     expect(page.locator('#room')).to_have_text('Teras')
