@@ -1,4 +1,4 @@
-import { construction } from './site.js';
+import { construction } from './site.js?v=3';
 import { optics } from './lens.js';
 import { letterFlight } from './letters.js?v=2';
 
@@ -6,6 +6,8 @@ const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
 const lens = $('#lens'),
   hero = $('#screen'),
+  material = $('#material'),
+  drawing = $('#section-drawing'),
   tour = $('#viewer'),
   menu = $('#directory'),
   title = $('#room'),
@@ -203,7 +205,8 @@ const sizeWatcher = new ResizeObserver(() => {
 sizeWatcher.observe(hero);
 sizeWatcher.observe(tour);
 let heroVisible = true,
-  tourVisible = false;
+  tourVisible = false,
+  materialVisible = false;
 function place(target) {
   if (active === target) return;
   active = target;
@@ -226,7 +229,9 @@ function place(target) {
   paint();
 }
 function sync() {
-  const awake = started && !document.hidden && !menu.open && (heroVisible || tourVisible);
+  const visible = !document.hidden && !menu.open;
+  material.classList.toggle('awake', visible && materialVisible);
+  const awake = started && visible && (heroVisible || tourVisible);
   if (awake && !live) {
     live = true;
     last = 0;
@@ -240,7 +245,8 @@ function sync() {
 }
 const observer = new IntersectionObserver((entries) => {
   for (const e of entries) {
-    if (e.target === tour) tourVisible = e.isIntersecting;
+    if (e.target === material) materialVisible = e.isIntersecting;
+    else if (e.target === tour) tourVisible = e.isIntersecting;
     else heroVisible = e.isIntersecting;
   }
   if (tourVisible) place(tour);
@@ -249,6 +255,7 @@ const observer = new IntersectionObserver((entries) => {
 });
 observer.observe(hero);
 observer.observe(tour);
+observer.observe(material);
 document.addEventListener('visibilitychange', sync);
 window.addEventListener('pageshow', sync);
 lens.addEventListener('webglcontextlost', (e) => {
@@ -418,10 +425,14 @@ function paint() {
     { image: travel?.dest || first, pose: b },
     m,
     clock,
-    Number(!motion.matches),
+    Number(started && !motion.matches),
     stage,
   );
   renderPlane(clock);
+}
+// Use the same gate for the first paint, the first timed frame and replays.
+function buildPose(t) {
+  return [0.491 + t * 0.008, 0.5 - 0.005 * t, 1 + 0.046 * (1 - t), 0];
 }
 function tick(now) {
   frame = 0;
@@ -440,7 +451,7 @@ function tick(now) {
   let arrival;
   if (stage < 1) {
     stage = motion.matches ? 1 : Math.min(1, stage + dt / (requested !== null ? 1.18 : 7.8));
-    camera = [0.491 + stage * 0.008, 0.5 - 0.005 * stage, 1 + 0.046 * (1 - stage), 0];
+    camera = buildPose(stage);
     if (stage === 1) {
       film = null;
       goal = camera.slice();
@@ -544,17 +555,28 @@ async function begin(replay = false) {
   travel = null;
   route = [];
   try {
-    const exposures = await Promise.all([load('land'), load('shell'), load('front')]);
-    if (id !== seq) return;
-    const quiet = motion.matches;
-    film = quiet ? null : construction(exposures, innerWidth <= 550 ? 1080 : 1586);
-    image = exposures[2];
-    stage = quiet ? 1 : 0;
+    // Project the plot as soon as it decodes. On slower connections the
+    // other two plates can arrive later without reframing the landscape.
     if (!draw) draw = optics(lens);
+    const opening = motion.matches ? null : load('land').then((plot) => {
+      if (id === seq && !replay && !motion.matches && active === hero) {
+        image = plot;
+        camera = buildPose(0);
+        dimensions();
+        paint();
+      }
+      return plot;
+    });
+    const plates = await Promise.all([opening, opening && load('shell'), load('front')]);
+    if (id !== seq) return;
+    const quiet = motion.matches || !opening;
+    film = quiet ? null : construction(plates, innerWidth <= 550 ? 1080 : 1586);
+    image = plates[2];
+    stage = quiet ? 1 : 0;
     current = 0;
     manual = quiet;
     clock = age = 0;
-    camera = homePose(0);
+    camera = buildPose(stage);
     goal = camera.slice();
     if (replay) requested = null;
     started = true;
@@ -656,16 +678,15 @@ lens.onkeydown = (e) => {
   else return;
   e.preventDefault();
 };
-const drawing = $('#section-drawing');
 if (!motion.matches) drawing.classList.add('wait');
 new IntersectionObserver(
   ([entry], o) => {
-    if (entry.isIntersecting) {
+    if (entry.intersectionRatio >= 0.18) {
       drawing.classList.remove('wait');
       o.disconnect();
     }
   },
-  { threshold: 0.4 },
+  { threshold: 0.18 },
 ).observe(drawing);
 let checkFrame = 0;
 function scroll() {

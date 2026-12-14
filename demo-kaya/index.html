@@ -13,7 +13,7 @@
     <meta property="og:title" content="Kaya Evi — Gümüşlük, Bodrum" />
     <meta property="og:image" content="https://designbyata.com/demo-kaya/images/front.webp" />
     <link rel="icon" href="mark.svg" />
-    <link rel="preload" as="image" href="images/land.webp" />
+    <link rel="preload" as="image" href="images/land.webp" media="(prefers-reduced-motion: no-preference)" />
     <link
       rel="preload"
       as="font"
@@ -21,12 +21,12 @@
       href="../demo-astra/type/display.woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="kaya.css?v=2" />
+    <link rel="stylesheet" href="kaya.css?v=3" />
     <script>
       if (new URLSearchParams(location.search).get('lang') === 'en')
         document.documentElement.lang = 'en';
     </script>
-    <script type="module" src="kaya.js?v=2"></script>
+    <script type="module" src="kaya.js?v=3"></script>
   </head>
   <body>
     <header>
@@ -45,14 +45,17 @@
     <main>
       <section class="cinema" id="kaya" aria-label="Kaya Evi">
         <div id="screen" class="stage">
-          <img
-            class="poster"
-            src="images/land.webp"
-            fetchpriority="high"
-            width="1585"
-            height="992"
-            alt=""
-          />
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="images/front.webp" />
+            <img
+              class="poster"
+              src="images/land.webp"
+              fetchpriority="high"
+              width="1585"
+              height="992"
+              alt=""
+            />
+          </picture>
           <canvas
             id="lens"
             tabindex="0"
@@ -117,28 +120,78 @@
       </section>
       <section id="material" class="detail">
         <figure>
-          <img
-            loading="lazy"
-            decoding="async"
-            src="images/stone.webp"
-            width="1122"
-            height="1402"
-            alt="Taş duvar ile ceviz kanatların üzerine düşen gölgeler"
-            data-alt="Dappled shadows on the stone pier and walnut fins"
-          />
+          <div class="stone-study">
+            <img
+              loading="lazy"
+              decoding="async"
+              src="images/stone.webp"
+              width="1122"
+              height="1402"
+              alt="Taş duvar ile ceviz kanatların üzerine düşen gölgeler"
+              data-alt="Dappled shadows on the stone pier and walnut fins"
+            />
+            <svg class="olive" aria-hidden="true" viewBox="0 0 980 1225">
+              <defs>
+                <path id="sprig" d="M-4 6Q75-41 140-46Q77-38 2 13ZM44-16Q49-58 76-78Q71-40 44-16ZM68-23Q107-25 115 22Q76 1 68-23ZM102-37Q128-90 154-92Q145-52 102-37ZM122-42Q165-57 197-35Q161-22 122-42Z"/>
+              </defs>
+              <g>
+                <path d="M-18 232Q52 166 201 172Q50 171-12 247ZM-20 40Q76 44 127 127Q60 54-18 52Z" />
+                <use href="#sprig" transform="translate(24 201) scale(.94)"/>
+                <use href="#sprig" transform="translate(81 180) rotate(72) scale(.65)"/>
+                <use href="#sprig" transform="translate(-55 35) rotate(42) scale(.79)"/>
+              </g>
+              <g>
+                <path d="M-14 717Q159 648 239 472Q121 660-16 690ZM-10 498Q67 360 203 388Q72 349-16 465Z"/>
+                <use href="#sprig" transform="translate(56 397) rotate(15)"/>
+                <use href="#sprig" transform="translate(-29 462) rotate(9) scale(.75)"/>
+                <use href="#sprig" transform="translate(106 636) rotate(-41) scale(.95)"/>
+                <use href="#sprig" transform="translate(122 626) rotate(-3) scale(.85)"/>
+                <use href="#sprig" transform="translate(-38 725) rotate(-69)"/>
+              </g>
+            </svg>
+          </div>
         </figure>
         <div class="matter">
-          <svg id="section-drawing" aria-hidden="true" viewBox="0 0 430 140">
-            <g fill="none" stroke="currentColor" stroke-width=".8">
-              <path
-                d="M0 125H425M25 125V73H12v-6H30V18H18v-6h200v6H194v49h220v6h-9v52M30 18H194M30 67H194M25 73H405M47 18v49m42-49v49m11-49v49m27-49v49m37-49v49m-77 6v52m14-52v52m40-52v52m52-52v52m89-52v52m50-52v52m22-52v52"
-              />
-              <path
-                d="M142 102h113v12H142zm-17-21h128v44M29 55h156M288 100h60v25M25 90h48v35M102 114h23m-97-7h45m232-34v20m18-20v20m-21 0h24"
-              />
-              <path
-                d="M53 18v49m5-49v49m5-49v49m5-49v49m5-49v49m5-49v49m5-49v49M360 73v52m5-52v52m5-52v52m5-52v52m5-52v52m5-52v52m5-52v52m5-52v52"
-              />
+          <svg id="section-drawing" aria-hidden="true" viewBox="112 193 1408 611">
+            <defs>
+              <pattern id="ashlar" width="83" height="61" patternUnits="userSpaceOnUse">
+                <path d="M0 1H83M0 20l27 1 33-1h23M0 41h57l26 1M28 1v20m35 0v20M11 41v20m39 0V41" />
+              </pattern>
+              <pattern id="walnut" width="13" height="98" patternUnits="userSpaceOnUse">
+                <path d="M4 0V98" stroke-width="3.4" />
+              </pattern>
+              <path id="cypress" d="M0 0v-41m0 19c-18-19-9-50-14-65 2-14 1-24 4-37-2-14 9-45 11-68 2 33 14 71 11 83 2 17 7 58-3 77l-9 10 2-129m-1 99-10-22m10-24 6-20" />
+            </defs>
+            <g class="distance" stroke-width="2.15">
+              <path d="M870 270l70-12 42-10 21 2 12-6 24 4 43 14 11 10 21 6 8 10 40 6 49 23 32 4 53 22 69 6 32 15 80 7M151 405l40-5 66-32 30-10 42-11M141 432l68-15 61-20" />
+              <use href="#cypress" transform="translate(962 411) scale(.72 .78)"/>
+              <use href="#cypress" transform="translate(1013 411) scale(1 1.05)"/>
+              <use href="#cypress" transform="translate(1046 411) scale(.84 .91)"/>
+              <use href="#cypress" transform="translate(1153 411) scale(.65 .57)"/>
+              <use href="#cypress" transform="translate(1176 411) scale(.48 .48)"/>
+            </g>
+            <g class="outline" stroke-width="3.3">
+              <path pathLength="1" d="M130 627l199-33V448h-96v-22l1237-18v36l-1141 4M1470 444v201l-1141-51M128 632l837 35-108 116" />
+              <path pathLength="1" d="M330 424V296l-39-8v-15l259-17v-5l51-4v6l191-13 116 52v15l-27 8v101M292 288l258-17m51-3 191-13 116 52M330 296l220-12m77 4 160-8 94 35" />
+              <path pathLength="1" d="M359 295v129m191-168v165m51-168v167m0-152 26 16v136m160-140v137M352 448v147m198 8V447h63v158m48 2V446m583-1v190" />
+            </g>
+            <g class="finishes" stroke-width="2.4">
+              <path fill="url(#ashlar)" d="M330 296l29-1v129h-29zm220-45 51-4v21l26 16v136l-77 1zm237 29 94 35v101l-94 1zM329 448h23v147l-23-1zm221-1h111v160l-111-4z" />
+              <path fill="url(#walnut)" d="M359 295l122-6v133l-122 2zm885 150 226-1v201l-226-10z"/>
+              <path d="M500 287v135m148-135v133m35-135v134m55-137v136M276 425v-44l274-7m77-2 160-6M401 448v149m66-150v153m226-153v162m51-163v165m158-165v172m59-172v175m64-175v177m128-178v184" />
+              <path d="M628 413v-19l124-4v28m-99-26 7-14h53l11 13M745 533l156 3v24l-156-4zm20 58v-17l115 4v17zm11-16v-9l31 1 4 9m232 27v-44l169 4v47m-168-40 168 5m-130 11h31m-15 0v26m-12 0h24" />
+              <path d="M776 446v25m13-25v49m21-49v56m14-56v28m275-29v35m70-35v42" />
+              <g fill="var(--paper)">
+                <circle cx="776" cy="479" r="8"/><circle cx="789" cy="503" r="8"/>
+                <circle cx="810" cy="510" r="8"/><circle cx="824" cy="483" r="9"/>
+                <circle cx="1099" cy="490" r="10"/><circle cx="1169" cy="497" r="10"/>
+                <path d="M694 654l92 5-163 109-136-13zM212 602l64-9 18-15h32v16l-75 30-39-2zm74 3 59-12 15-13h36v16l-71 33-39-3zm81 5 55-14 15-14h35v17l-64 33-41-3z"/>
+              </g>
+              <path d="M668 666l98 6m-122 6 102 7m-131 8 108 6m-142 11 115 8m-154 9 119 11m-174 17v8l136 13v-8M953 681l516 29m-539-4 458 26m-489 7 266 16" />
+            </g>
+            <g class="last-light" stroke="var(--warm)" stroke-width="3">
+              <path pathLength="1" d="M232 440l1238-15M291 288l259-17m51-3 191-13 116 52" />
+              <path class="reflection" d="M202 655h49m9 1h38m-10 11 87 2m-197 11 66 1m41 0h126m-66 9h131m-233 14h38m51 14h47m42-17h72m221 27h92m-53-10h96m-107 29h69m-124 9 82 2" />
             </g>
           </svg>
           <h2 data-en="A room for the evening">Akşam serinliği</h2>
