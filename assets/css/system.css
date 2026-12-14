@@ -1978,7 +1978,7 @@ html:has(#walkthrough dialog[open]) {
   background: linear-gradient(108deg, transparent 38%, #ffe2b311 47%, transparent 60%);
 }
 @media (prefers-reduced-motion: no-preference) {
-  html:has(.hero.home):not(:has(:focus-visible)) {
+  html:has(.hero.home):not(.to-salon):not(:has(:focus-visible)) {
     scroll-behavior: smooth;
   }
 }
@@ -2242,15 +2242,21 @@ header .picker summary svg {width:16px}
   top:var(--shoreline);
   height:calc(100% - var(--shoreline));
 }
+/* Continue the sky from open water at the other end of the panorama.
+   Feather only the top of the plate, above the two different crowns. */
 .hero .plate:before {
   content:"";
   position:absolute;
-  inset:-9% 0 99.8%;
-  background:var(--sky,linear-gradient(#9f8b7a,#ad998a)) center top / 100% 3800%;
-  transform:scaleY(-1);
+  z-index:1;
+  inset:-19% 0 96%;
+  background:var(--sky,linear-gradient(#9f8b7a,#ad998a)) left top / 170% 435%;
+  mask-image:linear-gradient(#000 83%,transparent);
 }
-/* Keep the pointed crown out of the sky extension. */
-.flag .plate:before {background-size:100% 7600%}
+.flag .plate:before {
+  bottom:98.2%;
+  background-size:170% 481%;
+  mask-image:linear-gradient(#000 92%,transparent);
+}
 /* The mask travels over the plate. The line drawing stays on the same
    balcony edge at every crop, including while the camera is moving. */
 .drawing {
@@ -2281,6 +2287,7 @@ header .picker summary svg {width:16px}
 .hero.home h1 { font-size:clamp(68px,min(8.25vw,13.8svh),164px); line-height:1.075 }
 .hero .lead {text-wrap:balance;font-size:clamp(16px,1.19vw,21px);max-width:24em;line-height:1.55;margin-block:28px}
 .enter-view {
+  -webkit-tap-highlight-color:transparent;
   display:inline-flex;
   gap:16px;
   align-items:center;
@@ -2301,6 +2308,32 @@ header .picker summary svg {width:16px}
 .enter-view:is(:hover,:focus-visible,:active) span:after {transform:scaleX(1)}
 .enter-view .turn-tip {transition:transform .4s var(--ease)}
 .enter-view:is(:hover,:focus-visible) .turn-tip {transform:translateX(3px)}
+/* Keep the coast in view as the window expands over it. The tour is
+   already at its anchor, so any input can take over mid-flight. */
+@media (prefers-reduced-motion: no-preference) {
+  html.to-salon, .to-salon body { overflow-anchor: none; }
+  .to-salon .hero.home {
+    transform: translateY(var(--bay-offset));
+    pointer-events: none;
+  }
+  .to-salon .home .rail { animation: leave .5s .1s var(--ease) both; }
+  .to-salon .suite :is(.room-label,.pan-tools,.room-guide,.place-strip) {
+    animation: leave .32s .78s var(--ease) reverse backwards;
+  }
+  /* Switch ink at the lightness crossover. Blending both layers through
+     grey together briefly erases the navigation in either direction. */
+  body:has(.hero.home) header .btn { transition: none; }
+  body:has(.hero.home) header:not(.past-cover) { transition: color 0s .14s; }
+  body:has(.hero.home) header:not(.on-paper) { transition-delay: .22s; }
+  body:has(.hero.home) header:not(.past-cover):before {
+    transition: opacity .36s cubic-bezier(.37,0,.63,1);
+  }
+  .to-salon body:has(.hero) header.past-cover { transition: color 0s .56s; }
+  .to-salon body:has(.hero) header.past-cover:before {
+    transition: opacity .36s .42s cubic-bezier(.37,0,.63,1);
+  }
+}
+
 /* A small cut from exterior to living room identifies the newest addition. */
 .latest {
   display:flex;
@@ -2356,10 +2389,12 @@ header .picker summary svg {width:16px}
   .hero.home .scene {grid-row:1 / 2; height:116%; bottom:auto}
   .hero.flag .scene {height:72%; min-height:370px}
   .hero .plate {--shoreline:13%}
-  .hero .plate:before {inset:-16% 0 99.8%}
   .home .yacht {top:81.6%;width:clamp(83px,21vw,124px)}
   .hero .scene:after {
     background:linear-gradient(to bottom,#171411ab, transparent 29%, transparent 52%, #18181575 65%, var(--salt) 100%);
+  }
+  .hero.home .scene:after {
+    background:linear-gradient(#171411ba, transparent 31%, transparent 61%, #18181526 76%, #181815ba 87%, var(--salt) 100%);
   }
   .hero.home h1 {font-size:clamp(44px,min(13.5vw,7.7svh),92px);line-height:1.11}
   .hero .lead {font-size:clamp(15px,4.1vw,18px);line-height:1.48;max-width:31em;margin:17px 0 11px}
@@ -2387,7 +2422,6 @@ header .picker summary svg {width:16px}
   .hero.home .rail,.hero.flag .rail {padding-bottom:max(16px,env(safe-area-inset-bottom))}
   .hero.flag .rail {padding-top:39svh}
   .hero.home .plate {--shoreline:15%}
-  .hero.home .plate:before {inset:-18% 0 99.8%}
   .hero .lead {font-size:15px; line-height:1.4; margin:12px 0 6px;}
   .home .latest {margin-top:14px; padding-top:12px}
   .latest .proof {width:74px}
@@ -2407,8 +2441,7 @@ header .picker summary svg {width:16px}
   .hero .lead {font-size:14px;line-height:1.4;margin-block:12px 8px;max-width:24em}
   .hero.home .scene,.hero.flag .scene {height:100%;min-height:0}
   .hero .plate {--shoreline:14%}
-  .hero .plate:before {inset:-17% 0 99.8%}
-  .hero .scene:after {background:linear-gradient(#16120e8a,transparent 28%,transparent 55%,#16120e96),linear-gradient(90deg,#171410bf,transparent 70%)}
+  .hero:is(.flag,.home) .scene:after {background:linear-gradient(#16120e8a,transparent 28%,transparent 55%,#16120e96),linear-gradient(90deg,#171410bf,transparent 70%)}
   .home .latest {position:absolute;bottom:18px;gap:12px;width:fit-content;margin-top:0;padding-top:0;border:0;}
   .home .proof {width:74px}
   .latest strong {font-size:24px}
