@@ -115,32 +115,26 @@ window.AstraSite = (() => {
   const plinth = new Path2D(
     'M59 552V513C60 491 258 498 482 495L975 491V579H851L687 579Q411 599 164 575Q70 566 59 552Z',
   );
-  const basin = new Path2D('M60 499Q95 484 268 489L871 503V548Q478 552 170 538Q72 532 60 524Z');
+  const basin = new Path2D('M60 502Q91 490 199 491L868 502V540Q542 552 186 539Q63 533 60 524Z');
   const frames = [
     [236, 255, 286, 305, 351, 401, 451, 496, 544, 596, 635, 680, 720, 776, 816, 863, 922, 971],
-    [149, 201, 244, 286, 322, 357, 403, 453, 497, 547, 598, 640, 683, 721, 768, 810, 847, 899, 963],
+    [235, 275, 322, 357, 403, 453, 497, 547, 598, 640, 683, 721, 768, 810, 847, 899, 944, 982],
     [381, 411, 453, 499, 552, 590, 629, 677, 730, 785, 846, 907, 971],
   ];
   // Profiles follow the glazing, not rectangular bands across the photograph.
   const rooms = [
-    new Path2D('M212 414L514 390L838 374L998 393V504L856 507L210 500Z'),
-    new Path2D('M192 335L306 319L363 293L857 228L991 265V375L828 350L402 376L182 388Z'),
-    new Path2D('M350 196L491 150L900 138L987 158V246L810 209L350 247Z'),
+    new Path2D('M249 417L531 395L838 381L981 394V496L856 499L249 489Z'),
+    new Path2D('M235 327L362 297L840 235L988 251V393Q810 356 690 375L235 402Z'),
+    new Path2D('M387 185L497 151L907 140L981 164V254L817 229L387 250Z'),
   ];
   const screens = [
     [[255, 416], [286, 414], 486, 4],
-    [[597, 390], [720, 384], 496, 6.8],
+    [[597, 391], [720, 386], 493, 6.8],
     [[872, 389], [957, 395], 486, 5.8],
-    [[597, 256], [720, 243], 353, 6.9],
+    [[597, 256], [720, 245], 337, 6.9],
     [[872, 243], [963, 263], 346, 6],
-    [[552, 148], [722, 144], 210, 6.5],
+    [[553, 149], [719, 146], 197, 6.5],
   ];
-  const gardens = [
-    'M95 384Q108 374 138 367L156 326L213 329L233 326L292 309L320 321L325 368Z',
-    'M93 285L103 250L135 222L204 168L273 176L311 216L369 221L382 232Q148 249 93 285Z',
-    'M110 484L132 423L238 425L240 484Z',
-  ].map((path) => new Path2D(path));
-
   function painter(canvas, { land, frame, coast }) {
     canvas.width = 1672;
     canvas.height = 941;
@@ -170,70 +164,83 @@ window.AstraSite = (() => {
       c.fillStyle = color;
       c.fillRect(x, y, w, h);
     }
-    // Ribbed steel projections remain above the concrete until the form closes.
+    // The two stirrups share a return in depth. Let the collar of the form
+    // overtake the steel, so the head of a column never floats above it.
     function steel(x, y, w, h) {
-      if (h < 1) return;
-      const n = w > 15 ? 4 : 3;
-      for (let j = 0; j < n; j++) {
-        const u = x + (j * w) / (n - 1),
-          top = y - h + Math.sin(x + j * 3) * 1.8;
-        line(u, y, u, top, '#392d23', 1.45);
-        line(u - 0.48, y, u - 0.48, top, '#c4966d', 0.55);
+      if (h < 2) return;
+      const back = Math.min(4, w * 0.24);
+      for (let j = 0; j < 4; j++) {
+        const u = x + [0, back, w - back, w][j];
+        const top = y - h + Math.sin(x + j * 3) * 1.3;
+        line(u, y, u, top, j % 2 ? '#61493b' : '#322720', 1.25);
+        line(u - 0.47, y, u - 0.47, top, '#e3b48a', 0.48);
       }
-      for (let v = y - 4; v > y - h + 3; v -= 7) {
-        line(x - 1, v, x + w + 1, v - 0.7, '#564538', 1.3);
-        line(x + w, v - 0.7, x + w + 2, v - 2, '#352b22');
+      // Tighten the ties near the beam.
+      for (let v = y - 3; v > y - h + 4; v -= v - y + h > 20 ? 8 : 5) {
+        line(x - 1, v, x + w - back, v, '#44332d', 1.2);
+        line(x + w - back, v, x + w + 1, v - 1.8, '#2e221d', 1);
+        line(x, v - 0.5, x + w - back, v - 0.5, '#e9b68c', 0.45);
+        line(x + 2, v - 1, x + 2, v + 1, '#392c26');
       }
     }
+    // Work from the rear bearing line out to the bowed lip of the basin.
+    // Seated formwork and the reinforcement follow the same perspective.
+    const bed = new Path2D('M60 525Q51 499 245 497L962 494L930 551Q565 555 186 541Q80 536 60 525Z');
     function footings(t) {
-      const bed = progress(t, 0.17, 0.73);
-      if (!bed) return;
-      inside(plinth, () => {
-        const excavation = c.createLinearGradient(0, 494, 0, 583);
-        excavation.addColorStop(0, '#554737');
-        excavation.addColorStop(0.42, '#a28467');
-        excavation.addColorStop(1, '#c19e7b');
-        c.globalAlpha = bed * 0.83;
-        const bedLine = new Path2D(
-          'M57 513Q63 494 411 497L939 495L923 546Q258 555 115 537Q66 532 57 513Z',
-        );
-        c.save();
-        c.clip(bedLine);
-        block(58, 490, 929, 96, excavation);
-        c.globalAlpha = bed * 0.78;
-        for (let n = 0; n < 48; n++) {
-          const x = 64 + n * 19;
-          line(x, 582, x + (555 - x) * 0.21, 498, '#36271b', 1.5);
-          line(x, 581, x + (555 - x) * 0.21, 498, '#f1bf83', 0.58);
+      const dug = progress(t, 0.04, 0.54);
+      if (!dug) return;
+      if (t >= 1.74) return inside(plinth, () => plate(frame));
+      inside(bed, () => {
+        const pit = c.createLinearGradient(0, 495, 0, 552);
+        pit.addColorStop(0, '#403126');
+        pit.addColorStop(0.36, '#7a5841');
+        pit.addColorStop(1, '#bb9675');
+        c.globalAlpha = dug * 0.84;
+        block(54, 493, 922, 66, pit);
+        const mesh = progress(t, 0.16, 0.63);
+        c.globalAlpha = mesh;
+        for (let x = 45; x < 960; x += 14) {
+          const a = x + (671 - x) * 0.13;
+          line(x, 553, a, 494, '#422f22', 1.45);
+          line(x - 0.54, 553, a - 0.54, 494, '#deb280', 0.53);
         }
-        for (let n = 0; n < 15; n++) line(57, 505 + n * 5, 960, 499 + n * 6, '#493a2b');
-        c.restore();
-        c.globalAlpha = 1;
-        c.lineWidth = 2.5;
-        c.strokeStyle = 'rgba(81,52,31,' + bed + ')';
-        c.stroke(bedLine);
-        for (let i = 0; i < 16; i++) {
-          const cast = progress(t, 0.45 + Math.abs(i - 7) * 0.054, 0.93);
-          if (!cast) continue;
-          const x = 52 + i * 60;
-          const section = new Path2D();
-          section.rect(x, 584 - 98 * cast, 61, 110);
-          inside(section, () => plate(frame));
+        for (let j = 0; j < 10; j++) {
+          const y = 497 + j * (3.4 + j * 0.34);
+          line(56, y, 957, y - 3, '#392f27', 1.2);
+          line(56, y - 0.7, 957, y - 3.7, '#cca681', 0.38);
         }
       });
-      const a = progress(t, 0.2, 0.58) * (1 - progress(t, 0.8, 0.62));
-      if (a > 0)
-        for (let i = 0; i < 12; i++) {
-          c.globalAlpha = a;
-          steel(143 + i * 59, 531 + Math.sin(i * 0.22) * 10, 12, 29 * a);
-        }
+      const pour = progress(t, 0.53, 1.21);
+      c.globalAlpha = 1 - progress(t, 0.87, 0.52);
+      for (const j of [0, 1, 2, 4, 5, 6, 9, 10, 11]) {
+        const [x, u, base] = piers[0][j];
+        const pin = progress(t, 0.29 + Math.abs(x - 540) * 0.0005, 0.41);
+        if (pin) steel(x + 4, base + 7, u - x - 8, 19 * pin);
+      }
       c.globalAlpha = 1;
+      if (!pour) return;
+      inside(plinth, () => {
+        // The back ledge emerges first. The far end is foreshortened.
+        const depth = 496 + 114 * pour;
+        const arc = new Path2D();
+        arc.moveTo(49, 480);
+        arc.lineTo(962, 480);
+        arc.lineTo(962, depth + 3);
+        arc.bezierCurveTo(674, depth + 1, 102, depth - 2, 49, depth - 23);
+        arc.closePath();
+        inside(arc, () => plate(frame));
+        if (pour < 0.92) {
+          c.strokeStyle = 'rgba(68,42,23,.5)';
+          c.lineWidth = 2;
+          c.stroke(arc);
+        }
+      });
     }
     function columns(now, floor) {
       for (const [x, u, y, top] of piers[floor]) {
-        const lag = (0.47 * Math.abs(x - 525)) / 490 + (x % 13) * 0.013;
+        const lag = (0.43 * Math.abs(x - 525)) / 490 + (x % 13) * 0.009;
         const rods = progress(now, lag, 0.64),
-          form = progress(now, lag + 0.3, 0.65);
+          form = progress(now, lag + 0.27, 0.78);
         if (!rods) continue;
         const w = u - x,
           head = Math.round(y - (y - top) * form);
@@ -249,8 +256,16 @@ window.AstraSite = (() => {
         if (form <= 0) continue;
         c.drawImage(frame, x + 565, head + 25, w, y - head + 1, x, head, w, y - head + 1);
         if (form < 1) {
-          block(x, head, w, 2, '#d4aa7d');
-          block(x - 1, head + 3, w + 2, 1.3, '#79533e');
+          const edge = Math.min(y - head, 15 * Math.sin(form * Math.PI));
+          block(x, head, w, edge, '#a1724b');
+          block(x + w * 0.68, head, w * 0.32, edge, '#60402d');
+          block(x - 1, head, w + 2, 1.45, '#e4bf91');
+          block(x - 1, head + edge, w + 2, 1.55, '#48362b');
+          if (edge > 6) {
+            line(x + 4, head, x + 4, head + edge, '#d4a476');
+            line(u - 3, head, u - 3, head + edge, '#926b4d');
+            block(x + 6, head + 3, 1.6, 1.6, '#433629');
+          }
           line(x + 1, head + 1, x + 1, y, '#f5c9948a');
         }
       }
@@ -272,7 +287,12 @@ window.AstraSite = (() => {
         c.globalAlpha = opacity;
         for (const k of [0.2, 0.78]) {
           const a = x + (u - x) * k;
-          const base = i === 0 ? 502 : i === 1 ? 389 - (a - 100) * 0.031 : 244 - (a - 290) * 0.033;
+          const base =
+            i === 0
+              ? 502
+              : i === 1
+                ? 387 - (a - 100) * 0.031 + Math.max(0, a - 862) * 0.13
+                : 247 - (a - 290) * 0.049 + Math.max(0, a - 816) * 0.21;
           const cap = base - (base - y - (v - y) * k) * height;
           block(a - 4, base - 2, 8, 2, '#372f28');
           block(a - 1, cap, 2.8, base - cap, '#422f20');
@@ -281,56 +301,80 @@ window.AstraSite = (() => {
           block(a - 2.4, cap + 23, 5, 4, '#8f5330');
           block(a - 4.5, cap, 9, 3, '#4c3626');
         }
-        if (height > 0.9) {
+        if (height > 0.87) {
+          c.globalAlpha *= progress(height, 0.87, 0.13);
+          if (j % 3 === 1) {
+            const foot =
+              i === 0 ? 499 : i === 1 ? 380 - (mid - 100) * 0.03 : 242 - (mid - 290) * 0.04;
+            line(x + (u - x) * 0.2, foot - 3, u - (u - x) * 0.22, v + 6, '#563d2d', 1.4);
+            line(x + (u - x) * 0.2, y + 6, u - (u - x) * 0.22, foot - 4, '#876248', 1.3);
+          }
           line(x, y + 3, u, v + 3, '#533d28', 3);
           line(x, y + 1, u, v + 1, '#cfa479', 1.2);
         }
         c.globalAlpha = 1;
       }
     }
+    // The deck is cast from the middle bearings towards both curved ends.
+    // Keep a moving strip of formwork ahead of the exposed concrete.
     function span(now, i) {
       const { points, face, under } = shell[i];
-      if (now < 1.15) return;
-      const returns = progress(now, 1.84, 0.52);
+      if (now < 1.14) return;
+      const returns = progress(now, 1.83, 0.54);
       if (returns) inside(bays[i], () => plate(frame, returns));
-      if (now >= 2.62) {
+      if (now >= 2.55) {
         inside(under, () => plate(frame));
         inside(face, () => plate(frame));
         return;
       }
-      for (let j = 0; j < points.length - 1; j++) {
-        const [x, y] = points[j],
-          [u, v] = points[j + 1];
-        const mid = (x + u) / 2;
-        const delay = 1.19 + (0.77 * Math.abs(mid - 565)) / 510 + 0.04 * Math.sin(j * 4);
-        const deck = progress(now, delay, 0.41),
-          edge = progress(now, delay + 0.18, 0.44);
-        if (!deck) continue;
-        const a = (565 - x) * 0.148,
-          b = (565 - u) * 0.148;
-        // Bevels radiate back to a shared vanishing point under the soffit.
-        const panel = new Path2D();
-        panel.moveTo(x - 1, y - 6);
-        panel.lineTo(u + 1, v - 6);
-        panel.lineTo(u + b + 1, v + 120);
-        panel.lineTo(x + a - 1, y + 120);
-        panel.closePath();
-        inside(under, () => inside(panel, () => plate(frame, deck)));
-        if (edge) {
-          const mold = new Path2D();
-          mold.rect(x - 1, 75, u - x + 2, 375);
-          inside(face, () =>
-            inside(mold, () => {
-              plate(frame, edge);
-            }),
-          );
+      const bearing = i === 2 ? 554 : 518;
+      const left = points[0][0],
+        right = points.at(-1)[0];
+      const halfSpan = (f) => [
+        bearing - (bearing - left + 16) * f,
+        bearing + (right - bearing + 16) * f,
+      ];
+      const [a, b] = halfSpan(progress(now, 1.16, 1.19));
+      const [l, r] = halfSpan(progress(now, 1.29, 1.25));
+      // The joints in the underside converge towards the back of the site.
+      const panel = new Path2D();
+      panel.moveTo(a, 75);
+      panel.lineTo(b, 75);
+      for (const x of [b, a]) {
+        const y = points.find(([end]) => end >= x)?.[1] || points.at(-1)[1];
+        const u = x + (565 - x) * 0.18;
+        if (x === b) {
+          panel.lineTo(x, y - 5);
+          panel.lineTo(u, y + 134);
+        } else {
+          panel.lineTo(u, y + 134);
+          panel.lineTo(x, y - 5);
         }
       }
+      panel.closePath();
+      inside(under, () => inside(panel, () => plate(frame)));
+      inside(face, () => {
+        const form = new Path2D();
+        form.rect(a, 60, b - a, 391);
+        inside(form, () => {
+          plate(frame);
+          // Shutter battens, with ties on the shaded return only.
+          for (const [x, u] of [
+            [a, l],
+            [r, b],
+          ]) {
+            block(x, 60, u - x, 387, 'rgba(114,60,23,.56)');
+            for (let j = Math.ceil(x / 8) * 8; j < u; j += 8) {
+              line(j, 71, j, 431, '#422f20', 1.2);
+              line(j + 1, 71, j + 1, 431, '#efc98d', 0.72);
+            }
+          }
+        });
+      });
     }
     function structure(t) {
       plate(land);
-      if (t < 2.1) footings(t);
-      else inside(plinth, () => plate(frame));
+      footings(t);
       for (let i = 0; i < 3; i++) {
         const time = t - 1.72 - 2.7 * i;
         if (time <= 0) break;
@@ -341,54 +385,121 @@ window.AstraSite = (() => {
       plate(frame, progress(t, 9.64, 0.56));
     }
 
-    // Mask out the cedar screens and the planting until after the glazing.
-    const openings = new Path2D();
-    openings.rect(-565, -25, 1672, 941);
-    for (const [[x, y], [u, z], base] of screens) {
-      openings.moveTo(x, y);
-      openings.lineTo(u, z);
-      openings.lineTo(u, base);
-      openings.lineTo(x, base);
-      openings.closePath();
-    }
     const planting = new Path2D();
     planting.rect(-565, -25, 1672, 941);
-    for (const bed of gardens) planting.addPath(bed);
     planting.addPath(basin);
-    function glaze(t, i) {
-      const time = t - 10.1 - i * 0.58;
-      if (time <= 0) return;
+    // Gate each bay at the real mullions. The glazing is dark as it moves
+    // into the track. Only the moving edge catches the setting sun.
+    function glaze(time, i) {
       const row = frames[i];
+      const age = time - 10.2 - i * 0.57;
+      if (age <= 0) return;
       inside(rooms[i], () => {
-        if (time > 2.39) return plate(coast);
-        let sealed = row[0];
+        const done = new Path2D();
         for (let j = 0; j < row.length - 1; j++) {
           const x = row[j],
             u = row[j + 1];
-          const f = progress(time, 0.083 * j, 0.8);
+          const f = progress(age, (1.23 * j) / (row.length - 2), 0.77);
           if (!f) break;
           if (f === 1) {
-            sealed = u;
+            done.rect(x - 0.5, 115, u - x + 1, 390);
             continue;
           }
-          // The unit slides into its track. A reflection travels along the moving stile.
-          const travel = (1 - f) * Math.min(12, u - x);
-          const unit = new Path2D();
-          unit.rect(x - 1, 126, u - x + 2, 380);
-          inside(unit, () => {
-            c.translate(-Math.round(travel), 0);
+          const moving = new Path2D();
+          moving.rect(x - 0.5, 115, u - x + 1, 390);
+          inside(moving, () => {
+            const shift = (1 - f) * Math.min(12, (u - x) * 0.32);
+            c.translate(-shift, 0);
             plate(coast, f);
-            if (f < 1) {
-              c.globalAlpha = Math.sin(f * Math.PI) * 0.5;
-              line(u, 120, u, 500, '#fff4d4', 1.6);
-              c.globalAlpha = 1;
-            }
+            const shine = Math.sin(f * Math.PI);
+            c.globalAlpha = shine;
+            block(x, 112, u - x, 395, 'rgba(44,28,18,.21)');
+            line(u - 2, 112, u - 2, 505, '#2b241e', 2.25);
+            line(u - 0.5, 112, u - 0.5, 505, '#ffdda3', 0.94);
           });
         }
-        if (sealed > row[0]) {
-          const glazing = new Path2D();
-          glazing.rect(row[0], 126, sealed - row[0], 380);
-          inside(glazing, () => plate(coast));
+        inside(done, () => plate(coast));
+      });
+    }
+
+    // A bank opens one fin at a time. The shadow of the next leaf recedes
+    // over the one beside it. Keep the grain and the view behind each fin
+    // registered to this bay instead of stretching a neighbouring window.
+    function cedar(t, index) {
+      const [[x, y], [u, roof], base, spacing] = screens[index];
+      const age = t - 10.4 - [0, 0.53, 1.06, 1.1, 1.62, 1.58][index];
+      if (age <= 0 || age >= 2.74) return;
+      const count = Math.round((u - x) / spacing);
+      const pitch = (u - x) / count;
+      // Project a moving return over the photographed timber. At full
+      // rotation the boundary is the original wood, down to the reveals.
+      c.save();
+      const visible = progress(age, 0.13, 0.53);
+      for (let j = 0; j < count; j++) {
+        const a = x + j * pitch;
+        const head = y + ((roof - y) * j) / count;
+        const turn = progress(age, 0.61 + (j / count) * 1.19, 0.84);
+        if (turn === 1) continue;
+        const cover = pitch * (1 - turn);
+        const edge = a + cover;
+        const tilt = Math.sin(turn * Math.PI);
+        c.globalAlpha = visible * (0.35 + 0.58 * tilt);
+        block(a, head, cover, base - head, '#28160d');
+        if (tilt > 0) {
+          c.globalAlpha = visible * tilt;
+          block(edge - 1, head, 1, base - head, '#f0aa6a');
+          block(edge, head, (pitch - cover) * 0.76, base - head, 'rgba(47,26,13,.57)');
+        }
+      }
+      c.restore();
+    }
+
+    // The travertine lip and the sheltered ceiling follow different paths.
+    // Run the light along their meeting line, never through the windows.
+    function facing(t, i) {
+      const { face, under, points } = shell[i];
+      const age = t - 10.52 - 0.62 * i;
+      const f = progress(age, 0, 1.72);
+      if (!f) return;
+      inside(under, () => plate(coast, progress(age, 0.12, 1.23)));
+      const start = points[0][0],
+        end = points.at(-1)[0];
+      const front = start + (end - start + 120) * f;
+      inside(face, () => {
+        const trim = new Path2D();
+        trim.rect(66, 52, front - 66, 370);
+        inside(trim, () => plate(coast));
+        if (f === 1) return;
+        const light = c.createLinearGradient(front - 120, 0, front, 0);
+        light.addColorStop(0, 'rgba(255,209,138,0)');
+        light.addColorStop(0.75, 'rgba(255,209,138,.28)');
+        light.addColorStop(1, 'rgba(255,237,201,.06)');
+        block(front - 120, 60, 120, 378, light);
+      });
+    }
+
+    // The pool fills against a fixed wall. The front lip gets wet before
+    // the far edge disappears under the reflection of the living room.
+    function fillPool(t) {
+      const fill = progress(t, 15.13, 1.91);
+      if (!fill) return;
+      inside(basin, () => {
+        const level = 554 - 68 * fill;
+        const water = new Path2D();
+        water.moveTo(53, level - 14);
+        water.bezierCurveTo(96, level - 5, 308, level, 875, level + 5);
+        water.lineTo(875, 562);
+        water.lineTo(53, 562);
+        water.closePath();
+        inside(water, () => plate(coast));
+        c.globalAlpha = Math.sin(fill * Math.PI);
+        c.strokeStyle = '#fff1c1';
+        c.lineWidth = 1.1;
+        c.stroke(water);
+        for (let j = 0; j < 31; j++) {
+          const x = 79 + 25 * j + Math.sin(j * 5 + fill * 7) * 8;
+          const y = level + (x - 480) * 0.018 + Math.sin(j * 3 + fill * 16) * 1.4 + 3;
+          line(x, y, x + 7 + Math.sin(j) * 5, y + 0.32, '#fbe7c799', 0.8);
         }
       });
     }
@@ -411,109 +522,94 @@ window.AstraSite = (() => {
     skyCtx.fillStyle = feather;
     skyCtx.fillRect(0, 0, 810, 170);
     const skyline = new Path2D('M170 122V-25H980V106L891 111Q699 120 523 108Q383 91 329 122Z');
+    // Three rails on the seaward edge. Set the glass against the real
+    // curb one panel at a time, then let its top reflection fall away.
+    const guards = [
+      [
+        [155, 347, 380],
+        [212, 341, 374],
+        [256, 334, 371],
+        [302, 329, 368],
+        [351, 325, 364],
+        [401, 322, 360],
+        [447, 319, 356],
+        [498, 316, 354],
+        [549, 313, 350],
+        [598, 310, 347],
+        [655, 307, 343],
+      ],
+      [
+        [107, 259, 288],
+        [135, 249, 272],
+        [166, 239, 261],
+        [200, 230, 254],
+        [235, 222, 248],
+        [273, 217, 244],
+        [319, 213, 239],
+        [363, 211, 239],
+        [410, 209, 233],
+        [458, 205, 230],
+        [505, 203, 226],
+        [553, 200, 221],
+        [600, 196, 216],
+      ],
+    ];
+    function railing(t, row, delay) {
+      const time = t - delay;
+      if (time <= 0 || time > 2.37) return;
+      const installed = new Path2D(),
+        edges = [];
+      for (let j = row.length - 1; j > 0; j--) {
+        const f = progress(time, (row.length - 1 - j) * 0.121, 0.92);
+        if (!f) break;
+        const [x, y, b] = row[j - 1],
+          [u, z, v] = row[j];
+        const a = b - (b - y) * f,
+          d = v - (v - z) * f;
+        installed.moveTo(x, a);
+        installed.lineTo(u, d);
+        installed.lineTo(u, v);
+        installed.lineTo(x, b);
+        installed.closePath();
+        if (f < 1) edges.push([x, a, b, u, d, f]);
+      }
+      inside(installed, () => plate(coast));
+      c.save();
+      for (const [x, a, b, u, d, f] of edges) {
+        c.globalAlpha = Math.sin(f * Math.PI);
+        line(x, a, u, d, '#fff6c6', 1.18);
+        line(x, a, x, b, '#fff5db', 0.67);
+        line(x + 1, a, x + 1, b, '#745134', 0.67);
+      }
+      c.restore();
+    }
     function finish(t) {
       plate(frame);
       c.save();
       c.clip(planting, 'evenodd');
-      if (t >= 14.21) {
-        // All glass and cedar now meet their final coordinates.
-        plate(coast);
-      } else {
-        c.save();
-        c.clip(openings, 'evenodd');
+      if (t < 14.72) {
         for (let i = 0; i < 3; i++) {
+          facing(t, i);
           glaze(t, i);
-          const amount = progress(t, 11.52 + i * 0.59, 1.09);
-          if (amount) {
-            inside(shell[i].face, () => plate(coast, amount));
-            inside(shell[i].under, () => plate(coast, amount));
-          }
         }
-        // The balustrades, remaining stone joints and glass returns meet the finished edges.
-        plate(coast, progress(t, 12.72, 1.44));
-        c.restore();
-        const fitted = new Path2D();
-        screens.forEach(([[x, y], [u, z], base, step], index) => {
-          const glazed = progress(t, 10.64 + index * 0.34, 0.74);
-          if (glazed) {
-            const height = base - Math.min(y, z);
-            c.globalAlpha = glazed;
-            const source = [286, 534, 829, 517, 809, 504][index];
-            const back = new Path2D();
-            back.moveTo(x, y);
-            back.lineTo(u, z);
-            back.lineTo(u, base);
-            back.lineTo(x, base);
-            back.closePath();
-            inside(back, () => {
-              c.drawImage(
-                coast,
-                565 + source,
-                25 + Math.min(y, z),
-                index === 0 ? 16 : 41,
-                height,
-                x,
-                Math.min(y, z),
-                u - x,
-                height,
-              );
-            });
-            c.globalAlpha = 1;
-          }
-          const time = t - 11.64 - index * 0.175;
-          if (time <= 0) return;
-          for (let offset = 0; offset < u - x; offset += step) {
-            const f = progress(time, offset * 0.008, 0.69);
-            if (!f) continue;
-            const head = y + ((z - y) * offset) / (u - x) - 1;
-            fitted.rect(
-              x + offset - 0.6,
-              head,
-              Math.min(step, u - x - offset) + 1.2,
-              (base - head + 1) * f,
-            );
-            if (f < 1) {
-              const bottom = head + (base - head) * f;
-              line(x + offset, head, x + offset, bottom, '#d49e6477', 1);
-            }
-          }
-        });
-        inside(fitted, () => plate(coast));
-      }
+        // Take out the last props and fit the guard glass at the balconies.
+        plate(coast, progress(t, 12.44, 1.74));
+        for (let i = 0; i < screens.length; i++) cedar(t, i);
+        railing(t, guards[0], 11.92);
+        railing(t, guards[1], 12.32);
+      } else plate(coast);
       c.restore();
-      for (const [i, bed] of gardens.entries()) {
-        const f = progress(t, 13.37 + i * 0.34, 0.94);
-        if (f)
-          inside(bed, () => {
-            plate(coast, f);
-          });
-      }
-      if (t < 16.1)
+      if (t < 16.45)
         inside(skyline, () => {
-          c.globalAlpha = 1 - progress(t, 15.04, 1.06);
+          c.globalAlpha = 1 - progress(t, 15.02, 1.43);
           c.drawImage(sky, 170, -25);
         });
-      // The waterline rises inside the curved glass. Do not move the stone surround.
-      inside(basin, () => {
-        const water = progress(t, 15.27, 1.7);
-        if (!water) return;
-        const lineY = 550 - 68 * water;
-        const fill = new Path2D();
-        fill.moveTo(55, lineY - 10);
-        fill.quadraticCurveTo(320, lineY + 3, 880, lineY);
-        fill.lineTo(880, 562);
-        fill.lineTo(55, 562);
-        fill.closePath();
-        inside(fill, () => plate(coast));
-        c.strokeStyle = '#ffdda9aa';
-        c.lineWidth = 1;
-        c.stroke(fill);
-      });
-      plate(coast, progress(t, 16.58, 0.62));
+      fillPool(t);
+      plate(coast, progress(t, 16.63, 0.57));
     }
     return (t) => {
       if (t >= end) return plate(coast);
-      if (t <= 10.15) structure(t);
+      if (t < 10.2) structure(t);
       else finish(t);
     };
   }

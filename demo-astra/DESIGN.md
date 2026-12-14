@@ -32,6 +32,8 @@ Mekân adı ya da görüntü içindeki ok ile konum değiştirilebilir. Kamera s
 
 Açılış çizimi yaklaşık 4,65 saniye sürer. `construction.js` içindeki kolonlar, donatılar ve katlar 1672 × 941 piksel referans düzleminde yerleştirilmiştir. Aşamalar arasında geçen süreyi `duration` belirler. İlk girişte bina otomatik yükselir. Alt sayfalardan dönüşte ve hareketi azaltma açıkken tamamlanmış villa gösterilir. `elements.js` su, ateş, ışık ve rüzgâr hareketlerini işler. Sahne ekran dışındayken hesaplar durur. `astra.js` sayfalar arasında geçişleri ve katman seçimini yönetir.
 
+Mimari sayfasında `#structure` bölümündeki beş seçim, yapım görüntüsünü ve `study.js` içindeki aksonometrik eskizi aynı anda ilerletir. Eskiz ölçeksizdir. Seçim değiştiğinde hareket mevcut kareden sürer. Hareketi azaltma tercihinde iki görüntü de doğrudan seçilen aşamayı gösterir.
+
 ## Görsel kaynakları
 
 WebP görüntüleri bu çalışma için yapay zekâ ile üretildi. Gerçek bir adresten çekilmiş fotoğraflar veya uygulama çizimleri olarak kullanılmamalıdır. `-760` eki mobil önizlemeyi gösterir.
